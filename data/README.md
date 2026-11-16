@@ -3,7 +3,7 @@
 這個資料夾除了本說明檔，其他內容都被 `.gitignore` 排除，**永遠不會被 push**。
 
 原因有三個：
-- 有授權限制：TEJ、彭博。
+- 有授權限制：TEJ。（彭博資料不收錄。）
 - 有著作權：新聞全文。
 - 檔案太大：圖譜原始資料約 7.8 GB。
 
@@ -11,10 +11,10 @@
 
 | 位置 | 內容 | 來源 | 狀態 |
 |---|---|---|---|
-| `tej/` | TEJ 面板 `panel.pkl`（2018-01-02 ～ 2026-10-14）等 | 2026-10-21 隊友打包 | 待放入 |
-| `bloomberg/` | 彭博資料 | 隊友 | 待確認 |
+| `tej/` | TEJ 面板 `panel.pkl`（2018-01-02 ～ 2026-10-14）等 | 2026-10-21 隊友打包（本機 `examination/audit_inlcude_bloombreg/repro/factor_research/panel.pkl`，只有 TEJ 欄位） | 已放入 |
 | `competition_live/` | 比賽期間的每日資料、Claude 研究紀錄、新聞快照、排程紀錄 | 隊友電腦 `D:\esun-agent-fund`（2026-10-15 以後新增的部分） | 等隊友打包 |
 | `graph_raw/` | 圖探勘原始資料 | 隊友電腦 | 待決定要不要拿 |
+| `factor_research_round3/` | 因子漏斗第三輪的因子值檔（`features_selected_part*.csv.gz`） | 本機 `Yushan_Project_1017/factor_research/` | 已放入 |
 | `derived/` | 分析產生的大檔，依 `analysis/NN_名稱/` 分子資料夾 | 自己產生 | — |
 
 ## 規則

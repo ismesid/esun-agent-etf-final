@@ -1,0 +1,14 @@
+﻿factor,group,note
+REV_YOY,REV,最新單月營收年增率
+REV_YOY3,REV,近3月累計營收年增率
+REV_YOY12,REV,近12月累計營收年增率
+REV_MOM,REV,最新單月營收月增率
+REV_ACCEL3,REV,近3月年增率 - 3個月前的近3月年增率 (成長加速)
+REV_3_12,REV,近3月年增率 - 近12月年增率
+REV_YOY_Z,REV,本月年增率相對過去12個月的 z-score (營收驚喜)
+REV_STREAK,REV,連續年增月數
+REV_VS_HIGH,REV,單月營收與歷史最高比 (%)
+REV_NEWHIGH_N,REV,創 N 月新高(+)/新低(-) 月數
+REV_HIGH1Y,REV,近一年新高=1 / 新低=-1
+REV_12HIGH,REV,單月營收 / 近12月最高單月營收
+REV_FRESH_Z,REV,"公布 14 天內的營收驚喜 z-score, 其他日子為 0"

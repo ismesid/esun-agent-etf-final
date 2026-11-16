@@ -1,22 +1,21 @@
 # 團隊分工與貢獻
 
 > 依舊 repo [TyrannosaurusR/DataMiningFinalProject2026](https://github.com/TyrannosaurusR/DataMiningFinalProject2026) 的 commit 紀錄整理（全部分支）。
-> 成員先用 GitHub 帳號表示，之後需要時再補本名。分工摘要是從 commit 訊息歸納的，**請各成員確認後修正**。
+> 成員先用 GitHub 帳號表示，之後需要時再補本名。gracee1109 與 許家炘 是同一人；guaisme 是 Joyce。分工摘要是從 commit 訊息歸納的，**請各成員確認後修正**。
 
 ## 成員與分工
 
 | GitHub 帳號 | 負責 | 主要成果在本 repo 的位置 |
 |---|---|---|
-| TyrannosaurusR | ETF 主題調查、文獻與資料源調查、整體架構與分工規劃；圖探勘（供應鏈圖譜）；λ2 策略檢驗、風險旗標檢驗；系統整合、接手修正 remediation_v1；事件層（AI 決策 A／B 層）實作；自動排程送件、儀表板；比賽期間維運 | `research/05_graph_mining/`、`research/06_risk_flags/`、`research/07_literature_survey/`、`research/01_factor_screening/策略檢驗/`、`competition/`（事件層 `src/events/`、`ops/`）、`docs/` |
+| TyrannosaurusR | ETF 主題調查、文獻與資料源調查、整體架構與分工規劃；圖探勘（供應鏈圖譜）；λ2 策略檢驗、風險旗標檢驗；系統整合、接手修正 remediation_v1；事件層（AI 決策 A／B 層，與 guaisme 共同）；自動排程送件、儀表板；比賽期間維運 | `research/05_graph_mining/`、`research/06_risk_flags/`、`research/07_literature_survey/`、`research/01_factor_screening/策略檢驗/`、`competition/`（事件層 `src/events/`、`ops/`）、`docs/` |
 | gracee1109（＝許家炘） | 文字探勘：新聞收集、事件分類、月營收與 MOPS 重大訊息事件、事件研究、Gemini 與關鍵字規則評測、注意／處置風險旗標 | `research/04_text_mining/` |
-| guaisme | remediation_v1：V3 因子系統修復（Phase 0–5）、每日決策管線與 D-Plan v4.3（Phase 6–8）、Claude 文字層；上傳 Joyce MVP 快照 | `competition/`（引擎、每日管線、`reports/`、`outputs/p0`–`p8`）、`prototypes/joyce_mvp/` |
+| guaisme（＝Joyce） | 因子庫與篩選漏斗（237 個候選因子 → F4）；早期 MVP；remediation_v1：V3 因子系統修復（Phase 0–5）、每日決策管線與 D-Plan v4.3（Phase 6–8）、Claude 文字層；事件層（與 TyrannosaurusR 共同） | `research/01_factor_screening/funnel/`、`prototypes/joyce_mvp/`、`competition/`（引擎、每日管線、`reports/`、`outputs/p0`–`p8`、事件層 `src/events/`） |
 | Linda Lin | 早期多 Agent ETF 決策原型；模型實驗 P9–P12（機器學習挑因子／打分、近期加權、換手控制、LightGBM 交易時機疊加、激進程度分析）；賽後回測與 AI 決策分析 | `prototypes/linda_idea/`、`research/03_model_experiments/`、`analysis/` |
 
 ### 待確認
 
-- **因子庫與 8 關篩選漏斗**（235 個候選因子 → F4）：程式不在舊 repo，作者待確認。
-- **Joyce MVP**（`prototypes/joyce_mvp/`）：由 guaisme 上傳，原作者待確認。
-- **事件層的原始版本**：舊 repo 文件提到「guaisme 版」，由 TyrannosaurusR 搬進正式系統，兩人各自的部分待確認。
+- **事件層**（`competition/src/events/`）：guaisme 與 TyrannosaurusR 共同完成，兩人各自負責的部分待確認。
+- 因子漏斗的程式不在舊 repo 的 commit 紀錄裡（從本機複製），所以下面的 commit 表沒有這部分。
 
 ## commit 紀錄
 

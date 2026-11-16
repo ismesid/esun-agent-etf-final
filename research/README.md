@@ -4,8 +4,8 @@
 
 | 資料夾 | 主題 | 負責 | 結論在哪裡 |
 |---|---|---|---|
-| [01_factor_screening/](01_factor_screening/) | 因子候選池、ETF 主題股池、F4 的 λ2 檢驗 | 待確認、TyrannosaurusR | `策略檢驗/結果_F4_lambda2.md` |
-| 02 因子系統修復（P0–P8） | V3 因子系統的稽核修正、引擎驗證、預先登記實驗，最後決定保留 F4 | guaisme | 在 [competition/](../competition/README.md) 裡（`reports/STRATEGY_DECISION.md`、`outputs/p0`–`p8`），因為正式系統直接沿用 |
+| [01_factor_screening/](01_factor_screening/README.md) | 因子庫與篩選漏斗（237 → F4）、ETF 主題股池、F4 的 λ2 檢驗 | guaisme（Joyce）、TyrannosaurusR | `funnel/README.md`、`策略檢驗/結果_F4_lambda2.md` |
+| 02 因子系統修復（P0–P8） | V3 因子系統的稽核修正、引擎驗證、預先登記實驗，最後決定保留 F4 | guaisme（Joyce） | 在 [competition/](../competition/README.md) 裡（`reports/STRATEGY_DECISION.md`、`outputs/p0`–`p8`），因為正式系統直接沿用 |
 | [03_model_experiments/](03_model_experiments/README.md) | 模型實驗 P9–P12：機器學習能不能勝過 F4 | Linda Lin | `reports/MODEL_EXPERIMENT_RESULT_*.md` |
 | [04_text_mining/](04_text_mining/README.md) | 新聞與公告的文字探勘、事件研究 | gracee1109 | `README.md` |
 | [05_graph_mining/](05_graph_mining/) | 供應鏈知識圖譜與圖特徵 | TyrannosaurusR | `圖探勘_圖譜有效性報告.md`、`圖探勘交付文件.md` |

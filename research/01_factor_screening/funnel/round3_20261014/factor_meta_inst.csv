@@ -1,0 +1,26 @@
+﻿factor,group,note
+F_NET5,INST,外資 5 日買賣超 / 流通股數 (bps)
+T_NET5,INST,投信 5 日買賣超 / 流通股數 (bps)
+F_NET20,INST,外資 20 日買賣超 / 流通股數 (bps)
+T_NET20,INST,投信 20 日買賣超 / 流通股數 (bps)
+F_NET60,INST,外資 60 日買賣超 / 流通股數 (bps)
+T_NET60,INST,投信 60 日買賣超 / 流通股數 (bps)
+D_NET5,INST,自營商(自行) 5 日買賣超 / 流通股數 (bps)
+D_NET20,INST,自營商(自行) 20 日買賣超 / 流通股數 (bps)
+ALL_NET20,INST,三大法人合計 20 日買賣超 / 流通股數
+F_NETVOL20,INST,外資 20 日買賣超 / 20 日成交量
+T_NETVOL20,INST,投信 20 日買賣超 / 20 日成交量
+F_HOLD,INST,外資持股率 (%)
+F_HOLD_CHG20,INST,外資持股率 20 日變化
+F_HOLD_CHG60,INST,外資持股率 60 日變化
+T_HOLD,INST,投信持股率 (%)
+T_HOLD_CHG20,INST,投信持股率 20 日變化
+T_HOLD_CHG60,INST,投信持股率 60 日變化
+F_BUYDAYS20,INST,20 日內外資買超天數比例
+T_BUYDAYS20,INST,20 日內投信買超天數比例
+FT_SYNC20,INST,20 日內外資投信同步買超天數比例
+T_STREAK,INST,投信連續買超天數 (上限20)
+F_ACC,INST,外資買超加速: 5日 - 20日/4
+T_ACC,INST,投信買超加速: 5日 - 20日/4
+T_DIVERGE20,INST,投信買超排名 - 股價漲幅排名 (價跌投信買)
+F_DIVERGE20,INST,外資買超排名 - 股價漲幅排名

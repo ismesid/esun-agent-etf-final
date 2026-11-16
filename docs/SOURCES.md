@@ -24,6 +24,8 @@
 | `docs/design/` | `archive/TZZ/設計與理論筆記/`、`archive/TZZ/骨架整理/`、`archive/TZZ/` 的 `ETF主題企劃書.md`、`交接文件.md`、`資料抓取交接文件.md`、`專案現況與參賽差距_20261018.md`、`因子篩選改善方向.md` |
 | `docs/meetings/` | `archive/TZZ/會議記錄/` |
 | `research/01_factor_screening/` | `archive/TZZ/候選池資料/`、`archive/TZZ/策略檢驗/` |
+| `research/01_factor_screening/funnel/` | **不在舊 repo**：Linda 本機 `factor_research/`（2026-10-21），排除 `inlcude_bloomberg/` |
+| `research/01_factor_screening/funnel/round3_20261014/` | **不在舊 repo**：Linda 本機 `Yushan_Project_1017/factor_research/`（2026-10-17），排除 `.gz` |
 | `research/03_model_experiments/` | `linda/model-experiments-p9-p12` 分支的 `remediation_v1/` 底下新增的檔案（保持原相對路徑） |
 | `research/04_text_mining/` | `text_mining/` |
 | `research/05_graph_mining/` | `archive/TZZ/圖譜特徵/`、`archive/TZZ/圖譜資料/`、`archive/TZZ/圖探勘*.md` |
@@ -38,6 +40,7 @@
 - 舊 repo 根目錄的 `.gitignore`：改寫成本 repo 自己的版本。
 - 被舊 repo `.gitignore` 排除的資料：例如 `圖譜資料/raw/`、`TZZ/隊友給的資料/`、新聞快照、Claude 研究紀錄。這些放在本機 `data/`，見 [data/README.md](../data/README.md)。
 - `__pycache__/`。
+- 彭博相關的程式與資料（依團隊決定不收錄）。文件和檢驗紀錄裡提到彭博的文字、因子名稱（例如 `SUE_BBG`）、檔名與雜湊保留，因為那是紀錄的一部分，不含彭博資料。
 
 ## 已知斷掉的相對路徑
 
