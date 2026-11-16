@@ -1,0 +1,32 @@
+{
+ "F4_target_2026-10-14": {
+  "feasible": true,
+  "initial_min_as": 0.3141240181187867,
+  "final_min_as": 0.3141240181187867,
+  "binding": [
+   "00401A",
+   "A_raw_topk_union"
+  ],
+  "iterations": 0,
+  "reason": null,
+  "n_before": 22,
+  "n_after": 22,
+  "weight_changes": {},
+  "turnover_of_projection": 0.0
+ },
+ "lambda0_held_2026-10-14": {
+  "feasible": true,
+  "initial_min_as": 0.28537851464705555,
+  "final_min_as": 0.28537851464705555,
+  "binding": [
+   "00401A",
+   "A_raw_topk_union"
+  ],
+  "iterations": 0,
+  "reason": null,
+  "n_before": 22,
+  "n_after": 22,
+  "weight_changes": {},
+  "turnover_of_projection": 0.0
+ }
+}

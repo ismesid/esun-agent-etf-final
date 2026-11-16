@@ -1,0 +1,1145 @@
+{
+ "schema_version": "4.3",
+ "doc_type": "D-Plan",
+ "team_id": "TEAM_11586",
+ "trade_date": "2026-10-20",
+ "sources": [
+  {
+   "source_id": "S1",
+   "authority": "twse",
+   "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261019&type=ALLBUT0999",
+   "name": "TWSE 每日收盤行情 MI_INDEX (2026-10-19)",
+   "content_as_of": "2026-10-19T14:30:00+08:00",
+   "fetched_at": "2026-10-20T01:08:14+08:00"
+  },
+  {
+   "source_id": "S2",
+   "authority": "twse",
+   "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261019&selectType=ALLBUT0999",
+   "name": "TWSE 外資及陸資投資持股統計 MI_QFIIS (2026-10-19)",
+   "content_as_of": "2026-10-19T14:30:00+08:00",
+   "fetched_at": "2026-10-20T01:08:26+08:00"
+  },
+  {
+   "source_id": "S3",
+   "authority": "twse",
+   "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261019&endDate=20261203",
+   "name": "TWSE 除權除息預告表 TWT48U (2026-10-19)",
+   "content_as_of": "2026-10-19T14:30:00+08:00",
+   "fetched_at": "2026-10-20T01:08:31+08:00"
+  },
+  {
+   "source_id": "S4",
+   "authority": "twse",
+   "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261019&selectType=ALL",
+   "name": "TWSE 個股日本益比、殖利率及股價淨值比 BWIBBU_d (僅監控, 不進因子) (2026-10-19)",
+   "content_as_of": "2026-10-19T14:30:00+08:00",
+   "fetched_at": "2026-10-20T01:08:22+08:00"
+  },
+  {
+   "source_id": "S5",
+   "authority": "tpex",
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/19&response=json",
+   "name": "TPEx 上櫃股票行情 (含次日參考/漲跌停價) (2026-10-19)",
+   "content_as_of": "2026-10-19T14:30:00+08:00",
+   "fetched_at": "2026-10-20T01:08:20+08:00"
+  },
+  {
+   "source_id": "S6",
+   "authority": "tpex",
+   "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/19&response=json",
+   "name": "TPEx 僑外資及陸資持股比例 (2026-10-19)",
+   "content_as_of": "2026-10-19T14:30:00+08:00",
+   "fetched_at": "2026-10-20T01:08:28+08:00"
+  },
+  {
+   "source_id": "S7",
+   "authority": "tpex",
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/19&response=json",
+   "name": "TPEx 上櫃股票本益比、殖利率、股價淨值比 (僅監控, 不進因子) (2026-10-19)",
+   "content_as_of": "2026-10-19T14:30:00+08:00",
+   "fetched_at": "2026-10-20T01:08:24+08:00"
+  },
+  {
+   "source_id": "S8",
+   "authority": "tpex",
+   "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/19&endDate=2026/12/03&response=json",
+   "name": "TPEx 除權除息預告 (2026-10-19)",
+   "content_as_of": "2026-10-19T14:30:00+08:00",
+   "fetched_at": "2026-10-20T01:08:33+08:00"
+  },
+  {
+   "source_id": "S9",
+   "authority": "vendor",
+   "url": "https://www.tej.com.tw/",
+   "name": "TEJ 台灣經濟新報 匯出資料 (≤ 2026-10-14): 每股現金股利 (殖利率分子)、單月營收成長率 (營收驚喜)、日報酬 (60 日趨勢)",
+   "content_as_of": "2026-10-14T14:30:00+08:00",
+   "fetched_at": "2026-10-16T16:21:00+08:00"
+  }
+ ],
+ "observations": [
+  {
+   "obs_id": "O1",
+   "source_ref": [
+    "S1",
+    "S5",
+    "S9"
+   ],
+   "topic": "tw_market",
+   "statement": "可選池 149 檔: 受限市值加權近 20 日報酬 2.80%, 前日上漲家數比 21.3%",
+   "values": {
+    "capw_ret20_pct": 2.8037,
+    "up_share_pct": 21.33,
+    "pool_size": 149.0
+   }
+  },
+  {
+   "obs_id": "O2",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "1303 前日收盤 303.5; 殖利率(%) 0.264 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 29.920、營收驚喜z 1.945、60日上漲減下跌天數比 0.117; 傾斜權重排名 9/149",
+   "values": {
+    "DY": 0.263561,
+    "F_HOLD": 29.92,
+    "REV_YOY_Z": 1.945018,
+    "CNTD60": 0.116667,
+    "score": 0.24161,
+    "prev_close": 303.5,
+    "rank": 9.0
+   }
+  },
+  {
+   "obs_id": "O3",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2303 前日收盤 131.5; 殖利率(%) 1.984 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 40.080、營收驚喜z 1.713、60日上漲減下跌天數比 -0.050; 傾斜權重排名 10/149",
+   "values": {
+    "DY": 1.984437,
+    "F_HOLD": 40.080002,
+    "REV_YOY_Z": 1.713319,
+    "CNTD60": -0.05,
+    "score": 0.366057,
+    "prev_close": 131.5,
+    "rank": 10.0
+   }
+  },
+  {
+   "obs_id": "O4",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2308 前日收盤 1640; 殖利率(%) 0.707 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 60.720、營收驚喜z -3.459、60日上漲減下跌天數比 0.050; 傾斜權重排名 11/149",
+   "values": {
+    "DY": 0.707361,
+    "F_HOLD": 60.720001,
+    "REV_YOY_Z": -3.459103,
+    "CNTD60": 0.05,
+    "score": -0.028489,
+    "prev_close": 1640.0,
+    "rank": 11.0
+   }
+  },
+  {
+   "obs_id": "O5",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2317 前日收盤 239.5; 殖利率(%) 2.994 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 39.620、營收驚喜z 0.316、60日上漲減下跌天數比 -0.083; 傾斜權重排名 4/149",
+   "values": {
+    "DY": 2.994024,
+    "F_HOLD": 39.619999,
+    "REV_YOY_Z": 0.315905,
+    "CNTD60": -0.083333,
+    "score": 0.241513,
+    "prev_close": 239.5,
+    "rank": 4.0
+   }
+  },
+  {
+   "obs_id": "O6",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2330 前日收盤 2420; 殖利率(%) 1.033 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 68.700、營收驚喜z 1.287、60日上漲減下跌天數比 0.083; 傾斜權重排名 1/149",
+   "values": {
+    "DY": 1.033041,
+    "F_HOLD": 68.699997,
+    "REV_YOY_Z": 1.28674,
+    "CNTD60": 0.083333,
+    "score": 0.677233,
+    "prev_close": 2420.0,
+    "rank": 1.0
+   }
+  },
+  {
+   "obs_id": "O7",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2357 前日收盤 970; 殖利率(%) 4.330 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 39.630、營收驚喜z -1.148、60日上漲減下跌天數比 0.150; 傾斜權重排名 14/149",
+   "values": {
+    "DY": 4.329872,
+    "F_HOLD": 39.630001,
+    "REV_YOY_Z": -1.148171,
+    "CNTD60": 0.15,
+    "score": 0.771968,
+    "prev_close": 970.0,
+    "rank": 14.0
+   }
+  },
+  {
+   "obs_id": "O8",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2360 前日收盤 2005; 殖利率(%) 0.973 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 59.230、營收驚喜z 2.379、60日上漲減下跌天數比 0.067; 傾斜權重排名 12/149",
+   "values": {
+    "DY": 0.972606,
+    "F_HOLD": 59.23,
+    "REV_YOY_Z": 2.378963,
+    "CNTD60": 0.066667,
+    "score": 0.785813,
+    "prev_close": 2005.0,
+    "rank": 12.0
+   }
+  },
+  {
+   "obs_id": "O9",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2379 前日收盤 779; 殖利率(%) 3.209 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 46.610、營收驚喜z 0.987、60日上漲減下跌天數比 0.150; 傾斜權重排名 19/149",
+   "values": {
+    "DY": 3.209275,
+    "F_HOLD": 46.610001,
+    "REV_YOY_Z": 0.986892,
+    "CNTD60": 0.15,
+    "score": 1.018125,
+    "prev_close": 779.0,
+    "rank": 19.0
+   }
+  },
+  {
+   "obs_id": "O10",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2382 前日收盤 314.5; 殖利率(%) 4.664 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 22.790、營收驚喜z -0.136、60日上漲減下跌天數比 0.017; 傾斜權重排名 13/149",
+   "values": {
+    "DY": 4.664449,
+    "F_HOLD": 22.790001,
+    "REV_YOY_Z": -0.1355,
+    "CNTD60": 0.016667,
+    "score": 0.385649,
+    "prev_close": 314.5,
+    "rank": 13.0
+   }
+  },
+  {
+   "obs_id": "O11",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2383 前日收盤 5125; 殖利率(%) 0.488 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 43.330、營收驚喜z 2.342、60日上漲減下跌天數比 0.083; 傾斜權重排名 5/149",
+   "values": {
+    "DY": 0.487806,
+    "F_HOLD": 43.330002,
+    "REV_YOY_Z": 2.341852,
+    "CNTD60": 0.083333,
+    "score": 0.531324,
+    "prev_close": 5125.0,
+    "rank": 5.0
+   }
+  },
+  {
+   "obs_id": "O12",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2412 前日收盤 154.5; 殖利率(%) 3.366 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 18.790、營收驚喜z 1.831、60日上漲減下跌天數比 0.200; 傾斜權重排名 6/149",
+   "values": {
+    "DY": 3.365712,
+    "F_HOLD": 18.790001,
+    "REV_YOY_Z": 1.83122,
+    "CNTD60": 0.2,
+    "score": 0.745078,
+    "prev_close": 154.5,
+    "rank": 6.0
+   }
+  },
+  {
+   "obs_id": "O13",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2454 前日收盤 4205; 殖利率(%) 1.271 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 54.440、營收驚喜z -0.393、60日上漲減下跌天數比 -0.133; 傾斜權重排名 7/149",
+   "values": {
+    "DY": 1.271411,
+    "F_HOLD": 54.439999,
+    "REV_YOY_Z": -0.39295,
+    "CNTD60": -0.133333,
+    "score": -0.152266,
+    "prev_close": 4205.0,
+    "rank": 7.0
+   }
+  },
+  {
+   "obs_id": "O14",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2603 前日收盤 262; 殖利率(%) 6.107 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 27.060、營收驚喜z 2.093、60日上漲減下跌天數比 0.117; 傾斜權重排名 15/149",
+   "values": {
+    "DY": 6.10692,
+    "F_HOLD": 27.059999,
+    "REV_YOY_Z": 2.092679,
+    "CNTD60": 0.116667,
+    "score": 1.152366,
+    "prev_close": 262.0,
+    "rank": 15.0
+   }
+  },
+  {
+   "obs_id": "O15",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2884 前日收盤 49.35; 殖利率(%) 2.592 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 30.430、營收驚喜z -0.301、60日上漲減下跌天數比 0.217; 傾斜權重排名 17/149",
+   "values": {
+    "DY": 2.591772,
+    "F_HOLD": 30.43,
+    "REV_YOY_Z": -0.300576,
+    "CNTD60": 0.216667,
+    "score": 0.472204,
+    "prev_close": 49.35,
+    "rank": 17.0
+   }
+  },
+  {
+   "obs_id": "O16",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2885 前日收盤 71.7; 殖利率(%) 2.414 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 27.350、營收驚喜z -0.352、60日上漲減下跌天數比 0.233; 傾斜權重排名 16/149",
+   "values": {
+    "DY": 2.413917,
+    "F_HOLD": 27.35,
+    "REV_YOY_Z": -0.351842,
+    "CNTD60": 0.233333,
+    "score": 0.377897,
+    "prev_close": 71.7,
+    "rank": 16.0
+   }
+  },
+  {
+   "obs_id": "O17",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2886 前日收盤 53.9; 殖利率(%) 3.247 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 21.650、營收驚喜z 0.052、60日上漲減下跌天數比 0.100; 傾斜權重排名 21/149",
+   "values": {
+    "DY": 3.246794,
+    "F_HOLD": 21.65,
+    "REV_YOY_Z": 0.051907,
+    "CNTD60": 0.1,
+    "score": 0.350564,
+    "prev_close": 53.9,
+    "rank": 21.0
+   }
+  },
+  {
+   "obs_id": "O18",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "2891 前日收盤 73.4; 殖利率(%) 3.406 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 35.130、營收驚喜z -0.586、60日上漲減下跌天數比 0.083; 傾斜權重排名 8/149",
+   "values": {
+    "DY": 3.40648,
+    "F_HOLD": 35.130001,
+    "REV_YOY_Z": -0.586428,
+    "CNTD60": 0.083333,
+    "score": 0.546943,
+    "prev_close": 73.4,
+    "rank": 8.0
+   }
+  },
+  {
+   "obs_id": "O19",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "3034 前日收盤 585; 殖利率(%) 3.912 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 45.820、營收驚喜z 1.503、60日上漲減下跌天數比 0.083; 傾斜權重排名 20/149",
+   "values": {
+    "DY": 3.912342,
+    "F_HOLD": 45.82,
+    "REV_YOY_Z": 1.502808,
+    "CNTD60": 0.083333,
+    "score": 1.18188,
+    "prev_close": 585.0,
+    "rank": 20.0
+   }
+  },
+  {
+   "obs_id": "O20",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "3037 前日收盤 1120; 殖利率(%) 0.171 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 42.050、營收驚喜z 2.547、60日上漲減下跌天數比 0.167; 傾斜權重排名 3/149",
+   "values": {
+    "DY": 0.17119,
+    "F_HOLD": 42.049999,
+    "REV_YOY_Z": 2.547142,
+    "CNTD60": 0.166667,
+    "score": 0.547164,
+    "prev_close": 1120.0,
+    "rank": 3.0
+   }
+  },
+  {
+   "obs_id": "O21",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "3045 前日收盤 130.5; 殖利率(%) 3.634 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 19.550、營收驚喜z 2.027、60日上漲減下跌天數比 0.100; 傾斜權重排名 18/149",
+   "values": {
+    "DY": 3.634185,
+    "F_HOLD": 19.549999,
+    "REV_YOY_Z": 2.027302,
+    "CNTD60": 0.1,
+    "score": 0.773709,
+    "prev_close": 130.5,
+    "rank": 18.0
+   }
+  },
+  {
+   "obs_id": "O22",
+   "source_ref": [
+    "S1",
+    "S2",
+    "S5",
+    "S6",
+    "S9"
+   ],
+   "topic": "stock_factors",
+   "statement": "3711 前日收盤 670; 殖利率(%) 0.979 (TEJ 每股現金股利 ÷ 前日收盤)、外資持股比率(%) 77.600、營收驚喜z 1.817、60日上漲減下跌天數比 0.033; 傾斜權重排名 2/149",
+   "values": {
+    "DY": 0.979016,
+    "F_HOLD": 77.599998,
+    "REV_YOY_Z": 1.817475,
+    "CNTD60": 0.033333,
+    "score": 0.653521,
+    "prev_close": 670.0,
+    "rank": 2.0
+   }
+  }
+ ],
+ "market_view": {
+  "basis_refs": [
+   "O1"
+  ],
+  "logic": "本 ETF 以凍結的四因子 (殖利率、外資持股、營收驚喜、60 日趨勢) 對受限市值基準做傾斜, 不做擇時; 市場資訊只用於描述 (近 20 日基準報酬 2.80%)。今日依規則調整 21 筆, 預估委託後現金 9.06%",
+  "regime": "neutral",
+  "stance": "neutral",
+  "posture": {
+   "net_exposure_intent": "increase",
+   "target_cash_pct_range": [
+    0.0806,
+    0.1006
+   ]
+  },
+  "counter_evidence": "策略不依市場研判調整總曝險; 若基準連續大跌, 仍維持約 98% 投入",
+  "confidence": 0.5
+ },
+ "inferences": [
+  {
+   "inf_id": "I1",
+   "premise_refs": [
+    "O1"
+   ],
+   "logic": "依凍結規則 (λ=1.0, N=22): 持股排名仍在前 N+10 續抱緩衝內, 且目標權重與現權重差 ≤ 2 個百分點、未超過上限觸發值 → 不交易以節省成本",
+   "conclusion": "維持現有部位",
+   "counter_evidence": null
+  },
+  {
+   "inf_id": "I2",
+   "premise_refs": [
+    "O2",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 9/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 3.70% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "1303 BUY 至 3.70%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I3",
+   "premise_refs": [
+    "O3",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 10/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 3.51% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2303 BUY 至 3.51%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I4",
+   "premise_refs": [
+    "O4",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 11/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 3.49% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2308 BUY 至 3.49%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I5",
+   "premise_refs": [
+    "O5",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 4/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 5.04% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2317 BUY 至 5.04%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I6",
+   "premise_refs": [
+    "O6",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 1/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 22.00% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2330 BUY 至 22.00%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I7",
+   "premise_refs": [
+    "O7",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 14/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 2.74% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2357 BUY 至 2.74%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I8",
+   "premise_refs": [
+    "O8",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 12/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 3.40% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2360 BUY 至 3.40%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I9",
+   "premise_refs": [
+    "O9",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 19/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 1.80% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2379 BUY 至 1.80%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I10",
+   "premise_refs": [
+    "O10",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 13/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 3.01% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2382 BUY 至 3.01%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I11",
+   "premise_refs": [
+    "O11",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 5/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 4.93% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2383 BUY 至 4.93%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I12",
+   "premise_refs": [
+    "O12",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 6/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 4.35% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2412 BUY 至 4.35%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I13",
+   "premise_refs": [
+    "O13",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 7/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 4.00% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2454 BUY 至 4.00%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I14",
+   "premise_refs": [
+    "O14",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 15/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 2.72% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2603 BUY 至 2.72%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I15",
+   "premise_refs": [
+    "O15",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 17/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 2.19% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2884 BUY 至 2.19%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I16",
+   "premise_refs": [
+    "O16",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 16/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 2.27% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2885 BUY 至 2.27%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I17",
+   "premise_refs": [
+    "O17",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 21/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 1.66% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2886 BUY 至 1.66%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I18",
+   "premise_refs": [
+    "O18",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 8/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 3.97% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "2891 BUY 至 3.97%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I19",
+   "premise_refs": [
+    "O19",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 20/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 1.76% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "3034 BUY 至 1.76%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I20",
+   "premise_refs": [
+    "O20",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 3/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 5.17% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "3037 BUY 至 5.17%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I21",
+   "premise_refs": [
+    "O21",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 18/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 1.89% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "3045 BUY 至 1.89%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  },
+  {
+   "inf_id": "I22",
+   "premise_refs": [
+    "O22",
+    "O1"
+   ],
+   "logic": "傾斜權重排名 2/149 (基準受限市值權重 × exp(λz), z 為綜合分數百分位), 進入目標 22 檔; 目標權重 8.42% → 新建倉; 因子方向: 殖利率、外資持股、營收驚喜、60 日上漲天數愈高愈好",
+   "conclusion": "3711 BUY 至 8.42%",
+   "counter_evidence": "價值因子 (殖利率) 在 2025–26 AI 多頭期間預測力轉弱 (已查看資料), 單一賽季勝過基準的機率有限"
+  }
+ ],
+ "decisions": [
+  {
+   "decision_id": "D1",
+   "ticker": "1303",
+   "action": "BUY",
+   "target_weight": 0.03696457,
+   "inference_refs": [
+    "I2"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D2",
+   "ticker": "2303",
+   "action": "BUY",
+   "target_weight": 0.03514938,
+   "inference_refs": [
+    "I3"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D3",
+   "ticker": "2308",
+   "action": "BUY",
+   "target_weight": 0.03492386,
+   "inference_refs": [
+    "I4"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D4",
+   "ticker": "2317",
+   "action": "BUY",
+   "target_weight": 0.05041202,
+   "inference_refs": [
+    "I5"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D5",
+   "ticker": "2330",
+   "action": "BUY",
+   "target_weight": 0.2199631,
+   "inference_refs": [
+    "I6"
+   ],
+   "risk_check": "目標 ≤ 25% 上限 (內部目標 23.5%)"
+  },
+  {
+   "decision_id": "D6",
+   "ticker": "2357",
+   "action": "BUY",
+   "target_weight": 0.02739523,
+   "inference_refs": [
+    "I7"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D7",
+   "ticker": "2360",
+   "action": "BUY",
+   "target_weight": 0.0339626,
+   "inference_refs": [
+    "I8"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D8",
+   "ticker": "2379",
+   "action": "BUY",
+   "target_weight": 0.01796816,
+   "inference_refs": [
+    "I9"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D9",
+   "ticker": "2382",
+   "action": "BUY",
+   "target_weight": 0.03014736,
+   "inference_refs": [
+    "I10"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D10",
+   "ticker": "2383",
+   "action": "BUY",
+   "target_weight": 0.04926973,
+   "inference_refs": [
+    "I11"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D11",
+   "ticker": "2412",
+   "action": "BUY",
+   "target_weight": 0.04350205,
+   "inference_refs": [
+    "I12"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D12",
+   "ticker": "2454",
+   "action": "BUY",
+   "target_weight": 0.03995758,
+   "inference_refs": [
+    "I13"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D13",
+   "ticker": "2603",
+   "action": "BUY",
+   "target_weight": 0.0272134,
+   "inference_refs": [
+    "I14"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D14",
+   "ticker": "2884",
+   "action": "BUY",
+   "target_weight": 0.02188581,
+   "inference_refs": [
+    "I15"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D15",
+   "ticker": "2885",
+   "action": "BUY",
+   "target_weight": 0.02266531,
+   "inference_refs": [
+    "I16"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D16",
+   "ticker": "2886",
+   "action": "BUY",
+   "target_weight": 0.01661063,
+   "inference_refs": [
+    "I17"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D17",
+   "ticker": "2891",
+   "action": "BUY",
+   "target_weight": 0.03965896,
+   "inference_refs": [
+    "I18"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D18",
+   "ticker": "3034",
+   "action": "BUY",
+   "target_weight": 0.01756594,
+   "inference_refs": [
+    "I19"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D19",
+   "ticker": "3037",
+   "action": "BUY",
+   "target_weight": 0.05166658,
+   "inference_refs": [
+    "I20"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D20",
+   "ticker": "3045",
+   "action": "BUY",
+   "target_weight": 0.0189097,
+   "inference_refs": [
+    "I21"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  },
+  {
+   "decision_id": "D21",
+   "ticker": "3711",
+   "action": "BUY",
+   "target_weight": 0.08424119,
+   "inference_refs": [
+    "I22"
+   ],
+   "risk_check": "目標 ≤ 10% 上限 (內部目標 9.0%)"
+  }
+ ],
+ "no_trade_decisions": [],
+ "orders": [
+  {
+   "ticker": "1303",
+   "side": "BUY",
+   "shares": 121000,
+   "decision_ref": "D1",
+   "derivation_detail": "target_shares = floor(0.03696457×1,000,000,000 / 303.5 / 1000)×1000 = 121,000; 現持 0 → BUY 121,000"
+  },
+  {
+   "ticker": "2303",
+   "side": "BUY",
+   "shares": 267000,
+   "decision_ref": "D2",
+   "derivation_detail": "target_shares = floor(0.03514938×1,000,000,000 / 131.5 / 1000)×1000 = 267,000; 現持 0 → BUY 267,000"
+  },
+  {
+   "ticker": "2308",
+   "side": "BUY",
+   "shares": 21000,
+   "decision_ref": "D3",
+   "derivation_detail": "target_shares = floor(0.03492386×1,000,000,000 / 1640 / 1000)×1000 = 21,000; 現持 0 → BUY 21,000"
+  },
+  {
+   "ticker": "2317",
+   "side": "BUY",
+   "shares": 210000,
+   "decision_ref": "D4",
+   "derivation_detail": "target_shares = floor(0.05041202×1,000,000,000 / 239.5 / 1000)×1000 = 210,000; 現持 0 → BUY 210,000"
+  },
+  {
+   "ticker": "2330",
+   "side": "BUY",
+   "shares": 90000,
+   "decision_ref": "D5",
+   "derivation_detail": "target_shares = floor(0.2199631×1,000,000,000 / 2420 / 1000)×1000 = 90,000; 現持 0 → BUY 90,000"
+  },
+  {
+   "ticker": "2357",
+   "side": "BUY",
+   "shares": 28000,
+   "decision_ref": "D6",
+   "derivation_detail": "target_shares = floor(0.02739523×1,000,000,000 / 970 / 1000)×1000 = 28,000; 現持 0 → BUY 28,000"
+  },
+  {
+   "ticker": "2360",
+   "side": "BUY",
+   "shares": 16000,
+   "decision_ref": "D7",
+   "derivation_detail": "target_shares = floor(0.0339626×1,000,000,000 / 2005 / 1000)×1000 = 16,000; 現持 0 → BUY 16,000"
+  },
+  {
+   "ticker": "2379",
+   "side": "BUY",
+   "shares": 23000,
+   "decision_ref": "D8",
+   "derivation_detail": "target_shares = floor(0.01796816×1,000,000,000 / 779 / 1000)×1000 = 23,000; 現持 0 → BUY 23,000"
+  },
+  {
+   "ticker": "2382",
+   "side": "BUY",
+   "shares": 95000,
+   "decision_ref": "D9",
+   "derivation_detail": "target_shares = floor(0.03014736×1,000,000,000 / 314.5 / 1000)×1000 = 95,000; 現持 0 → BUY 95,000"
+  },
+  {
+   "ticker": "2383",
+   "side": "BUY",
+   "shares": 9000,
+   "decision_ref": "D10",
+   "derivation_detail": "target_shares = floor(0.04926973×1,000,000,000 / 5125 / 1000)×1000 = 9,000; 現持 0 → BUY 9,000"
+  },
+  {
+   "ticker": "2412",
+   "side": "BUY",
+   "shares": 281000,
+   "decision_ref": "D11",
+   "derivation_detail": "target_shares = floor(0.04350205×1,000,000,000 / 154.5 / 1000)×1000 = 281,000; 現持 0 → BUY 281,000"
+  },
+  {
+   "ticker": "2454",
+   "side": "BUY",
+   "shares": 9000,
+   "decision_ref": "D12",
+   "derivation_detail": "target_shares = floor(0.03995758×1,000,000,000 / 4205 / 1000)×1000 = 9,000; 現持 0 → BUY 9,000"
+  },
+  {
+   "ticker": "2603",
+   "side": "BUY",
+   "shares": 103000,
+   "decision_ref": "D13",
+   "derivation_detail": "target_shares = floor(0.0272134×1,000,000,000 / 262 / 1000)×1000 = 103,000; 現持 0 → BUY 103,000"
+  },
+  {
+   "ticker": "2884",
+   "side": "BUY",
+   "shares": 443000,
+   "decision_ref": "D14",
+   "derivation_detail": "target_shares = floor(0.02188581×1,000,000,000 / 49.35 / 1000)×1000 = 443,000; 現持 0 → BUY 443,000"
+  },
+  {
+   "ticker": "2885",
+   "side": "BUY",
+   "shares": 316000,
+   "decision_ref": "D15",
+   "derivation_detail": "target_shares = floor(0.02266531×1,000,000,000 / 71.7 / 1000)×1000 = 316,000; 現持 0 → BUY 316,000"
+  },
+  {
+   "ticker": "2886",
+   "side": "BUY",
+   "shares": 308000,
+   "decision_ref": "D16",
+   "derivation_detail": "target_shares = floor(0.01661063×1,000,000,000 / 53.9 / 1000)×1000 = 308,000; 現持 0 → BUY 308,000"
+  },
+  {
+   "ticker": "2891",
+   "side": "BUY",
+   "shares": 540000,
+   "decision_ref": "D17",
+   "derivation_detail": "target_shares = floor(0.03965896×1,000,000,000 / 73.4 / 1000)×1000 = 540,000; 現持 0 → BUY 540,000"
+  },
+  {
+   "ticker": "3034",
+   "side": "BUY",
+   "shares": 30000,
+   "decision_ref": "D18",
+   "derivation_detail": "target_shares = floor(0.01756594×1,000,000,000 / 585 / 1000)×1000 = 30,000; 現持 0 → BUY 30,000"
+  },
+  {
+   "ticker": "3037",
+   "side": "BUY",
+   "shares": 46000,
+   "decision_ref": "D19",
+   "derivation_detail": "target_shares = floor(0.05166658×1,000,000,000 / 1120 / 1000)×1000 = 46,000; 現持 0 → BUY 46,000"
+  },
+  {
+   "ticker": "3045",
+   "side": "BUY",
+   "shares": 144000,
+   "decision_ref": "D20",
+   "derivation_detail": "target_shares = floor(0.0189097×1,000,000,000 / 130.5 / 1000)×1000 = 144,000; 現持 0 → BUY 144,000"
+  },
+  {
+   "ticker": "3711",
+   "side": "BUY",
+   "shares": 125000,
+   "decision_ref": "D21",
+   "derivation_detail": "target_shares = floor(0.08424119×1,000,000,000 / 670 / 1000)×1000 = 125,000; 現持 0 → BUY 125,000"
+  }
+ ],
+ "agent_metadata": {
+  "model_provider": "other",
+  "model_version": "rule-engine remediation_v1 F4 (no LLM)",
+  "run_started_at": "2026-10-20T02:00:21+08:00",
+  "run_completed_at": "2026-10-20T02:00:29+08:00",
+  "code_version": "rv1:ea57e336cbe8"
+ }
+}

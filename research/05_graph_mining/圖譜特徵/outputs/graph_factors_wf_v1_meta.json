@@ -1,0 +1,34 @@
+{
+ "inputs": {
+  "edges_all.csv (v2)": "c54737b7d3fed4154ead2dfe2880e3b88427e693cd590619ecec499d5d932b9e",
+  "residual_return.parquet": "c64866befa99e7c97d358355505a9dc91c32189432d9c39735a8a6d6c505ea9f",
+  "node_sources.csv": "5eb2ef378a0c70aad99369b02fb65ab19da8ae9d77041fe9eed8d866d75a1f2b",
+  "extra_codes_110.txt": "f331fbdd33a7859f937e7574c26641d53655dcae0802ef2e0cd510f02f2e2920"
+ },
+ "outputs": {
+  "graph_factors_wf_v1.parquet": "9953bed1a9b29dacef8c439e5ebbbf05793642b446bd1dcf0f52b649b50b4075",
+  "graph_factors_wf_v1_coverage.csv": "caab0821f78e3ebca1d97d8fa716b44a5bdc737001641cd616716a8a3c726d19"
+ },
+ "codes": 260,
+ "codes_without_residual": [
+  "3718",
+  "4749",
+  "6919",
+  "7734",
+  "7750",
+  "7751",
+  "7769",
+  "7828"
+ ],
+ "rows": 400263,
+ "asof_range": [
+  "2012-09-26",
+  "2024-12-30"
+ ],
+ "mean_daily_count_official150_2013_2024": {
+  "tech_peer": 71.0,
+  "group_peer": 62.8,
+  "supply_down_r5": 47.4
+ },
+ "note": "no label or return of the focal stock is read; nothing after 2024-12-31"
+}

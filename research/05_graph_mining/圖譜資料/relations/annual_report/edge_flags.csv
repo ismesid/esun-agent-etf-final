@@ -1,0 +1,187 @@
+edge_id,src,dst,report_year,flag,依據
+E000001,1301,1303,2022,intra_group,RPT_000138：本公司→南亞塑膠 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 13965022 千元；科目：銷貨；關）
+E000002,1301,1303,2023,intra_group,RPT_000138：本公司→南亞塑膠 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 13965022 千元；科目：銷貨；關）
+E000003,1301,1303,2024,intra_group,RPT_000138：本公司→南亞塑膠 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 13965022 千元；科目：銷貨；關）
+E000004,1301,1303,2025,intra_group,RPT_000138：本公司→南亞塑膠 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 13965022 千元；科目：銷貨；關）
+E000040,2303,3034,2022,intra_group,RPT_000150：聯華電子股份有限公司→本公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 進貨 11420878 仟元；科目：進貨；關）
+E000041,2303,3034,2023,intra_group,RPT_000150：聯華電子股份有限公司→本公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 進貨 11420878 仟元；科目：進貨；關）
+E000042,2303,3034,2024,intra_group,RPT_000150：聯華電子股份有限公司→本公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 進貨 11420878 仟元；科目：進貨；關）
+E000043,2303,3034,2025,intra_group,RPT_000150：聯華電子股份有限公司→本公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 進貨 11420878 仟元；科目：進貨；關）
+E000083,2330,3443,2022,intra_group,affiliates.csv：3443 FY2022 shareholders 列 台灣積體電路製造股份有限公司（34.84%） p37
+E000084,2330,3443,2023,intra_group,affiliates.csv：3443 FY2022 shareholders 列 台灣積體電路製造股份有限公司（34.84%） p37
+E000085,2330,3443,2024,intra_group,affiliates.csv：3443 FY2022 shareholders 列 台灣積體電路製造股份有限公司（34.84%） p37
+E000086,2330,3443,2025,intra_group,affiliates.csv：3443 FY2022 shareholders 列 台灣積體電路製造股份有限公司（34.84%） p37
+E000125,2347,3260,2024,distributor_agent,2347 聯強 是電子零件通路商
+E000126,2347,3260,2025,distributor_agent,2347 聯強 是電子零件通路商
+E000127,2347,8299,2024,distributor_agent,2347 聯強 是電子零件通路商
+E000168,3010,2330,2022,distributor_agent,3010 華立 是電子零件通路商
+E000169,3010,2330,2023,distributor_agent,3010 華立 是電子零件通路商
+E000170,3010,5347,2022,distributor_agent,3010 華立 是電子零件通路商
+E000171,3010,5347,2023,distributor_agent,3010 華立 是電子零件通路商
+E000172,3010,5347,2024,distributor_agent,3010 華立 是電子零件通路商
+E000173,3010,5347,2025,distributor_agent,3010 華立 是電子零件通路商
+E000175,3033,2360,2022,distributor_agent,3033 威健 是電子零件通路商
+E000176,3033,2360,2023,distributor_agent,3033 威健 是電子零件通路商
+E000177,3033,2360,2024,distributor_agent,3033 威健 是電子零件通路商
+E000178,3033,2360,2025,distributor_agent,3033 威健 是電子零件通路商
+E000179,3033,2376,2025,distributor_agent,3033 威健 是電子零件通路商
+E000180,3036,2360,2024,distributor_agent,3036 文曄 是電子零件通路商
+E000181,3036,2360,2025,distributor_agent,3036 文曄 是電子零件通路商
+E000182,3036,2376,2024,distributor_agent,3036 文曄 是電子零件通路商
+E000183,3036,2376,2025,distributor_agent,3036 文曄 是電子零件通路商
+E000184,3036,5289,2024,distributor_agent,3036 文曄 是電子零件通路商
+E000185,3036,5289,2025,distributor_agent,3036 文曄 是電子零件通路商
+E000212,3528,2360,2022,distributor_agent,3528 安馳 是電子零件通路商
+E000213,3528,2360,2023,distributor_agent,3528 安馳 是電子零件通路商
+E000214,3528,2360,2024,distributor_agent,3528 安馳 是電子零件通路商
+E000215,3528,2360,2025,distributor_agent,3528 安馳 是電子零件通路商
+E000254,5434,5347,2022,distributor_agent,5434 崇越 是電子零件通路商
+E000255,5434,5347,2023,distributor_agent,5434 崇越 是電子零件通路商
+E000256,5434,5347,2024,distributor_agent,5434 崇越 是電子零件通路商
+E000257,5434,5347,2025,distributor_agent,5434 崇越 是電子零件通路商
+E000267,6189,2376,2025,distributor_agent,6189 豐藝 是電子零件通路商
+E000278,6227,2360,2022,distributor_agent,D001343：對手名稱「Macnica」→ 茂綸
+E000279,6227,2360,2023,distributor_agent,D000961：對手名稱「Macnica」→ 茂綸
+E000280,6227,2360,2024,distributor_agent,D000569：對手名稱「Macnica」→ 茂綸
+E000281,6227,2360,2025,distributor_agent,D000177：對手名稱「Macnica」→ 茂綸
+E000297,6505,1303,2022,intra_group,RPT_000076：本公司→南亞塑膠工業(股)公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 34652202 千元；科目：銷貨；關）
+E000298,6505,1303,2023,intra_group,RPT_000076：本公司→南亞塑膠工業(股)公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 34652202 千元；科目：銷貨；關）
+E000299,6505,1303,2024,intra_group,RPT_000076：本公司→南亞塑膠工業(股)公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 34652202 千元；科目：銷貨；關）
+E000300,6505,1303,2025,intra_group,RPT_000076：本公司→南亞塑膠工業(股)公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 34652202 千元；科目：銷貨；關）
+E000310,8070,6548,2022,intra_group,affiliates.csv：6548 FY2022 affiliates 列 長華電材股份有限公司 p99
+E000311,8112,2376,2025,distributor_agent,8112 至上 是電子零件通路商
+E000312,8112,3260,2022,distributor_agent,8112 至上 是電子零件通路商
+E000313,8112,3260,2023,distributor_agent,8112 至上 是電子零件通路商
+E000314,8112,3260,2024,distributor_agent,8112 至上 是電子零件通路商
+E000315,8112,3260,2025,distributor_agent,8112 至上 是電子零件通路商
+E000357,NASDAQ:AAPL,4958,2022,customer_consigned,D001511：4958 原料表把 Apple（NASDAQ:AAPL）列為供應商；Apple 是終端品牌，較可能是客戶指定／客供料。原文：電子零件組件|Apple 、QORVO
+E000358,NASDAQ:AAPL,4958,2023,customer_consigned,D001127：4958 原料表把 Apple（NASDAQ:AAPL）列為供應商；Apple 是終端品牌，較可能是客戶指定／客供料。原文：電子零件組件|Apple 、QORVO
+E000359,NASDAQ:AAPL,4958,2024,customer_consigned,D000741：4958 原料表把 Apple（NASDAQ:AAPL）列為供應商；Apple 是終端品牌，較可能是客戶指定／客供料。原文：電子零件組件|Apple 、QORVO
+E000360,NASDAQ:AAPL,4958,2025,customer_consigned,D000252：4958 原料表把 Apple（NASDAQ:AAPL）列為供應商；Apple 是終端品牌，較可能是客戶指定／客供料。原文：電子零件組件|Apple 、QORVO
+E000384,NASDAQ:AVT,2360,2025,distributor_agent,D000183：對手名稱「Avnet」→ 安富利
+E000492,NYSE:ARW,2360,2022,distributor_agent,D001349：對手名稱「Arrow」→ 艾睿
+E000493,NYSE:ARW,2360,2023,distributor_agent,D000967：對手名稱「Arrow」→ 艾睿
+E000494,NYSE:ARW,2360,2024,distributor_agent,D000575：對手名稱「Arrow」→ 艾睿
+E000495,NYSE:ARW,8299,2024,distributor_agent,D000887：對手名稱「Arrow」→ 艾睿電子
+E000496,NYSE:ARW,8299,2025,distributor_agent,D000381：對手名稱「Arrow」→ 艾睿電子
+E000551,TSE:2768,1785,2022,distributor_agent,D001284：對手名稱「Sojitz」→ Sojitz
+E000552,TSE:2768,1785,2023,distributor_agent,D000904：對手名稱「Sojitz」→ Sojitz
+E000563,TSE:285A,8299,2022,intra_group,RPT_000155：本公司→Kioxia Corporation 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 1640541 千元；科目：銷貨；關係）
+E000564,TSE:285A,8299,2023,intra_group,RPT_000155：本公司→Kioxia Corporation 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 1640541 千元；科目：銷貨；關係）
+E000565,TSE:285A,8299,2024,intra_group,RPT_000155：本公司→Kioxia Corporation 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 1640541 千元；科目：銷貨；關係）
+E000566,TSE:285A,8299,2025,intra_group,RPT_000155：本公司→Kioxia Corporation 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 1640541 千元；科目：銷貨；關係）
+E000613,TSE:6479,8210,2022,distributor_agent,ref/alias.csv 註記：NMB (欣緯)：NMB=美蓓亞三美 MinebeaMitsumi 的品牌，括號內的欣緯推定為代理商；勤誠散熱風扇(FY2022)
+E000641,ext_ase_shanghai,3711,2022,intra_group,RPT_000530：日月光半導體(上海)有限公司→日月光 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；日月光半導體(上海)有限公司 銷貨 2012184 ）
+E000642,ext_ase_shanghai,3711,2023,intra_group,RPT_000530：日月光半導體(上海)有限公司→日月光 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；日月光半導體(上海)有限公司 銷貨 2012184 ）
+E000643,ext_ase_shanghai,3711,2024,intra_group,RPT_000530：日月光半導體(上海)有限公司→日月光 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；日月光半導體(上海)有限公司 銷貨 2012184 ）
+E000644,ext_ase_shanghai,3711,2025,intra_group,RPT_000530：日月光半導體(上海)有限公司→日月光 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；日月光半導體(上海)有限公司 銷貨 2012184 ）
+E000649,ext_bicheng_glass_fiber_kunshan,1303,2022,intra_group,affiliates.csv：1303 FY2022 affiliates 列 必成玻璃纖維(昆山)有限公司 p229
+E000650,ext_bicheng_glass_fiber_kunshan,1303,2023,intra_group,affiliates.csv：1303 FY2022 affiliates 列 必成玻璃纖維(昆山)有限公司 p229
+E000651,ext_bicheng_glass_fiber_kunshan,1303,2024,intra_group,affiliates.csv：1303 FY2022 affiliates 列 必成玻璃纖維(昆山)有限公司 p229
+E000652,ext_bicheng_glass_fiber_kunshan,1303,2025,intra_group,affiliates.csv：1303 FY2022 affiliates 列 必成玻璃纖維(昆山)有限公司 p229
+E000735,ext_nan_ya_electronic_materials_kunshan,1303,2024,intra_group,affiliates.csv：1303 FY2022 affiliates 列 南亞電子材料(昆山)有限公司 p229
+E000736,ext_nan_ya_electronic_materials_kunshan,1303,2025,intra_group,affiliates.csv：1303 FY2022 affiliates 列 南亞電子材料(昆山)有限公司 p229
+E000739,ext_nantong_baofeng,1303,2022,intra_group,D001270 原文含「內部撥轉」：可塑劑|內部撥轉、南通寶峰
+E000740,ext_nantong_baofeng,1303,2023,intra_group,D000891 原文含「內部撥轉」：可塑劑|內部撥轉、南通寶峰
+E000741,ext_nantong_baofeng,1303,2024,intra_group,D000518 原文含「內部撥轉」：可塑劑|內部撥轉、南通寶峰
+E000742,ext_nantong_baofeng,1303,2025,intra_group,D000293 原文含「內部撥轉」：可塑劑|內部撥轉、南通寶峰
+E000861,twp_世平興業,2376,2024,distributor_agent,D000589：對手名稱「世平」→ 世平興業股份有限公司
+E000862,twp_世平興業,2376,2025,distributor_agent,D000206：對手名稱「世平」→ 世平興業股份有限公司
+E000863,twp_佳友化工,1303,2022,intra_group,D001269 原文含「內部撥轉」：安定劑|內部撥轉、佳友化工
+E000864,twp_佳友化工,1303,2023,intra_group,D000890 原文含「內部撥轉」：安定劑|內部撥轉、佳友化工
+E000865,twp_佳友化工,1303,2024,intra_group,D000517 原文含「內部撥轉」：安定劑|內部撥轉、佳友化工
+E000873,twp_健暉_翔暉,6290,2022,distributor_agent,ref/alias.csv 註記：健暉(翔暉)：健暉(翔暉)，括號內推定為關係企業或代理；良維端子／銅片(FY2022)
+E000889,twp_凱信AKZO,3081,2022,distributor_agent,ref/alias.csv 註記：凱信AKZO：聯亞(3081)Mo-Source；凱信為AKZO代理商？未查證
+E000890,twp_凱信AKZO,3081,2023,distributor_agent,ref/alias.csv 註記：凱信AKZO：聯亞(3081)Mo-Source；凱信為AKZO代理商？未查證
+E000891,twp_凱信AKZO,3081,2024,distributor_agent,ref/alias.csv 註記：凱信AKZO：聯亞(3081)Mo-Source；凱信為AKZO代理商？未查證
+E000892,twp_凱信AKZO,3081,2025,distributor_agent,ref/alias.csv 註記：凱信AKZO：聯亞(3081)Mo-Source；凱信為AKZO代理商？未查證
+E000943,twp_台灣必成,1303,2022,intra_group,affiliates.csv：1303 FY2022 affiliates 列 台灣必成股份有限公司 p227
+E000944,twp_台灣必成,1303,2023,intra_group,affiliates.csv：1303 FY2022 affiliates 列 台灣必成股份有限公司 p227
+E000945,twp_台灣必成,1303,2024,intra_group,affiliates.csv：1303 FY2022 affiliates 列 台灣必成股份有限公司 p227
+E000946,twp_台灣必成,1303,2025,intra_group,affiliates.csv：1303 FY2022 affiliates 列 台灣必成股份有限公司 p227
+E001039,twp_崇越CO2,3131,2022,distributor_agent,D001435：對手名稱「崇越」→ 崇越CO2
+E001040,twp_崇越CO2,3131,2023,distributor_agent,D001052：對手名稱「崇越」→ 崇越CO2
+E001041,twp_崇越CO2,3131,2024,distributor_agent,D000661：對手名稱「崇越」→ 崇越CO2
+E001042,twp_崇越CO2,3131,2025,distributor_agent,D000165：對手名稱「崇越」→ 崇越CO2
+E001060,twp_德泰貿易,1815,2022,distributor_agent,D001290：對手名稱「貿易」→ 德泰貿易
+E001061,twp_德泰貿易,1815,2023,distributor_agent,D000910：對手名稱「貿易」→ 德泰貿易
+E001062,twp_德泰貿易,1815,2024,distributor_agent,D000529：對手名稱「貿易」→ 德泰貿易
+E001073,twp_日月光電子,3711,2022,intra_group,RPT_000533：日月光電子公司→日月光 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；日月光電子公司 銷貨 2605510 千元；科目：銷）
+E001074,twp_日月光電子,3711,2023,intra_group,RPT_000533：日月光電子公司→日月光 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；日月光電子公司 銷貨 2605510 千元；科目：銷）
+E001075,twp_日月光電子,3711,2024,intra_group,RPT_000533：日月光電子公司→日月光 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；日月光電子公司 銷貨 2605510 千元；科目：銷）
+E001076,twp_日月光電子,3711,2025,intra_group,RPT_000533：日月光電子公司→日月光 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；日月光電子公司 銷貨 2605510 千元；科目：銷）
+E001102,twp_汎達SMC,3131,2022,distributor_agent,ref/alias.csv 註記：汎達SMC：弘塑市購件；可能是SMC代理商，不併入TSE:6273
+E001103,twp_汎達SMC,3131,2023,distributor_agent,ref/alias.csv 註記：汎達SMC：弘塑市購件；可能是SMC代理商，不併入TSE:6273
+E001104,twp_汎達SMC,3131,2024,distributor_agent,ref/alias.csv 註記：汎達SMC：弘塑市購件；可能是SMC代理商，不併入TSE:6273
+E001105,twp_汎達SMC,3131,2025,distributor_agent,ref/alias.csv 註記：汎達SMC：弘塑市購件；可能是SMC代理商，不併入TSE:6273
+E001186,twp_茂宣,2360,2022,distributor_agent,ref/alias.csv 註記：茂宣：致茂(2360)轉換器 IC 通路商
+E001187,twp_茂宣,2360,2023,distributor_agent,ref/alias.csv 註記：茂宣：致茂(2360)轉換器 IC 通路商
+E001253,1301,1326,2022,intra_group,RPT_000140：本公司→台化纖維 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 5704632 千元；科目：銷貨；關係）
+E001254,1301,1326,2023,intra_group,RPT_000140：本公司→台化纖維 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 5704632 千元；科目：銷貨；關係）
+E001255,1301,1326,2024,intra_group,RPT_000140：本公司→台化纖維 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 5704632 千元；科目：銷貨；關係）
+E001256,1301,1326,2025,intra_group,RPT_000140：本公司→台化纖維 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 5704632 千元；科目：銷貨；關係）
+E001276,3033,3293,2024,distributor_agent,3033 威健 是電子零件通路商
+E001277,3033,3293,2025,distributor_agent,3033 威健 是電子零件通路商
+E001278,3036,3293,2024,distributor_agent,3036 文曄 是電子零件通路商
+E001279,3036,3293,2025,distributor_agent,3036 文曄 是電子零件通路商
+E001280,3528,3293,2023,distributor_agent,3528 安馳 是電子零件通路商
+E001281,3528,3293,2024,distributor_agent,3528 安馳 是電子零件通路商
+E001282,3528,3293,2025,distributor_agent,3528 安馳 是電子零件通路商
+E001291,6505,1301,2022,intra_group,RPT_000143：本公司→台塑石化 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 8180194 千元；科目：銷貨；關係）
+E001292,6505,1301,2023,intra_group,RPT_000143：本公司→台塑石化 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 8180194 千元；科目：銷貨；關係）
+E001293,6505,1301,2024,intra_group,RPT_000143：本公司→台塑石化 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 8180194 千元；科目：銷貨；關係）
+E001294,6505,1301,2025,intra_group,RPT_000143：本公司→台塑石化 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 8180194 千元；科目：銷貨；關係）
+E001295,6505,1326,2022,intra_group,RPT_000082：本公司→台灣化學纖維(股)公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 167506909 千元；科目：銷貨；）
+E001296,6505,1326,2023,intra_group,RPT_000082：本公司→台灣化學纖維(股)公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 167506909 千元；科目：銷貨；）
+E001297,6505,1326,2024,intra_group,RPT_000082：本公司→台灣化學纖維(股)公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 167506909 千元；科目：銷貨；）
+E001298,6505,1326,2025,intra_group,RPT_000082：本公司→台灣化學纖維(股)公司 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 167506909 千元；科目：銷貨；）
+E001305,8096,3293,2024,distributor_agent,8096 擎亞 是電子零件通路商
+E001318,NASDAQ:AVT,3293,2022,distributor_agent,D001744：對手名稱「Avnet」→ 安富利
+E001319,NASDAQ:AVT,3293,2023,distributor_agent,D001811：對手名稱「Avnet」→ 安富利
+E001320,NASDAQ:AVT,3293,2024,distributor_agent,D001885：對手名稱「Avnet」→ 安富利
+E001321,NASDAQ:AVT,3293,2025,distributor_agent,D001964：對手名稱「Avnet」→ 安富利
+E001322,NYSE:ARW,3293,2022,distributor_agent,D001745：對手名稱「Arrow」→ 艾睿
+E001323,NYSE:ARW,3293,2023,distributor_agent,D001812：對手名稱「Arrow」→ 艾睿
+E001338,TSE:2768,1301,2022,distributor_agent,D001702：對手名稱「Sojitz」→ 雙日
+E001339,TSE:2768,1301,2023,distributor_agent,D001768：對手名稱「Sojitz」→ 雙日
+E001340,TSE:2768,1301,2024,distributor_agent,D001839：對手名稱「Sojitz」→ 雙日
+E001341,TSE:2768,1301,2025,distributor_agent,D001918：對手名稱「Sojitz」→ 雙日
+E001364,TSE:8002,1301,2022,distributor_agent,D001693：對手名稱「Marubeni」→ 丸紅
+E001365,TSE:8002,1301,2023,distributor_agent,D001763：對手名稱「Marubeni」→ 丸紅
+E001366,TSE:8002,1301,2024,distributor_agent,D001835：對手名稱「Marubeni」→ 丸紅
+E001367,TSE:8002,1301,2025,distributor_agent,D001917：對手名稱「Marubeni」→ 丸紅
+E001368,TSE:8031,1301,2022,distributor_agent,D001701：對手名稱「物產」→ 日本三井物產
+E001369,TSE:8031,1301,2023,distributor_agent,D001767：對手名稱「物產」→ 日本三井物產
+E001370,TSE:8031,1301,2024,distributor_agent,D001838：對手名稱「物產」→ 日本三井物產
+E001371,TSE:8031,1301,2025,distributor_agent,D001910：對手名稱「物產」→ 日本三井物產株式會社
+E001372,TSE:8058,1301,2023,distributor_agent,D001762：對手名稱「商事」→ 三菱商事
+E001373,TSE:8058,1301,2024,distributor_agent,D001830：對手名稱「商事」→ 三菱商事
+E001374,TSE:8058,1301,2025,distributor_agent,D001915：對手名稱「商事」→ 三菱商事
+E001375,TSE:8058,1802,2022,distributor_agent,D001733：對手名稱「商事」→ 三菱商事株式會社
+E001376,TSE:8058,1802,2023,distributor_agent,D001798：對手名稱「商事」→ 三菱商事株式會社
+E001377,TSE:8058,1802,2024,distributor_agent,D001875：對手名稱「商事」→ 三菱商事株式會社
+E001378,TSE:8058,1802,2025,distributor_agent,D001953：對手名稱「商事」→ 三菱商事株式會社
+E001408,ext_eti_maden,1802,2022,distributor_agent,D001736 原文：硬硼酸鈣|硬硼酸鈣向土耳其 ETi 公司進口，由德泰貿易代理
+E001409,ext_eti_maden,1802,2023,distributor_agent,D001801 原文：硬硼酸鈣|硬硼酸鈣向土耳其 ETi 公司進口，由德泰貿易代理
+E001410,ext_formosa_plastics_usa,1301,2022,intra_group,RPT_000144：本公司→台塑美國 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 5897875 千元；科目：銷貨；關係）
+E001411,ext_formosa_plastics_usa,1301,2025,intra_group,RPT_000144：本公司→台塑美國 列在 FY2022 關係人進銷貨附表（格式五之七 與關係人進銷貨；本公司 銷貨 5897875 千元；科目：銷貨；關係）
+E001433,ext_jinshan_lianmao,1301,2022,distributor_agent,D001704：對手名稱「貿易」→ 金山聯貿
+E001434,ext_jinshan_lianmao,1301,2025,distributor_agent,D001921：對手名稱「貿易」→ 金山聯合貿易
+E001469,ext_wakinson,1802,2022,distributor_agent,D001735 原文：高嶺土|高嶺土向美國 Wakinson 公司進口，由美國 AMI 公司代理
+E001470,ext_wakinson,1802,2023,distributor_agent,D001800 原文：高嶺土|高嶺土向美國 Wakinson 公司進口，由美國 AMI 公司代理
+E001471,ext_wakinson,1802,2024,distributor_agent,D001877 原文：高嶺向美國AMI 公司代理Wakinson 公司進口
+E001472,ext_wakinson,1802,2025,distributor_agent,D001955 原文：高嶺土向美國AMI 公司代理Wakinson 公司進口
+E001487,twp_世平興業,3293,2022,distributor_agent,D001743：對手名稱「世平」→ 世平
+E001488,twp_世平興業,3293,2023,distributor_agent,D001808：對手名稱「世平」→ 世平
+E001489,twp_世平興業,3293,2024,distributor_agent,D001884：對手名稱「世平」→ 世平
+E001490,twp_世平興業,3293,2025,distributor_agent,D001963：對手名稱「世平」→ 世平
+E001491,twp_伯東,3293,2023,distributor_agent,ref/alias.csv 註記：伯東：伯東，通路商，上市櫃狀態與全名未查證；鈊象(3293)積體電路
+E001492,twp_伯東,3293,2024,distributor_agent,ref/alias.csv 註記：伯東：伯東，通路商，上市櫃狀態與全名未查證；鈊象(3293)積體電路
+E001493,twp_伯東,3293,2025,distributor_agent,ref/alias.csv 註記：伯東：伯東，通路商，上市櫃狀態與全名未查證；鈊象(3293)積體電路
+E001506,twp_台灣三井物產,1301,2024,distributor_agent,D001842：對手名稱「物產」→ 台灣三井物產
+E001516,twp_品佳,3293,2022,distributor_agent,D001746：對手名稱「品佳」→ 品佳
+E001517,twp_品佳,3293,2023,distributor_agent,D001813：對手名稱「品佳」→ 品佳
+E001518,twp_國瑞汽車,2207,2022,intra_group,affiliates.csv：2207 FY2022 crossholding 列 國瑞汽車股份有限公司（30.0%） p93
+E001519,twp_國瑞汽車,2207,2023,intra_group,affiliates.csv：2207 FY2022 crossholding 列 國瑞汽車股份有限公司（30.0%） p93
+E001520,twp_國瑞汽車,2207,2024,intra_group,affiliates.csv：2207 FY2022 crossholding 列 國瑞汽車股份有限公司（30.0%） p93
+E001521,twp_國瑞汽車,2207,2025,intra_group,affiliates.csv：2207 FY2022 crossholding 列 國瑞汽車股份有限公司（30.0%） p93

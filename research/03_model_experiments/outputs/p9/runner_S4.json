@@ -1,0 +1,52 @@
+{
+ "stage": "S4",
+ "state": "done",
+ "started": "2026-10-21T05:03:26+08:00",
+ "pid": 17340,
+ "steps": [
+  {
+   "tag": "check_code",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S4_01_check_code.log",
+   "rc": 0,
+   "seconds": 0
+  },
+  {
+   "tag": "funnel_tej",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S4_02_funnel_tej.log",
+   "rc": 0,
+   "seconds": 76
+  },
+  {
+   "tag": "funnel_tej_a101",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S4_03_funnel_tej_a101.log",
+   "rc": 0,
+   "seconds": 75
+  },
+  {
+   "tag": "models",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S4_04_models.log",
+   "rc": 0,
+   "seconds": 762
+  },
+  {
+   "tag": "evaluate",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S4_05_evaluate.log",
+   "rc": 0,
+   "seconds": 48
+  },
+  {
+   "tag": "audit_post",
+   "state": "fail",
+   "log": "outputs\\p9\\logs\\S4_06_audit_post.log",
+   "rc": 1,
+   "seconds": 102
+  }
+ ],
+ "all_ok": false,
+ "finished": "2026-10-21T05:21:09+08:00"
+}

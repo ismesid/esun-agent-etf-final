@@ -1,0 +1,14 @@
+{
+ "exp": "A",
+ "candidate": "LGB_HL",
+ "pass_": false,
+ "gates": {
+  "mean_ge_0_20": false,
+  "p_lt_0_025": false,
+  "p10_ge_m1": false,
+  "worst_ge_m3": false,
+  "warns_le_F4": true,
+  "turnover_le_1_5x": true,
+  "cost_mean_gt_0": false
+ }
+}

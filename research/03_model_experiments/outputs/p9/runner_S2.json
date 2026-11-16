@@ -1,0 +1,66 @@
+{
+ "stage": "S2",
+ "state": "done",
+ "started": "2026-10-21T02:01:36+08:00",
+ "pid": 25332,
+ "steps": [
+  {
+   "tag": "inputs",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S2_01_inputs.log",
+   "rc": 0,
+   "seconds": 10
+  },
+  {
+   "tag": "pytest",
+   "state": "fail",
+   "log": "outputs\\p9\\logs\\S2_02_pytest.log",
+   "rc": 1,
+   "seconds": 0
+  },
+  {
+   "tag": "r2",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S2_03_r2.log",
+   "rc": 0,
+   "seconds": 13
+  },
+  {
+   "tag": "funnel_full",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S2_04_funnel_full.log",
+   "rc": 0,
+   "seconds": 166
+  },
+  {
+   "tag": "funnel_tej_pool",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S2_05_funnel_tej_pool.log",
+   "rc": 0,
+   "seconds": 118
+  },
+  {
+   "tag": "funnel_tej_subset",
+   "state": "fail",
+   "log": "outputs\\p9\\logs\\S2_06_funnel_tej_subset.log",
+   "rc": 1,
+   "seconds": 25
+  },
+  {
+   "tag": "funnel_a101_check",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S2_07_funnel_a101_check.log",
+   "rc": 0,
+   "seconds": 23
+  },
+  {
+   "tag": "summarize",
+   "state": "fail",
+   "log": "outputs\\p9\\logs\\S2_08_summarize.log",
+   "rc": 1,
+   "seconds": 1
+  }
+ ],
+ "all_ok": false,
+ "finished": "2026-10-21T02:07:32+08:00"
+}

@@ -1,0 +1,122 @@
+{
+ "T1": {
+  "factors": [
+   "DY",
+   "F_HOLD",
+   "REV_YOY_Z",
+   "CNTD60"
+  ],
+  "pass_": true
+ },
+ "T2": {
+  "folds": {
+   "2022": {
+    "start_ok": true,
+    "purge_ok": true,
+    "test_after": true,
+    "disjoint": true
+   },
+   "2024": {
+    "start_ok": true,
+    "purge_ok": true,
+    "test_after": true,
+    "disjoint": true
+   }
+  },
+  "pass_": true
+ },
+ "T3": {
+  "folds": {
+   "2022": {
+    "sel_max_row_le_tr_last": true,
+    "test_last_row_eq_k_minus_21": true
+   },
+   "2024": {
+    "sel_max_row_le_tr_last": true,
+    "test_last_row_eq_k_minus_21": true
+   }
+  },
+  "pass_": true
+ },
+ "T4": {
+  "pass_": true
+ },
+ "T5c": {
+  "folds": {
+   "2022": {
+    "n": 22,
+    "all_equal": true
+   },
+   "2024": {
+    "n": 20,
+    "all_equal": true
+   }
+  },
+  "pass_": true
+ },
+ "T6c": {
+  "folds": {
+   "2022": {
+    "n": 10,
+    "all_equal": true
+   },
+   "2024": {
+    "n": 10,
+    "all_equal": true
+   }
+  },
+  "pass_": true
+ },
+ "T7c+": {
+  "folds": {
+   "2022": {
+    "t5c_detects": true,
+    "t6c_detects": true
+   },
+   "2024": {
+    "t5c_detects": true,
+    "t6c_detects": true
+   }
+  },
+  "pass_": true
+ },
+ "T9": {
+  "folds": {
+   "2022": true,
+   "2024": true
+  },
+  "pass_": true
+ },
+ "T10": {
+  "folds": {
+   "2022": {
+    "outside": 0,
+    "coverage": 1.0
+   },
+   "2024": {
+    "outside": 0,
+    "coverage": 1.0
+   }
+  },
+  "pass_": true
+ },
+ "T12": {
+  "n": 21,
+  "n_fallback": 0,
+  "pass_": true
+ },
+ "summary": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5c": true,
+  "T6c": true,
+  "T7c+": true,
+  "T9": true,
+  "T10": true,
+  "T12": true
+ },
+ "ALL_PASS": true,
+ "seconds": 153
+}

@@ -1,0 +1,90 @@
+﻿node_id,linked_id,kind,method,confidence,evidence
+cpty_accretechtaiwan,TSE:7729,parent_candidate,regex,low,"名稱樣式比對（東京精密）；2 種寫法，如 ACCRETECH TAIWAN CO., LTD"
+cpty_advantesttaiwan,TSE:6857,parent_candidate,regex,low,名稱樣式比對（愛德萬測試）；3 種寫法，如 ADVANTEST TAIWAN INC
+cpty_agilenttechnologiessingaporeandtokyoelectron,TSE:8035,parent_candidate,regex,low,名稱樣式比對（東京威力科創）；1 種寫法，如 Agilent Technologies Singapore and Tokyo Electron Ltd.
+cpty_airbussas,EPA:AIR,parent_candidate,regex,low,名稱樣式比對（空中巴士）；2 種寫法，如 AIRBUS S.A.S.
+cpty_airbusse,EPA:AIR,parent_candidate,regex,low,名稱樣式比對（空中巴士）；1 種寫法，如 Airbus SE
+cpty_appliedmaterialsincde,NASDAQ:AMAT,parent_candidate,regex,low,名稱樣式比對（應用材料）；1 種寫法，如 APPLIED MATERIALS INC /DE
+cpty_appliedmaterialssoutheast,NASDAQ:AMAT,parent_candidate,regex,low,名稱樣式比對（應用材料）；1 種寫法，如 Applied Materials South East
+cpty_appliedmaterialssoutheastasia,NASDAQ:AMAT,parent_candidate,regex,low,名稱樣式比對（應用材料）；11 種寫法，如 APPLIED MATERIALS SOUTH EAST ASIA PTE LTD.
+cpty_appliedmaterialssoutheastasiapacific,NASDAQ:AMAT,parent_candidate,regex,low,名稱樣式比對（應用材料）；2 種寫法，如 APPLIED MATERIALS SOUTH EAST ASIA PACIFIC LTD.
+cpty_appliedmaterialssoutheastasiapte,NASDAQ:AMAT,parent_candidate,regex,low,名稱樣式比對（應用材料）；1 種寫法，如 APPLIED MATERIALS SOUTH EAST ASIAPTE. LTD.
+cpty_asmlhongkong,NASDAQ:ASML,parent_candidate,regex,low,名稱樣式比對（艾司摩爾）；4 種寫法，如 ASML HONG KONG LTD.
+cpty_asmlhongkonglimitedtaiwanbranch,NASDAQ:ASML,parent_candidate,regex,low,名稱樣式比對（艾司摩爾）；1 種寫法，如 ASML HONG KONG LIMITED TAIWAN BRANCH
+cpty_asmlhongkongltdcoasmlnetherlands,NASDAQ:ASML,parent_candidate,regex,low,名稱樣式比對（艾司摩爾）；3 種寫法，如 ASML HONG KONG LTD. c/o ASML Netherlands B.V.
+cpty_asmlshanghaielectricalequipment,NASDAQ:ASML,parent_candidate,regex,low,名稱樣式比對（艾司摩爾）；1 種寫法，如 ASML(SHANGHAI) ELECTRICAL EQUIPMENT COMPANY LIMITED
+cpty_asmlsingapore,NASDAQ:ASML,parent_candidate,regex,low,名稱樣式比對（艾司摩爾）；2 種寫法，如 ASML SINGAPORE PTE LTD
+cpty_asmlsystems,NASDAQ:ASML,parent_candidate,regex,low,名稱樣式比對（艾司摩爾）；2 種寫法，如 ASML Systems B.V
+cpty_asmltaiwan,NASDAQ:ASML,parent_candidate,regex,low,名稱樣式比對（艾司摩爾）；1 種寫法，如 ASML Taiwan Ltd.
+cpty_asmpacifichongkong,HKEX:0522,parent_candidate,regex,low,名稱樣式比對（ASM太平洋）；2 種寫法，如 ASM PACIFIC (HONG KONG) LIMITED
+cpty_asmptnexx,HKEX:0522,parent_candidate,regex,low,"名稱樣式比對（ASM太平洋）；1 種寫法，如 ASMPT NEXX, INC."
+cpty_ciscosystems,NASDAQ:CSCO,parent_candidate,regex,low,名稱樣式比對（思科）；1 種寫法，如 Cisco Systems
+cpty_dell,NYSE:DELL,parent_candidate,regex,low,名稱樣式比對（戴爾）；1 種寫法，如 DELL Inc.
+cpty_delldellincdelltechnologies,NYSE:DELL,parent_candidate,regex,low,名稱樣式比對（戴爾）；1 種寫法，如 Dell (Dell Inc. / Dell Technologies)
+cpty_ebaraengineeringsingapore,TSE:6361,parent_candidate,regex,low,名稱樣式比對（荏原製作所）；1 種寫法，如 EBARA ENGINEERING SINGAPORE PTE LTD
+cpty_ericssonlmtelephone,NASDAQ:ERIC,parent_candidate,regex,low,名稱樣式比對（愛立信）；1 種寫法，如 ERICSSON LM TELEPHONE CO
+cpty_ericssontaiwan,NASDAQ:ERIC,parent_candidate,regex,low,名稱樣式比對（愛立信）；1 種寫法，如 Ericsson Taiwan Ltd.
+cpty_hdhyundaiheavyindustriescoltdkorea,KRX:329180,parent_candidate,regex,low,"名稱樣式比對（HD現代重工）；1 種寫法，如 HD Hyundai Heavy Industries Co., Ltd. (KOREA)"
+cpty_hitachichemical,TSE:6501,parent_candidate,regex,low,"名稱樣式比對（日立製作所）；2 種寫法，如 Hitachi Chemical Co., Ltd."
+cpty_hitachichemicalcohk,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；1 種寫法，如 HITACHI CHEMICAL CO.(H.K.)LTD.
+cpty_hitachihightechfinesystems,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；1 種寫法，如 Hitachi High-Tech Fine Systems Corporation
+cpty_hitachihightechnologies,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；7 種寫法，如 HITACHI HIGH-TECHNOLOGIES
+cpty_hitachihightechsingapore,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；1 種寫法，如 HITACHI HIGH-TECH (SINGAPORE) PTE. LTD.
+cpty_hitachikokusaielectric,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；2 種寫法，如 HITACHI KOKUSAI ELECTRIC INC.
+cpty_hitachiplantservices,TSE:6501,parent_candidate,regex,low,"名稱樣式比對（日立製作所）；1 種寫法，如 Hitachi Plant Services Co., Ltd"
+cpty_hpinchewlettpackardcompanybefore201511,NYSE:HPQ,parent_candidate,regex,low,名稱樣式比對（惠普）；1 種寫法，如 HP Inc. (Hewlett-Packard Company before 2015-11)
+cpty_hyundaiheavyindustries,KRX:329180,parent_candidate,regex,low,"名稱樣式比對（HD現代重工）；2 種寫法，如 HYUNDAI HEAVY INDUSTRIES CO., LTD."
+cpty_kulickesoffa,NASDAQ:KLIC,parent_candidate,regex,low,名稱樣式比對（庫力索法）；4 種寫法，如 KULICKE & SOFFA PTE LTD
+cpty_kulickesoffaindustries,NASDAQ:KLIC,parent_candidate,regex,low,名稱樣式比對（庫力索法）；1 種寫法，如 KULICKE & SOFFA INDUSTRIES INC
+cpty_kulickesoffapteltd,NASDAQ:KLIC,parent_candidate,regex,low,名稱樣式比對（庫力索法）；1 種寫法，如 Kulicke & Soffa Pte.Ltd.
+cpty_lamresearchinternational,NASDAQ:LRCX,parent_candidate,regex,low,"名稱樣式比對（科林研發）；11 種寫法，如 LAM RESEARCH INTERNATIONAL 
+SARL"
+cpty_lamresearchinternationalsarlc,NASDAQ:LRCX,parent_candidate,regex,low,名稱樣式比對（科林研發）；1 種寫法，如 Lam Research International Sarlc
+cpty_lamresearchinternationalsarlswitz,NASDAQ:LRCX,parent_candidate,regex,low,名稱樣式比對（科林研發）；2 種寫法，如 LAM RESEARCH INTERNATIONAL SARL. SWITZ
+cpty_lamresearchinternationalsarlusa,NASDAQ:LRCX,parent_candidate,regex,low,名稱樣式比對（科林研發）；1 種寫法，如 LAM RESEARCH INTERNATIONAL SARL. USA
+cpty_lamresearchinternationalsdnbhd,NASDAQ:LRCX,parent_candidate,regex,low,名稱樣式比對（科林研發）；1 種寫法，如 Lam Research International Sdn.Bhd
+cpty_nokiasolutionsandnetworks,NYSE:NOK,parent_candidate,regex,low,名稱樣式比對（諾基亞）；1 種寫法，如 Nokia Solutions and Networks Oy
+cpty_screensemiconductorsolution,TSE:7735,parent_candidate,regex,low,"名稱樣式比對（SCREEN控股）；1 種寫法，如 SCREEN SEMICONDUCTOR SOLUTION CO.,LTD"
+cpty_screensemiconductorsolutions,TSE:7735,parent_candidate,regex,low,"名稱樣式比對（SCREEN控股）；7 種寫法，如 SCREEN SEMICONDUCTOR SOLUTIONS CO., LTD."
+cpty_screensemiconductorsolutionsco,TSE:7735,parent_candidate,regex,low,"名稱樣式比對（SCREEN控股）；1 種寫法，如 SCREEN Semiconductor Solutions.Co.,Ltd."
+cpty_siemensedajapan株式会社,ETR:SIE,parent_candidate,regex,low,名稱樣式比對（西門子）；1 種寫法，如 SIEMENS EDA JAPAN 株式会社
+cpty_siemensindustrysoftware,ETR:SIE,parent_candidate,regex,low,名稱樣式比對（西門子）；1 種寫法，如 Siemens Industry Software Limited
+cpty_sumitomocorporationtaiwan,TSE:8053,parent_candidate,regex,low,名稱樣式比對（住友商事）；1 種寫法，如 Sumitomo Corporation Taiwan
+cpty_tencor,NASDAQ:KLAC,parent_candidate,regex,low,名稱樣式比對（科磊）；4 種寫法，如 TENCOR CORP.
+cpty_tencorsingapore,NASDAQ:KLAC,parent_candidate,regex,low,名稱樣式比對（科磊）；2 種寫法，如 Tencor ( Singapore ) Pte Ltd
+cpty_teradyneasia,NASDAQ:TER,parent_candidate,regex,low,名稱樣式比對（泰瑞達）；10 種寫法，如 TERADYNE (ASIA) PTE LTD
+cpty_teradynejapan,NASDAQ:TER,parent_candidate,regex,low,名稱樣式比對（泰瑞達）；2 種寫法，如 TERADYNE JAPAN K.K
+cpty_teradyne株式会社,NASDAQ:TER,parent_candidate,regex,low,名稱樣式比對（泰瑞達）；1 種寫法，如 Teradyne株式会社
+cpty_theboeing,NYSE:BA,parent_candidate,regex,low,名稱樣式比對（波音）；1 種寫法，如 The Boeing Company
+cpty_tokyoelectronsingapore,TSE:8035,parent_candidate,regex,low,名稱樣式比對（東京威力科創）；1 種寫法，如 TOKYO ELECTRON SINGAPORE PTE. LTD.
+cpty_台灣愛立信,NASDAQ:ERIC,parent_candidate,regex,low,名稱樣式比對（愛立信）；3 種寫法，如 台灣愛立信(股)公司
+cpty_台灣東京精密,TSE:7729,parent_candidate,regex,low,名稱樣式比對（東京精密）；2 種寫法，如 台灣東京精密(股)公司
+cpty_台灣東京精密股份有限,TSE:7729,parent_candidate,regex,low,名稱樣式比對（東京精密）；1 種寫法，如 台灣東京精密(股)有限公司
+cpty_台灣荏原精密,TSE:6361,parent_candidate,regex,low,"名稱樣式比對（荏原製作所）；2 種寫法，如 台灣
+荏原精密股份有限公司"
+cpty_台灣諾基亞通信,NYSE:NOK,parent_candidate,regex,low,名稱樣式比對（諾基亞）；3 種寫法，如 台灣諾基亞通信(股)公司
+cpty_台灣迪恩士半導體科技,TSE:7735,parent_candidate,regex,low,名稱樣式比對（SCREEN控股）；1 種寫法，如 台灣迪恩士半導體科技股份有限公司
+cpty_德國西門子公司siemens,ETR:SIE,parent_candidate,regex,low,名稱樣式比對（西門子）；1 種寫法，如 德國西門子公司(Siemens AG)
+cpty_惠普科技,NYSE:HPQ,parent_candidate,regex,low,名稱樣式比對（惠普）；1 種寫法，如 惠普科技
+cpty_惠普集團,NYSE:HPQ,parent_candidate,regex,low,名稱樣式比對（惠普）；1 種寫法，如 惠普集團
+cpty_愛德萬測試,TSE:6857,parent_candidate,regex,low,名稱樣式比對（愛德萬測試）；2 種寫法，如 愛德萬測試(股)公司
+cpty_愛爾蘭商西門子電子設計自動化,ETR:SIE,parent_candidate,regex,low,名稱樣式比對（西門子）；1 種寫法，如 愛爾蘭商西門子電子設計自動化股份有限公司台灣分公司
+cpty_日商hitachi,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；1 種寫法，如 日商HITACHI
+cpty_日商hitachienergyjapan,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；2 種寫法，如 日商 Hitachi Energy Japan Ltd.
+cpty_日立,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；1 種寫法，如 日立
+cpty_日立華城變壓器,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；1 種寫法，如 日立華城變壓器股份有限公司
+cpty_日立華城電機變壓器,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；1 種寫法，如 日立華城電機變壓器股份有限公司
+cpty_東京威力科創,TSE:8035,parent_candidate,regex,low,名稱樣式比對（東京威力科創）；1 種寫法，如 東京威力科創股份有限公司
+cpty_法國空中巴士,EPA:AIR,parent_candidate,regex,low,名稱樣式比對（空中巴士）；1 種寫法，如 法國空中巴士公司
+cpty_法國空中巴士公司airbus,EPA:AIR,parent_candidate,regex,low,名稱樣式比對（空中巴士）；1 種寫法，如 法國空中巴士公司(AIRBUS)
+cpty_科磊,NASDAQ:KLAC,parent_candidate,regex,low,名稱樣式比對（科磊）；1 種寫法，如 科磊股份有限公司
+cpty_美國波音,NYSE:BA,parent_candidate,regex,low,名稱樣式比對（波音）；1 種寫法，如 美國波音公司
+cpty_西門子,ETR:SIE,parent_candidate,regex,low,名稱樣式比對（西門子）；1 種寫法，如 西門子股份有限公司
+cpty_西門子能源,ETR:SIE,parent_candidate,regex,low,名稱樣式比對（西門子）；1 種寫法，如 西門子能源股份有限公司
+cpty_迪思科高科技,TSE:6146,parent_candidate,regex,low,名稱樣式比對（DISCO）；1 種寫法，如 迪思科高科技股份有限公司
+cpty_香港商亞洲日立電線,TSE:6501,parent_candidate,regex,low,名稱樣式比對（日立製作所）；1 種寫法，如 香港商亞洲日立電線
+cpty_香港商艾司摩爾貿易,NASDAQ:ASML,parent_candidate,regex,low,名稱樣式比對（艾司摩爾）；1 種寫法，如 香港商艾司摩爾貿易有限公司台灣分公司
+3711,2311,code_change,source_candidate,medium,3711「日月光投控」首次出現於 2018-12 月底股數表；2311「日月光」最後出現於 2017-12（TWSE MI_QFIIS／TPEx 證券名稱）
+3715,6251,code_change,source_candidate,medium,3715「定穎投控」首次出現於 2022-12 月底股數表；6251「定穎」最後出現於 2021-12（TWSE MI_QFIIS／TPEx 證券名稱）
+3718,5371,code_change,source_candidate,medium,3718「中光電投控」首次出現於 2026-09 月底股數表；5371「中光電」最後出現於 2025-12（TWSE MI_QFIIS／TPEx 證券名稱）
+ext_toyota_motor_asia_pacific,ext_toyota_motor_asia_singapore,rename,source_candidate,high,豐田汽車 20-F 子公司表（持股／表決權皆 100.00%）：FY2022 與 FY2023 列 Toyota Motor Asia Pacific Pte Ltd.（Singapore），FY2024 起註明『Toyota Motor Asia Pacific Pte Ltd. was renamed Toyota Motor Asia (Singapore) Pte Ltd. on June

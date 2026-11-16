@@ -1,0 +1,28 @@
+{
+ "stage": "V3b",
+ "state": "done",
+ "started": "2026-10-21T21:12:47+08:00",
+ "pid": 35592,
+ "steps": [
+  {
+   "tag": "freeze",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 1
+  },
+  {
+   "tag": "evaluate",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 123
+  },
+  {
+   "tag": "post",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 2
+  }
+ ],
+ "all_ok": true,
+ "finished": "2026-10-21T21:14:54+08:00"
+}

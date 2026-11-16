@@ -1,0 +1,52 @@
+sym,http,first,last,n,nulls,firstTradeDate_iso,tz,cur,exch,itype,has_adj,err
+^GSPC,200,2008-01-02,2026-10-14,4726,0,1927-12-30,America/New_York,USD,SNP,INDEX,True,
+^N225,200,2008-01-04,2026-10-15,4612,22,1965-01-05,Asia/Tokyo,JPY,OSA,INDEX,True,
+^TOPX,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^TPX,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+998405.T,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+1306.T,200,2009-01-05,2026-10-15,4367,2,2009-01-05,Asia/Tokyo,JPY,JPX,ETF,True,
+^KS11,200,2008-01-02,2026-10-15,4637,11,1996-12-11,Asia/Seoul,KRW,KSC,INDEX,True,
+^KQ11,200,2008-01-02,2026-10-15,4637,10,2000-10-16,Asia/Seoul,KRW,KOE,INDEX,True,
+000001.SS,200,2008-01-02,2026-10-15,4562,3,1997-07-02,Asia/Shanghai,CNY,SHH,INDEX,True,
+399001.SZ,200,2008-01-02,2026-10-15,4562,3,1997-08-22,Asia/Shanghai,CNY,SHZ,INDEX,True,
+000300.SS,200,2026-10-15,2026-10-15,1,0,2021-03-11,Asia/Shanghai,CNY,SHH,INDEX,True,
+^HSI,200,2008-01-02,2026-10-15,4634,8,1986-12-31,Asia/Hong_Kong,HKD,HKG,INDEX,True,
+^GDAXI,200,2008-01-02,2026-10-15,4774,5,1987-12-30,Europe/Berlin,EUR,GER,INDEX,True,
+^FCHI,200,2008-01-02,2026-10-15,4808,3,1990-03-01,Europe/Paris,EUR,PAR,INDEX,True,
+^AEX,200,2008-01-02,2026-10-15,4809,1,1992-10-12,Europe/Amsterdam,EUR,AMS,INDEX,True,
+^BFX,200,2008-01-02,2026-10-15,4807,0,1991-04-09,Europe/Brussels,EUR,BRU,INDEX,True,
+^FTSE,200,2008-01-02,2026-10-15,4748,2,1984-01-03,Europe/London,GBP,FGI,INDEX,True,
+^SSMI,200,2008-01-03,2026-10-15,4725,12,1990-11-09,Europe/Zurich,CHF,EBS,INDEX,True,
+^VNINDEX,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^VNINDEX.VN,200,2026-10-15,2026-10-15,1,0,,Asia/Bangkok,VND,VSE,INDEX,True,
+VNINDEX.VN,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^VNI,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^HNX,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^HNXINDEX,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+HNX.VN,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^HNX-INDEX,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^TASI.SR,200,2026-10-15,2026-10-15,1,0,1998-10-19,Asia/Riyadh,SAR,SAU,INDEX,True,
+^TASI,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+TASI.SR,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^TASI.SA,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^J203.JO,200,2012-02-08,2026-10-15,3731,41,2012-02-08,Africa/Johannesburg,ZAR,JNB,INDEX,True,
+^J200.JO,200,2008-01-02,2026-10-15,4783,104,1995-06-30,Africa/Johannesburg,ZAR,JNB,INDEX,True,
+^J201.JO,200,2012-02-08,2026-10-15,3731,41,2012-02-08,Africa/Johannesburg,ZAR,JNB,INDEX,True,
+^J202.JO,200,2026-10-15,2026-10-15,1,0,2025-10-09,Africa/Johannesburg,ZAR,JNB,INDEX,True,
+^J204.JO,200,2012-02-08,2026-10-15,3731,41,2012-02-08,Africa/Johannesburg,ZAR,JNB,INDEX,True,
+^J205.JO,200,2017-09-26,2026-10-15,2266,2,2017-09-26,Africa/Johannesburg,ZAR,JNB,INDEX,True,
+^J210.JO,200,2026-10-15,2026-10-15,1,0,2025-09-11,Africa/Johannesburg,ZAR,JNB,INDEX,True,
+^TWII,200,2008-01-02,2026-10-15,4608,15,1997-07-02,Asia/Taipei,TWD,TAI,INDEX,True,
+^TWOII,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^TWO,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^TPEX,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+^GTSM,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+TPEX.TW,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+006201.TWO,200,2011-01-12,2026-10-15,3851,7,2011-01-12,Asia/Taipei,TWD,TWO,ETF,True,
+1305.T,200,2008-01-04,2026-10-15,4612,3,2008-01-04,Asia/Tokyo,JPY,JPX,ETF,True,
+1308.T,200,2008-01-04,2026-10-15,4612,3,2008-01-04,Asia/Tokyo,JPY,JPX,ETF,True,
+1348.T,200,2009-05-13,2026-10-15,4282,3,2009-05-13,Asia/Tokyo,JPY,JPX,ETF,True,
+CLM.VN,404,,,,,,,,,,,"{""chart"":{""result"":null,""error"":{""code"":""Not Found"",""description"":""No data found"
+KSA,200,2015-09-17,2026-10-14,2785,0,2015-09-17,America/New_York,USD,PCX,ETF,True,
+STX40.JO,200,2009-01-02,2026-10-15,4530,98,2009-01-01,Africa/Johannesburg,ZAc,JNB,EQUITY,True,
+^IXIC,200,2008-01-02,2026-10-14,4726,0,1971-02-05,America/New_York,USD,NIM,INDEX,True,

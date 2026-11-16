@@ -1,0 +1,43 @@
+{
+ "rows": 888,
+ "first": [
+  {
+   "Date": "1151015",
+   "Rank": "1",
+   "SecuritiesCompanyCode": "5274",
+   "CompanyName": "信驊",
+   "Capitals": "41582953",
+   "ClosePrice": "15945.00",
+   "MarketValue": "663040"
+  },
+  {
+   "Date": "1151015",
+   "Rank": "2",
+   "SecuritiesCompanyCode": "6223",
+   "CompanyName": "旺矽科技",
+   "Capitals": "97981309",
+   "ClosePrice": "5300.00",
+   "MarketValue": "519300"
+  },
+  {
+   "Date": "1151015",
+   "Rank": "3",
+   "SecuritiesCompanyCode": "6488",
+   "CompanyName": "環球晶",
+   "Capitals": "528113725",
+   "ClosePrice": "923.00",
+   "MarketValue": "487448"
+  }
+ ],
+ "last": [
+  {
+   "Date": "1151015",
+   "Rank": "888",
+   "SecuritiesCompanyCode": "3064",
+   "CompanyName": "泰偉電子",
+   "Capitals": "13011451",
+   "ClosePrice": "15.40",
+   "MarketValue": "200"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "cases_compared": 3972,
+ "clear_match_announced_vs_future": 807,
+ "clear_match_future_vs_announced": 32,
+ "placebo_clear_match_stale_vs_announced": 32,
+ "placebo_clear_match_lastyear_future_vs_announced": 22,
+ "EP_IC5_dev_original": 0.02976309696928976,
+ "EP_IC5_dev_32_masked": 0.02951504043878166,
+ "EP_cells_masked": 1314,
+ "ret_anomalies_consistent_with_ref": 20,
+ "ret_anomalies_total": 20
+}

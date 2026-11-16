@@ -1,0 +1,648 @@
+{
+ "env": {
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.4.6",
+  "pandas": "3.0.3",
+  "executable": "C:\\Users\\User\\anaconda3\\python.exe",
+  "run_at": "2026-10-18T03:08:20+08:00"
+ },
+ "inputs": {
+  "raw_tej": [
+   {
+    "path": "tej_export\\allmkt_0.xlsx",
+    "sha256": "0fc81822a5a018e45233439a41f982733f6709cd99878d890777367d4f18df46",
+    "bytes": 35646992,
+    "mtime": "2026-10-14T22:26:08"
+   },
+   {
+    "path": "tej_export\\allmkt_1.xlsx",
+    "sha256": "f11ac4b9c65dbd893dfd3f00df145633235c7216abdcd7b28c31e871ba023cd2",
+    "bytes": 6301316,
+    "mtime": "2026-10-14T23:12:30"
+   },
+   {
+    "path": "tej_export\\extra_codes_110.txt",
+    "sha256": "f331fbdd33a7859f937e7574c26641d53655dcae0802ef2e0cd510f02f2e2920",
+    "bytes": 550,
+    "mtime": "2026-10-14T23:16:24"
+   },
+   {
+    "path": "tej_export\\extra_codes_110_comma.txt",
+    "sha256": "9e23ffe0cb48bd908ea763f875f56eefacc5a46511f648a8a9542ecab438a421",
+    "bytes": 555,
+    "mtime": "2026-10-14T23:22:45"
+   },
+   {
+    "path": "tej_export\\historical_top150_tej.xlsx",
+    "sha256": "f7ab29d3bc3f1a0ab2492858b9da1738d259c0ea36ca87ac89866b4f2ef6f5c1",
+    "bytes": 50400872,
+    "mtime": "2026-10-16T16:21:16"
+   },
+   {
+    "path": "tej_export\\inst_0.xlsx",
+    "sha256": "f7cb1a6f51981593f6036d647d1dda556e00f4940fa26b4d9ac7ed246810c941",
+    "bytes": 35998976,
+    "mtime": "2026-10-14T21:31:03"
+   },
+   {
+    "path": "tej_export\\inst_1.xlsx",
+    "sha256": "ecd6a9201bb8568e0a9b7147cc15cf5550fe66f1614fa37fb49256a0ae1e0dfc",
+    "bytes": 19013675,
+    "mtime": "2026-10-14T21:42:54"
+   },
+   {
+    "path": "tej_export\\inst_2.xlsx",
+    "sha256": "4352241d01686434228737f69afe49838c12c8e0cb6e49f1312457fb0258a298",
+    "bytes": 28188347,
+    "mtime": "2026-10-14T21:45:42"
+   },
+   {
+    "path": "tej_export\\price_raw_0.xlsx",
+    "sha256": "59ebff680bda152506b04495c0dbb31a6fe73fdbefcbe50728e1d9d513c52d55",
+    "bytes": 32757153,
+    "mtime": "2026-10-14T21:01:05"
+   },
+   {
+    "path": "tej_export\\price_raw_1.xlsx",
+    "sha256": "479aba9ff1d19753e5d038bd0adebdafeda380a0b1759a8fda58549db3a49573",
+    "bytes": 34013288,
+    "mtime": "2026-10-14T21:08:06"
+   },
+   {
+    "path": "tej_export\\price_raw_2.xlsx",
+    "sha256": "67244bb3657d73c4506c355326fd65a55ce2a5ae30272221306dfb32f37e85b4",
+    "bytes": 6950663,
+    "mtime": "2026-10-14T21:10:43"
+   },
+   {
+    "path": "tej_export\\revenue_0.xlsx",
+    "sha256": "87b68f369479a0938dac30e20be30c6b4da1ae6d6d2963698b07670c13c00766",
+    "bytes": 1551850,
+    "mtime": "2026-10-14T22:03:41"
+   },
+   {
+    "path": "tej_export\\revenue_1.xlsx",
+    "sha256": "b7407c15ca8a5f7887ca23803561a336d5949673b5c9cedce12524b5328390f2",
+    "bytes": 819275,
+    "mtime": "2026-10-14T22:04:46"
+   },
+   {
+    "path": "tej_export\\revenue_2.xlsx",
+    "sha256": "6af2b53dd5bd12d4dec44858a6944ae995818aba1d4a853b0a3bd80ae20a62f5",
+    "bytes": 1144944,
+    "mtime": "2026-10-14T22:05:33"
+   },
+   {
+    "path": "tej_export\\stock_codes_150.txt",
+    "sha256": "29c9110a5c0af7ad4eb5fa899b00398bcbf78062dbef12526675b453c73f0cec",
+    "bytes": 750,
+    "mtime": "2026-10-14T20:43:48"
+   },
+   {
+    "path": "tej_export\\stock_codes_150_comma.txt",
+    "sha256": "1c65ed64991c0d91f05e99971898fda4844878ff28fa2dd56a0ef7330ff0bd80",
+    "bytes": 750,
+    "mtime": "2026-10-14T20:43:48"
+   },
+   {
+    "path": "tej_export\\x_inst_0.xlsx",
+    "sha256": "15178697c9ab4820975c9ddfb2858472729985b037314bf6cf25a752e8a376d0",
+    "bytes": 24723599,
+    "mtime": "2026-10-14T23:42:22"
+   },
+   {
+    "path": "tej_export\\x_inst_1.xlsx",
+    "sha256": "f4a04790117dfdb8f5e309110983825a2a653f236dbf303931fd62625dd0a1c2",
+    "bytes": 12691505,
+    "mtime": "2026-10-14T23:44:11"
+   },
+   {
+    "path": "tej_export\\x_inst_2.xlsx",
+    "sha256": "952ba64e885b35a2c6d03b2e199d8b44f2c27caa2031446ca03116a41ace7adb",
+    "bytes": 17597771,
+    "mtime": "2026-10-14T23:47:09"
+   },
+   {
+    "path": "tej_export\\x_price_raw_0.xlsx",
+    "sha256": "b2350433cde4ccd4d3680136536f4ad32b5523ce1c95ac1d7f6e33c011785de2",
+    "bytes": 24122194,
+    "mtime": "2026-10-14T23:27:25"
+   },
+   {
+    "path": "tej_export\\x_price_raw_1.xlsx",
+    "sha256": "e505b28687c5851715f7ae1419f0119b9bcaa03ab56e14b89f2eb38a30cfa654",
+    "bytes": 12064263,
+    "mtime": "2026-10-14T23:29:31"
+   },
+   {
+    "path": "tej_export\\x_price_raw_2.xlsx",
+    "sha256": "4001549664b7ef664cf4c86198378aa84fbfc9db017e57c1b69bb29a57c2a82f",
+    "bytes": 16620383,
+    "mtime": "2026-10-14T23:32:00"
+   },
+   {
+    "path": "tej_export\\x_revenue_0.xlsx",
+    "sha256": "6a45fb4fb41586dcd04c1b3beee6107e38bd90471a930dc4a91e526eaf2f332d",
+    "bytes": 1171926,
+    "mtime": "2026-10-14T23:35:27"
+   },
+   {
+    "path": "tej_export\\x_revenue_1.xlsx",
+    "sha256": "4048072826b4effa99d96275a4f50d3ac7ae34d065f6a8615745635cb42ad45f",
+    "bytes": 593213,
+    "mtime": "2026-10-14T23:36:35"
+   },
+   {
+    "path": "tej_export\\x_revenue_2.xlsx",
+    "sha256": "50c3a22d6e6c4630ad84079da651fc268b1514e1b2fb755037979b3ab11f34e6",
+    "bytes": 798439,
+    "mtime": "2026-10-14T23:37:14"
+   }
+  ],
+  "raw_bloomberg": [
+   {
+    "path": "bloomberg\\SPLC_2330_customers.xlsx",
+    "sha256": "d86cc66f00d1871a35bf24a2173a5e6f29bab238a91b1c5e677cbeadf47db885",
+    "bytes": 20613,
+    "mtime": "2026-10-15T16:21:46"
+   },
+   {
+    "path": "bloomberg\\SPLC_2330_suppliers.xlsx",
+    "sha256": "fa4668e58e1af8f38be413230272720da481ae318c3ae1a78fef8ea601c15aeb",
+    "bytes": 20710,
+    "mtime": "2026-10-15T15:21:12"
+   },
+   {
+    "path": "bloomberg\\mkup\\彭博資料OLD110_NUMS_20261016.xlsx",
+    "sha256": "4a591b3b0343e324654e8e50495a7f528cc16cdd0be41c3a5b9159b77afa11aa",
+    "bytes": 10188086,
+    "mtime": "2026-10-16T16:04:42"
+   },
+   {
+    "path": "bloomberg\\mkup\\彭博資料tejold_nums_20261015.xlsx",
+    "sha256": "a8fabc8928da35c60f052ea2bd75e7f6a89552e8fec4f31a195f13b2cb777372",
+    "bytes": 10172113,
+    "mtime": "2026-10-16T16:36:04"
+   },
+   {
+    "path": "bloomberg\\mkup\\彭博資料抓取1234值.xlsx",
+    "sha256": "72663681479ff4ac164793aae2dad382a8da052faddb5307c2881b1a0b128105",
+    "bytes": 1049945,
+    "mtime": "2026-10-16T16:43:50"
+   },
+   {
+    "path": "bloomberg\\彭博抓取模板.xlsx",
+    "sha256": "e753983cbf8c3e2bc83b6ca8f2e149a1a4f60690d1762d0ab196c151a20d62ab",
+    "bytes": 153547,
+    "mtime": "2026-10-15T00:15:16"
+   },
+   {
+    "path": "bloomberg\\彭博資料_20261015.xlsx",
+    "sha256": "3eec8ff4094f7d96710901e65e3781e4f351854dd12fd19f1ce83b81aaae2fc5",
+    "bytes": 12363455,
+    "mtime": "2026-10-15T16:21:26"
+   },
+   {
+    "path": "bloomberg\\彭博資料_值_20261015_加抓.xlsx",
+    "sha256": "891616aff84e8e6869568cc098e32c37076391896f10904d081ef5302c61492c",
+    "bytes": 12020727,
+    "mtime": "2026-10-15T16:35:24"
+   },
+   {
+    "path": "bloomberg\\彭博資料_週更新用.xlsx",
+    "sha256": "8e53bfb8f76f85ed40d55d56808e2ba6301afba16b1f101695a7fce62e66da68",
+    "bytes": 12377560,
+    "mtime": "2026-10-15T16:29:58"
+   },
+   {
+    "path": "bloomberg\\歷史前150大篩選_彭博.xlsx",
+    "sha256": "022a434010e2aa9895e18e7dd045d6502dc7d3c70c4f638b758e24dbc55e51b8",
+    "bytes": 717859,
+    "mtime": "2026-10-16T16:00:58"
+   }
+  ],
+  "raw_extra110": [
+   {
+    "path": "extra110\\former_top150.csv",
+    "sha256": "edfafc2b147978acae1a5071a9731c68119b9f0cbb266ac46227c2ced6202e48",
+    "bytes": 8328,
+    "mtime": "2026-10-16T16:27:04"
+   },
+   {
+    "path": "extra110\\historical_top150_long.csv",
+    "sha256": "ad0b48f56cbefb35b5719da34ed7d55ea1ead479fe5cbaf9cd0ab0a44160447d",
+    "bytes": 64628,
+    "mtime": "2026-10-16T16:27:08"
+   },
+   {
+    "path": "extra110\\歷年前150大名單_2018-2025.xlsx",
+    "sha256": "f45d0529a76d1866ee434b3d54150c21ef10d4c046c69bf32999de21ee574890",
+    "bytes": 148315,
+    "mtime": "2026-10-16T16:26:59"
+   }
+  ],
+  "universe_lists": [
+   {
+    "path": "factor_research\\official_universe_2026.csv",
+    "sha256": "f93fcdd653faedc2cacdaf697783d8ba07fc024c5d6a01469a01bf1ac8d9e91a",
+    "bytes": 2933,
+    "mtime": "2026-10-15T22:08:52"
+   },
+   {
+    "path": "factor_research\\pit_universe.csv",
+    "sha256": "8dd038f647d764221326ffd585ebd6f6f5a9ab0c3b880ef32ebcf600c1b0b57d",
+    "bytes": 43030,
+    "mtime": "2026-10-15T12:02:36"
+   }
+  ],
+  "repro_pkl": [
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors.pkl",
+    "sha256": "e3462bb846877cf288a2937fd6713504cfd9531251309b0c21345d69693f1cc8",
+    "bytes": 437961352,
+    "mtime": "2026-10-17T03:18:42"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_inst.pkl",
+    "sha256": "a003d81219698c20d212784180b09c8668d152305653150fc6fa226619adaa35",
+    "bytes": 55683499,
+    "mtime": "2026-10-17T03:21:26"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_prior.pkl",
+    "sha256": "c1d24c2909f2981d107ab4306be03e8366045ceae2a3075ed90f11d36b5a28e4",
+    "bytes": 4484742,
+    "mtime": "2026-10-17T03:21:41"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_rev.pkl",
+    "sha256": "18bb4d3da1a02ffec19e261d1813555f614b57fdaa4efef9da61f20e4f5f5475",
+    "bytes": 29066199,
+    "mtime": "2026-10-17T03:21:39"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\bbg_long.pkl",
+    "sha256": "d92946ccd35578dbffab266134bfd91bbdc2d62c02fc644b26833962b05d4bbd",
+    "bytes": 127484246,
+    "mtime": "2026-10-17T03:22:49"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\bbg_long_110.pkl",
+    "sha256": "c65af11df0f3ded931334c88e54ae44cde47d0b41e53bd9325282680a614bd8e",
+    "bytes": 49415040,
+    "mtime": "2026-10-17T03:22:47"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\bbg_long_150.pkl",
+    "sha256": "65b547a0095ac4d0c0ff67cf525097efbe597349d5684d91775370a5f907c924",
+    "bytes": 66622543,
+    "mtime": "2026-10-17T03:22:18"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factors_bbg.pkl",
+    "sha256": "ec4cf2a90fadb6708d6c5e0a30f26f7952b455fd3c92067f87c5d0a4c7316bb6",
+    "bytes": 44473471,
+    "mtime": "2026-10-17T03:22:53"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factors_in.pkl",
+    "sha256": "52964c37a17da1918ec6edfbe297678f3d70bed740ae88051212c260690def63",
+    "bytes": 31286997,
+    "mtime": "2026-10-17T03:23:02"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\funnel_cache.pkl",
+    "sha256": "8fc1a96533ce842c7f34f64dabba32877bc6f0f43ca6058ad768ee7ac503be2d",
+    "bytes": 188318732,
+    "mtime": "2026-10-17T03:27:41"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\funnel_result.pkl",
+    "sha256": "04dcaea39d74caed11201b50332f5b673ef296fec4a23bba964e6a4086ca46f0",
+    "bytes": 18664173,
+    "mtime": "2026-10-17T03:29:31"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inst_long.pkl",
+    "sha256": "997312c56eaebecda604e44b6cfe7dd21eea7b4904077748cad610d4dc6386f2",
+    "bytes": 152313169,
+    "mtime": "2026-10-17T03:21:21"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\panel.pkl",
+    "sha256": "7a2182b79be0ed39c99e99b06b8a26c67f7d82df6b6f6619f596c2265fc0f7c3",
+    "bytes": 125368528,
+    "mtime": "2026-10-17T03:18:24"
+   }
+  ],
+  "rules_text": [
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\evidence\\AI CUP 2026玉山人工智慧公開挑戰賽_比賽辦法.txt",
+    "sha256": "877f9a38969b5a024bcc9b7483cf4090461b90c1ab3e8b1e67998cdf98623a8a",
+    "bytes": 31996,
+    "mtime": "2026-10-17T03:13:58"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\evidence\\github_repo_status_20261017.txt",
+    "sha256": "f1357c4a1ad512ecd8147f3d503385ecbef55087f28ef61b30128cc22c15d523",
+    "bytes": 667,
+    "mtime": "2026-10-17T03:17:53"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\evidence\\玉山挑戰賽_ETF投資策略說明文件_範例文件_v1.txt",
+    "sha256": "f0c77921fb8995e1041db0659c57e42ca815b78a23f016bada943b8d3e027f74",
+    "bytes": 3373,
+    "mtime": "2026-10-17T03:13:58"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\evidence\\玉山挑戰賽_主動型ETF列表_v1.txt",
+    "sha256": "187371b34b09212e17b01fdda9a4adf68d24f0867d801069cd7024e6726c6a83",
+    "bytes": 1163,
+    "mtime": "2026-10-17T03:13:58"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg\\evidence\\玉山挑戰賽_投資組合及交易標的_150檔清單_v1.txt",
+    "sha256": "a3b1b1fa7729afba67e19b5db54b579deda01fb8f30b5ef0456e1299c1fb9c1b",
+    "bytes": 3003,
+    "mtime": "2026-10-17T03:13:58"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg_2ndo\\evidence\\twse_holidaySchedule_115.json",
+    "sha256": "7fefe785ea7155a5004a2eb74486ad865ea5c4b5f02ee0cffbbdacb1ca2ea390",
+    "bytes": 2783,
+    "mtime": "2026-10-17T16:20:13"
+   }
+  ],
+  "agent_official_docs": [
+   {
+    "path": "esun-agent-fund\\docs\\official\\D-Plan.schema_v4.2.json",
+    "sha256": "8787f041c3acc3e91b3433d2a4d5edcf75b4a09e999416f64eea7627d93d36bd",
+    "bytes": 17504,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\docs\\official\\D-Plan_TEAM_042_2026-10-27.json",
+    "sha256": "44a6bbfd867e5235ab32322d1937a261b9ceed792ba20ac77cac6be83579ba7c",
+    "bytes": 7845,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\docs\\official\\D-Plan_TEAM_043_2026-10-27.json",
+    "sha256": "86f3856ba78f55b626a11afac596031e666e4529442e1f92ef0ade99699d5639",
+    "bytes": 7957,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\docs\\official\\D-Plan_撰寫指南_v4.2.md",
+    "sha256": "483365840a72bde76a6103336d8949d25d6e56ad652b26b25034ef58fe9509c6",
+    "bytes": 15129,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\docs\\official\\manifest.json",
+    "sha256": "d9e7ace2d12ccee15650c9ad70a791e0e8f56001320196339fa1590a2cbbaef2",
+    "bytes": 2226,
+    "mtime": "2026-10-11T12:45:46"
+   }
+  ],
+  "agent_config": [
+   {
+    "path": "esun-agent-fund\\config\\active_etfs.csv",
+    "sha256": "843ce3c390a9352e417970c46e48feb486fa45301df128f9daf155e970b229eb",
+    "bytes": 967,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\config\\active_etfs_manifest.json",
+    "sha256": "f949cb3d3d5fbd463d9bc8051331162000bafde8d8a91ee4455ee2df852af10c",
+    "bytes": 2599,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\config\\agent.yaml",
+    "sha256": "3cc5e00f25544f49cb25bd989df283002d845e784ea7c76bcfa825487bf67670",
+    "bytes": 472,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\config\\alpha_strategy.yaml",
+    "sha256": "889f981e51a61ffe432c8fd2b9ae9deeb4468f9a734349920e770a3586a4e50b",
+    "bytes": 464,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\config\\competition.json",
+    "sha256": "8a693dd7cd66605dfde2853dcd28d28b8440a8deba4d899b263a1344dadca630",
+    "bytes": 875,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\config\\data_policy.yaml",
+    "sha256": "3a90de02aff539fb398f9cf9213223d0593dd2235745a240470261a5cf21ef09",
+    "bytes": 464,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\config\\operations.yaml",
+    "sha256": "508a3cd1cd4710d093801e857a836f8f94bee1e1d405a46e3d36c522bb78c920",
+    "bytes": 380,
+    "mtime": "2026-10-11T18:16:13"
+   },
+   {
+    "path": "esun-agent-fund\\config\\optimizer.yaml",
+    "sha256": "8602c67f557cad49fbff10305e0f039928f3693e05289213b35b3e831cd66cb8",
+    "bytes": 572,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\config\\universe.csv",
+    "sha256": "f93fcdd653faedc2cacdaf697783d8ba07fc024c5d6a01469a01bf1ac8d9e91a",
+    "bytes": 2933,
+    "mtime": "2026-10-11T04:15:21"
+   },
+   {
+    "path": "esun-agent-fund\\config\\universe_manifest.json",
+    "sha256": "af1e59e967b4d194784dd4bd0557bc9b96ca6e9f64d84e65a572c8e75dbfbe66",
+    "bytes": 13783,
+    "mtime": "2026-10-11T04:15:21"
+   }
+  ],
+  "agent_engine_src": [
+   {
+    "path": "esun-agent-fund\\src\\competition\\__init__.py",
+    "sha256": "5e7d20b34e1cc02e07b79619e63e320c5a765dba3d2fc05bfe6afd4e7a9338d6",
+    "bytes": 80,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\competition\\calendar.py",
+    "sha256": "6982e079ac44da0c009199be9fa333545ef5d425b24294a72e3bddf147da5aec",
+    "bytes": 3270,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\competition\\cli.py",
+    "sha256": "924751b89ef39354d9afa4e8e9be47e43aa29bb06f7c2be6cd1939f6eb92bc43",
+    "bytes": 161,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\competition\\configuration.py",
+    "sha256": "4822bdf1cea499c9f5b7cc0a50363c97687ffb2a995faf2b338d25ab8d27e7f0",
+    "bytes": 4882,
+    "mtime": "2026-10-11T18:16:13"
+   },
+   {
+    "path": "esun-agent-fund\\src\\competition\\corporate_actions.py",
+    "sha256": "9815adc7c68bdcd7fc6ccfde48672d5cd11d2faadba3cd6b7c10daf2ddc0033e",
+    "bytes": 773,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\competition\\models.py",
+    "sha256": "0e52fa6d93005dc4b91a375a5b27d044d20eeacef4a6b632e0620fd975c45c59",
+    "bytes": 9477,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\competition\\orders.py",
+    "sha256": "f611c1b1a1efeb14fb27150073b3e73242251e3589329eebe26d946079078f12",
+    "bytes": 2761,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\competition\\policy.py",
+    "sha256": "267fc7b1dfe993e9c9a0a19abe0718869420eee5e88aa1f537c844124efb8208",
+    "bytes": 2257,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\competition\\reconciliation.py",
+    "sha256": "52d3881f0a305073b28759b4590198127f737a084bc718c1acf03d8a7e8bb75d",
+    "bytes": 2282,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\competition\\serialization.py",
+    "sha256": "c2b0a8a26f962cd73c706b9eb9f54fbb91ce7dca1a889cde4d995f879f8c85f2",
+    "bytes": 1406,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\competition\\simulator.py",
+    "sha256": "0f581a78ff3bab30d48ed9634dcc518ad1cfab94c7ea56cadacda4e7919b425b",
+    "bytes": 18761,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\portfolio\\__init__.py",
+    "sha256": "7bc30d27c6c606095e9bb237ad2cee14d21ca1dfa02c919d946067718b62e253",
+    "bytes": 60,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\portfolio\\active_share.py",
+    "sha256": "fb7f05c366f71c761147533a0d40373675cf6365da0de3b60a8c1ad5d8874589",
+    "bytes": 13952,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\portfolio\\compliance.py",
+    "sha256": "e592624840b199a445adc7a36b4d45f49fbc50d4f1af63bd81a4a13e8f393807",
+    "bytes": 8345,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\portfolio\\diagnostics.py",
+    "sha256": "2706a8049f7fe25f97c67ee7f61a6282fbca2f9fab644f33ee9f68bbc16a6bce",
+    "bytes": 2330,
+    "mtime": "2026-10-11T12:45:46"
+   },
+   {
+    "path": "esun-agent-fund\\src\\portfolio\\optimizer.py",
+    "sha256": "e31f3a077aa7f5ccd9aa5a662c21ca196ea4db7d735d585bc8616646e162181a",
+    "bytes": 22372,
+    "mtime": "2026-10-11T12:45:46"
+   }
+  ],
+  "second_opinion": [
+   {
+    "path": "examination\\second_opinion_20261017\\SECOND_OPINION.md",
+    "sha256": "32bd2889757cc5898141a73bf87ebf6ee8d3406092c791eb1cd9538252a9412d",
+    "bytes": 21535,
+    "mtime": "2026-10-17T16:11:45"
+   },
+   {
+    "path": "examination\\second_opinion_20261017\\check_review_evidence.py",
+    "sha256": "4c193bb025263ad1b708aabd51b7ec9f291c19d110cd6a2fc264163cd133c453",
+    "bytes": 8732,
+    "mtime": "2026-10-17T16:11:45"
+   },
+   {
+    "path": "examination\\second_opinion_20261017\\review_evidence.json",
+    "sha256": "b3d4eae0157b6560480cb431df2bc6398073124ad5618ada8c7bce0db9b6310c",
+    "bytes": 10448,
+    "mtime": "2026-10-17T16:11:45"
+   }
+  ],
+  "review_2ndo_scripts": [
+   {
+    "path": "examination\\audit_inlcude_bloombreg_2ndo\\scripts\\c01_check_review_evidence_copy.py",
+    "sha256": "f811997260c008e3ad4d141faca8ac6449fc4aef3f60ff2cb5ab79db039e3be6",
+    "bytes": 8748,
+    "mtime": "2026-10-17T16:15:46"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg_2ndo\\scripts\\d01_data_claims.py",
+    "sha256": "526fe4393c70bf2fd4e1627cc56a9b485461f7dfb6c00acd5071a5f776ca3e45",
+    "bytes": 7603,
+    "mtime": "2026-10-17T16:19:27"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg_2ndo\\scripts\\d02_mom_warn_diag.py",
+    "sha256": "141a1f9afa0e463957bfbd05db3c10a7d57f72e5e8ecfbf35421ab14e79d8a96",
+    "bytes": 1302,
+    "mtime": "2026-10-17T16:20:38"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg_2ndo\\scripts\\e01_corrected_experiments.py",
+    "sha256": "895f5990282bd25f5137bf8d9f8ce33707e882dab483b6a29645adeae4c70f63",
+    "bytes": 4738,
+    "mtime": "2026-10-17T16:18:47"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg_2ndo\\scripts\\e01c_season_common_sample.py",
+    "sha256": "7446207cdafa0272eb8488d522320b9d3eaa7d716288e10f70e4527fbaaf8979",
+    "bytes": 1266,
+    "mtime": "2026-10-17T16:20:52"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg_2ndo\\scripts\\e02_placebo_turnover_matched.py",
+    "sha256": "5d85e264c1dc7dd454d8ecddaf51d464a04f9b539f74c016ee659a973a4e4105",
+    "bytes": 2775,
+    "mtime": "2026-10-17T16:18:47"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg_2ndo\\scripts\\e02b_placebo_turnover_matched_finer.py",
+    "sha256": "64a582df94d6a20d233c3fbbfffb6ab657bc3e4202b19936a9d8323c35d67a73",
+    "bytes": 2844,
+    "mtime": "2026-10-17T16:20:38"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg_2ndo\\scripts\\exante_sim.py",
+    "sha256": "8f10f4eeb44393d50378b9406f24b6323a50df2aeefc36aeb5414ebc748a0827",
+    "bytes": 7742,
+    "mtime": "2026-10-17T16:17:55"
+   },
+   {
+    "path": "examination\\audit_inlcude_bloombreg_2ndo\\scripts\\t01_exante_tests.py",
+    "sha256": "1aa16d4175637df58514efd439f7e0d0ce59fdb0409acf211750d778ec23a801",
+    "bytes": 5169,
+    "mtime": "2026-10-17T16:17:26"
+   }
+  ]
+ },
+ "code_identity_all_identical": true,
+ "code_identity_mismatch": []
+}

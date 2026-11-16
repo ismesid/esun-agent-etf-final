@@ -1,0 +1,17 @@
+﻿__pycache__/
+*.pyc
+.pytest_cache/
+outputs/**/*.pkl
+outputs/**/*.parquet
+outputs/pipeline_logs/
+evidence/etf_snapshots_20261018/raw/
+data_live/raw/
+data_live/etf/*/raw/
+runs_test/
+inbox/
+.env
+
+# 事件層: 新聞全文快照與研究證據 (著作權; 只留本機稽核)
+data_live/events/raw/
+data_live/events/docs/
+data_live/events/research/

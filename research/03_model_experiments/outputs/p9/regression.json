@@ -1,0 +1,67 @@
+{
+ "R1": {
+  "counts": {
+   "failed": 4,
+   "passed": 64
+  },
+  "skipped_files": [],
+  "pass_": false
+ },
+ "R2": {
+  "n": 195,
+  "n_main": 48,
+  "n_viewed": 17,
+  "missing_in_p5": 0,
+  "max_abs_diff": 9.71445146547012e-17,
+  "pass_": true
+ },
+ "R3a": {
+  "columns_equal": {
+   "fold": true,
+   "gate4_selected": true,
+   "final_factors": true,
+   "weights": true
+  },
+  "pass_": true
+ },
+ "R3b": {
+  "folds_equal": {
+   "gate4_selected": true,
+   "main_rule": true,
+   "mom_keep": true,
+   "final_factors": true,
+   "weights": true
+  },
+  "gates_equal": {
+   "2020": true,
+   "2021": true,
+   "2022": true,
+   "2023": true,
+   "2024": true,
+   "2025-26_viewed": true
+  },
+  "scores_equal": true,
+  "spotcheck": 1.4217902521984627e-08,
+  "pass_": true
+ },
+ "R3c": {
+  "checks": {
+   "el_sel_equals_engine": true,
+   "a101_n": 17,
+   "a101_bad_role": [],
+   "a101_bad_tt": [],
+   "a101_in_mainc": 17
+  },
+  "pass_": true
+ },
+ "R4": {
+  "problems": [],
+  "n_files": 64,
+  "pass_": true
+ },
+ "R5": {
+  "plan_sha256": "8032daa367b5ca664f61fb248aedec33b2604c96cf1166d395a99ec0d999721f",
+  "pass_": true
+ },
+ "ALL_PASS": false
+}

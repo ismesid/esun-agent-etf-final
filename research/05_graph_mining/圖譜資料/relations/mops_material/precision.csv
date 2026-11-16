@@ -1,0 +1,5 @@
+subset,n,correct,precision,wilson_lo,wilson_hi,group_flag_ok,amount_ok,population_rows,weighted_precision
+all_pooled,60,58,0.967,0.886,0.991,1.0,0.949,9322,0.981
+llm,20,20,1.0,0.839,1.0,1.0,1.0,4837,
+rule_form,20,20,1.0,0.839,1.0,1.0,0.95,2725,
+subject_only,20,18,0.9,0.699,0.972,1.0,0.0,1760,

@@ -1,0 +1,14 @@
+{
+ "exp": "C",
+ "candidate": "F4_EW",
+ "pass_": false,
+ "gates": {
+  "mean_ge_0_10": false,
+  "ci95_lo_ge_m0_10": true,
+  "p10_ge_m1": true,
+  "worst_ge_m3": true,
+  "warns_le_F4": true,
+  "turnover_le_1_5x": true,
+  "cost_mean_gt_0": true
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "orders": [
+  {
+   "ticker": "2303",
+   "side": "BUY",
+   "shares": 19000,
+   "target_weight": 0.0398474,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2317",
+   "side": "BUY",
+   "shares": 40000,
+   "target_weight": 0.06194121,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2330",
+   "side": "BUY",
+   "shares": 5000,
+   "target_weight": 0.2303,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2357",
+   "side": "BUY",
+   "shares": 3000,
+   "target_weight": 0.02958839,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2360",
+   "side": "BUY",
+   "shares": 1000,
+   "target_weight": 0.02778233,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2379",
+   "side": "BUY",
+   "shares": 1000,
+   "target_weight": 0.01891642,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2382",
+   "side": "BUY",
+   "shares": 14000,
+   "target_weight": 0.03820427,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2383",
+   "side": "BUY",
+   "shares": 1000,
+   "target_weight": 0.04947338,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2412",
+   "side": "BUY",
+   "shares": 23000,
+   "target_weight": 0.04495126,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2603",
+   "side": "BUY",
+   "shares": 11000,
+   "target_weight": 0.03011903,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2615",
+   "side": "BUY",
+   "shares": 11000,
+   "target_weight": 0.01649041,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2884",
+   "side": "BUY",
+   "shares": 30000,
+   "target_weight": 0.01839827,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2885",
+   "side": "BUY",
+   "shares": 11000,
+   "target_weight": 0.0223185,
+   "action": "ADD"
+  },
+  {
+   "ticker": "2891",
+   "side": "BUY",
+   "shares": 50000,
+   "target_weight": 0.04707457,
+   "action": "ADD"
+  },
+  {
+   "ticker": "3034",
+   "side": "BUY",
+   "shares": 3000,
+   "target_weight": 0.01860125,
+   "action": "ADD"
+  },
+  {
+   "ticker": "3037",
+   "side": "BUY",
+   "shares": 3000,
+   "target_weight": 0.04827309,
+   "action": "ADD"
+  },
+  {
+   "ticker": "3045",
+   "side": "BUY",
+   "shares": 2000,
+   "target_weight": 0.01969246,
+   "action": "ADD"
+  },
+  {
+   "ticker": "3711",
+   "side": "BUY",
+   "shares": 9000,
+   "target_weight": 0.0882,
+   "action": "ADD"
+  },
+  {
+   "ticker": "8299",
+   "side": "BUY",
+   "shares": 1000,
+   "target_weight": 0.01780477,
+   "action": "ADD"
+  }
+ ],
+ "sha256": "18ec8c031d7dfa94c65778e470c46aa024d9991b1597299e05f085a86cfd0c6a"
+}

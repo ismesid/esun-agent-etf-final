@@ -1,0 +1,334 @@
+{
+ "T1": {
+  "n235": 235,
+  "n237": 237,
+  "n219": 219,
+  "forbidden": [],
+  "reads_deployment_metadata": [],
+  "checker_self_mentions": 6,
+  "excluded_absent": true,
+  "pass_": true
+ },
+ "T2": {
+  "folds": {
+   "2022": {
+    "train_first": "2018-08-01",
+    "train_last": "2021-12-01",
+    "max_label_avail": "2021-12-09 14:30:00",
+    "avail_le_cutoff": true,
+    "start_ok": true,
+    "test_after_cutoff": true,
+    "disjoint": true,
+    "val_inside": true,
+    "sub_inside": true,
+    "gap": 21,
+    "gap_ok": true
+   },
+   "2024": {
+    "train_first": "2018-08-01",
+    "train_last": "2023-11-30",
+    "max_label_avail": "2023-12-08 14:30:00",
+    "avail_le_cutoff": true,
+    "start_ok": true,
+    "test_after_cutoff": true,
+    "disjoint": true,
+    "val_inside": true,
+    "sub_inside": true,
+    "gap": 21,
+    "gap_ok": true
+   }
+  },
+  "pass_": true
+ },
+ "T3": {
+  "pass_": true
+ },
+ "T4": {
+  "rank_rows_equal_el": true,
+  "el_subset_engine": true,
+  "ranked_features_args": [
+   "D"
+  ],
+  "pass_": true
+ },
+ "T8": {
+  "suspects": {},
+  "pass_": true,
+  "note": "非空 → 追查並寫 outputs/p9/suspects.md"
+ },
+ "T9": {
+  "folds": {
+   "2022": {
+    "LGB_SCORE": true,
+    "LGB_SEL": true,
+    "EN_SCORE": true,
+    "EN_SEL": true
+   },
+   "2024": {
+    "LGB_SCORE": true,
+    "LGB_SEL": true,
+    "EN_SCORE": true,
+    "EN_SEL": true
+   }
+  },
+  "pass_": true
+ },
+ "T5": {
+  "folds": {
+   "2022": {
+    "t5_nan": {
+     "LGB_SCORE": true,
+     "LGB_SEL": true,
+     "EN_SCORE": true,
+     "EN_SEL": true
+    },
+    "t5_shuffle": {
+     "LGB_SCORE": true,
+     "LGB_SEL": true,
+     "EN_SCORE": true,
+     "EN_SEL": true
+    }
+   },
+   "2024": {
+    "t5_nan": {
+     "LGB_SCORE": true,
+     "LGB_SEL": true,
+     "EN_SCORE": true,
+     "EN_SEL": true
+    },
+    "t5_shuffle": {
+     "LGB_SCORE": true,
+     "LGB_SEL": true,
+     "EN_SCORE": true,
+     "EN_SEL": true
+    }
+   }
+  },
+  "pass_": true
+ },
+ "T6": {
+  "folds": {
+   "2022": {
+    "n": 20,
+    "all_equal": {
+     "LGB_SCORE": true,
+     "LGB_SEL": true,
+     "EN_SCORE": true,
+     "EN_SEL": true
+    }
+   },
+   "2024": {
+    "n": 20,
+    "all_equal": {
+     "LGB_SCORE": true,
+     "LGB_SEL": true,
+     "EN_SCORE": true,
+     "EN_SEL": true
+    }
+   }
+  },
+  "pass_": true
+ },
+ "T7": {
+  "folds": {
+   "2022": {
+    "mean": -6.766791783453276e-06,
+    "sd": 0.02034714026581316,
+    "t": -0.0014872858023013056,
+    "n": 20,
+    "any_nan": false
+   },
+   "2024": {
+    "mean": -0.003356178554518719,
+    "sd": 0.016781917158230665,
+    "t": -0.8943725942360762,
+    "n": 20,
+    "any_nan": false
+   }
+  },
+  "pass_": true,
+  "note": "追查項; IC 為安慰劑, 非候選績效"
+ },
+ "T7+": {
+  "folds": {
+   "2022": {
+    "a_t5_detects": true,
+    "b_t6_detects": true,
+    "c_t8_flags": true,
+    "leak_train_ic5": 0.7653006974919098,
+    "leak_test_ic": 0.7765447718867022,
+    "c_test_ic_gt_0_3": true,
+    "leak_gain": 612465.1049215198
+   },
+   "2024": {
+    "a_t5_detects": true,
+    "b_t6_detects": true,
+    "c_t8_flags": true,
+    "leak_train_ic5": 0.7666324134562543,
+    "leak_test_ic": 0.7793215115481795,
+    "c_test_ic_gt_0_3": true,
+    "leak_gain": 986576.136546433
+   }
+  },
+  "pass_": true
+ },
+ "T10": {
+  "items": {
+   "2022:LGB_SCORE": {
+    "outside": 0,
+    "coverage": 1.0,
+    "empty": false
+   },
+   "2022:LGB_SEL": {
+    "outside": 0,
+    "coverage": 0.9989072232542892,
+    "empty": false
+   },
+   "2022:EN_SCORE": {
+    "outside": 0,
+    "coverage": 1.0,
+    "empty": false
+   },
+   "2022:EN_SEL": {
+    "outside": 0,
+    "coverage": 1.0,
+    "empty": false
+   },
+   "2024:LGB_SCORE": {
+    "outside": 0,
+    "coverage": 1.0,
+    "empty": false
+   },
+   "2024:LGB_SEL": {
+    "outside": 0,
+    "coverage": 1.0,
+    "empty": false
+   },
+   "2024:EN_SCORE": {
+    "outside": 0,
+    "coverage": 1.0,
+    "empty": false
+   },
+   "2024:EN_SEL": {
+    "outside": 0,
+    "coverage": 1.0,
+    "empty": false
+   }
+  },
+  "pass_": true
+ },
+ "T11": {
+  "pass_": true,
+  "note": "選擇只讀子訓練、驗證與訓練期快取: 由 T5、T6 實證"
+ },
+ "records": {
+  "2022": {
+   "fold": "2022",
+   "cutoff": "2021-12-31",
+   "n_train_days": 817,
+   "n_sub_days": 593,
+   "n_val_days": 204,
+   "sub_last": "2020-12-30",
+   "val_first": "2021-01-29",
+   "val_last": "2021-12-01",
+   "gap_days": 21,
+   "test_first": "2022-01-03",
+   "test_last": "2022-12-30",
+   "n_sub_rows": 88514,
+   "n_val_rows": 30486,
+   "lgb_depth": 3,
+   "lgb_lr": 0.1,
+   "lgb_iter": 144,
+   "lgb_val_ic": 0.08186941425538397,
+   "lgb_sel": "BETA_MKT60;DY;LIMITUP20;MOM_12_1",
+   "lgb_n_gain_pos": 181,
+   "en_alpha": 0.0031622776601683794,
+   "en_val_ic": 0.06879728947856718,
+   "en_nnz": 81,
+   "en_conv_warn": 5,
+   "lasso_alpha": 0.001,
+   "lasso_val_ic": 0.06867296898998962,
+   "lasso_nnz": 96,
+   "lasso_conv_warn": 2,
+   "lasso_sel": "SUMD60;BETA60;RESI60;STD20"
+  },
+  "2024": {
+   "fold": "2024",
+   "cutoff": "2023-12-31",
+   "n_train_days": 1302,
+   "n_sub_days": 956,
+   "n_val_days": 326,
+   "sub_last": "2022-07-01",
+   "val_first": "2022-08-01",
+   "val_last": "2023-11-30",
+   "gap_days": 21,
+   "test_first": "2024-01-02",
+   "test_last": "2024-12-31",
+   "n_sub_rows": 142654,
+   "n_val_rows": 48616,
+   "lgb_depth": 3,
+   "lgb_lr": 0.1,
+   "lgb_iter": 17,
+   "lgb_val_ic": 0.048524408602162,
+   "lgb_sel": "LIMITUP20;SIZE;QTLD5;REV_HIGH1Y",
+   "lgb_n_gain_pos": 72,
+   "en_alpha": 0.0001,
+   "en_val_ic": 0.05630975865090983,
+   "en_nnz": 206,
+   "en_conv_warn": 1,
+   "lasso_alpha": 0.0001,
+   "lasso_val_ic": 0.056367023437927544,
+   "lasso_nnz": 195,
+   "lasso_conv_warn": 1,
+   "lasso_sel": "SUMD60;RESI60;MIN60;MAX60"
+  }
+ },
+ "n_reruns": 94,
+ "seconds": 3910,
+ "partial_rerun": {
+  "items": [
+   "T1",
+   "T7",
+   "T7+"
+  ],
+  "n_reruns": 46,
+  "seconds": 1392
+ },
+ "V3_TEJ": {
+  "T9": {
+   "2022": true,
+   "2024": true
+  },
+  "T5": {
+   "2022": true,
+   "2024": true
+  },
+  "T6": {
+   "2022": [
+    20,
+    true
+   ],
+   "2024": [
+    20,
+    true
+   ]
+  },
+  "pass_": true
+ },
+ "summary": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5": true,
+  "T6": true,
+  "T7": true,
+  "T7+": true,
+  "T8": true,
+  "T9": true,
+  "T10": true,
+  "T11": true,
+  "V3_TEJ": true
+ },
+ "blocking_pass": true
+}

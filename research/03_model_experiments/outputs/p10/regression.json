@@ -1,0 +1,48 @@
+{
+ "R1": {
+  "counts": {
+   "failed": 4,
+   "passed": 64
+  },
+  "failed": [
+   "tests/test_live.py::test_dplan_tamper_detected",
+   "tests/test_live.py::test_first_day_ok_and_idempotent",
+   "tests/test_live.py::test_foreign_feed_missing_degrades_but_valid",
+   "tests/test_live.py::test_quotes_missing_blocks_prices"
+  ],
+  "pass_": true
+ },
+ "R2": {
+  "n": 130,
+  "max_abs_diff": 9.71445146547012e-17,
+  "pass_": true
+ },
+ "R4": {
+  "n_checked": 32,
+  "mismatched": [],
+  "plan": "d566f8ef0a6298974cc2cc1bc5762be7fd88ee3b8d8cc3117c66a952316327e2",
+  "pass_": true,
+  "R8": {
+   "n": 56,
+   "changed": [],
+   "pass_": true
+  }
+ },
+ "R6": {
+  "fold": "2022",
+  "pass_": true
+ },
+ "R7": {
+  "R7": {
+   "2020": true,
+   "2021": true,
+   "2022": true,
+   "2023": true,
+   "2024": true,
+   "2025-26_viewed": true
+  },
+  "R9": true,
+  "pass_": true
+ },
+ "ALL_PASS": true
+}

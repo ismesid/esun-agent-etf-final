@@ -1,0 +1,22 @@
+{
+ "R1a": {
+  "orders_equal": true,
+  "max_ret_diff": 9.71445146547012e-17,
+  "pass_": true
+ },
+ "R1b": {
+  "pass_": true
+ },
+ "R1c": {
+  "patch_ok": true,
+  "orig_hash_ok": true,
+  "pass_": true
+ },
+ "R2": {
+  "pkl_sha_ok": true,
+  "dates_ok": true,
+  "codes_ok": true,
+  "pass_": true
+ },
+ "ALL_PASS": true
+}

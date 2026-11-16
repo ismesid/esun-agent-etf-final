@@ -1,0 +1,261 @@
+{
+ "A1": {
+  "plan_ok": true,
+  "code_check": "code unchanged",
+  "pass_": true
+ },
+ "A2": {
+  "n_strategies": 11,
+  "counts": {
+   "main_2020_2024": {
+    "E0": 48,
+    "ENS": 48,
+    "EN_SCORE": 48,
+    "EN_SEL": 48,
+    "F4": 48,
+    "LGB_SCORE": 48,
+    "LGB_SCORE_noCS": 48,
+    "LGB_SEL": 48,
+    "V3_TEJ": 48,
+    "V3_TEJ_A101": 48,
+    "V3_WF": 48
+   },
+   "viewed_2025_2026": {
+    "E0": 17,
+    "ENS": 17,
+    "EN_SCORE": 17,
+    "EN_SEL": 17,
+    "F4": 17,
+    "LGB_SCORE": 17,
+    "LGB_SCORE_noCS": 17,
+    "LGB_SEL": 17,
+    "V3_TEJ": 17,
+    "V3_TEJ_A101": 17,
+    "V3_WF": 17
+   }
+  },
+  "pass_": "True"
+ },
+ "A3": {
+  "items": {
+   "LGB_SCORE": {
+    "outside": 0,
+    "coverage": {
+     "2020": 1.0,
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025-26_viewed": 1.0
+    }
+   },
+   "LGB_SEL": {
+    "outside": 0,
+    "coverage": {
+     "2020": 1.0,
+     "2021": 0.9990407542412366,
+     "2022": 0.9989072232542892,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025-26_viewed": 1.0
+    }
+   },
+   "EN_SCORE": {
+    "outside": 0,
+    "coverage": {
+     "2020": 1.0,
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025-26_viewed": 1.0
+    }
+   },
+   "EN_SEL": {
+    "outside": 0,
+    "coverage": {
+     "2020": 1.0,
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025-26_viewed": 1.0
+    }
+   },
+   "LGB_SCORE_noCS": {
+    "outside": 0,
+    "coverage": {
+     "2020": 1.0,
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025-26_viewed": 1.0
+    }
+   },
+   "ENS": {
+    "outside": 0,
+    "coverage": {
+     "2020": 1.0,
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025-26_viewed": 1.0
+    }
+   }
+  },
+  "pass_": true
+ },
+ "A4": {
+  "n": 195,
+  "max_abs_diff": 0.0,
+  "pass_": true
+ },
+ "A5": {
+  "fold": "2022",
+  "model": "LGB_SCORE",
+  "pass_": true
+ },
+ "A6": {
+  "config": {
+   "lam": 1.0,
+   "n": 22,
+   "robust_sell_failures": 1,
+   "cap_2330": 0.25,
+   "cap_other": 0.1,
+   "buy_cost": 0.001425,
+   "sell_cost": 0.004425
+  },
+  "src_uses": true,
+  "counts": [
+   {
+    "strategy": "E0",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   },
+   {
+    "strategy": "ENS",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   },
+   {
+    "strategy": "EN_SCORE",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   },
+   {
+    "strategy": "EN_SEL",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   },
+   {
+    "strategy": "F4",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   },
+   {
+    "strategy": "LGB_SCORE",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   },
+   {
+    "strategy": "LGB_SCORE_noCS",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   },
+   {
+    "strategy": "LGB_SEL",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   },
+   {
+    "strategy": "V3_TEJ",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   },
+   {
+    "strategy": "V3_TEJ_A101",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   },
+   {
+    "strategy": "V3_WF",
+    "warns": 0,
+    "dq": 0,
+    "invalid": 0
+   }
+  ],
+  "pass_": true
+ },
+ "A8": {
+  "model_features_eq_235": true,
+  "nocs_eq_219": true,
+  "sel_subset": true,
+  "no_excluded": true,
+  "suspects_unresolved_in_use": [],
+  "funnel_pass3b_in_237": true,
+  "pass_": true
+ },
+ "A9": {
+  "pass_": true
+ },
+ "A10": {
+  "n_entries": 12,
+  "steps": {
+   "S1": 3,
+   "S2": 3,
+   "S3": 3,
+   "S3-prep": 1,
+   "S5": 1,
+   "S6": 1
+  },
+  "voided": 0,
+  "pass_": true
+ },
+ "A11": {
+  "pass_": true
+ },
+ "A13": {
+  "logs_checked": [
+   "S4_04_models.log",
+   "S4_05_evaluate.log"
+  ],
+  "logs_with_decimals": {
+   "S4_05_evaluate.log": [
+    "0.3",
+    "0.3",
+    "0.3",
+    "0.3",
+    "0.3"
+   ]
+  },
+  "sealed_files": [
+   "cost_sensitivity.csv",
+   "counts_main.csv",
+   "decisions.json",
+   "pairs.csv",
+   "seasons.csv"
+  ],
+  "pass_": false
+ },
+ "A12": {
+  "pass_": null,
+  "note": "於 S8 報告撰寫後檢查"
+ },
+ "A7": {
+  "pass_": null,
+  "note": "開封後 (S8) 執行"
+ },
+ "ALL_PASS": false
+}

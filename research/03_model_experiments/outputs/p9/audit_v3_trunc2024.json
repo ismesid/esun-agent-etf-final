@@ -1,0 +1,9 @@
+{
+ "2024": {
+  "final": "DY;REV_YOY_Z;MOM_12_1",
+  "weights": "DY:0.0355;REV_YOY_Z:0.0249;MOM_12_1:0.0207",
+  "gate4": "CORR20;CORR10;A101_032;DY;A101_050;REV_YOY_Z;F_HOLD;RSQR60;CNTD60;VSTD20;RSQR20",
+  "main": "DY;REV_YOY_Z;RSQR60",
+  "score_sha": "880129dcf354c4dd820d63c9d0c3df6db20ed28cf111ee1b63d23f7a1f4eea2e"
+ }
+}

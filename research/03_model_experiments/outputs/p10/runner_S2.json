@@ -1,0 +1,46 @@
+{
+ "stage": "S2",
+ "state": "done",
+ "started": "2026-10-21T14:32:29+08:00",
+ "pid": 34672,
+ "steps": [
+  {
+   "tag": "pytest_r1",
+   "state": "fail",
+   "rc": 1,
+   "seconds": 11
+  },
+  {
+   "tag": "r2",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 13
+  },
+  {
+   "tag": "r4",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 4
+  },
+  {
+   "tag": "r6",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 241
+  },
+  {
+   "tag": "r7",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 118
+  },
+  {
+   "tag": "summarize",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 2
+  }
+ ],
+ "all_ok": false,
+ "finished": "2026-10-21T14:38:57+08:00"
+}

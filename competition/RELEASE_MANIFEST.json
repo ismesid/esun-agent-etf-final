@@ -1,0 +1,283 @@
+{
+ "release_id": "rv1:247f55e8232d",
+ "created_at": "2026-10-26T20:36:56+08:00",
+ "team_id": "TEAM_11586",
+ "frozen": {
+  "strategy": "F4 (DY, F_HOLD, REV_YOY_Z, CNTD60), 方向全 +1",
+  "weights": {
+   "DY": 0.0353,
+   "F_HOLD": 0.0287,
+   "REV_YOY_Z": 0.0242,
+   "CNTD60": 0.0277
+  },
+  "weights_source": "outputs/p3/fold_manifest.csv fold 2025-26_viewed (訓練 ≤2024-12-02 |IC5|, 4 位小數)",
+  "engine": "EngineConfig(lam=1.0, n=22, buffer_extra=10, min_w=0.01, cash_target=0.02, tcap_2330=0.235, tcap_other=0.09, cap_2330=0.25, cap_other=0.1, trig_2330=0.245, trig_other=0.098, rebal_threshold=0.02, cash_topup=0.05, buy_cost=0.001425, sell_cost=0.004425, reserve=0.0, robust_sell_failures=1, min_score_coverage=0.5, n_min=20, n_max=30)",
+  "as_official": 0.15,
+  "as_buffer": 0.2,
+  "fill_policy": "no_vwap_no_fill (DataPack §2.3)",
+  "dividend_mode": "official (應收配息/配股)",
+  "universe": "官方 150 檔 ∩ 上市滿 120 交易日 ∩ 決策日未停牌",
+  "dy_rule": "TEJ 每股股利錨定 2026-10-14 ÷ 官方收盤 (TWSE 殖利率只作監控)",
+  "revenue_rule": "TEJ 逐家發布日 (≤10/14) + 官方 OpenAPI 月營收每日快照 (可用日 = max(次月 11 日, 首次出現日))",
+  "event_overlay": {
+   "version": "eo-2-ab",
+   "default_mode": "shadow",
+   "allow_enabled": true,
+   "model": "claude-opus-5-5",
+   "layer_A": {
+    "max_codes_per_trade_date": 3
+   },
+   "layer_B": {
+    "reduce_max_fraction": 0.5,
+    "daily_event_sell_cap_nav": 0.1
+   },
+   "restrictions": {
+    "days": 10,
+    "max_active": 5,
+    "start": "2026-10-27"
+   },
+   "candidate_top_k": 40,
+   "limits": {
+    "max_search_calls": 2,
+    "max_web_search_uses_per_call": 4,
+    "search_batch": 12,
+    "max_fetch_docs": 40,
+    "max_fetch_bytes": 3000000,
+    "fetch_timeout_s": 20,
+    "max_redirects": 3,
+    "api_timeout_s": 300,
+    "api_max_retries": 2,
+    "max_input_tokens_per_day": 700000,
+    "max_output_tokens_per_day": 120000,
+    "max_cost_usd_per_day": 6.0,
+    "max_wall_seconds": 1500
+   }
+  },
+  "tej_end": "2026-10-14",
+  "update_rule": "賽中不重選因子、不改權重; 只修阻斷錯誤 (每次變更換 code_version 並重跑測試)",
+  "degradation": "單一因子來源缺 → 該因子不計分 (DEGRADED); 上市股發行股數缺 → 沿用前一官方日 / TEJ; 分數覆蓋 <50% → 不換股只修合規; 收盤缺 → BLOCKED_PRICES; 可選池 <70% → BLOCKED_POOL; DataPack 缺結算 → BLOCKED_DATAPACK; 資料包收盤 ≠ 行情 → BLOCKED_SELFCHECK; AS<15% → BLOCKED_AS; ETF 快照沿用至 45 日 (MoneyDJ 停用)"
+ },
+ "release_zip": "releases\\rv1_247f55e8232d.zip",
+ "release_zip_sha256": "86b5febef9ac76cedaa3caf079b71ffe5c794c08e4524039ca989b77d110a479",
+ "files": {
+  "README.md": "2ff33b469a7c916e4b9f387b844e3317688ad84f8ab4765f1786fe1bfba9b652",
+  "configs/calendar_closures.json": "87f9214ac563f8f22b0875b6e5757a09afa7047d558f37b4a3a6cd414ecd455b",
+  "configs/event_overlay.json": "aea76ed74cabf81dc7a1b69229d8fd5cf59698ab36b19bcb24b037a751fe5876",
+  "configs/rules.yaml": "422e6cc080ecd5d4db192575e95004f96a4543ef086e784d8271af260387ec46",
+  "evidence/official_1018/D-Plan.schema_v4.3.json": "2f48c2db0bb8df87fb0169d75f2ac9d0c210189a8469c4a8fc807eba1df499ce",
+  "run_pipeline.py": "3f6c5820be3a75f4bccd5b395500187b1bc41769a347afa33634f903fe8d0aff",
+  "scripts/daily.py": "8d1969392af8ce579bfcdc54fc95806be63fa6dd7e73dc7ae5a3e714763bb0e2",
+  "scripts/eo_eval_cases.py": "e62d5b6a105c9a377e0905fa200a6e9be0d6a42f8890c5469dc1595c001b46e4",
+  "scripts/issue_register.py": "ae49f887b10d7954c6589a477797de40790bd7e5ed07be713efff5a59cd76fe9",
+  "scripts/make_manifest.py": "07c3560e270248258cd47cb5b3c2c453f3e98b068279bc6de1cb68a089322fea",
+  "scripts/make_release.py": "a58fb062718c6b3e921b304ed72941e69f3c64e41ec3bbbe6372ffc454f3d01c",
+  "scripts/p0_baseline.py": "f8be8c72d6cb8a470fd40cca36e08d70895f9edbdf4813778abc735bd622a0ca",
+  "scripts/p0_inventory.py": "4c8dc55510bd783577080e81c6916456c176bd839ffe29a8bb899ade62416ddf",
+  "scripts/p0_t01_exante_tests_copy.py": "232997bd7fc228b8cf85331ae40ebed5d232ce5533d6b142a3926ebf6cd5e80a",
+  "scripts/p1_calendar.py": "aadb294b98d513d7306856469c918f7cd219870121253b064f09efd5ac478366",
+  "scripts/p2_build_market.py": "8dab5406d7adf8ef618d2df2332994ad83bd771f784bab254d07bbb0fb0812f2",
+  "scripts/p2_engine_validation.py": "824595e876c91f2b70ab16e7a78501d6c59279a964815a78b85778510ab9c697",
+  "scripts/p3_build_features.py": "82760a631386b29a64f5486583bc5c30669853a2c9c8c14ef1e8f4c69867bb6b",
+  "scripts/p3_pit_cases.py": "b9f3d9cd8d006513717dc1d737b0657de6d1bc32c70e13cc520308df54bc80f3",
+  "scripts/p3_sue_audit.py": "2312f4bc1e322b5807799c75b51371ffb224b8f1406a9f54ccccddd6d2368ead",
+  "scripts/p3_truncation_check.py": "cb692a162fe40255fb72563fb2d58ccfd9f72b5031e1467bb7302efa0a60cb8b",
+  "scripts/p3_walkforward.py": "82cf093923cccbaeb3df01c1d7814cde7d262bf0086409bd9fa6bd01a79868de",
+  "scripts/p4_as_daily.py": "e8a80b95b94216078f99bf27c05232d7b6f555f0624d362df8a5e42b1ce2d7b7",
+  "scripts/p4_etf_snapshot.py": "24a0964793e5bffa6e2194bebfd178185cce52e236d639ff7b44626cb011dc13",
+  "scripts/p5_factor_report.py": "1a80ebb7ce5cc752ca3c9809df8dbc1a32b0e9c6b9550b51d5c188c20582a459",
+  "scripts/p5_run_experiments.py": "df8cadd6b7c905f6c08120d46613f44a580bba35c6633f282c99eecd97d4a5dc",
+  "scripts/p6_fetch_history.py": "e4caab4d462240f85fa5ea7c3a2b631ca01c9b12e3c3c8a7d857c92101c902bc",
+  "scripts/p6_parity.py": "cc640c9a33fbf6d0a55d90538d994823656f2c743c2d43ac6bdde74f12aa2351",
+  "scripts/p7_replay.py": "71d1895480ad4addbb9ac5f853dfd7e39818f4bd1abff968c08d023b97601282",
+  "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/compliance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/compliance/active_share.py": "1951508fd1b4d31044f6f2ee3d0c295b45d06a9c99fbd10b1a1d06f118939463",
+  "src/compliance/etf_snapshot.py": "a3765136c87bc6eafb979800f1a686f83ff2d1a31a8bd956b62e6cb829dfce3f",
+  "src/compliance/projection.py": "b5207866ca1ed44a2dbce4925124d7d491b8ce1f2b916e7a173dba6a41bf88f4",
+  "src/engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/engine/data.py": "180031addfa836c9a99f9d62f00142c383b028b691bea9ee86d50d7accf1c615",
+  "src/engine/decide.py": "8d3301c9b9089dff8427a7dc00afe1e66f7dcb7ba2e36f92cae10b914cedcfd5",
+  "src/engine/market.py": "af948c3e0b86b9c77c5ca7c0066d928d0a983892ea8006f39374f8ce8d0098b8",
+  "src/engine/run.py": "f97d9932d39cc4a49ef9e2c22d0c6193b65377c856cb4e5a0a01200c4ac2983a",
+  "src/engine/settle.py": "62880c226f2046526993c590d5e05a00931c81d4991f9ff0a0e8fcb4a0332458",
+  "src/engine/snapshot.py": "7844348b4a14b941f7b095caabdb4d84e71af665a7454ea0e2eff123f9b01c4e",
+  "src/events/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/events/config.py": "705a169941f0524cb8948f0d5fde642da6d6e410e6dd22f6589cd0566c19cfd9",
+  "src/events/evidence.py": "be9606792e39e6e914f36da36508ccf8a9f3bac3352d53dd048856ddbced4e03",
+  "src/events/memory.py": "2cecc301386c6b9fb8e2b30acc7ad4a75a58182c4629ef4b0bf792f845085c73",
+  "src/events/newslists.py": "464eb6296e8a7fa866d91aee97a7a417a6b5ced0231b541b6d0ac6e46984ab57",
+  "src/events/overlay.py": "8d0a5e59d0ea037d29ea6dd7c8b831a4f18d48a78834c485bd4fde6480ab2c13",
+  "src/events/pipeline.py": "e7daf8076f8a80e8a2d0bc57188fe8b81dbc18c408ef1bf222bb4badcf9223a1",
+  "src/events/research.py": "f12b4bda7b1b68514cbecffe8ffbddf21a1e17bed9d79339e1c466f903681a49",
+  "src/events/restrict.py": "7795dfef6e842a31f13568c35c27bd79d3ed4daf4222de0a092140aa24f89c09",
+  "src/events/sources.py": "ece76626209ea33c62a4c8a26edcdd6348ca04a2560e1472b9ee87e84bbdeaee",
+  "src/events/store.py": "1e4b66b9b7bf459c8b5d3efb92c5d305fd4ec27f4bf47fccb74dc7db2c6844d3",
+  "src/events/validate.py": "4123a4176fffe32f6f568f8a8961ba6017cc1e6592a3359dc6fb0f36078f425f",
+  "src/live/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/live/daily.py": "6258beeda9773c2b54322ee8f3238624c725c630432c24f6d877e79572f86f90",
+  "src/live/datapack.py": "ad0fc3e98727f88bbe389328a47468a90dc8ea1e2f2b5419a2e33e38cabd6dc4",
+  "src/live/dplan.py": "a0b411b69ee0aed8c9a0e44bfc595530a86189d7bd7e3b5a17df582896a3d51d",
+  "src/live/factors.py": "ec9bcd02b2c6c2a21c3444a8348845d65335995cfd4916065ecf234e3065bb3c",
+  "src/live/feeds.py": "0189e15bb37bf66ca83b5bcd2736fa34cda74e2d8d5098f6664da93997cc004f",
+  "src/live/flags.py": "4dc3503728f760173ed6ab5044cade03809b09eb11f513ebce9dd4e97f345e8f",
+  "src/live/llm.py": "9142e2638f204f225e733b8f3ff9e2942d627f54611d17a98798a8c004315a39",
+  "src/live/reconcile.py": "52da64337ac7ac757b6a2c62db0e272e0dbf51225cb466be8d3d70b97275486f",
+  "src/live/strategy_doc.py": "7311fc12e8a57c40cdb501ae96ad6a76d7b35fb6bf9767bca9e1b93f5c90f4de",
+  "src/research/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/research/feature_contract.py": "442ee8efaaabbe00877c0eb9afdab2258ec2fa17543c440caf8c2b6edd1eed54",
+  "tests/event_cases/cases.json": "82633efba510ce7cf2e0c74a9a0b456b50643f1a39de26163bba87ba432a7eb5",
+  "tests/test_active_share.py": "665ac49c74ccdc01d8ed61d12362099ef5c1e1b4ce1e11418a6aacd7d09b968d",
+  "tests/test_engine.py": "c0075eeb8e1c9fb7abf4b522df2bcced2e87db61ab422b3a75c332bcc75b3aa9",
+  "tests/test_engine_overlay.py": "d7f89f8a2967286486aeedc8540cc513f3df3097df1b6c8feded1850cc639859",
+  "tests/test_event_cases.py": "e7c32bdcbdb7420568a9a7298b7cbeb66a473357dfb99c2d09152814429432e8",
+  "tests/test_event_domains.py": "36c04f6335da364a3c3e5ac1996b0ec2c04d00b15352277f058805bee15c2e7d",
+  "tests/test_event_memory.py": "344b3cd309cd77d27aebc35570cc90851223c11f8dd4f6f4b5ff1b4a3a6e212c",
+  "tests/test_event_overlay.py": "53fde0453458d137147ddfa941827842c31c31853cb33f4aa9221976ddd1796f",
+  "tests/test_event_pipeline.py": "bffefcc6cc06a0bf3d0db85d0098057c1fd2d1f4b97b6087d5a790a436f89a24",
+  "tests/test_event_restrict.py": "77fdc25fa76d400c470d09e5c82b21c330bed737e5fd260ab8cc899379b6614d",
+  "tests/test_event_validate.py": "a476a3e30c07a753d9eec8af0eae5fe8155908a3a74252c99220c3a8c85b418f",
+  "tests/test_events.py": "1f5650d2bac92c341d8319571f5ebd67c36bf1201eae626a8d1ef19ce55e3e2f",
+  "tests/test_events_e2e.py": "3c228de3d183f7c3ef145166890a3ab2f1efb3219f0d21b224f23b13adca9dc2",
+  "tests/test_live.py": "4aefbbae8bf2cff20fdd4ed8d45cecfc548b644023684faa6bf946588df85d4c",
+  "tests/test_llm.py": "1460128f5957966ff2ed6e6cbfc8bb50d1fd8195d5e4aaa0ae28e1ba2c5f0467",
+  "tests/test_regression_hashes.py": "f79f763e6a66bb9ee4df1d370be4e0976f462909f6a024756e1045d2b1f49894",
+  "tests/test_research.py": "94c4d2ab6a9e74f28fb8597f7fb8d721296528835012c90eb2e0ad37176bf0c6"
+ },
+ "preregistration_sha256": "61036d4231ba912fb29b09c284192555ddc182a5a777cdaf9b97b206d695e14b",
+ "tests": "175 passed, 1 skipped in 80.00s (0:01:20)",
+ "parity": {
+  "DY_anchored_spearman": {
+   "median": 0.9919530534316525,
+   "min": 0.990519985850725,
+   "threshold": 0.99,
+   "pass_": true
+  },
+  "close_eq": {
+   "median": 1.0,
+   "min": 1.0,
+   "threshold": 0.995,
+   "pass_": true
+  },
+  "vwap_rel": {
+   "median": 0.9261744966442953,
+   "min": 0.8866666666666667,
+   "threshold": 0.99,
+   "pass_": false
+  },
+  "ret_sign": {
+   "median": 1.0,
+   "min": 0.9933333333333333,
+   "threshold": 0.995,
+   "pass_": true
+  },
+  "DY_spearman": {
+   "median": 0.9548297340678153,
+   "min": 0.9505754264540464,
+   "threshold": 0.99,
+   "pass_": false
+  },
+  "F_HOLD_spearman": {
+   "median": 0.999998222141626,
+   "min": 0.999995555330754,
+   "threshold": 0.99,
+   "pass_": true
+  },
+  "MCAP_spearman": {
+   "median": 0.997763456153607,
+   "min": 0.9966505178007911,
+   "threshold": 0.99,
+   "pass_": true
+  },
+  "limits_eq": {
+   "median": 1.0,
+   "min": 0.9865771812080537,
+   "threshold": 0.99,
+   "pass_": true
+  },
+  "DY_absdiff_median": 0.0035000000000002807,
+  "F_HOLD_absdiff_median": 1.8310546892053026e-06,
+  "revenue_yoy": {
+   "n": 278,
+   "share_absdiff_lt_0_1pp": 0.9892086330935251,
+   "threshold": 0.95,
+   "pass_": true,
+   "worst": [
+    [
+     "3131",
+     "2026-09-01",
+     "61.88503366131537",
+     "61.89"
+    ],
+    [
+     "2357",
+     "2026-09-01",
+     "17.734896679273128",
+     "17.73"
+    ],
+    [
+     "6121",
+     "2026-09-01",
+     "-20.59511218343263",
+     "-20.6"
+    ],
+    [
+     "6669",
+     "2026-09-01",
+     "99.9851129448436",
+     "99.99"
+    ],
+    [
+     "2059",
+     "2026-08-01",
+     "344.4151275890319",
+     "344.42"
+    ]
+   ]
+  },
+  "F4_score_live_vs_research": {
+   "days": 19,
+   "spearman_median": 0.9940250317431526,
+   "spearman_min": 0.9660112461454744,
+   "top22_overlap_median": 21.0,
+   "top22_overlap_min": 19,
+   "pass_": true
+  }
+ },
+ "replay": {
+  "days": 20,
+  "statuses": {
+   "DEGRADED": 20
+  },
+  "all_valid": true,
+  "max_warns": 0,
+  "selfcheck_failures": 0,
+  "reconcile": {
+   "MATCH": 20
+  },
+  "n_hold_range": [
+   21,
+   22
+  ],
+  "cash_ratio_range": [
+   0.00043479969165476724,
+   0.08218382624262632
+  ],
+  "unfilled_total": 0,
+  "final_nav": 1017372113.1010073,
+  "idempotent_rerun": {
+   "day": "2026-10-02",
+   "reused": true,
+   "same_id": true
+  },
+  "holdings_overlap_vs_research": {
+   "median": 17.5,
+   "min": 17
+  },
+  "note": "synthetic DataPack: 只驗證流程一致性; AS 快照為 10/15–16, 之前的日子依規則不得使用未來快照 → AS 未檢查 (DEGRADED)"
+ },
+ "rollback": [
+  "保留舊 release zip; 回滾 = 解壓上一個 releases/<id>.zip 覆蓋 src/ configs/ scripts/ 後重跑 tests",
+  "或在使用者的 git repo: git checkout <上一個 release commit>",
+  "回滾後 code_version 自動回到舊值 (內容雜湊)"
+ ]
+}

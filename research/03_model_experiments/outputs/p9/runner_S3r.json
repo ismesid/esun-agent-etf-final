@@ -1,0 +1,24 @@
+{
+ "stage": "S3r",
+ "state": "done",
+ "started": "2026-10-21T03:33:40+08:00",
+ "pid": 29912,
+ "steps": [
+  {
+   "tag": "audit_pre",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S3r_01_audit_pre.log",
+   "rc": 0,
+   "seconds": 3911
+  },
+  {
+   "tag": "audit_pytest",
+   "state": "fail",
+   "log": "outputs\\p9\\logs\\S3r_02_audit_pytest.log",
+   "rc": 1,
+   "seconds": 2
+  }
+ ],
+ "all_ok": false,
+ "finished": "2026-10-21T04:38:53+08:00"
+}

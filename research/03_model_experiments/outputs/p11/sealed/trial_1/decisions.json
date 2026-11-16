@@ -1,0 +1,17 @@
+{
+ "pass_": false,
+ "gates": {
+  "h1_mean_gt0": false,
+  "h1_p_lt_0_05": false,
+  "h2_mean_gt0": false,
+  "h2_p_lt_0_05": false,
+  "placebo_volume_within_20pct": false,
+  "p10_ge_m1": true,
+  "worst_ge_m3": true,
+  "warns_le_F4": true,
+  "nonfirst_turnover_le_1_1x": true,
+  "t3_ok": true,
+  "cost_mean_gt0": true
+ },
+ "placebo_volume_ratio": 0.6704016967661468
+}

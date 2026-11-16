@@ -1,0 +1,7 @@
+﻿url,local_path(相對 research/raw/),fetched_at,bytes,sha256
+https://raw.githubusercontent.com/microsoft/qlib/main/README.md,19_qlib/README.md,2026-10-09,44277,e9f7cc8eeb60e3fe3784ec496e350ecb584157c3240cda0651c20acb26fd9037
+https://raw.githubusercontent.com/microsoft/qlib/main/qlib/contrib/data/loader.py,19_qlib/loader.py,2026-10-09,16080,814b7f7ab3d418ae3c87ce352220080b239eba2670eac9e38376b794be4075cb
+https://raw.githubusercontent.com/microsoft/qlib/main/qlib/contrib/data/handler.py,19_qlib/handler.py,2026-10-09,5092,b621481c6009c39066c67c71390fd2bea635f56daf9f2c4e38817eff268e3232
+https://raw.githubusercontent.com/microsoft/qlib/main/examples/benchmarks/README.md,19_qlib/benchmarks_README.md,2026-10-09,16561,bfc70f5d3193412ce18b6eee494fbe34be9110ac93bfb164c1fb22dcb05cb529
+https://qlib.readthedocs.io/en/latest/component/data.html,19_qlib/data_component.html,2026-10-09,201037,7822170b5567c938f51a1159689656ebe46da292e99a7854069c38c6470dd1c3
+https://raw.githubusercontent.com/microsoft/qlib/main/qlib/data/ops.py,19_qlib/ops.py,2026-10-09,45712,f563394c3b4fd1130774d171ff1e0c3dac49028cdc28a64bbf42c85e4a2d3e9e

@@ -1,0 +1,794 @@
+{
+ "created_at": "2026-10-21T02:01:45+08:00",
+ "plan_sha256": "8032daa367b5ca664f61fb248aedec33b2604c96cf1166d395a99ec0d999721f",
+ "root": "C:\\Users\\User\\Documents\\Data Mining",
+ "versions": {
+  "python": "3.14.3",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "lightgbm": "4.7.0",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1",
+  "arch": "8.0.0"
+ },
+ "feature_lists": {
+  "tej237": {
+   "path": "configs\\p9_features_tej237.txt",
+   "n": 237,
+   "sha256": "be64aaea805b5d6d6bcb3433a303b15a8e722f89c2caca1a69ecdadf24ec8ffe"
+  },
+  "model235": {
+   "path": "configs\\p9_features_model235.txt",
+   "n": 235,
+   "sha256": "cb37a05d8c895efa946d82e699b934b7c79ee49893fda0fc831cc32f66211a8e"
+  },
+  "nocs219": {
+   "path": "configs\\p9_features_nocs219.txt",
+   "n": 219,
+   "sha256": "eaf101895ea67ce794e3dd5c30162d52e8106fe7e46fb9194ffbfd92fd16d6b3"
+  }
+ },
+ "seasons_csv_sha256_lf": "0e43a3f642f30b20546110639703dcaa796b88c562e89b823275e8bd8bebce91",
+ "files": [
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors.pkl",
+   "kind": "supplement",
+   "bytes": 437961352,
+   "sha256_raw": "e3462bb846877cf288a2937fd6713504cfd9531251309b0c21345d69693f1cc8",
+   "sha256_lf": "e3462bb846877cf288a2937fd6713504cfd9531251309b0c21345d69693f1cc8",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors.pkl"
+   ],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors.pkl"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_inst.pkl",
+   "kind": "supplement",
+   "bytes": 55683499,
+   "sha256_raw": "a003d81219698c20d212784180b09c8668d152305653150fc6fa226619adaa35",
+   "sha256_lf": "a003d81219698c20d212784180b09c8668d152305653150fc6fa226619adaa35",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_inst.pkl"
+   ],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_inst.pkl"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_prior.pkl",
+   "kind": "supplement",
+   "bytes": 4484742,
+   "sha256_raw": "c1d24c2909f2981d107ab4306be03e8366045ceae2a3075ed90f11d36b5a28e4",
+   "sha256_lf": "c1d24c2909f2981d107ab4306be03e8366045ceae2a3075ed90f11d36b5a28e4",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_prior.pkl"
+   ],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_prior.pkl"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_rev.pkl",
+   "kind": "supplement",
+   "bytes": 29066199,
+   "sha256_raw": "18bb4d3da1a02ffec19e261d1813555f614b57fdaa4efef9da61f20e4f5f5475",
+   "sha256_lf": "18bb4d3da1a02ffec19e261d1813555f614b57fdaa4efef9da61f20e4f5f5475",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_rev.pkl"
+   ],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factors_rev.pkl"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factor_meta.csv",
+   "kind": "supplement",
+   "bytes": 4476,
+   "sha256_raw": "fa300d59d9c8c65e6b796bb99ce65fb916277dcca70d0f3bc17b1e417818ff5e",
+   "sha256_lf": "4b41c6daf969691552d21e08f4495e39482a197c8d7d00af8f4ed1f8bc91c9a4",
+   "basis": "equals_source",
+   "recorded_as": [],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factor_meta.csv"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factor_meta_inst.csv",
+   "kind": "supplement",
+   "bytes": 1387,
+   "sha256_raw": "5260d0bf39dd140a7e021af2644735d5fa2f337e2da3ef604ac11d507e4017f9",
+   "sha256_lf": "8b57ca63f8a63eea3fa353308e694d91cde67e6653164bee71d61b626ca769d1",
+   "basis": "equals_source",
+   "recorded_as": [],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factor_meta_inst.csv"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factor_meta_prior.csv",
+   "kind": "supplement",
+   "bytes": 146,
+   "sha256_raw": "c3e1cbf5ff236ded362a2801d4a1a236f866c2a73c8b50414a217fd9c427beb0",
+   "sha256_lf": "493f6abe30940f7f814bb970e5f24a4e12e369348463657f7f0963ed556717be",
+   "basis": "equals_source",
+   "recorded_as": [],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factor_meta_prior.csv"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factor_meta_rev.csv",
+   "kind": "supplement",
+   "bytes": 724,
+   "sha256_raw": "fd5d36270b4776af368f537a0147742f28b3891c147b2351630c2fdba2b7b3ea",
+   "sha256_lf": "38aa6c28d5c42b7f6a195c847a4132eb31b5b38c1ea83d2ec850ce7f0553bfb6",
+   "basis": "equals_source",
+   "recorded_as": [],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factor_meta_rev.csv"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\pit_universe.csv",
+   "kind": "supplement",
+   "bytes": 43030,
+   "sha256_raw": "8dd038f647d764221326ffd585ebd6f6f5a9ab0c3b880ef32ebcf600c1b0b57d",
+   "sha256_lf": "8dd038f647d764221326ffd585ebd6f6f5a9ab0c3b880ef32ebcf600c1b0b57d",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:factor_research\\pit_universe.csv"
+   ],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\pit_universe.csv"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\official_universe_2026.csv",
+   "kind": "supplement",
+   "bytes": 2933,
+   "sha256_raw": "f93fcdd653faedc2cacdaf697783d8ba07fc024c5d6a01469a01bf1ac8d9e91a",
+   "sha256_lf": "600db7fbb87bba106454a241d1d3848bd019005f6f2d67114fb9df364a158801",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:factor_research\\official_universe_2026.csv",
+    "p0_inventory:esun-agent-fund\\config\\universe.csv"
+   ],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\official_universe_2026.csv"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\lookahead_check.csv",
+   "kind": "supplement",
+   "bytes": 5421,
+   "sha256_raw": "c7729abfe5bce9f4bc254c39ab5faaaee2a68699f758fa0cd7ef95f1424d5d60",
+   "sha256_lf": "2be9d9e89c45dcd7db0957f01b0af912f053d68de4d0e321ae0ac96cf9d37077",
+   "basis": "equals_source",
+   "recorded_as": [],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\lookahead_check.csv"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factors_bbg.pkl",
+   "kind": "supplement",
+   "bytes": 44473471,
+   "sha256_raw": "ec4cf2a90fadb6708d6c5e0a30f26f7952b455fd3c92067f87c5d0a4c7316bb6",
+   "sha256_lf": "ec4cf2a90fadb6708d6c5e0a30f26f7952b455fd3c92067f87c5d0a4c7316bb6",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factors_bbg.pkl"
+   ],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factors_bbg.pkl"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factors_in.pkl",
+   "kind": "supplement",
+   "bytes": 31286997,
+   "sha256_raw": "52964c37a17da1918ec6edfbe297678f3d70bed740ae88051212c260690def63",
+   "sha256_lf": "52964c37a17da1918ec6edfbe297678f3d70bed740ae88051212c260690def63",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factors_in.pkl"
+   ],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factors_in.pkl"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factor_meta_bbg.csv",
+   "kind": "supplement",
+   "bytes": 1340,
+   "sha256_raw": "2e9bcfbab220abfa645859ef7722fd12368d7345a97cacd79f3930d6f909e155",
+   "sha256_lf": "9edd1e79e97c3614ad13b28144f9a64d3c5dda489d875c7ce1f34d109f549fee",
+   "basis": "equals_source",
+   "recorded_as": [],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factor_meta_bbg.csv"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factor_meta_in.csv",
+   "kind": "supplement",
+   "bytes": 1222,
+   "sha256_raw": "bca741ca3dbcd8c36e9c3f1ffbd8d1a50680662ea74e918481167b77e90ca737",
+   "sha256_lf": "bba19c1b9bde51ddbcbf6e16a57e15a8a964695e567e12b40ced9cfdf25f79c5",
+   "basis": "equals_source",
+   "recorded_as": [],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factor_meta_in.csv"
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\funnel_result.pkl",
+   "kind": "supplement",
+   "bytes": 18664173,
+   "sha256_raw": "04dcaea39d74caed11201b50332f5b673ef296fec4a23bba964e6a4086ca46f0",
+   "sha256_lf": "04dcaea39d74caed11201b50332f5b673ef296fec4a23bba964e6a4086ca46f0",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\funnel_result.pkl"
+   ],
+   "source": "Yushan_Project_1017\\examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\funnel_result.pkl"
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\handoff\\predictors_2018.parquet",
+   "kind": "handoff",
+   "bytes": 15517151,
+   "sha256_raw": "b0f6176b071fbb1851346d85ddbe4e2489ef32bf8188840abf51473785b4450a",
+   "sha256_lf": "b0f6176b071fbb1851346d85ddbe4e2489ef32bf8188840abf51473785b4450a",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/handoff/predictors_2018.parquet"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\handoff\\predictors_2019.parquet",
+   "kind": "handoff",
+   "bytes": 36778701,
+   "sha256_raw": "1f3cc89fa77a701c2d5dfca9a2261b13e708b1f390dde4414f25b81f8c0c2dd7",
+   "sha256_lf": "1f3cc89fa77a701c2d5dfca9a2261b13e708b1f390dde4414f25b81f8c0c2dd7",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/handoff/predictors_2019.parquet"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\handoff\\predictors_2020.parquet",
+   "kind": "handoff",
+   "bytes": 37645349,
+   "sha256_raw": "977e9c70fd33c9f8384fe0dc3e677bef44358853a9458e99bc0652023dc12d8d",
+   "sha256_lf": "977e9c70fd33c9f8384fe0dc3e677bef44358853a9458e99bc0652023dc12d8d",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/handoff/predictors_2020.parquet"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\handoff\\predictors_2021.parquet",
+   "kind": "handoff",
+   "bytes": 37411935,
+   "sha256_raw": "4142ed399a482202e0455e40121f0d483ae2afcf13e977e18eb6534608e4966d",
+   "sha256_lf": "4142ed399a482202e0455e40121f0d483ae2afcf13e977e18eb6534608e4966d",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/handoff/predictors_2021.parquet"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\handoff\\predictors_2022.parquet",
+   "kind": "handoff",
+   "bytes": 37716881,
+   "sha256_raw": "ea35c354b7cde6a288d6dc6e332e2c0683c02c9b69d0db3037a93050057491e5",
+   "sha256_lf": "ea35c354b7cde6a288d6dc6e332e2c0683c02c9b69d0db3037a93050057491e5",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/handoff/predictors_2022.parquet"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\handoff\\predictors_2023.parquet",
+   "kind": "handoff",
+   "bytes": 36723939,
+   "sha256_raw": "0870167b5a08e7c9423114b7200e0bad191a603a13d62a8e1924af99a00511e0",
+   "sha256_lf": "0870167b5a08e7c9423114b7200e0bad191a603a13d62a8e1924af99a00511e0",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/handoff/predictors_2023.parquet"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\handoff\\predictors_2024.parquet",
+   "kind": "handoff",
+   "bytes": 37385307,
+   "sha256_raw": "c38e4e4da7b01bac136481da3fe2cc5fe752a84b24f770dcedb99ad074634dcd",
+   "sha256_lf": "c38e4e4da7b01bac136481da3fe2cc5fe752a84b24f770dcedb99ad074634dcd",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/handoff/predictors_2024.parquet"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\handoff\\predictors_2025.parquet",
+   "kind": "handoff",
+   "bytes": 37569310,
+   "sha256_raw": "3d88ac95d5ad7f86e0b8cd6881795cdcaa3392272f7bb5ee9219b63d7d801d5e",
+   "sha256_lf": "3d88ac95d5ad7f86e0b8cd6881795cdcaa3392272f7bb5ee9219b63d7d801d5e",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/handoff/predictors_2025.parquet"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\handoff\\predictors_2026.parquet",
+   "kind": "handoff",
+   "bytes": 29273978,
+   "sha256_raw": "1a600d043cdae584f63c6574792d4fb4ba151ce9cfb5f14fb5a0eae649f8b6fa",
+   "sha256_lf": "1a600d043cdae584f63c6574792d4fb4ba151ce9cfb5f14fb5a0eae649f8b6fa",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/handoff/predictors_2026.parquet"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\handoff\\labels.parquet",
+   "kind": "handoff",
+   "bytes": 10424814,
+   "sha256_raw": "b07b9bf5865c85c5fcb522748bd703d222e9924394b5c251a459a1a39f92323d",
+   "sha256_lf": "b07b9bf5865c85c5fcb522748bd703d222e9924394b5c251a459a1a39f92323d",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/handoff/labels.parquet"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\wf_scores.pkl",
+   "kind": "baseline_scores",
+   "bytes": 31122721,
+   "sha256_raw": "c520602efb64de68e483c718476f05644df2e80e785c64731c49e75dbea4b1c7",
+   "sha256_lf": "c520602efb64de68e483c718476f05644df2e80e785c64731c49e75dbea4b1c7",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/wf_scores.pkl"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p3\\fold_manifest.csv",
+   "kind": "baseline_folds",
+   "bytes": 2167,
+   "sha256_raw": "3cc3463b1b8a8551a83ac62ec1a14fcb47fc53644eb9f12e328d09104269de1e",
+   "sha256_lf": "981d8c032ca106a4e1436dd7657095fc5f8745eae89b97b55c8f48e4657950a1",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p3/fold_manifest.csv"
+   ],
+   "source": null
+  },
+  {
+   "path": "DataMiningFinalProject2026\\remediation_v1\\outputs\\p5\\seasons.csv",
+   "kind": "phase5_seasons",
+   "bytes": 102520,
+   "sha256_raw": "5cf49218c27bb9e5d6ad32afa032cb204836c72ca58f49ad6d2b4c9f31f05458",
+   "sha256_lf": "0e43a3f642f30b20546110639703dcaa796b88c562e89b823275e8bd8bebce91",
+   "basis": "recorded",
+   "recorded_as": [
+    "manifest:outputs/p5/seasons.csv"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\panel.pkl",
+   "kind": "engine",
+   "bytes": 125368528,
+   "sha256_raw": "7a2182b79be0ed39c99e99b06b8a26c67f7d82df6b6f6619f596c2265fc0f7c3",
+   "sha256_lf": "7a2182b79be0ed39c99e99b06b8a26c67f7d82df6b6f6619f596c2265fc0f7c3",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:examination\\audit_inlcude_bloombreg\\repro\\factor_research\\panel.pkl"
+   ],
+   "source": null
+  },
+  {
+   "path": "factor_research\\pit_universe.csv",
+   "kind": "engine",
+   "bytes": 43030,
+   "sha256_raw": "8dd038f647d764221326ffd585ebd6f6f5a9ab0c3b880ef32ebcf600c1b0b57d",
+   "sha256_lf": "8dd038f647d764221326ffd585ebd6f6f5a9ab0c3b880ef32ebcf600c1b0b57d",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:factor_research\\pit_universe.csv"
+   ],
+   "source": null
+  },
+  {
+   "path": "factor_research\\official_universe_2026.csv",
+   "kind": "engine",
+   "bytes": 2933,
+   "sha256_raw": "f93fcdd653faedc2cacdaf697783d8ba07fc024c5d6a01469a01bf1ac8d9e91a",
+   "sha256_lf": "600db7fbb87bba106454a241d1d3848bd019005f6f2d67114fb9df364a158801",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:factor_research\\official_universe_2026.csv",
+    "p0_inventory:esun-agent-fund\\config\\universe.csv"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\funnel_cache.pkl",
+   "kind": "v3_cache",
+   "bytes": 188318732,
+   "sha256_raw": "8fc1a96533ce842c7f34f64dabba32877bc6f0f43ca6058ad768ee7ac503be2d",
+   "sha256_lf": "8fc1a96533ce842c7f34f64dabba32877bc6f0f43ca6058ad768ee7ac503be2d",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_inventory:examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\funnel_cache.pkl"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\00_load_xlsx.py",
+   "kind": "v3_code",
+   "bytes": 1154,
+   "sha256_raw": "a26836fe354aca745cf4765ca8a2852ec9a7b3a19db58b3931ffec660ac3ba01",
+   "sha256_lf": "a26836fe354aca745cf4765ca8a2852ec9a7b3a19db58b3931ffec660ac3ba01",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/00_load_xlsx.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\01_build_panel.py",
+   "kind": "v3_code",
+   "bytes": 5001,
+   "sha256_raw": "6116d2ac5f6a89e05e34141c583bd498da2bea3e589ce2ea749f1cd9956cf9b8",
+   "sha256_lf": "6116d2ac5f6a89e05e34141c583bd498da2bea3e589ce2ea749f1cd9956cf9b8",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/01_build_panel.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\02_factors.py",
+   "kind": "v3_code",
+   "bytes": 7959,
+   "sha256_raw": "ea1840b01479dc3dadb54dd1e634882026470d7d0f291c36d0aa646781684bb6",
+   "sha256_lf": "ea1840b01479dc3dadb54dd1e634882026470d7d0f291c36d0aa646781684bb6",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/02_factors.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\02b_inst_factors.py",
+   "kind": "v3_code",
+   "bytes": 3783,
+   "sha256_raw": "64592004d23bedef57bc323e33c0ce773db47981f8e5bbeb52270b017b9d48b2",
+   "sha256_lf": "64592004d23bedef57bc323e33c0ce773db47981f8e5bbeb52270b017b9d48b2",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/02b_inst_factors.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\02c_revenue_factors.py",
+   "kind": "v3_code",
+   "bytes": 5206,
+   "sha256_raw": "72237e99ca00a1e907a8803144916ce4282a35838eefca4c8a5fb3d7316aecd3",
+   "sha256_lf": "72237e99ca00a1e907a8803144916ce4282a35838eefca4c8a5fb3d7316aecd3",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/02c_revenue_factors.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\02d_prior_factors.py",
+   "kind": "v3_code",
+   "bytes": 1620,
+   "sha256_raw": "c801e100a4132401f6e5a955c91a76d64b58656b8abfe763a228f6108ea770c0",
+   "sha256_lf": "c801e100a4132401f6e5a955c91a76d64b58656b8abfe763a228f6108ea770c0",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/02d_prior_factors.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\03_evaluate.py",
+   "kind": "v3_code",
+   "bytes": 4261,
+   "sha256_raw": "c2d94d917e5df769d7917b3d1cbacc7b6fa42dfc4bbdd4c74eafa167be3f4afc",
+   "sha256_lf": "c2d94d917e5df769d7917b3d1cbacc7b6fa42dfc4bbdd4c74eafa167be3f4afc",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/03_evaluate.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\04_select.py",
+   "kind": "v3_code",
+   "bytes": 3203,
+   "sha256_raw": "cdfb7ba252727b30df82c918a3bd0012291af91bfdf5923dcb7d4bc395855847",
+   "sha256_lf": "cdfb7ba252727b30df82c918a3bd0012291af91bfdf5923dcb7d4bc395855847",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/04_select.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\05_composite.py",
+   "kind": "v3_code",
+   "bytes": 3132,
+   "sha256_raw": "215bc9aaae158d522d02abd919eb6994f9a1beaf586efbbcdd2840dc8981a203",
+   "sha256_lf": "215bc9aaae158d522d02abd919eb6994f9a1beaf586efbbcdd2840dc8981a203",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/05_composite.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\08_pillars.py",
+   "kind": "v3_code",
+   "bytes": 4530,
+   "sha256_raw": "ac7f012e2b83e008c41e778fb019232b0b2ec7f255252f2148fe3205176a0c16",
+   "sha256_lf": "ac7f012e2b83e008c41e778fb019232b0b2ec7f255252f2148fe3205176a0c16",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/08_pillars.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\09_lookahead_check.py",
+   "kind": "v3_code",
+   "bytes": 2622,
+   "sha256_raw": "f3a4eb7341a95d45da8c9a1c14e74b7039f37f631744bfcd057c9bab1aacbbba",
+   "sha256_lf": "f3a4eb7341a95d45da8c9a1c14e74b7039f37f631744bfcd057c9bab1aacbbba",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/09_lookahead_check.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\10_funnel_stats.py",
+   "kind": "v3_code",
+   "bytes": 3306,
+   "sha256_raw": "646d350ecf575a552ac6fd59cee7d7620b1d8f595a3d73aba8559c4dab888a13",
+   "sha256_lf": "646d350ecf575a552ac6fd59cee7d7620b1d8f595a3d73aba8559c4dab888a13",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/10_funnel_stats.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\11_funnel.py",
+   "kind": "v3_code",
+   "bytes": 21133,
+   "sha256_raw": "e0cf3422f97af2d09d4835373f23c1a37b93eb29cbad3ca68ed1b0d908238acb",
+   "sha256_lf": "e0cf3422f97af2d09d4835373f23c1a37b93eb29cbad3ca68ed1b0d908238acb",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/11_funnel.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\12_window_experiment.py",
+   "kind": "v3_code",
+   "bytes": 2462,
+   "sha256_raw": "e3113ea4d29467bed694bb41ee048cfc19bd6f5d50a29103f07308a5fc5a1ee2",
+   "sha256_lf": "e3113ea4d29467bed694bb41ee048cfc19bd6f5d50a29103f07308a5fc5a1ee2",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/12_window_experiment.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\13_export.py",
+   "kind": "v3_code",
+   "bytes": 5452,
+   "sha256_raw": "d588491f5c196acf3011265764be9734621f0a3ab6d3db001feb4a84dfb50927",
+   "sha256_lf": "d588491f5c196acf3011265764be9734621f0a3ab6d3db001feb4a84dfb50927",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/13_export.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\common.py",
+   "kind": "v3_code",
+   "bytes": 3762,
+   "sha256_raw": "f4d3c83159b5583fdfb9405a011ccc1f96e77211db6cabb35586dcc3d4650cf0",
+   "sha256_lf": "f4d3c83159b5583fdfb9405a011ccc1f96e77211db6cabb35586dcc3d4650cf0",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/common.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\factor_ops.py",
+   "kind": "v3_code",
+   "bytes": 2910,
+   "sha256_raw": "27a09b1d3fd8eb134d5f69ae91de93d8ed8368eb2eade98822a7f2f2b735a59a",
+   "sha256_lf": "27a09b1d3fd8eb134d5f69ae91de93d8ed8368eb2eade98822a7f2f2b735a59a",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/factor_ops.py",
+    "p0_code_identity:factor_research_root/factor_ops.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\funnel_config.py",
+   "kind": "v3_code",
+   "bytes": 8189,
+   "sha256_raw": "0c3cc483110a51a0fe3095cded2fb964ca8d2f04da7faaf14072863dc709d7c3",
+   "sha256_lf": "0c3cc483110a51a0fe3095cded2fb964ca8d2f04da7faaf14072863dc709d7c3",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:factor_research_root/funnel_config.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\00b_load_bloomberg.py",
+   "kind": "v3_code",
+   "bytes": 4126,
+   "sha256_raw": "ca7c4cf04eb053865e46f69b3211c03c320f179596a9cc4889b381fa36838438",
+   "sha256_lf": "ca7c4cf04eb053865e46f69b3211c03c320f179596a9cc4889b381fa36838438",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/00b_load_bloomberg.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\00c_merge_v3.py",
+   "kind": "v3_code",
+   "bytes": 2349,
+   "sha256_raw": "b713ffbdd611244cebbbe614f213057bea68f8e45e38901c33f806dd4e109b8b",
+   "sha256_lf": "b713ffbdd611244cebbbe614f213057bea68f8e45e38901c33f806dd4e109b8b",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/00c_merge_v3.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\02e_bloomberg_factors.py",
+   "kind": "v3_code",
+   "bytes": 9726,
+   "sha256_raw": "d9d3bd1e17c69aeceab7d860fbc2235b35da45921b26aa4c092e6e1f81236b9e",
+   "sha256_lf": "d9d3bd1e17c69aeceab7d860fbc2235b35da45921b26aa4c092e6e1f81236b9e",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/02e_bloomberg_factors.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\02f_industry_neutral.py",
+   "kind": "v3_code",
+   "bytes": 2244,
+   "sha256_raw": "63f86e5bdc39270565d8a5a12db1eb3eba901ab82b5faf32169a02859e86d5c9",
+   "sha256_lf": "63f86e5bdc39270565d8a5a12db1eb3eba901ab82b5faf32169a02859e86d5c9",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/02f_industry_neutral.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\09b_lookahead_bbg.py",
+   "kind": "v3_code",
+   "bytes": 1446,
+   "sha256_raw": "ef06863747c348c5f3890fc1d07bb8c0381a9183dcb76df5f3a3203995e4856d",
+   "sha256_lf": "ef06863747c348c5f3890fc1d07bb8c0381a9183dcb76df5f3a3203995e4856d",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/09b_lookahead_bbg.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\10_funnel_stats.py",
+   "kind": "v3_code",
+   "bytes": 3471,
+   "sha256_raw": "c1e1650138206be25e21e829ebd5b17f89df5e22883d0dbd7be574638c537271",
+   "sha256_lf": "c1e1650138206be25e21e829ebd5b17f89df5e22883d0dbd7be574638c537271",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/10_funnel_stats.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\11_funnel.py",
+   "kind": "v3_code",
+   "bytes": 23914,
+   "sha256_raw": "a2f4729eb35d210a732ab4300dfae868c0adce34daa62a30331f134be8e627dc",
+   "sha256_lf": "a2f4729eb35d210a732ab4300dfae868c0adce34daa62a30331f134be8e627dc",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/11_funnel.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\11_funnel_v3.py",
+   "kind": "v3_code",
+   "bytes": 13877,
+   "sha256_raw": "a2333211d89b7de00313ca0a1a44bd70081f415daaa7cc63ae9ff8757c32e95c",
+   "sha256_lf": "a2333211d89b7de00313ca0a1a44bd70081f415daaa7cc63ae9ff8757c32e95c",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/11_funnel_v3.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\13_export.py",
+   "kind": "v3_code",
+   "bytes": 7913,
+   "sha256_raw": "384575e866ae176fdc6a25f8212cb5a1410c78211358faca4adffdf46c3d95f3",
+   "sha256_lf": "384575e866ae176fdc6a25f8212cb5a1410c78211358faca4adffdf46c3d95f3",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/13_export.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\common.py",
+   "kind": "v3_code",
+   "bytes": 5529,
+   "sha256_raw": "71d59824596689d0e49d030c91b725fe9e3c9ea8b689edc4549d953a656c9948",
+   "sha256_lf": "71d59824596689d0e49d030c91b725fe9e3c9ea8b689edc4549d953a656c9948",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/common.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\compbt.py",
+   "kind": "v3_code",
+   "bytes": 9955,
+   "sha256_raw": "91e47c8d8e6f49cab8d8d5ecb09e01681ff12e1d7f382b85818f352b40d10923",
+   "sha256_lf": "91e47c8d8e6f49cab8d8d5ecb09e01681ff12e1d7f382b85818f352b40d10923",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/compbt.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\factor_ops.py",
+   "kind": "v3_code",
+   "bytes": 2910,
+   "sha256_raw": "27a09b1d3fd8eb134d5f69ae91de93d8ed8368eb2eade98822a7f2f2b735a59a",
+   "sha256_lf": "27a09b1d3fd8eb134d5f69ae91de93d8ed8368eb2eade98822a7f2f2b735a59a",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/factor_ops.py",
+    "p0_code_identity:factor_research_root/factor_ops.py"
+   ],
+   "source": null
+  },
+  {
+   "path": "examination\\audit_inlcude_bloombreg\\repro\\factor_research\\inlcude_bloombreg\\v3_比賽回測\\funnel_config.py",
+   "kind": "v3_code",
+   "bytes": 15369,
+   "sha256_raw": "87e02922dd45e1cc66bfd007e8f7c13d4f9a5e770361feb9711bb24e202b798a",
+   "sha256_lf": "87e02922dd45e1cc66bfd007e8f7c13d4f9a5e770361feb9711bb24e202b798a",
+   "basis": "recorded",
+   "recorded_as": [
+    "p0_code_identity:v3/funnel_config.py"
+   ],
+   "source": null
+  }
+ ],
+ "problems": []
+}

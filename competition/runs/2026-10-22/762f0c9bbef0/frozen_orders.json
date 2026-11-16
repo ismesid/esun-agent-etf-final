@@ -1,0 +1,183 @@
+{
+ "asof": "2026-10-21",
+ "trade_date": "2026-10-22",
+ "orders": [
+  {
+   "ticker": "1303",
+   "side": "BUY",
+   "shares": 117000,
+   "target_weight": 0.03778227,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2303",
+   "side": "BUY",
+   "shares": 304000,
+   "target_weight": 0.03896792,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2308",
+   "side": "BUY",
+   "shares": 21000,
+   "target_weight": 0.03508786,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2317",
+   "side": "BUY",
+   "shares": 218000,
+   "target_weight": 0.05461221,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2330",
+   "side": "BUY",
+   "shares": 89000,
+   "target_weight": 0.21652606,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2357",
+   "side": "BUY",
+   "shares": 26000,
+   "target_weight": 0.02622718,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2360",
+   "side": "BUY",
+   "shares": 15000,
+   "target_weight": 0.03145745,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2379",
+   "side": "BUY",
+   "shares": 22000,
+   "target_weight": 0.01768171,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2382",
+   "side": "BUY",
+   "shares": 97000,
+   "target_weight": 0.03192928,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2383",
+   "side": "BUY",
+   "shares": 10000,
+   "target_weight": 0.05215549,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2412",
+   "side": "BUY",
+   "shares": 272000,
+   "target_weight": 0.04196961,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2454",
+   "side": "BUY",
+   "shares": 7000,
+   "target_weight": 0.03311999,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2603",
+   "side": "BUY",
+   "shares": 100000,
+   "target_weight": 0.0258876,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2884",
+   "side": "BUY",
+   "shares": 382000,
+   "target_weight": 0.01880154,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2885",
+   "side": "BUY",
+   "shares": 305000,
+   "target_weight": 0.02181549,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2886",
+   "side": "BUY",
+   "shares": 298000,
+   "target_weight": 0.01598804,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2891",
+   "side": "BUY",
+   "shares": 510000,
+   "target_weight": 0.03821939,
+   "action": "BUY"
+  },
+  {
+   "ticker": "3034",
+   "side": "BUY",
+   "shares": 27000,
+   "target_weight": 0.01636849,
+   "action": "BUY"
+  },
+  {
+   "ticker": "3037",
+   "side": "BUY",
+   "shares": 45000,
+   "target_weight": 0.05027053,
+   "action": "BUY"
+  },
+  {
+   "ticker": "3045",
+   "side": "BUY",
+   "shares": 140000,
+   "target_weight": 0.01830281,
+   "action": "BUY"
+  },
+  {
+   "ticker": "3711",
+   "side": "BUY",
+   "shares": 121000,
+   "target_weight": 0.08292487,
+   "action": "BUY"
+  },
+  {
+   "ticker": "8299",
+   "side": "BUY",
+   "shares": 7000,
+   "target_weight": 0.01529168,
+   "action": "BUY"
+  }
+ ],
+ "sha256": "6e0a4fc37bbedb3372890ea5bcb88c00f5d3866bd01a363090d1aa2a51342fc0",
+ "evidence": {
+  "nav_prev": 1000000000.0,
+  "cash_prev": 1000000000.0,
+  "n_held": 0.0,
+  "odd_lot_only": 0.0,
+  "n_target": 22.0,
+  "score_coverage": 1.0,
+  "pool": 149.0,
+  "score_missing_in_pool": 0.0,
+  "budget_scale": 0.9401913039828287,
+  "budget_slack": 2126153.192499876,
+  "sell_proceeds_lb": 0.0,
+  "buy_spend_ub": 997873846.8075001,
+  "budget_feasible": "True",
+  "est_cash_ratio": 0.0921684809275,
+  "posture": "increase",
+  "buy_value_prev_close": 906539700.0,
+  "sell_value_prev_close": 0.0,
+  "n_after_est": 22.0,
+  "n_after_if_new_buys_fail": 0.0,
+  "n_after_if_exits_fail": 22.0
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "2022": {
+  "final": "F_HOLD;REV_YOY_Z;CNTD60",
+  "weights": "F_HOLD:0.0312;REV_YOY_Z:0.0255;CNTD60:0.0292",
+  "gate4": "A101_032;CORR30;CORR10;A101_050;F_HOLD;REV_YOY_Z;VSTD20;CNTD60",
+  "main": "F_HOLD;REV_YOY_Z;CNTD60",
+  "score_sha": "26a9aeddb9a8cdf0d4c534de033bbaad79756a3ba7f991b252d5a3e804fbcd15",
+  "T9_same": true,
+  "T6_n": 20,
+  "T6_all_equal": true
+ },
+ "2024": {
+  "final": "DY;REV_YOY_Z;MOM_12_1",
+  "weights": "DY:0.0355;REV_YOY_Z:0.0249;MOM_12_1:0.0207",
+  "gate4": "CORR20;CORR10;A101_032;DY;A101_050;REV_YOY_Z;F_HOLD;RSQR60;CNTD60;VSTD20;RSQR20",
+  "main": "DY;REV_YOY_Z;RSQR60",
+  "score_sha": "96f40710b4c9c1cbb3094d6f973c7b27c68a32617a67b37e5348e97e7ebb5aaf",
+  "T9_same": true,
+  "T6_n": 20,
+  "T6_all_equal": true
+ }
+}

@@ -1,0 +1,37 @@
+# ── 資料：只放本機，永遠不進 git（data/README.md 除外）──
+/data/*
+!/data/README.md
+
+# ── 金鑰與帳號 ──
+.env
+.env.*
+!.env.example
+*.token
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+secret/
+
+# ── 大型或可重建的產物 ──
+*.log
+**/圖譜資料/raw/
+**/圖譜資料/_backup_*/
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ── 編輯器與系統 ──
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*

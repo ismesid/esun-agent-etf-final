@@ -1,0 +1,51 @@
+{
+ "_comment": "事件層 (A 暫緩買進、B 減碼/出場; C 換股已關閉) 設定。模型不可修改本檔。數值為工程預設 (非已驗證最佳; restrictions 的 10 日/5 檔由使用者 10/23 決定)。啟用需使用者手動把 allow_enabled 改為 true, 並在命令列加 --events enabled --layers A,B",
+ "version": "eo-2-ab",
+ "default_mode": "shadow",
+ "allow_enabled": true,
+ "model": "claude-opus-5-5",
+ "effort_research": "high",
+ "effort_search": "low",
+ "candidate_top_k": 40,
+ "layer_A": {"max_codes_per_trade_date": 3},
+ "layer_B": {"reduce_max_fraction": 0.5, "daily_event_sell_cap_nav": 0.10},
+ "restrictions": {"days": 10, "max_active": 5, "start": "2026-10-27"},
+ "limits": {
+  "max_search_calls": 2,
+  "max_web_search_uses_per_call": 4,
+  "search_batch": 12,
+  "max_fetch_docs": 40,
+  "max_fetch_bytes": 3000000,
+  "fetch_timeout_s": 20,
+  "max_redirects": 3,
+  "api_timeout_s": 300,
+  "api_max_retries": 2,
+  "max_input_tokens_per_day": 700000,
+  "max_output_tokens_per_day": 120000,
+  "max_cost_usd_per_day": 6.0,
+  "max_wall_seconds": 1500
+ },
+ "price_usd_per_mtok": {"input": 4.0, "output": 20.0},
+ "price_usd_per_web_search": 0.01,
+ "news_hosts": {
+  "_comment": "實際 hostname (已查證)。白名單代表可取用, 不代表內容正確。子網域需逐一列出, 不以後綴比對。",
+  "www.cna.com.tw": "中央社",
+  "news.cnyes.com": "鉅亨網"
+ },
+ "list_hosts": ["api.cnyes.com", "feeds.feedburner.com"],
+ "news_lists": [
+  {"name": "cnyes_tw_stock", "type": "cnyes_json", "url": "https://api.cnyes.com/media/api/v1/newslist/category/tw_stock?limit=100", "pages": 4},
+  {"name": "cna_finance", "type": "rss", "url": "https://feeds.feedburner.com/rsscna/finance"}
+ ],
+ "web_search_scope": "held_and_pending",
+ "primary_hosts": {
+  "openapi.twse.com.tw": "TWSE OpenAPI",
+  "www.twse.com.tw": "TWSE",
+  "www.tpex.org.tw": "TPEx",
+  "mops.twse.com.tw": "MOPS",
+  "www.fsc.gov.tw": "金管會",
+  "www.sfb.gov.tw": "證期局",
+  "judgment.judicial.gov.tw": "司法院裁判書"
+ },
+ "schedule": {"research_draft": "20:00", "final_review": "08:00", "final_deadline": "08:35", "submission_deadline": "08:55"}
+}

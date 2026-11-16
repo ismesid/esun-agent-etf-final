@@ -1,0 +1,5 @@
+node_id,same_as,kind,evidence,source,confidence,notes
+3711,2311,code_change,3711「日月光投控」首次出現於 2018-12 月底股數表；2311「日月光」最後出現於 2017-12（TWSE MI_QFIIS／TPEx 證券名稱）,raw/group/shares.csv,medium,疑為改制投資控股公司換代號；舊代號的股價歷史可接在新節點之前
+3715,6251,code_change,3715「定穎投控」首次出現於 2022-12 月底股數表；6251「定穎」最後出現於 2021-12（TWSE MI_QFIIS／TPEx 證券名稱）,raw/group/shares.csv,medium,疑為改制投資控股公司換代號；舊代號的股價歷史可接在新節點之前
+3718,5371,code_change,3718「中光電投控」首次出現於 2026-09 月底股數表；5371「中光電」最後出現於 2025-12（TWSE MI_QFIIS／TPEx 證券名稱）,raw/group/shares.csv,medium,疑為改制投資控股公司換代號；舊代號的股價歷史可接在新節點之前
+ext_toyota_motor_asia_pacific,ext_toyota_motor_asia_singapore,rename,"豐田汽車 20-F 子公司表（持股／表決權皆 100.00%）：FY2022 與 FY2023 列 Toyota Motor Asia Pacific Pte Ltd.（Singapore），FY2024 起註明『Toyota Motor Asia Pacific Pte Ltd. was renamed Toyota Motor Asia (Singapore) Pte Ltd. on June 4, 2024』，FY2025、FY2026 列 Toyota Motor Asia (Singapore) Pte. Ltd. 100.00% 豐田 100% 子公司，非上市；同一法人 2024-06-04 改名為 Toyota Motor Asia (Singapore) Pte Ltd（即 ext_toyota_motor_asia_singapore，可作 same_as）；價量借用豐田",ref/node_sources.csv,high,node_sources 已記錄的改名說明

@@ -1,0 +1,184 @@
+{
+ "schema_version": "3.0",
+ "doc_type": "DataPack",
+ "team_id": "TEAM_11586",
+ "trade_date": "2026-10-15",
+ "as_of_date": "2026-10-14",
+ "generated_at": "2026-10-14T18:58:00+08:00",
+ "missing": [],
+ "prev_day_orders": {
+  "outcome": "executed",
+  "void_reasons": [],
+  "excluded_codes": []
+ },
+ "account": {
+  "cash": 460701.1,
+  "cash_ratio_tradable": 0.000435,
+  "nav_tradable": 1059570901.1,
+  "aum": 1059570901.1,
+  "receivable_cash": 0.0,
+  "holdings_count": 22
+ },
+ "holdings": [
+  {
+   "code": "1303",
+   "shares": 163000,
+   "receivable_shares": 0,
+   "close_price": 349.0,
+   "tradable_weight": 0.053689
+  },
+  {
+   "code": "2301",
+   "shares": 80000,
+   "receivable_shares": 0,
+   "close_price": 283.0,
+   "tradable_weight": 0.021367
+  },
+  {
+   "code": "2303",
+   "shares": 298000,
+   "receivable_shares": 0,
+   "close_price": 142.0,
+   "tradable_weight": 0.039937
+  },
+  {
+   "code": "2308",
+   "shares": 41000,
+   "receivable_shares": 0,
+   "close_price": 1785.0,
+   "tradable_weight": 0.06907
+  },
+  {
+   "code": "2317",
+   "shares": 355000,
+   "receivable_shares": 0,
+   "close_price": 243.0,
+   "tradable_weight": 0.081415
+  },
+  {
+   "code": "2330",
+   "shares": 96000,
+   "receivable_shares": 0,
+   "close_price": 2490.0,
+   "tradable_weight": 0.225601
+  },
+  {
+   "code": "2357",
+   "shares": 36000,
+   "receivable_shares": 0,
+   "close_price": 990.0,
+   "tradable_weight": 0.033636
+  },
+  {
+   "code": "2360",
+   "shares": 19000,
+   "receivable_shares": 0,
+   "close_price": 2250.0,
+   "tradable_weight": 0.040347
+  },
+  {
+   "code": "2379",
+   "shares": 26000,
+   "receivable_shares": 0,
+   "close_price": 778.0,
+   "tradable_weight": 0.019091
+  },
+  {
+   "code": "2382",
+   "shares": 197000,
+   "receivable_shares": 0,
+   "close_price": 323.0,
+   "tradable_weight": 0.060054
+  },
+  {
+   "code": "2383",
+   "shares": 6000,
+   "receivable_shares": 0,
+   "close_price": 5520.0,
+   "tradable_weight": 0.031258
+  },
+  {
+   "code": "2395",
+   "shares": 37000,
+   "receivable_shares": 0,
+   "close_price": 714.0,
+   "tradable_weight": 0.024933
+  },
+  {
+   "code": "2412",
+   "shares": 24000,
+   "receivable_shares": 0,
+   "close_price": 148.5,
+   "tradable_weight": 0.003364
+  },
+  {
+   "code": "2454",
+   "shares": 11000,
+   "receivable_shares": 0,
+   "close_price": 4475.0,
+   "tradable_weight": 0.046457
+  },
+  {
+   "code": "2603",
+   "shares": 117000,
+   "receivable_shares": 0,
+   "close_price": 263.0,
+   "tradable_weight": 0.029041
+  },
+  {
+   "code": "2884",
+   "shares": 466000,
+   "receivable_shares": 0,
+   "close_price": 47.3,
+   "tradable_weight": 0.020803
+  },
+  {
+   "code": "2885",
+   "shares": 296000,
+   "receivable_shares": 0,
+   "close_price": 72.2,
+   "tradable_weight": 0.02017
+  },
+  {
+   "code": "2891",
+   "shares": 513000,
+   "receivable_shares": 0,
+   "close_price": 71.4,
+   "tradable_weight": 0.034569
+  },
+  {
+   "code": "3034",
+   "shares": 34000,
+   "receivable_shares": 0,
+   "close_price": 560.0,
+   "tradable_weight": 0.01797
+  },
+  {
+   "code": "3037",
+   "shares": 31000,
+   "receivable_shares": 0,
+   "close_price": 1185.0,
+   "tradable_weight": 0.03467
+  },
+  {
+   "code": "3711",
+   "shares": 107000,
+   "receivable_shares": 0,
+   "close_price": 747.0,
+   "tradable_weight": 0.075435
+  },
+  {
+   "code": "8299",
+   "shares": 9000,
+   "receivable_shares": 0,
+   "close_price": 1965.0,
+   "tradable_weight": 0.016691
+  }
+ ],
+ "compliance": {
+  "violations": 0,
+  "notices": 0,
+  "incidents": []
+ },
+ "_synthetic": true
+}

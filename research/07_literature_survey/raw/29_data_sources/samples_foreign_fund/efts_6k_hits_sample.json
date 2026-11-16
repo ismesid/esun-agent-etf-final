@@ -1,0 +1,174 @@
+{
+ "HIMX": [
+  {
+   "adsh": "0001171843-09-001082",
+   "file_date": "2009-11-03",
+   "period_ending": "2009-09-30",
+   "file_type": "EX-99",
+   "id": "0001171843-09-001082:exh_991.htm"
+  },
+  {
+   "adsh": "0001171843-09-000163",
+   "file_date": "2009-02-19",
+   "period_ending": "2008-12-31",
+   "file_type": "EX-99",
+   "id": "0001171843-09-000163:exh_991.htm"
+  },
+  {
+   "adsh": "0001171843-09-000792",
+   "file_date": "2009-08-05",
+   "period_ending": "2009-08-05",
+   "file_type": "EX-99",
+   "id": "0001171843-09-000792:newsrelease.htm"
+  },
+  {
+   "adsh": "0001171843-14-000706",
+   "file_date": "2014-02-13",
+   "period_ending": "2014-02-13",
+   "file_type": "EX-99",
+   "id": "0001171843-14-000706:newsrelease.htm"
+  },
+  {
+   "adsh": "0001171843-14-005509",
+   "file_date": "2014-11-13",
+   "period_ending": "2014-11-13",
+   "file_type": "EX-99",
+   "id": "0001171843-14-005509:newsrelease.htm"
+  },
+  {
+   "adsh": "0001171843-14-003790",
+   "file_date": "2014-08-07",
+   "period_ending": "2014-08-07",
+   "file_type": "EX-99",
+   "id": "0001171843-14-003790:newsrelease.htm"
+  },
+  {
+   "adsh": "0001171843-19-000990",
+   "file_date": "2019-02-19",
+   "period_ending": "2019-02-19",
+   "file_type": "EX-99.1",
+   "id": "0001171843-19-000990:exh_991.htm"
+  },
+  {
+   "adsh": "0001171843-19-007280",
+   "file_date": "2019-11-07",
+   "period_ending": "2019-11-07",
+   "file_type": "EX-99.1",
+   "id": "0001171843-19-007280:exh_991.htm"
+  },
+  {
+   "adsh": "0001171843-19-005284",
+   "file_date": "2019-08-08",
+   "period_ending": "2019-08-08",
+   "file_type": "EX-99.1",
+   "id": "0001171843-19-005284:exh_991.htm"
+  },
+  {
+   "adsh": "0001171843-26-000763",
+   "file_date": "2026-02-12",
+   "period_ending": "2026-02-12",
+   "file_type": "EX-99.1",
+   "id": "0001171843-26-000763:exh_991.htm"
+  },
+  {
+   "adsh": "0001171843-26-005288",
+   "file_date": "2026-08-06",
+   "period_ending": "2026-08-06",
+   "file_type": "EX-99.1",
+   "id": "0001171843-26-005288:exh_991.htm"
+  },
+  {
+   "adsh": "0001171843-26-003108",
+   "file_date": "2026-05-07",
+   "period_ending": "2026-05-07",
+   "file_type": "EX-99.1",
+   "id": "0001171843-26-003108:exh_991.htm"
+  }
+ ],
+ "ASML": [
+  {
+   "adsh": "0001156973-09-000208",
+   "file_date": "2009-04-15",
+   "period_ending": "2009-04-15",
+   "file_type": "EX-99.4",
+   "id": "0001156973-09-000208:u06719exv99w4.htm"
+  },
+  {
+   "adsh": "0000950123-09-024967",
+   "file_date": "2009-07-24",
+   "period_ending": "2009-07-24",
+   "file_type": "EX-99.2",
+   "id": "0000950123-09-024967:u07270exv99w2.htm"
+  },
+  {
+   "adsh": "0000950123-09-050191",
+   "file_date": "2009-10-14",
+   "period_ending": "2009-10-14",
+   "file_type": "EX-99.4",
+   "id": "0000950123-09-050191:u07716exv99w4.htm"
+  },
+  {
+   "adsh": "0001193125-14-016872",
+   "file_date": "2014-01-22",
+   "period_ending": "2014-01-22",
+   "file_type": "EX-99.3",
+   "id": "0001193125-14-016872:d660390dex993.htm"
+  },
+  {
+   "adsh": "0001193125-14-270125",
+   "file_date": "2014-07-16",
+   "period_ending": "2014-07-16",
+   "file_type": "EX-99.3",
+   "id": "0001193125-14-270125:d759042dex993.htm"
+  },
+  {
+   "adsh": "0001193125-14-145233",
+   "file_date": "2014-04-16",
+   "period_ending": "2014-04-16",
+   "file_type": "EX-99.2",
+   "id": "0001193125-14-145233:d711700dex992.htm"
+  },
+  {
+   "adsh": "0000937966-19-000016",
+   "file_date": "2019-07-17",
+   "period_ending": "2019-07-17",
+   "file_type": "EX-99.4",
+   "id": "0000937966-19-000016:statutoryinterimreport2019.htm"
+  },
+  {
+   "adsh": "0000937966-19-000009",
+   "file_date": "2019-02-06",
+   "period_ending": "2019-02-06",
+   "file_type": "EX-99.1",
+   "id": "0000937966-19-000009:a2018integratedreportbased.htm"
+  },
+  {
+   "adsh": "0000937966-19-000016",
+   "file_date": "2019-07-17",
+   "period_ending": "2019-07-17",
+   "file_type": "EX-99.3",
+   "id": "0000937966-19-000016:financialstatementsusgaapq.htm"
+  },
+  {
+   "adsh": "0001628280-26-003701",
+   "file_date": "2026-01-28",
+   "period_ending": "2025-12-31",
+   "file_type": "EX-99.2",
+   "id": "0001628280-26-003701:a2026_01x28xpresentation.htm"
+  },
+  {
+   "adsh": "0001628280-26-003701",
+   "file_date": "2026-01-28",
+   "period_ending": "2025-12-31",
+   "file_type": "EX-99.1",
+   "id": "0001628280-26-003701:pressreleasefinancialresul.htm"
+  },
+  {
+   "adsh": "0001628280-26-025147",
+   "file_date": "2026-04-15",
+   "period_ending": "2026-03-29",
+   "file_type": "EX-99.2",
+   "id": "0001628280-26-025147:presentationinvestorrela.htm"
+  }
+ ]
+}

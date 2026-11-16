@@ -1,0 +1,24 @@
+# 資料不進 GitHub（太大、可重抓，且新聞內容有版權）
+data/
+*.log
+*.backup_*
+
+# 金鑰
+.env
+*.token
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 測試產生的暫存資料
+tests/data/
+
+# 評測：標註表含新聞標題（版權，與 data/ 同理）、Gemini 結果；程式本身進 git
+eval/*.csv
+eval/results/
+eval/*.xlsx
+eval/*.xls
+~$*

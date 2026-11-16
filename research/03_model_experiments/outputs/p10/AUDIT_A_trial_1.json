@@ -1,0 +1,66 @@
+{
+ "A1": {
+  "plan_ok": true,
+  "code": "code unchanged",
+  "pass_": true
+ },
+ "A2": {
+  "n_strategies": 8,
+  "pass_": true
+ },
+ "A3": {
+  "items": {
+   "LGB_HL": {
+    "outside": 0,
+    "cov": 1.0
+   },
+   "LGB_HL_fixed126": {
+    "outside": 0,
+    "cov": 1.0
+   },
+   "LGB_HL_fixed252": {
+    "outside": 0,
+    "cov": 1.0
+   },
+   "LGB_HL_fixed504": {
+    "outside": 0,
+    "cov": 1.0
+   },
+   "LGB_HL_fixedinf": {
+    "outside": 0,
+    "cov": 1.0
+   }
+  },
+  "pass_": true
+ },
+ "A4": {
+  "n": 130,
+  "pass_": true
+ },
+ "A5": {
+  "fold": 2,
+  "pass_": true
+ },
+ "A6": {
+  "pass_": true
+ },
+ "A9": {
+  "pass_": true
+ },
+ "A10": {
+  "n": 13,
+  "pass_": true
+ },
+ "A11": {
+  "pass_": true
+ },
+ "A13": {
+  "logs": [
+   "A1_03_produce.log",
+   "A1_04_evaluate.log"
+  ],
+  "decimals": {},
+  "pass_": true
+ },
+ "ALL_PASS": true
+}

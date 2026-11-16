@@ -1,0 +1,26 @@
+{
+ "version": "remediation_v1",
+ "updated_at": "2026-10-26 (allow_enabled=true: 事件層 A+B 自 T=10/27 起 enabled, 使用者 10/23 決定、10/26 晚上線; 程式同 rv1:64f7a8079379)",
+ "phases": {
+  "P0_baseline": "VERIFIED",
+  "P1_rules_contract": "VERIFIED (rules-v2; AS 權重口徑、減資、費用取整、作廢日費用 = UNKNOWN)",
+  "P2_engine": "VERIFIED (50 tests pass; AS 由 P4 另行覆蓋; 公司行動事件帳為推定)",
+  "P3_pit_training": "VERIFIED (F_HOLD 公告時間、彭博回補、32 筆 EPS 個案 = BLOCKED_EXTERNAL)",
+  "P4_active_share": "IMPLEMENTED_UNVERIFIED (單日真實快照 (資料日 10/16), MoneyDJ 已停用 (D4-2), 沿用至 45 日; 投信官網替代來源未接; 權重口徑未定)",
+  "P5_experiments": "VERIFIED (預註冊執行; 決策 = 保留 F4)",
+  "P6_agent_integration": "VERIFIED (每日管線 src/live; 原 Agent repo 未修改)",
+  "P7_rehearsal_freeze": "IMPLEMENTED_UNVERIFIED (20 日回放 + 1 日真實 dry-run + release 凍結; 自然時間影子 0/5)",
+  "P8_final_delivery": "VERIFIED"
+ },
+ "preregistration_sha256": "61036d4231ba912fb29b09c284192555ddc182a5a777cdaf9b97b206d695e14b",
+ "tests": "175 passed, 1 skipped (funnel_result.pkl 不在這台機器; allow_enabled 開關兩種值都過)",
+ "production_ready": "CONDITIONAL (見 GO_NO_GO.md)",
+ "blocking": [
+  "10/19–10/23 影子演練需自然時間",
+  "10/21 平台測試上傳驗證",
+  "第一份真實 DataPack 格式驗證",
+  "AS 權重口徑 (主辦方)"
+ ],
+ "next_command": "E2546 的機器每晚 19:30 後: D:\\esun-agent-fund\\daily.cmd (= daily.py fetch --date <d> ; daily.py run --trade-date <T> [--first-day | --datapack ...])",
+ "release": "rv1:247f55e8232d"
+}

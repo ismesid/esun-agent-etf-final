@@ -1,0 +1,18 @@
+{
+ "source": "https://filings.xbrl.org/969500ZR92SQCU9TST26/2026-03-31/ESEF/FR/0/969500ZR92SQCU9TST26-2026-03-31-1-fr.json",
+ "date_added": "2026-06-11 16:32:45",
+ "facts": [
+  [
+   "ifrs-full:RevenueFromContractsWithCustomers",
+   "2025-04-01/2026-03-31 (FY2026)",
+   "EUR",
+   "592319000"
+  ],
+  [
+   "ifrs-full:RevenueFromContractsWithCustomers",
+   "2024-04-01/2025-03-31 (FY2025)",
+   "EUR",
+   "890851000"
+  ]
+ ]
+}

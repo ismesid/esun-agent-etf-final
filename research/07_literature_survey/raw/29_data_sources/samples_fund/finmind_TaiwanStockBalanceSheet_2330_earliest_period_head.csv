@@ -1,0 +1,13 @@
+﻿date,stock_id,type,value,origin_name
+2012-12-31,2330,AccountsPayable_per,1.51,應付帳款
+2012-12-31,2330,AccountsPayableToRelatedParties,748613000.0,應付帳款－關係人
+2012-12-31,2330,AccountsPayableToRelatedParties_per,0.08,應付帳款－關係人
+2012-12-31,2330,AccountsReceivableDuefromRelatedPartiesNet,353811000.0,應收帳款－關係人淨額
+2012-12-31,2330,AccountsReceivableDuefromRelatedPartiesNet_per,0.04,應收帳款－關係人淨額
+2012-12-31,2330,AccountsReceivableNet_per,6.01,應收帳款淨額
+2012-12-31,2330,BondsPayable,80000000000.0,應付公司債
+2012-12-31,2330,BondsPayable_per,8.32,應付公司債
+2012-12-31,2330,CapitalStock_per,26.97,股本合計
+2012-12-31,2330,CapitalSurplus_per,5.79,資本公積合計
+2012-12-31,2330,CapitalSurplusAdditionalPaidInCapital_per,3.41,資本公積－發行溢價
+2012-12-31,2330,CapitalSurplusChangesInEquityOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,2588000.0,資本公積－採用權益法認列關聯企業及合資股權淨值之變動數

@@ -1,0 +1,32 @@
+# Usable-from rules: what a feature value dated T may be built from.
+# A feature set must name one of these in its metadata.json ("rule"); the loader rejects others.
+# Source of each rule is in research/30 section 4.2. Status: existing = already used by a component,
+# proposed = new, not yet agreed by the team.
+rules:
+  price_t_minus_1:
+    status: existing
+    text: "Daily prices: T uses closes up to T-1 (inclusive)."
+  monthly_revenue_after_10th:
+    status: existing
+    text: "Monthly revenue: usable after the statutory deadline (10th of the next month)."
+  annual_report_edge:
+    status: existing
+    text: "Supply-chain edge: usable when valid_from < T <= valid_to (upload day itself not usable)."
+  news_0830_cutoff:
+    status: existing
+    text: "News events: before 08:30 Taipei counts for the same session, from 08:30 for the next session."
+  us_close_before_tw_open:
+    status: proposed
+    text: "US/ADR/index closes: last US close before T; T=first session after a holiday accumulates days."
+  bloomberg_weekly_next_session:
+    status: proposed
+    text: "Bloomberg weekly analyst values dated Saturday: usable from the next trading session. PIT nature unverified."
+  bloomberg_daily_plus_1:
+    status: proposed
+    text: "Bloomberg daily aggregates (news heat/sentiment) dated D: usable from D+1. Coverage window unverified."
+  earnings_release_0830:
+    status: proposed
+    text: "Earnings release (date+time): before 08:30 same session, otherwise next session."
+  shell_demo:
+    status: fixture
+    text: "Synthetic data for tests. Never valid for a real submission."

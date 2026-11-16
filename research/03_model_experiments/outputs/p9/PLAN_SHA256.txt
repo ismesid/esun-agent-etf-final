@@ -1,0 +1,2 @@
+8032daa367b5ca664f61fb248aedec33b2604c96cf1166d395a99ec0d999721f  reports/MODEL_EXPERIMENT_PLAN_v1.md
+# sha256 of UTF-8 bytes with CRLF normalized to LF; frozen 2026-10-21T01:53:38+08:00

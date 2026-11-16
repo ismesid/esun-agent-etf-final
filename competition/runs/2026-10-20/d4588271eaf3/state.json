@@ -1,0 +1,12 @@
+{
+ "shares": {},
+ "cash": 1000000000.0,
+ "warns": 0,
+ "disqualified": false,
+ "dq_date": null,
+ "over_since": {},
+ "day_no": 0,
+ "pot_dividend": 0.0,
+ "receivable_shares": {},
+ "nav_tradable": 1000000000.0
+}

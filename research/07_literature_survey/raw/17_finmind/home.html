@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <!-- <title>FinMind</title> -->
+    
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- 手機版必須 -->
+    <title>FinMind - 開源金融資料 API | Agent Skill & LLM/AI 整合</title>
+</head>
+
+    
+    <meta charset="UTF-8">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JMJLHWQXEN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', 'G-JMJLHWQXEN');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="FinMind 開源金融資料平台，提供 75+ 台股資料集 REST API，支援 Agent Skill，可透過 Claude Code、Cursor 等 AI 工具用自然語言查詢台股資料。">
+    <meta name="keywords" content="FinMind, 台股 API, 金融資料, REST API, Agent Skill, Claude Code, Cursor, LLM, 量化分析, 台灣股市, 開源">
+    <link rel="icon" type="image/png" href="/static/favicon.ico" />
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="/static/v1/plugins/bootstrap-4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/v1/plugins/fancybox-master/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="/static/v1/plugins/aos-animation/aos.css">
+    <!-- fonts -->
+    <link rel="stylesheet" href="/static/v1/fonts/ep-icon-fonts/css/style.css">
+    <link rel="stylesheet" href="/static/v1/css/settings.css">
+    <link rel="stylesheet" href="/static/v1/css/style.css">
+</head>
+<body>
+    <div class="site-wrapper">
+                <div class="preloader-wrap">
+            <div class="berlin-cube-grid">
+                <div class="berlin-cube berlin-cube1"></div>
+                <div class="berlin-cube berlin-cube2"></div>
+                <div class="berlin-cube berlin-cube3"></div>
+                <div class="berlin-cube berlin-cube4"></div>
+                <div class="berlin-cube berlin-cube5"></div>
+                <div class="berlin-cube berlin-cube6"></div>
+                <div class="berlin-cube berlin-cube7"></div>
+                <div class="berlin-cube berlin-cube8"></div>
+                <div class="berlin-cube berlin-cube9"></div>
+            </div>
+        </div>
+        <!-- Header Starts -->
+        
+<header class="site-header d-none d-lg-block">
+    <div class="container-fluid pl-lg--35 pr-lg--35">
+        <div class="row justify-content-between align-items-center position-relative">
+            <!-- Menu Block -->
+            <div class="col">
+                <div class="brand-logo">
+                    <a href="/"><img src="/static/v1/image/logo2-inverse.png" alt="" /></a>
+                </div>
+                <div class="main-navigation ">
+                    <ul class="main-menu">
+                        <li class="menu-item"><a href="../analysis/#/data/document"
+                                style="font-size: 20px; font-weight: 1000;">開源資料下載</a></li>
+                        <li class="menu-item"><a href="../analysis/#/data/api"
+                                style="font-size: 20px; font-weight: 1000;">開源資料API</a></li>
+                        <li class="menu-item"><a href="../analysis/#/data/ai_agent_skill"
+                                style="font-size: 20px; font-weight: 1000;">AI Agent</a></li>
+                        <li class="menu-item"><a href="../analysis/#/dashboards/new-info"
+                                style="font-size: 20px; font-weight: 1000;">線上分析</a></li>
+                        <li class="menu-item"><a href="../analysis/#/dashboards/back-testing"
+                                style="font-size: 20px; font-weight: 1000;">回測</a></li>
+                        <li class="menu-item"><a href="../analysis/#/python_gym/finmind_tech"
+                                style="font-size: 20px; font-weight: 1000;">解析 FinMind 關鍵技術</a></li>
+                        <li class="menu-item"><a href="../analysis/#/Sponsor/sponsor"
+                                style="font-size: 20px; font-weight: 1000;">贊助方案</a></li>
+                        <!-- <li class="menu-item"><a href="">Pricing</a></li> -->
+                    </ul>
+                </div>
+                <div class="mobile-menu"></div>
+            </div>
+        </div>
+    </div>
+</header>
+        <!-- Mobile menu Header Starts -->
+        
+<header class="mobile-header d-lg-none">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-4 col-7">
+                        <a href="/" class="site-brand">
+                            <img src="/static/v1/image/logo2-inverse.png" alt="">
+                        </a>
+                    </div>
+                    <div class="col-md-8 col-5 text-right">
+                        <div class="header-top-widget">
+                            <ul class="header-links">
+                                <li class="single-link">
+                                    <a href="#" class="link-icon hamburger-icon off-canvas-btn"><i
+                                            class="icon icon-menu-34"></i></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!--Off Canvas Navigation Start-->
+        <aside class="off-canvas-wrapper">
+    <div class="btn-close-off-canvas">
+        <i class="icon icon-simple-remove"></i>
+    </div>
+    <div class="off-canvas-inner">
+        <!-- mobile menu start -->
+        <div class="mobile-navigation">
+            <!-- mobile menu navigation start -->
+            <nav class="off-canvas-nav">
+                <ul class="mobile-menu">
+                    <!-- <li class="menu-item-has-children">
+                                <a href="#">Data<i class="icon icon-minimal-down"></i></a>
+                                <ul class="sub-menu">
+                                    <li class="single-item">
+                                        <a href="../analysis/#/data/document" target="_blank">
+                                            <h3>Taiwan Stock Data.</h3>
+                                            <p>Best data.</p>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li> -->
+                    <li class="menu-item"><a href="../analysis/#/data/document"
+                            style="font-size: 20px; font-weight: 1000;">開源資料下載</a></li>
+                    <li class="menu-item"><a href="../analysis/#/data/api"
+                            style="font-size: 20px; font-weight: 1000;">開源資料API</a></li>
+                    <li class="menu-item"><a href="../analysis/#/data/ai_agent_skill"
+                            style="font-size: 20px; font-weight: 1000;">AI Agent</a></li>
+                    <li class="menu-item"><a href="../analysis/#/dashboards/new-info"
+                            style="font-size: 20px; font-weight: 1000;">線上分析</a></li>
+                    <li class="menu-item"><a href="../analysis/#/dashboards/back-testing"
+                            style="font-size: 20px; font-weight: 1000;">回測</a></li>
+                    <li class="menu-item"><a href="../analysis/#/python_gym/finmind_tech"
+                            style="font-size: 20px; font-weight: 1000;">解析 FinMind 關鍵技術</a></li>
+                    <li class="menu-item"><a href="../analysis/#/Sponsor/sponsor"
+                            style="font-size: 20px; font-weight: 1000;">贊助方案</a></li>
+                    <!-- <li class="menu-item"><a href="">Pricing</a></li> -->
+                </ul>
+            </nav>
+            <!-- mobile menu navigation end -->
+        </div>
+
+    </div>
+</aside>
+        <!--Off Canvas Navigation End-->
+        <!-- Banner Section -->
+        
+        <section class="hero-area">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-7 col-lg-8 col-md-10">
+                        <div class="hero-content">
+                            <h1 class="title h2">FinMind 金融 X 大數據</h1>
+                            <p>在大數據的時代，資料是一切的基礎。我們收集超過 50 種台股相關資料，並提供下載、線上分析、回測。</p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <a class="github-button" href="https://github.com/FinMind/FinMind" data-size="large"
+                                        data-show-count="true" aria-label="Star FinMind/FinMind on GitHub">Star</a>
+                                </div>
+                                <div class="col-md-4">
+                                <a class="github-button" href="https://github.com/FinMind/FinMind/fork"
+                                    data-size="large" data-show-count="true"
+                                    aria-label="Fork FinMind/FinMind on GitHub">Fork</a>
+                                </div>
+                                    <div class="col-md-4">
+                                <a class="github-button" href="https://github.com/FinMind/FinMind/issues"
+                                    data-size="large" data-show-count="true"
+                                    aria-label="Issue FinMind/FinMind on GitHub">Issue</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="dashboard-img" data-aos="fade-up" data-aos-duration='1500' data-aos-once="true">
+                            <picture>
+                                <source srcset="/static/v1/image/dashboard-analytics.webp" type="image/webp">
+                                <img src="/static/v1/image/dashboard-analytics.png" style="width: 80%;" alt=""> <!-- default -->
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Partners Section -->
+        
+        <!-- Partners Section -->
+        <section class="partners-section py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+            
+            <!-- 左邊圖片 -->
+            <div class="col-12 col-md-6 text-center mb-4 mb-md-0">
+                <a href="https://www.codegym.tech/" target="_blank" rel="noopener noreferrer" class="d-block mb-3">
+                <img src="/static/v1/image/codygym.webp" alt="CodyGym" class="img-fluid" style="max-height:80px;">
+                </a>
+                <a href="https://aplus.trading/" target="_blank" rel="noopener noreferrer" class="d-block">
+                <img src="/static/v1/image/a_plus.webp" alt="A Plus" class="img-fluid" style="max-height:80px;">
+                </a>
+            </div>
+
+            <!-- 右邊文字 -->
+            <div class="col-12 col-md-6 text-center text-md-start">
+                <h3 class="mb-3">合作夥伴</h3>
+                <p>我們與多家優秀的企業與教育機構合作，共同推動金融大數據教育與應用。</p>
+            </div>
+
+            </div>
+        </div>
+        </section>
+        
+        <!-- Brand Section -->
+        
+        <!-- Brand Section -->
+        <section class="brand-section py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <!-- 左侧品牌 Logo -->
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <a href="https://www.clvsc.tyc.edu.tw" target="_blank">
+                            <picture>
+                                <source srcset="/static/v1/image/clvsc-logo.webp" type="image/webp">
+                                <img src="/static/v1/image/clvsc-logo.png"
+                                    alt="FinMind Logo" 
+                                    class="main-logo img-fluid">
+                            </picture>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- 右侧推荐文字 -->
+                    <div class="col-md-6">
+                        <blockquote class="blockquote text-center">
+                            <h3 class="widget__heading h6">學校、企業採購案例</h3>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Feature Section -->
+        
+        <!-- Feature Section -->
+        <div class="feature-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-sm-9 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration='1500'
+                        data-aos-once="true" data-aos-delay="300">
+                        <div class="widget01 feature--widget">
+                            <div class="widget__icon" onclick="window.location='../analysis/#/data/document'"
+                                style="cursor: pointer;">
+                                <span class="inner-circle circle-bg-1"></span>
+                                <span class="outer-circle circle-bg-1"></span>
+                            </div>
+                            <div class="widget__body divider--right">
+                                <h3 class="widget__heading h6">開源資料庫</h3>
+                                <p>不限程式，皆可藉由 FinMind 提供的 api 下載資料，也可直接在網站上下載資料。有資料後，可進行統計分析、回歸分析、時間序列分析、機器學習、深度學習。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-9 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration='1500'
+                        data-aos-once="true" data-aos-delay='800'>
+                        <div class="widget01 feature--widget">
+                            <div class="widget__icon"
+                                onclick="window.location='../analysis/#/dashboards/taiwan-stock-analysis'"
+                                style="cursor: pointer;">
+                                <span class="inner-circle circle-bg-2"></span>
+                                <span class="outer-circle circle-bg-2"></span>
+                            </div>
+                            <div class="widget__body divider--right">
+                                <h3 class="widget__heading h6">線上分析</h3>
+                                <p>針對個股，提供技術面、基本面、籌碼面等視覺化分析。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-9 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration='1500'
+                        data-aos-once="true" data-aos-delay='1300'>
+                        <div class="widget01 feature--widget">
+                            <div class="widget__icon" onclick="window.location='../analysis/#/dashboards/back-testing'"
+                                style="cursor: pointer;">
+                                <span class="inner-circle circle-bg-3"></span>
+                                <span class="outer-circle circle-bg-3"></span>
+                            </div>
+                            <div class="widget__body">
+                                <h3 class="widget__heading h6">策略回測</h3>
+                                <p>根據不同策略，進行回測分析，提供不同策略投資組合的績效、損益、選股標的。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Section -->
+        
+        <!-- LLM / AI Section -->
+        <div class="feature-section" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 80px 0;">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                        <h2 class="mb-3" style="font-weight: 700; color: #2d3436;">LLM / AI 整合</h2>
+                        <p style="font-size: 1.1rem; color: #636e72; line-height: 1.8;">
+                            FinMind 支援 <a href="https://llmstxt.org/" target="_blank" style="color: #6c5ce7; text-decoration: underline;">llms.txt</a> 標準，讓大語言模型與 AI 應用可以直接讀取結構化的 API 文件，快速整合 <strong>75+</strong> 台股資料集。
+                        </p>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-sm-9 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="1500" data-aos-once="true" data-aos-delay="300">
+                        <div class="widget01 feature--widget">
+                            <div class="widget__icon" onclick="window.location='/llms.txt'" style="cursor: pointer;">
+                                <span class="inner-circle circle-bg-1"></span>
+                                <span class="outer-circle circle-bg-1"></span>
+                            </div>
+                            <div class="widget__body divider--right">
+                                <h3 class="widget__heading h6">llms.txt</h3>
+                                <p>精簡版 AI 文件，包含 API 概覽與資料集列表，適合 LLM 快速理解 FinMind 的功能。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-9 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="1500" data-aos-once="true" data-aos-delay="800">
+                        <div class="widget01 feature--widget">
+                            <div class="widget__icon" onclick="window.location='/llms-full.txt'" style="cursor: pointer;">
+                                <span class="inner-circle circle-bg-2"></span>
+                                <span class="outer-circle circle-bg-2"></span>
+                            </div>
+                            <div class="widget__body divider--right">
+                                <h3 class="widget__heading h6">llms-full.txt</h3>
+                                <p>完整版 AI 文件，包含所有資料集的欄位定義、請求參數與範例，適合深度整合。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-9 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="1500" data-aos-once="true" data-aos-delay="1300">
+                        <div class="widget01 feature--widget">
+                            <div class="widget__icon" onclick="window.open('https://finmind.github.io/tutor/AgentSkill/','_blank')" style="cursor: pointer;">
+                                <span class="inner-circle circle-bg-3"></span>
+                                <span class="outer-circle circle-bg-3"></span>
+                            </div>
+                            <div class="widget__body">
+                                <h3 class="widget__heading h6">Agent Skill</h3>
+                                <p>透過 Claude Code、Cursor 等 AI 工具，直接用自然語言查詢台股資料。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Section2 -->
+        
+        <!-- Video Section -->
+        
+        <!-- Pricing Section -->
+        
+        <!-- CTA Section -->
+        
+        
+        <!-- sign_in Section -->
+        
+        <!-- register Section -->
+        
+        <footer class="section-padding-top footer-bg shape-holder">
+    <div class="container">
+        <div class="row justify-content-md-center space-db--20">
+            <div class="col-lg-2 offset-lg-1 col-md-2 col-sm-3 col-4 mb--40">
+                <div class="pl-lg--20">
+                    <h3 class="footer-title">ABOUNT US</h3>
+                    <ul class="footer-list">
+                        <li><a href="../analysis/#/Sponsor/terms_of_use" target="_blank">使用條款</a></li>
+                        <li><a href="../analysis/#/Sponsor/sponsor" target="_blank">贊助方案</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-2 offset-lg-1 col-md-2 col-sm-3 col-4 mb--40">
+                <div class="pl-lg--20">
+                    <h3 class="footer-title">PRODUCTS</h3>
+                    <ul class="footer-list">
+                        <li><a href="../analysis/#/data/document" target="_blank">開源資料下載</a></li>
+                        <li><a href="../analysis/#/data/api" target="_blank">開源資料API</a></li>
+                        <li><a href="../analysis/#/dashboards/strategy-analysis" target="_blank">策略分析</a></li>
+                        <li><a href="../analysis/#/dashboards/back-testing" target="_blank">回測</a></li>
+                        <li><a href="../analysis/#/python_gym/finmind_tech" target="_blank">解析 FinMind 關鍵技術</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-2 offset-lg-1 col-md-2 col-sm-3 col-4 mb--40">
+                <div class="pl-lg--25">
+                    <h3 class="footer-title">CONTACT</h3>
+                    <ul class="footer-list">
+                        <li style="color:white"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="93f5fafdfefafdf7bde7e4d3f4fef2faffbdf0fcfe">[email&#160;protected]</a></li>
+                        <li><a href="https://www.facebook.com/groups/401634838071226" target="_blank">Facebook 社團</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-2 col-sm-3 col-4 mb--40">
+                <div class="pl-lg--60">
+                    <h3 class="footer-title">FOLLOW US</h3>
+                    <ul class="footer-list">
+                        <li><a href="https://github.com/FinMind/FinMind" target="_blank">FinMind</a></li>
+                    </ul>
+                    <ul class="footer-list">
+                        <li><a href="https://www.facebook.com/profile.php?id=100065614368124" target="_blank">FB 粉絲專頁</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright-area pt--60 pt-md--80 pb--40">
+            <div class="row align-items-center space-db--10">
+                <div class="col-lg-3 col-md-4 col-sm-5 order-md-1  mb--10">
+                    <p class="mb-0">© 2020 FinMind. All rights reserved</p>
+                </div>
+                <div class="col-lg-6 col-md-8 col-sm-7 order-md-2 mb--10">
+                    <p class="mb-0">公司名稱：芬麥數據股份有限公司｜統編：90170434</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</footer>
+
+
+    </div>
+    
+<!-- Vendor JS-->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/static/v1/plugins/jquery/jquery.min.js"></script>
+<script src="/static/v1/plugins/jquery/jquery-migrate.min.js"></script>
+<script src="/static/v1/plugins/bootstrap-4.3.1/js/bootstrap.bundle.js"></script>
+
+<!-- Plugins JS -->
+<script src="/static/v1/plugins/fancybox-master/jquery.fancybox.min.js"></script>
+<script src="/static/v1/plugins/aos-animation/aos.js"></script>
+
+<!-- Custom JS -->
+<script src="/static/v1/js/active.js"></script>
+<!-- Place this tag in your head or just before your close body tag. -->
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+﻿test,result,detail
+T1_probe_order_invariant,PASS,"隔日賣出均價 90/100/110 → 買進股數 [np.float64(8209000.0), np.float64(8209000.0), np.float64(8209000.0)]"
+T2_real_data_future_perturbation,PASS,"30/30 個決策日指令完全相同 (d+1 之後價格 ×U(0.5,1.5)、30% 隨機停牌)"
+T3_no_negative_cash_band10,PASS,"開發期 1564 天, 負現金 0 天, 最低現金 0.0009%, 平均現金 1.829%"
+T4_invalid_day_reverted,PASS,day1 valid=False reasons=neg_cash;cap_by_buy warns=1 nav=1000000000 n=0

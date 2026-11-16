@@ -1,0 +1,17 @@
+{
+ "cutoff": "2021-12-31",
+ "final_full": [
+  "F_HOLD",
+  "REV_YOY_Z",
+  "CNTD60"
+ ],
+ "final_truncated": [
+  "F_HOLD",
+  "REV_YOY_Z",
+  "CNTD60"
+ ],
+ "same_final_factors": true,
+ "max_abs_weight_diff": 0.0,
+ "max_abs_score_diff": 0.0,
+ "same_nan_pattern": true
+}

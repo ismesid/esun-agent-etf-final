@@ -1,0 +1,35 @@
+{
+ "primary": {
+  "pair": "F4G-F4",
+  "n": 48,
+  "mean": -0.0018247254242398508,
+  "median": -0.0019237391510604773,
+  "p10": -0.006716045933779613,
+  "p90": 0.0034820824746834354,
+  "worst": -0.012333842168915643,
+  "win_rate": 0.25,
+  "ci90_lo": -0.0028891305044511893,
+  "ci90_hi": -0.0008357551053339548,
+  "p_one_sided": 0.9985,
+  "mean_first_half": -0.0027747337162846025,
+  "mean_second_half": -0.0008747171321950992
+ },
+ "verdict": {
+  "conditions": {
+   "mean_positive": 0.0,
+   "bootstrap": false,
+   "placebo": 1.0,
+   "both_halves": 0.0,
+   "no_warnings": true
+  },
+  "p_placebo": 0.024390243902439025,
+  "passed": false
+ },
+ "turnover_ratio": 1.403255814309914,
+ "inputs": {
+  "graph_factors_wf_v1.parquet": "9953bed1a9b29dacef8c439e5ebbbf05793642b446bd1dcf0f52b649b50b4075",
+  "wf_graph.py": "dc2658e21595caed8751db2ca57db1f5872cf06a8c004c777016c76f5d2a83bf",
+  "registration": "139102d26287ff12562a25639bb0c81eb4bd43fd2de41489c3cf313e2d7a7757"
+ },
+ "seconds": 234
+}

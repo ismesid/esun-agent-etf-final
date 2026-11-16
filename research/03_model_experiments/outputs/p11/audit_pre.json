@@ -1,0 +1,38 @@
+{
+ "T1": {
+  "n": 20,
+  "pass_": true
+ },
+ "T2": {
+  "first_day_deferred": 0,
+  "pass_": true,
+  "note": "合規與離開可選池的交易在 decide_day 中排除 (程式結構)"
+ },
+ "T3": {
+  "violations": [],
+  "n_min": 20,
+  "n_max": 25,
+  "cash_max": 0.11614700716351933,
+  "pass_": true
+ },
+ "T4": {
+  "pass_": true
+ },
+ "T5": {
+  "pass_": true
+ },
+ "T6": {
+  "pass_": true,
+  "note": "simulate 內 assert 計數 ≤ D, 未觸發"
+ },
+ "T7": {
+  "coverage": {
+   "deferred": 901,
+   "forced": 39,
+   "revoked": 0
+  },
+  "pass_": true,
+  "all_paths": false
+ },
+ "ALL_PASS": true
+}

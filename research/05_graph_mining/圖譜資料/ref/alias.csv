@@ -1,0 +1,576 @@
+raw_name,node_id,method,confidence,note
+AMD,NASDAQ:AMD,foreign_ticker,high,
+Aime Tech,twp_aime_tech,tw_private,low,Aime Tech，弘塑(3131)工程件；國別依供應商群推定為台灣，未查證
+Apple,NASDAQ:AAPL,foreign_ticker,high,臻鼎(4958)電子零件組件欄列Apple；照原文收，關係可能是指定採購，方向以文件為準
+Broadcom,NASDAQ:AVGO,foreign_ticker,high,
+CKD,TSE:6407,foreign_ticker,high,CKD Corporation(日本氣動元件)；萬潤氣壓缸
+Corning,NYSE:GLW,foreign_ticker,high,
+Cosmx,SSE:688772,foreign_ticker,high,Cosmx=Zhuhai CosMX Battery(珠海冠宇，科創板)；廣達(2382)的Cosmx與仁寶(2324)的珠海冠宇是同一家
+Desay,SZSE:000049,foreign_ticker,medium,Desay指德賽電池；000049為深圳上市母公司，惠州德賽電池為其子公司，原文未指明法人
+GRANOPT,ext_granopt,foreign_ext,low,GRANOPT，國別與上市狀態未查到；上詮光學元件
+GTS,ext_gts,foreign_ext,low,GTS，基板供應商，全名/國別不明；力成基板欄
+GlobalFoundries,NASDAQ:GFS,foreign_ticker,high,GlobalFoundries Inc.
+HOYA,TSE:7741,foreign_ticker,high,HOYA Corporation；上詮光學元件
+HP-SINGAPO,ext_hp_singapore,foreign_ext,medium,HP Singapore，HP Inc.新加坡子公司；技嘉晶片組欄；未併入母公司
+Henkel Korea,ext_henkel_korea,foreign_ext,medium,Henkel Korea，漢高韓國子公司，未併入母公司；力成黏晶膠
+II-VI,NYSE:COHR,foreign_ticker,high,II-VI於2022年更名Coherent Corp.(代號COHR)；上詮光主動元件
+INTEL,NASDAQ:INTC,foreign_ticker,high,INTEL/Intel為同一家；非『美商英特爾亞太科技』(另列)
+Intel,NASDAQ:INTC,foreign_ticker,high,INTEL/Intel為同一家；非『美商英特爾亞太科技』(另列)
+JCU,ext_jcu,foreign_ext,medium,JCU(日本表面處理藥液)；上市狀態不確定
+Kioxia,TSE:285A,foreign_ticker,high,Kioxia Holdings(2024-12上市東證)；鎧俠控股株式會社即母公司本身
+LG,ext_lg,foreign_ext,low,LG，仁寶顯示器欄；可能是LG Display(KRX:034220)但原文只寫LG，也可能是LG Electronics，不併
+LGD,KRX:034220,foreign_ticker,high,LGD=LG Display；廣達液晶顯示器
+Levitronix,ext_levitronix,foreign_ext,medium,Levitronix(瑞士磁浮泵)；弘塑市購件；上市狀態不明
+Macom,NASDAQ:MTSI,foreign_ticker,high,MACOM Technology Solutions
+MediaTek,2454,dict_exact,high,
+Micron,NASDAQ:MU,foreign_ticker,high,美光/美光科技/Micron為同一家(Micron Technology)
+NEG,TSE:5214,foreign_ticker,high,NEG=Nippon Electric Glass(日本電氣硝子)；精材(3374)薄型玻璃
+NICHIDEN SEIMITU KOGYO,ext_nichiden_seimitsu_kogyo,foreign_ext,medium,NICHIDEN SEIMITU KOGYO(日電精密工業，導線架)；上市狀態不明
+NOK,ext_nok,foreign_ext,medium,NOK，萬潤氣壓缸欄；不確定是否為NOK Corporation(東證7240)，不給代號
+NVIDIA,NASDAQ:NVDA,foreign_ticker,high,
+Nippon,ext_nippon,foreign_ext,low,Nippon，力成金線欄；可能是Nippon Micrometal，原文僅寫Nippon，無法確認
+OFS,ext_ofs,foreign_ext,medium,OFS(古河電工旗下光纖廠，美國)；子公司，未併入
+OKUNO,ext_okuno_chemical,foreign_ext,medium,OKUNO=奧野製藥工業(日本，鍍金液)；代號未查證
+ON,NASDAQ:ON,foreign_ticker,medium,ON指onsemi(安森美)；宜鼎(5289)其他電子零件與TI並列；名稱過短，依脈絡判斷
+QORVO,NASDAQ:QRVO,foreign_ticker,high,
+Qualcomm,NASDAQ:QCOM,foreign_ticker,high,
+Rambus,NASDAQ:RMBS,foreign_ticker,high,
+SCHOTT,ext_schott,foreign_ext,high,SCHOTT AG(德國，卡爾蔡司基金會持有，未上市)
+SHPP(SABIC),ext_shpp_sabic,foreign_ext,medium,SHPP(SABIC)，沙烏地基礎工業(SABIC)特殊事業體
+SIMMTECH,ext_simmtech,foreign_ext,medium,SIMMTECH(韓國基板廠)；營運公司與控股公司有不同代號，未確定不給代號
+SK Hynix,KRX:000660,foreign_ticker,high,SK hynix；SK Hynix/SK hynix/SKhynix/SK 海力士為同一家
+SK hynix,KRX:000660,foreign_ticker,high,SK hynix；SK Hynix/SK hynix/SKhynix/SK 海力士為同一家
+SK 海力士,KRX:000660,foreign_ticker,high,SK hynix；SK Hynix/SK hynix/SKhynix/SK 海力士為同一家
+SKhynix,KRX:000660,foreign_ticker,high,SK hynix；SK Hynix/SK hynix/SKhynix/SK 海力士為同一家
+SMC,TSE:6273,foreign_ticker,high,SMC Corporation(氣動元件)；萬潤氣壓缸
+SOITEC,EURONEXT:SOI,foreign_ticker,high,Soitec(巴黎泛歐)；聯電矽晶片(SOI)供應商
+SUMCO Group,TSE:3436,foreign_ticker,high,SUMCO Group=SUMCO Corporation；聯電矽晶片
+Samsung,KRX:005930,foreign_ticker,high,Samsung Electronics；廣達(2382)脈絡為SSD/記憶體，非Samsung Electro-Mechanics/SDI/Display
+Samsung Electro-Mechanics Co,KRX:009150,foreign_ticker,high,Samsung Electro-Mechanics，與Samsung Electronics是不同公司；力成(6239)基板供應商
+Sandisk,NASDAQ:SNDK,foreign_ticker,high,Sandisk Corp(2025-02自WDC分拆上市)
+Sanwa,ext_sanwa,foreign_ext,low,Sanwa，上詮光纖被動元件欄；全名/國別不明
+Senko,ext_senko_advanced_components,foreign_ext,medium,Senko(SENKO Advanced Components，光纖連接器)；非物流業的SENKO Group Holdings(東證9069)
+Shinko Electric,ext_shinko_electric,foreign_ext,medium,Shinko Electric Industries，2023年已被收購下市(應再查證)
+Sunwoda,SZSE:300207,foreign_ticker,high,Sunwoda=欣旺達
+TI,NASDAQ:TXN,foreign_ticker,high,TI/德州儀器為同一家(Texas Instruments)
+TMC,ext_tmc,foreign_ext,low,TMC，上詮光纖光纜欄；全名不明
+TRINSEO,ext_trinseo,foreign_ext,medium,Trinseo PLC；上市狀態可能已變，不給代號
+Tanaka,ext_tanaka_kikinzoku,foreign_ext,medium,Tanaka=田中貴金屬工業(金線)；母集團上市狀態不確定
+US Conec,ext_us_conec,foreign_ext,medium,US Conec(美國光纖連接器廠，非公開)
+三星,KRX:005930,foreign_ticker,medium,宜鼎(5289)快閃/DRAM脈絡→Samsung Electronics；但同列也出現在『其他電子零件』(與國巨、華新科並列，可能是Samsung Electro-Mechanics的MLCC)，原文未區分；注意字典5007『三星』是台灣三星統領科技，與韓國三星無關，未採用
+三星電子,KRX:005930,foreign_ticker,high,三星電子=Samsung Electronics；仁寶(2324)脈絡為記憶體/儲存/顯示器
+上品,4770,dict_exact,high,
+世平興業股份有限公司,twp_世平興業,tw_private,high,世平興業，大聯大(3702)旗下通路子公司，未上市
+中國鋼鐵(股)公司,2002,dict_exact,high,
+中鋼公司,2002,tw_alias,high,中鋼公司=中國鋼鐵；川湖(2059)鋼捲主要供應商
+京東方,SZSE:000725,foreign_ticker,high,京東方=BOE Technology Group(深圳A股)
+京東方科技(香港)有限公司,ext_boe_technology_hk,foreign_ext,medium,京東方科技(香港)=BOE香港子公司；英業達(2356)表中與BOE並列；未併入母公司SZSE:000725
+佳承,twp_佳承,tw_private,medium,致茂機構材料；字典無此名
+佳迪,twp_佳迪,tw_private,medium,良維內模/插頭；字典無此名
+健鼎科技,3044,dict_exact,high,
+傑群,twp_傑群,tw_private,medium,弘塑加工件；字典無此名
+億昇,twp_億昇,tw_private,medium,弘塑市購件；字典無此名
+優美科,EURONEXT:UMI,foreign_ticker,high,優美科=Umicore(布魯塞爾泛歐)；精材靶材
+元周,twp_元周,tw_private,medium,萬潤加工零件；字典無此名
+光菱,8032,dict_exact,high,
+克里薩斯,twp_克里薩斯,tw_private,low,弘塑工程件；名稱無法查證
+全智,twp_全智,tw_private,medium,致茂機構材料；與弘塑列的『全智新』是否同一家未知，分開
+全智新,twp_全智新,tw_private,low,弘塑工程件；可能與『全智』同一家，不併
+凌華,6166,dict_exact,high,
+凱信AKZO,twp_凱信AKZO,tw_private,low,聯亞(3081)Mo-Source；凱信為AKZO代理商？未查證
+創見,2451,dict_exact,high,
+力森諾科,TSE:4004,foreign_ticker,high,力森諾科=Resonac Holdings；臻鼎銅箔基板。台灣力森諾科(子公司)另列
+升齊,twp_升齊,tw_private,medium,致茂繼電器；字典無此名
+協廷,twp_協廷,tw_private,medium,弘塑加工件；字典無此名
+南亞電子材料(昆山)有限公司,ext_nan_ya_electronic_materials_kunshan,foreign_ext,high,南亞電子材料(昆山)，南亞(1303)自家子公司；未併入1303(併入會成自環)
+南通寶峰,ext_nantong_baofeng,foreign_ext,low,南通寶峰，大陸廠商(可塑劑)，全名未查
+友達,2409,dict_exact,high,
+友達光電(股)公司,2409,dict_exact,high,
+台光,2383,tw_alias,high,臻鼎(4958)銅箔基板供應商，台光=台光電子材料
+台化公司,1326,tw_alias,high,台化公司=台灣化學纖維(1326)；南亞(1303)的PTA/OX/酚供應商
+台化興業(寧波)公司,ext_formosa_chemicals_fibre_ningbo,foreign_ext,high,台化興業(寧波)，台化(1326)子公司；兩種公司/有限公司寫法併為一家
+台化興業(寧波)有限公司,ext_formosa_chemicals_fibre_ningbo,foreign_ext,high,台化興業(寧波)，台化(1326)子公司；兩種公司/有限公司寫法併為一家
+台塑公司,1301,tw_alias,high,台塑公司=台灣塑膠工業(1301)；南亞(1303)塑膠粉/改質劑/環氧氯丙烷供應商
+台塑勝高科技股份有限公司,3532,dict_exact,high,
+台塑寧波,ext_formosa_plastics_ningbo,foreign_ext,medium,台塑寧波，台塑(1301)寧波子公司；未併入
+台塑石化,6505,dict_exact,high,
+台塑美國,ext_formosa_plastics_usa,foreign_ext,medium,台塑美國，台塑(1301)美國子公司；未併入
+台灣三星電子(股)公司,twp_台灣三星電子,tw_private,medium,台灣三星電子(股)公司，三星電子台灣子公司；英業達SSD欄與SAMSUNG並列；未併入KRX:005930
+台灣信越S.E.H.,twp_台灣信越半導體,tw_private,medium,台灣信越S.E.H.與台灣信越半導體股份有限公司視為同一家(信越半導體台灣子公司)；聯電/世界矽晶片
+台灣信越半導體股份有限公司,twp_台灣信越半導體,tw_private,medium,台灣信越S.E.H.與台灣信越半導體股份有限公司視為同一家(信越半導體台灣子公司)；聯電/世界矽晶片
+台灣力森諾科,twp_台灣力森諾科,tw_private,medium,台灣力森諾科，Resonac台灣子公司；力成黏晶膠/樹脂；與『台灣力森諾科特殊氣體』為不同法人
+台灣力森諾科特殊氣體股份有限公司,twp_台灣力森諾科特殊氣體,tw_private,medium,台灣力森諾科特殊氣體，世界(5347)氣體；與『台灣力森諾科』為不同法人
+台灣國際住商電子股份有限公司,twp_台灣國際住商電子,tw_private,medium,世界(5347)光阻劑
+台灣富士電子材料股份有限公司,twp_台灣富士電子材料,tw_private,medium,世界(5347)光阻劑，FUJIFILM Electronic Materials台灣；字典1503士電為雜訊命中
+台灣巴斯夫電子材料股份有限公司,twp_台灣巴斯夫電子材料,tw_private,medium,世界(5347)化學品，BASF台灣
+台灣必成,twp_台灣必成,tw_private,medium,南亞(1303)玻纖紗
+台灣愛思開海力士,twp_台灣愛思開海力士,tw_private,medium,群聯(8299)快閃/DDR；SK hynix台灣子公司；未併入KRX:000660；與台灣海力士/台灣愛思開是否同一法人未知，分開
+台灣愛思開股份有限公司,twp_台灣愛思開,tw_private,medium,台灣愛思開股份有限公司；英業達SSD欄與SK-Hynix並列；未併入KRX:000660
+台灣日東,twp_台灣日東,tw_private,medium,力成黏晶膠，Nitto Denko台灣
+台灣東應化股份有限公司,twp_台灣東應化,tw_private,medium,世界光阻劑，東京應化(TOK)台灣
+台灣海力士,twp_台灣海力士,tw_private,medium,威剛(3260)DRAM/FLASH IC；SK hynix台灣子公司；未併入KRX:000660
+台灣積體電路製造(股)公司,2330,dict_exact,high,
+台灣積體電路製造股份有限公司,2330,dict_exact,high,
+台灣道邦,twp_台灣道邦,tw_private,low,精材(3374)綠漆；無法確認全名
+台灣銅業,twp_台灣銅業,tw_private,medium,南亞銅線
+台盟,twp_台盟,tw_private,medium,致茂PC板
+台積公司,2330,tw_alias,high,台積公司=台灣積體電路製造(台積電)；創意(3443)晶圓供應商
+台積電,2330,dict_exact,high,
+台虹,8039,dict_exact,high,
+台達,2308,tw_alias,high,萬潤(6187)馬達供應商，指台達電(2308)；非台達化(1309)
+台銀,twp_臺灣銀行,tw_private,high,台銀=臺灣銀行(頎邦黃金)；字典(全部上市櫃)無此公司，故非上市櫃
+合嘉(聯盛),twp_合嘉_聯盛,tw_private,low,良維塑膠粒；原文括號內為關係企業/實際廠名，無法拆
+吉時利,ext_keithley,foreign_ext,medium,吉時利=Keithley(現為Tektronix品牌)；非獨立上市公司
+名超,twp_名超,tw_private,medium,弘塑加工件
+唐毅機械,twp_唐毅機械,tw_private,medium,弘塑加工件
+啟睿,twp_啟睿,tw_private,medium,萬潤加工零件
+國巨,2327,dict_exact,high,
+國致(佳男),twp_國致_佳男,tw_private,low,良維端子/銅片；括號內無法拆
+基恩斯,TSE:6861,foreign_ticker,medium,基恩斯=Keyence；弘塑(3131)市購件；原文可能指台灣基恩斯子公司，未區分
+士林,1503,tw_alias,high,萬潤(6187)馬達供應商，指士林電機(1503，字典簡稱士電)；非士林紙業(1903)
+奇景光電,NASDAQ:HIMX,foreign_ticker,high,奇景光電=Himax Technologies(總部台南，僅在NASDAQ上市)；視為台灣公司T1
+威健,3033,tw_alias,high,致茂(2360)記憶體/FPGA通路商，威健=威健實業(3033)；同年報另一份以全名威健實業對到3033；非威健生技(6661)
+威健實業股份有限公司,3033,dict_exact,high,
+安士克,twp_安士克,tw_private,low,萬潤馬達；全名/國別未查證
+安富利,NASDAQ:AVT,foreign_ticker,medium,安富利=Avnet(通路商)；致茂(2360)記憶體
+安川,TSE:6506,foreign_ticker,high,安川=Yaskawa Electric；萬潤馬達
+安捷倫,NYSE:A,foreign_ticker,medium,安捷倫=Agilent Technologies；萬潤檢測儀器。電子量測事業已於2014分拆為Keysight，原文可能沿用舊名
+安美特,ext_atotech,foreign_ext,medium,安美特=Atotech(2022年被MKS收購)；臻鼎化學品
+安馳,3528,dict_exact,high,
+宜技,twp_宜技,tw_private,medium,致茂繼電器
+富上美,twp_富上美,tw_private,medium,良維塑膠粒
+寧波多普勒,ext_ningbo_doppler,foreign_ext,low,寧波多普勒，大陸廠商，全名未查
+寶韻,twp_寶韻,tw_private,medium,弘塑市購件
+導航電,twp_導航電,tw_private,low,弘塑工程件；名稱可能是簡稱
+岩督科技,twp_岩督科技,tw_private,medium,群聯系統產品/外殼
+峰允,twp_峰允,tw_private,medium,萬潤加工零件
+崇越CO2,twp_崇越CO2,tw_private,low,弘塑市購件；可能是崇越科技(5434)的CO2品項，不併
+崇越科技股份有限公司,5434,dict_exact,high,
+廣錸,twp_廣錸,tw_private,medium,弘塑加工件
+弦知,twp_弦知,tw_private,low,宜鼎控制晶片；名稱無法查證
+御弘,twp_御弘,tw_private,medium,弘塑加工件
+微星科技,2377,dict_exact,high,
+德州儀器,NASDAQ:TXN,foreign_ticker,high,TI/德州儀器為同一家(Texas Instruments)
+必成玻璃纖維(昆山)有限公司,ext_bicheng_glass_fiber_kunshan,foreign_ext,medium,必成玻璃纖維(昆山)，南亞(1303)玻纖紗；與台灣必成是否為同一法人未知，分開
+志超科技,8213,dict_exact,high,
+恆勁,twp_恆勁,tw_private,medium,力成基板
+慧榮,NASDAQ:SIMO,foreign_ticker,high,慧榮=Silicon Motion Technology(總部新竹，僅在NASDAQ上市)；視為台灣公司T1
+扇港元器件,ext_shangang_components,foreign_ext,low,扇港元器件，上詮陶瓷套頭等；國別推定為大陸，未查證
+拓緯,twp_拓緯,tw_private,medium,致茂繼電器
+文曄,3036,dict_exact,high,
+文曄科技股份有限公司,3036,dict_exact,high,
+新加坡京瓷亞太,ext_kyocera_asia_pacific_singapore,foreign_ext,medium,新加坡京瓷亞太=Kyocera Asia Pacific(新加坡子公司)，母公司京瓷(TSE:6971)；未併入
+新普,6121,dict_exact,high,
+新能源,ext_xinnengyuan,foreign_ext,low,新能源(仁寶電池欄)；可能是新能源科技(ATL)，無法確認
+无棣鑫岳化工集团有限公司,ext_wudi_xinyue_chemical,foreign_ext,high,无棣鑫岳化工集团，山東，環氧氯丙烷
+日月光半導體(上海)有限公司,ext_ase_shanghai,foreign_ext,high,日月光半導體(上海)(ASEMTL SH)，日月光投控(3711)自家子公司；未併入3711(併入會成自環)
+日月光電子(股)公司,twp_日月光電子,tw_private,medium,日月光電子(股)公司(ASEE)，日月光投控(3711)自家子公司；未併入3711(併入會成自環)
+晁揚,twp_晁揚,tw_private,medium,力成樹脂
+景碩,3189,dict_exact,high,
+晶凱,twp_晶凱,tw_private,medium,弘塑工程件
+暉陽,twp_暉陽,tw_private,medium,弘塑加工件
+有研,ext_youyan,foreign_ext,low,有研(靶材)；可能是有研新材(SSE:600206)或有研億金，無法確認
+杜邦,NYSE:DD,foreign_ticker,medium,杜邦=DuPont de Nemours；臻鼎銅箔基板。電子材料事業2025-11分拆為Qnity，原文年度內供貨者是否已屬Qnity未查證
+東方馬達,ext_oriental_motor,foreign_ext,medium,東方馬達=Oriental Motor Co.(日本)；查證結果為未上市，不給代號；萬潤馬達欄
+東瑋,twp_東瑋,tw_private,medium,良維端子/銅片
+松勁,twp_松勁,tw_private,medium,弘塑加工件
+樂華,twp_樂華,tw_private,medium,弘塑市購件
+欣強,twp_欣強,tw_private,medium,宜鼎印刷電路板
+永傑,twp_永傑,tw_private,medium,弘塑加工件
+汎達SMC,twp_汎達SMC,tw_private,low,弘塑市購件；可能是SMC代理商，不併入TSE:6273
+淞立,twp_淞立,tw_private,medium,萬潤加工零件
+源創,twp_源創,tw_private,medium,弘塑工程件
+漢碩(正碩),twp_漢碩_正碩,tw_private,low,良維五金件；括號內無法拆
+潮州三環,SZSE:300408,foreign_ticker,high,潮州三環(集團)；上詮陶瓷套頭等
+濠瑋,twp_濠瑋,tw_private,medium,良維內模/五金件
+瀚軒,twp_瀚軒,tw_private,medium,精材研磨液
+珠海冠宇,SSE:688772,foreign_ticker,high,Cosmx=Zhuhai CosMX Battery(珠海冠宇，科創板)；廣達(2382)的Cosmx與仁寶(2324)的珠海冠宇是同一家
+琦瑾,twp_琦瑾,tw_private,medium,良維內模/塑膠件
+琳得科先進,ext_lintec_advanced,foreign_ext,low,琳得科先進(黏晶膠)；推定琳得科(Lintec)旗下，國別未查
+環球晶圓,6488,dict_exact,high,
+環球晶圓股份有限公司,6488,dict_exact,high,
+盛泰,twp_盛泰,tw_private,low,宜鼎其他電子零件；名稱無法查證
+研華,2395,dict_exact,high,
+碩豐,twp_碩豐,tw_private,medium,良維內模/塑膠件
+禮鼎,twp_禮鼎,tw_private,low,力成基板；全名/所屬集團未查證
+科創,twp_科創,tw_private,medium,良維五金件；字典8932智通為雜訊命中
+競旺科技股份有限公司,twp_競旺科技,tw_private,medium,微星(2377)印刷電路板
+精成科技股份有限公司,6191,dict_exact,high,
+統新光訊,6426,dict_exact,high,
+綦鋒,twp_綦鋒,tw_private,medium,萬潤加工零件
+緯銓,twp_緯銓,tw_private,medium,弘塑工程件
+美光,NASDAQ:MU,foreign_ticker,high,美光/美光科技/Micron為同一家(Micron Technology)
+美光科技,NASDAQ:MU,foreign_ticker,high,美光/美光科技/Micron為同一家(Micron Technology)
+美商杜邦研磨材料股份有限公司,ext_dupont_cmp_us,foreign_ext,medium,美商杜邦研磨材料股份有限公司，杜邦CMP事業；世界(5347)化學品；不併入杜邦母公司
+美商英特格有限公司,ext_entegris_us,foreign_ext,medium,美商英特格=Entegris(NASDAQ:ENTG)的台灣法人/分公司；未併入
+美商英特爾亞太科技有限公司,ext_intel_asia_pacific,foreign_ext,medium,美商英特爾亞太科技，英業達表中與INTEL並列；未併入母公司NASDAQ:INTC
+美商超微半導體(股)公司,ext_amd_us_entity,foreign_ext,medium,美商超微半導體(股)公司，英業達表中與AMD並列；可能是AMD的台灣分公司；未併入NASDAQ:AMD
+美國格羅方德,ext_globalfoundries_us,foreign_ext,medium,美國格羅方德，群聯(8299)；含國別字樣視為地區法人；未併入NASDAQ:GFS
+群創,3481,dict_exact,high,
+群創光電(股)公司,3481,dict_exact,high,
+群翔,twp_群翔,tw_private,medium,良維端子/銅片
+義雄,twp_義雄,tw_private,medium,弘塑市購件
+耀新,twp_耀新,tw_private,medium,致茂PC板
+聯亞科技股份有限公司,twp_聯亞科技,tw_private,low,世界氣體供應商；全名聯亞科技，與字典3081聯亞光電工業(聯亞)不同名，不採用
+聯強,2347,dict_exact,high,
+聯發科,2454,dict_exact,high,
+聯華氣體工業股份有限公司,twp_聯華氣體工業,tw_private,medium,世界氣體；是否為聯華實業(1229)子公司未查證，不併
+聯華電子,2303,dict_exact,high,
+聯華電子(股)公司,2303,dict_exact,high,
+聯電集團,2303,tw_alias,medium,集團名稱；群聯(8299)控制晶片/電源管理晶片的晶圓代工來源，對到聯電(2303)；實際供貨者可能含聯電集團子公司
+至上,8112,dict_exact,high,
+至上電子股份有限公司,8112,dict_exact,high,
+臺灣萬騰榮,twp_臺灣萬騰榮,tw_private,medium,精材靶材；推定Materion台灣子公司
+興普,twp_興普,tw_private,medium,致茂PC板
+艾睿電子,NYSE:ARW,foreign_ticker,medium,艾睿電子=Arrow Electronics(通路商)；原文可能指台灣子公司，未區分
+英韌,ext_innogrit,foreign_ext,low,英韌(控制晶片)；推定InnoGrit，無法確認國別/上市
+茂綸,6227,dict_exact,high,
+荃立精密,twp_荃立精密,tw_private,medium,群聯系統產品/外殼
+華新科,2492,dict_exact,high,
+華新麗華,1605,dict_exact,high,
+華立企業股份有限公司,3010,dict_exact,high,
+萬桉達,twp_萬桉達,tw_private,medium,良維五金件
+萬榮(捷宇),twp_萬榮_捷宇,tw_private,low,良維內模/插頭；括號內無法拆
+萬達,twp_萬達,tw_private,low,良維端子/銅片；字典5220萬達光電、6968萬達寵物與此脈絡不符，不採用
+視動自動化,twp_視動自動化,tw_private,medium,弘塑工程件
+豐藝電子股份有限公司,6189,dict_exact,high,
+賢昇,twp_賢昇,tw_private,medium,弘塑市購件
+超慧,twp_超慧,tw_private,medium,弘塑工程件
+超昱光電,twp_超昱光電,tw_private,low,上詮光纖光纜；國別未查證
+輝耀,twp_輝耀,tw_private,medium,弘塑加工件
+邑昇,5291,dict_exact,high,
+金器,1590,tw_alias,medium,金器=亞德客(AirTAC)在台品牌(金器工業)；萬潤(6187)氣壓缸供應商；法人未逐一查證，池內配對來自此別名
+鎧俠,TSE:285A,foreign_ticker,high,Kioxia Holdings(2024-12上市東證)；鎧俠控股株式會社即母公司本身
+鎧俠控股株式會社,TSE:285A,foreign_ticker,high,Kioxia Holdings(2024-12上市東證)；鎧俠控股株式會社即母公司本身
+鎰鈦,twp_鎰鈦,tw_private,medium,良維塑膠件
+鏶鑫企業,twp_鏶鑫企業,tw_private,medium,南亞銅線
+長華電材,8070,dict_exact,high,
+長飛,SSE:601869,foreign_ticker,medium,長飛=長飛光纖光纜(YOFC)；A股601869，另有H股6869.HK，取A股
+關東鑫林科技股份有限公司,twp_關東鑫林科技,tw_private,medium,世界化學品，關東化學JV？未查證
+阿博隆,twp_阿博隆,tw_private,low,上詮光纖被動元件；國別未查證
+陽安,twp_陽安,tw_private,low,上詮光纖光纜；國別未查證
+順達,3211,dict_exact,high,
+飛斯妥,ext_festo,foreign_ext,high,飛斯妥=Festo(德國，家族持有未上市)
+高精準,twp_高精準,tw_private,medium,致茂機構材料
+鴻海精密,2317,tw_alias,high,鴻海精密=鴻海精密工業(2317)；上詮(3363)金屬車件等供應商
+鴻騰駒,twp_鴻騰駒,tw_private,medium,弘塑工程件
+"ASE Technology Holding Co., Ltd.",3711,edgar_query,high,日月光投控 (SEC full-text query)
+"Hon Hai Precision Industry Co., Ltd.",2317,edgar_query,high,鴻海 (SEC full-text query)
+Advanced Semiconductor Engineering Inc.,3711,edgar_query,high,日月光投控 (SEC full-text query)
+Taiwan Semiconductor Manufacturing Co.,2330,edgar_query,high,台積電 (SEC full-text query)
+Taiwan Semiconductor Manufacturing Company Ltd.,2330,edgar_query,high,台積電 (SEC full-text query)
+Taiwan Semiconductor Manufacturing Company Limited,2330,edgar_query,high,台積電 (SEC full-text query)
+Wistron Corporation,3231,edgar_query,high,緯創 (SEC full-text query)
+Quanta Computer Inc.,2382,edgar_query,high,廣達 (SEC full-text query)
+Taiwan Semiconductor Manufacturing Company,2330,edgar_query,high,台積電 (SEC full-text query)
+Unimicron Technology Corporation,3037,edgar_query,high,欣興 (SEC full-text query)
+Delta Electronics Incorporated,2308,edgar_query,high,台達電 (SEC full-text query)
+Hon Hai Precision,2317,edgar_query,high,鴻海 (SEC full-text query)
+MediaTek Inc.,2454,edgar_query,high,聯發科 (SEC full-text query)
+TSMC,2330,edgar_query,high,台積電 (SEC full-text query)
+Advanced Semiconductor Engineering,3711,edgar_query,high,日月光投控 (SEC full-text query)
+Accton Technology,2345,edgar_query,high,智邦 (SEC full-text query)
+"Taiwan Semiconductor Manufacturing Co., Ltd.",2330,edgar_query,high,台積電 (SEC full-text query)
+"Advanced Semiconductor Engineering, Inc.",3711,edgar_query,high,日月光投控 (SEC full-text query)
+Taiwan Semiconductor Manufacturing Corporation,2330,edgar_query,high,台積電 (SEC full-text query)
+Foxconn,2317,edgar_query,high,鴻海 (SEC full-text query)
+Delta Electronics,2308,edgar_query,high,台達電 (SEC full-text query)
+Quanta Computer Incorporated,2382,edgar_query,high,廣達 (SEC full-text query)
+Quanta Computer,2382,edgar_query,high,廣達 (SEC full-text query)
+ASE group,3711,edgar_query,high,日月光投控 (SEC full-text query)
+Foxconn Hon Hai,2317,edgar_query,high,鴻海 (SEC full-text query)
+Foxconn Technology Group,2317,edgar_query,medium,"鴻海 (SEC full-text query); group/subsidiary name printed, not the listed parent's own name"
+Foxconn Cloud Network Technology Singapore Pte. Ltd.,2317,edgar_query,medium,"鴻海 (SEC full-text query); group/subsidiary name printed, not the listed parent's own name"
+"Delta Electronics, Inc.",2308,edgar_query,high,台達電 (SEC full-text query)
+Wistron,3231,edgar_query,high,緯創 (SEC full-text query)
+Taiwan Semiconductor Manufacturing,2330,edgar_query,high,台積電 (SEC full-text query)
+3M,NYSE:MMM,foreign_ticker,high,3M Company；台積電研磨液、研磨墊、鑽石碟
+AGC,TSE:5201,foreign_ticker,high,AGC Inc.(舊名旭硝子)；台積電研磨材料
+Air Liquide,EURONEXT:AI,foreign_ticker,high,Air Liquide(巴黎泛歐)；台積電化學原料、氣體
+Air Products,NYSE:APD,foreign_ticker,high,Air Products and Chemicals；台積電氣體
+Amphenol Assemble Technology,ext_amphenol_assemble_technology,foreign_ext,medium,Amphenol Assemble Technology，Amphenol(NYSE:APH)子公司，未併入母公司；勤誠 CABLE(FY2022)
+Anglo,ext_anglo,foreign_ext,low,Anglo，推定為 Anglo American 或其鉑金子公司，無法確認法人；光洋科濺鍍材料
+BASF,XETRA:BAS,foreign_ticker,high,BASF SE；台積電化學原料
+Cabot Microelectronics,ext_cmc_materials,foreign_ext,high,Cabot Microelectronics(後改名 CMC Materials)，2022-07 被 Entegris(NASDAQ:ENTG)併購；併購不是改名，未併入，same_as 候選；台積電研磨材料(FY2022)
+Central Glass,TSE:4044,foreign_ticker,high,Central Glass；台積電氣體
+DuPont,NYSE:DD,foreign_ticker,high,DuPont de Nemours，與臻鼎的杜邦同一節點；台積電化學、黃光、研磨材料
+Entegris,NASDAQ:ENTG,foreign_ticker,high,Entegris；台積電化學原料、氣體、研磨材料
+FST,3532,dict_exact,high,
+Fujibo,TSE:3104,foreign_ticker,high,Fujibo Holdings 富士紡；台積電研磨墊
+Fujimi,TSE:5384,foreign_ticker,high,Fujimi Incorporated；台積電研磨液
+Fujiﬁlm Electronic Materials,ext_fujifilm_electronic_materials,foreign_ext,high,Fujifilm Electronic Materials，富士軟片子公司，未併入母公司(TSE:4901)；原文 fi 是連字 U+FB01
+GLOBALFOUNDRIES,NASDAQ:GFS,foreign_ticker,high,GLOBALFOUNDRIES=GlobalFoundries(全大寫寫法)
+GlobalWafers,6488,tw_alias,high,GlobalWafers=環球晶圓(6488)；台積電矽晶圓
+Greathhill,ext_greathhill,foreign_ext,low,Greathhill，原文拼法如此，身分與國別不明；光洋科濺鍍材料
+Heraeus,ext_heraeus,foreign_ext,high,Heraeus 賀利氏(德國家族企業，未上市)；光洋科濺鍍材料
+Hynix,KRX:000660,foreign_ticker,high,Hynix=SK hynix
+JPC,ext_jpc,foreign_ext,low,JPC，長科金、鈀供應商；可能是日本高純度化學 Japan Pure Chemical(TSE:4973)，未查證。原列 D001627 誤配佳必琪(6197)，已用更正列 D001686 取消
+JSR,TSE:4185,foreign_ticker,high,JSR Corporation，2024-06 被 JIC 收購下市，FY2022–FY2023 時仍上市；台積電黃光材料
+Johnson Matthey,LSE:JMAT,foreign_ticker,high,Johnson Matthey(倫敦上市)；光洋科濺鍍材料
+Kanto PPC,twp_關東鑫林科技,tw_private,medium,Kanto PPC 推定為關東鑫林科技(Kanto-PPC)，未查證；台積電化學原料
+Kuang Ming,twp_kuang_ming,tw_private,low,Kuang Ming，中文名與法人不明，國別依名稱推定台灣；台積電化學原料
+Kyocera,TSE:6971,foreign_ticker,high,Kyocera 京瓷；力成樹脂
+Linde LienHwa,twp_聯華氣體工業,tw_private,medium,Linde LienHwa=聯華氣體工業股份有限公司(聯華實業與 BOC／林德合資)，與世界先進列的聯華氣體工業同一法人；台積電氣體
+Lumentum,NASDAQ:LITE,foreign_ticker,high,Lumentum；上詮光主動元件
+Materion,NYSE:MTRN,foreign_ticker,high,Materion Corporation；光洋科濺鍍材料
+Merck,XETRA:MRK,foreign_ticker,medium,Merck，半導體材料脈絡推定為德國 Merck KGaA(不是美國 Merck & Co.)；台積電化學原料、氣體
+Metalor,ext_metalor,foreign_ext,high,Metalor Technologies(瑞士貴金屬，未上市；2016 起為田中貴金屬子公司，未併入 ext_tanaka_kikinzoku)；長科銀、金、鈀(FY2022)
+NMB (欣緯),TSE:6479,foreign_ticker,medium,NMB=美蓓亞三美 MinebeaMitsumi 的品牌，括號內的欣緯推定為代理商；勤誠散熱風扇(FY2022)
+Nexflex,ext_nexflex,foreign_ext,medium,Nexflex，推定為韓國 FCCL 廠，未查證；臻鼎銅箔基板
+Nikko Metals,TSE:5016,foreign_ticker,medium,Nikko Metals=JX 金屬(舊名 JX Nippon Mining & Metals，2025-03 以 JX Advanced Metals 上市)；長科銅合金卷材(FY2022)
+Nippon Micrometal Corporation,ext_nippon,foreign_ext,medium,FY2022 原文全名 Nippon Micrometal Corporation(日鐵集團金線廠)，與 FY2023 起的「Nippon」同一節點
+Nippon Sanso Taiwan,twp_nippon_sanso_taiwan,tw_private,medium,Nippon Sanso Taiwan，日本酸素控股(TSE:4091)的台灣子公司，未併入母公司；台積電氣體
+Nissan,TSE:4021,foreign_ticker,medium,Nissan，黃光材料脈絡推定為日產化學 Nissan Chemical(不是日產汽車)；台積電
+Nvidia,NASDAQ:NVDA,foreign_ticker,high,Nvidia=NVIDIA
+OFS LLC,ext_ofs,foreign_ext,medium,OFS LLC=OFS，與 FY2025 同一節點
+OM,ext_om,foreign_ext,low,OM，導線架供應商，全名與國別不明；長科(FY2022)
+Poongsan,KRX:103140,foreign_ticker,high,Poongsan 豐山；長科銅合金卷材(FY2022)
+Praxair,ext_praxair,foreign_ext,high,Praxair，2018 起為 Linde plc(NASDAQ:LIN)子公司；合併不是改名，未併入；台積電氣體(FY2022)
+Proterial,ext_proterial,foreign_ext,high,Proterial=舊日立金屬，2023 被 Bain 收購下市；長科鐵鎳合金卷材(FY2022)
+RASA,TSE:4022,foreign_ticker,medium,RASA，推定為 RASA Industries(ラサ工業)；台積電化學原料
+Resonac (HK),ext_resonac_hk,foreign_ext,medium,昭和電工香港子公司 2023 改名 Resonac (HK)，兩個名稱併為同一節點；力森諾科(TSE:4004)子公司，未併入母公司；力成黏晶膠
+SABIC,TADAWUL:2010,foreign_ticker,high,SABIC 是集團名，對到上市母公司；FY2025 的 SHPP(SABIC) 是其特殊事業子公司(ext_shpp_sabic)，未併，same_as 候選；良維無鹵塑膠料
+SEH,ext_shin_etsu_handotai,foreign_ext,high,SEH=信越半導體，信越化學子公司，未併入母公司(TSE:4063)；台積電矽晶圓
+SILTRONIC Singapore,ext_siltronic_singapore,foreign_ext,high,Siltronic 新加坡子公司，未併入母公司 Siltronic AG(XETRA:WAF)；聯電矽晶片
+SK Materials,ext_sk_materials,foreign_ext,medium,SK Materials，2021-12 併入 SK Inc.，特殊氣體事業移到新設的 SK specialty；法人不同，未併，same_as 候選 ext_sk_specialty；台積電氣體(FY2022)
+SK siltron,ext_sk_siltron,foreign_ext,high,SK siltron，SK Inc. 子公司，未上市；台積電矽晶圓
+"SK specialty Co., Ltd.",ext_sk_specialty,foreign_ext,high,SK specialty，SK Inc. 子公司，未上市；承接 SK Materials 的特殊氣體事業；台積電氣體(FY2023)
+SUMCO,TSE:3436,foreign_ticker,high,SUMCO，與聯電的 SUMCO Group 同一節點；台積電矽晶圓
+Shin-Etsu Chemical,TSE:4063,foreign_ticker,high,Shin-Etsu Chemical 信越化學；台積電黃光材料
+Shiny,1773,dict_exact,high,代號由更正列 D001688、D001689 指定
+Showa Denko(HK),ext_resonac_hk,foreign_ext,medium,昭和電工香港子公司 2023 改名 Resonac (HK)，兩個名稱併為同一節點；力森諾科(TSE:4004)子公司，未併入母公司；力成黏晶膠
+Siltronic,XETRA:WAF,foreign_ticker,high,Siltronic AG；台積電矽晶圓
+Sojitz,TSE:2768,foreign_ticker,high,Sojitz 雙日(日本商社)；光洋科濺鍍材料
+Sumitomo Chemical,TSE:4005,foreign_ticker,high,Sumitomo Chemical 住友化學；台積電黃光材料
+T.O.K.,TSE:4186,foreign_ticker,high,T.O.K.=東京應化 Tokyo Ohka Kogyo；台積電黃光材料
+TANAKA,ext_tanaka_kikinzoku,foreign_ext,medium,TANAKA=田中貴金屬，與力成的 Tanaka 同一節點；光洋科濺鍍材料
+TAZMO,TSE:6266,foreign_ticker,high,TAZMO(タツモ)；弘塑工程件
+Taiwan Material Technology,twp_taiwan_material_technology,tw_private,low,Taiwan Material Technology，中文名與法人不明；台積電氣體
+Tokuyama,TSE:4043,foreign_ticker,high,Tokuyama 德山；台積電化學原料
+UMETOKU,ext_umetoku,foreign_ext,medium,UMETOKU，日本金屬材料商，上市狀態未查證；長科鐵鎳合金卷材(FY2022)
+Wah Lee,3010,dict_exact,high,
+Western Digital,NASDAQ:WDC,foreign_ticker,high,Western Digital；廣達 SSD
+Wieland,ext_wieland,foreign_ext,high,Wieland(德國家族企業，未上市)；長科銅合金卷材(FY2022)
+三和,twp_三和,tw_private,low,三和，名稱常見，無法確認法人；富喬(1815)澱粉等漿料
+三福化工,4755,dict_exact,high,
+佳友化工,twp_佳友化工,tw_private,medium,南亞(1303)安定劑供應商；未查到上市櫃
+佳必琪股份有限公司,6197,dict_exact,high,
+健暉(翔暉),twp_健暉_翔暉,tw_private,low,健暉(翔暉)，括號內推定為關係企業或代理；良維端子／銅片(FY2022)
+健鼎,3044,dict_exact,high,
+全漢企業股份有限公司,3015,dict_exact,high,
+利豐,twp_利豐,tw_private,low,利豐，名稱常見，無法確認法人；良維塑膠粒(FY2022)
+卓昱,twp_卓昱,tw_private,medium,卓昱與卓昱(卓鈺)是同一供應商，併為同一節點；良維塑膠件
+卓昱(卓鈺),twp_卓昱,tw_private,medium,卓昱與卓昱(卓鈺)是同一供應商，併為同一節點；良維塑膠件
+協宏,twp_協宏,tw_private,medium,弘塑(3131)加工件供應商
+南亞(昆山),ext_nanya_kunshan,foreign_ext,low,南亞(昆山)，可能是南亞電路板(昆山)或南亞電子材料(昆山)，無法確認，不併；力成基板(FY2022)
+南俊國際股份有限公司,6584,dict_exact,high,
+南方鉭業,ext_nanfang_tantalum,foreign_ext,low,南方鉭業，身分與國別未查到；光洋科濺鍍材料
+台化興業(寧波)公司,ext_formosa_chemicals_fibre_ningbo,foreign_ext,high,與既有別名「台化興業(寧波)公司」只差相容字元(NFKC 相同)
+台化興業(寧波)有限公司,ext_formosa_chemicals_fibre_ningbo,foreign_ext,high,與既有別名「台化興業(寧波)有限公司」只差相容字元(NFKC 相同)
+台塑寧波,ext_formosa_plastics_ningbo,foreign_ext,medium,與既有別名「台塑寧波」只差相容字元(NFKC 相同)
+台林通信股份有限公司,twp_台林通信,tw_private,medium,勤誠 PCBA(FY2022)；和上市的台林電通(5353)不同家
+台灣⽇電產理德股份有限公司,twp_台灣日電產理德,tw_private,medium,日本電產(Nidec)台灣子公司，未併入母公司；原文的「日」是康熙部首 U+2F47；勤誠散熱風扇(FY2022)
+台灣威騰電子(股)公司,twp_台灣威騰電子,tw_private,medium,Western Digital 台灣子公司，未併入母公司(NASDAQ:WDC)；英業達硬碟
+台灣希捷科技(股)公司,twp_台灣希捷科技,tw_private,medium,Seagate 台灣子公司，未併入母公司；英業達硬碟
+台灣昭和,twp_台灣力森諾科,tw_private,medium,台灣昭和(FY2022)推定隨昭和電工改名為台灣力森諾科，併為同一節點；力成樹脂
+台灣昭和電工,twp_台灣力森諾科,tw_private,medium,台灣昭和電工(FY2022)推定隨昭和電工改名為台灣力森諾科，併為同一節點；長科封膠樹酯
+台灣東芝電子零組件(股)公司,twp_台灣東芝電子零組件,tw_private,medium,Toshiba 集團台灣子公司，未併入母公司；英業達硬碟
+台灣美光記憶體(股)公司,twp_台灣美光記憶體,tw_private,medium,Micron 台灣子公司，未併入母公司(NASDAQ:MU)；英業達 SSD
+台灣艾杰旭,twp_台灣艾杰旭,tw_private,medium,台灣艾杰旭=AGC 台灣子公司，未併入母公司(TSE:5201)；精材研磨液
+台灣鎧俠(股)公司,twp_台灣鎧俠,tw_private,medium,Kioxia 台灣子公司，未併入母公司(TSE:285A)；英業達 SSD(FY2022)
+台陽實業,twp_台陽實業,tw_private,medium,弘塑(3131)工程件供應商
+史陶比爾,ext_staubli,foreign_ext,high,史陶比爾=Stäubli(瑞士家族企業，未上市)；弘塑市購件
+呈茂,twp_呈茂電子,tw_private,medium,呈茂與呈茂電子是同一供應商，併為同一節點；群聯 PCB
+呈茂電子,twp_呈茂電子,tw_private,medium,呈茂與呈茂電子是同一供應商，併為同一節點；群聯 PCB
+和椿,6215,dict_exact,high,
+唯晟實業,twp_唯晟實業,tw_private,medium,群聯連接器、外殼(FY2022)
+嘉澤端子工業股份有限公司,3533,dict_exact,high,
+均瑞,twp_均瑞,tw_private,medium,弘塑(3131)工程件供應商
+大展電線電纜,twp_大展電線電纜,tw_private,low,大展電線電纜，未查到上市櫃，國別依名稱推定台灣；光洋科濺鍍材料
+大洋,twp_大洋,tw_private,low,弘塑(3131)加工件供應商；字典簡稱精確比對會對到大洋塑膠(1321)，未必同一家，已用更正列取消，低信心不併
+天祥金屬,twp_天祥金屬,tw_private,medium,南亞(1303)銅線供應商(FY2022)；未查到上市櫃
+奕豐,twp_奕豐,tw_private,medium,弘塑(3131)加工件供應商
+定穎,3715,tw_alias,medium,定穎=定穎電子，上市母公司為定穎投控(3715)；宜鼎 PCB
+山洋電機,TSE:6516,foreign_ticker,high,山洋電機=Sanyo Denki；勤誠散熱風扇(FY2022)
+嵩林科技股份有限公司,twp_嵩林科技,tw_private,medium,勤誠 CABLE(FY2022)
+川湖科技股份有限公司,2059,dict_exact,high,
+常誠,twp_常誠,tw_private,medium,弘塑(3131)工程件供應商
+康舒科技股份有限公司,6282,dict_exact,high,
+建弘股份有限公司,twp_建弘,tw_private,medium,勤誠 CABLE(FY2022)
+建準電機工業股份有限公司,2421,dict_exact,high,
+建誼,twp_建誼,tw_private,medium,弘塑(3131)市購件供應商
+彰京,twp_彰京,tw_private,medium,弘塑(3131)市購件供應商
+德泰貿易,twp_德泰貿易,tw_private,medium,德泰貿易；富喬(1815)硬硼等原料
+志超,8213,dict_exact,high,
+思創數位科技有限公司,twp_思創數位科技,tw_private,medium,勤誠 PCBA(FY2022)
+思柏,twp_思柏,tw_private,low,思柏，未查到上市櫃與法人；精材鋁蝕刻液(FY2023)
+恩驊力(蒂斯曼),ext_envalior,foreign_ext,high,恩驊力 Envalior，DSM 工程材料事業與朗盛 2023-04 合組的新公司，未上市；法人不同，未併入 ext_dsm，same_as 候選；良維無鹵塑膠料(FY2024)
+昭和特殊氣體股份有限公司,twp_台灣力森諾科特殊氣體,tw_private,medium,昭和特殊氣體推定於 2023 隨昭和電工改名力森諾科而更名，併為同一節點；世界先進氣體(FY2022)
+昱鑫科技（蘇州）有限公司,ext_yuxin_tech_suzhou,foreign_ext,medium,昱鑫科技(蘇州)，中國法人，母公司未查證；微星印刷電路板(FY2022)；原文用全形括號
+智強科技精密股份有限公司,twp_智強科技精密,tw_private,medium,勤誠沖壓製品(FY2022)
+東莞華新,ext_dongguan_walsin,foreign_ext,medium,東莞華新，推定為華新麗華(1605)東莞子公司，未併入母公司；良維銅線
+欣興電子,3037,dict_exact,high,
+深南電路,SZSE:002916,foreign_ticker,high,深南電路 Shennan Circuits；力成基板(FY2022)
+潤太,twp_潤太,tw_private,medium,弘塑(3131)加工件供應商
+瑞軒科技股份有限公司,2489,dict_exact,high,
+立晟,twp_立晟,tw_private,medium,弘塑(3131)加工件供應商
+立訊精密有限公司,SZSE:002475,foreign_ticker,high,立訊精密=Luxshare Precision；勤誠 CABLE(FY2022)
+美商羅門哈斯研磨材料股份有限公司,ext_dupont_cmp_us,foreign_ext,medium,美商羅門哈斯研磨材料=Rohm and Haas CMP，推定後來隨杜邦改名美商杜邦研磨材料，併為同一節點；世界先進化學品
+耀順,twp_耀順,tw_private,medium,弘塑(3131)加工件供應商
+聯強國際,2347,dict_exact,high,
+致瑋,twp_致瑋,tw_private,medium,良維五金件(FY2022)
+臻鼎,4958,tw_alias,high,臻鼎=臻鼎-KY(4958)；力成基板(FY2022)，FY2023 起改列子公司禮鼎(twp_禮鼎)，未併
+興英數位科技(深圳)有限公司,ext_xingying_digital_shenzhen,foreign_ext,medium,興英數位科技(深圳)，中國法人，母公司不明；技嘉其他重要零件
+艾波比,SIX:ABBN,foreign_ticker,medium,艾波比=ABB 的中文品牌名，原文可能指台灣子公司；弘塑市購件
+艾睿,NYSE:ARW,foreign_ticker,medium,艾睿=Arrow Electronics，與群聯的艾睿電子同一節點；原文可能指台灣子公司
+英磊,twp_英磊,tw_private,medium,弘塑(3131)工程件供應商
+茂宣,twp_茂宣,tw_private,medium,致茂(2360)轉換器 IC 通路商
+華福,twp_華福,tw_private,medium,弘塑(3131)工程件供應商；有一個年度的文字層用相容字元 福(U+FA1B)，NFKC 相同，併為同一節點
+華禕(蘇州)有限公司,ext_huayi_suzhou,foreign_ext,medium,華禕(蘇州)，中國法人，母公司未查證；勤誠 PCBA(FY2022)
+華福,twp_華福,tw_private,medium,弘塑(3131)工程件供應商；有一個年度的文字層用相容字元 福(U+FA1B)，NFKC 相同，併為同一節點
+蒂斯曼,ext_dsm,foreign_ext,medium,蒂斯曼=DSM(Royal DSM，原 EURONEXT:DSM；2023 併入 DSM-Firmenich 後下市)，集團名；良維無鹵塑膠料(FY2022–FY2023)
+藹司蒂,ext_aisidi,foreign_ext,low,藹司蒂，身分與國別不明；臻鼎銅箔基板
+蘇州住友電木,ext_sumitomo_bakelite_suzhou,foreign_ext,high,蘇州住友電木，住友電木(TSE:4203)子公司，未併入母公司；長科封膠樹酯(FY2022)
+迅達,twp_迅達,tw_private,low,迅達，名稱常見(也是 Schindler 的中文名，但不符良維五金件脈絡)，無法確認法人
+邁威爾,NASDAQ:MRVL,foreign_ticker,high,邁威爾=Marvell Technology；宜鼎控制晶片
+金川集團,ext_jinchuan_group,foreign_ext,high,金川集團(中國國有，母公司未上市；在港上市的子公司金川國際未併入)；光洋科濺鍍材料
+金益鼎企業,8390,dict_exact,high,
+錦茂電子股份有限公司,twp_錦茂電子,tw_private,medium,勤誠 CABLE(FY2022)
+鑫塑,twp_鑫塑,tw_private,medium,弘塑(3131)加工件供應商
+長江存儲,ext_ymtc,foreign_ext,high,長江存儲 YMTC(中國)，上市狀態未查證；群聯快閃記憶體(FY2022)
+雄業實業股份有限公司,twp_雄業實業,tw_private,medium,勤誠沖壓製品(FY2022)
+順緯,twp_順緯,tw_private,medium,弘塑(3131)工程件供應商
+鴻昌精密工業股份有限公司,twp_鴻昌精密工業,tw_private,medium,勤誠沖壓製品(FY2022)
+鴻騰精密科技股份有限公司,twp_鴻騰精密科技,tw_private,medium,鴻騰精密科技=FIT Hon Teng(HKEX:6088，鴻海集團)在台法人，未併入母公司；技嘉其他重要零件
+麥德美樂思,ext_macdermid_enthone,foreign_ext,medium,麥德美樂思=MacDermid Enthone，Element Solutions(NYSE:ESI)子公司，未併入母公司；臻鼎化學品
+鼎岳,twp_鼎岳,tw_private,medium,弘塑(3131)市購件供應商
+聯華電子,2303,dict_exact,high,
+ANSAC 純鹼公司,ext_ansac,foreign_ext,medium,ANSAC 純鹼公司=American Natural Soda Ash Corporation(美國天然鹼出口聯營)，推定，未上市；台玻(1802)純鹼
+APEX ENERGY,ext_apex_energy_international,foreign_ext,medium,Apex Energy International Pte Ltd(新加坡)；FY2025 丙烯列簡寫為 APEX ENERGY，推定同一家；台塑(1301)乙烯、丙烯
+APEX ENERGY INTERNATIONAL PTE LTD.,ext_apex_energy_international,foreign_ext,medium,Apex Energy International Pte Ltd(新加坡)；FY2025 丙烯列簡寫為 APEX ENERGY，推定同一家；台塑(1301)乙烯、丙烯
+APEX ENERGY INTERNATIONAL PTE.LTD,ext_apex_energy_international,foreign_ext,medium,Apex Energy International Pte Ltd(新加坡)；FY2025 丙烯列簡寫為 APEX ENERGY，推定同一家；台塑(1301)乙烯、丙烯
+ASAHI,ext_asahi,foreign_ext,low,ASAHI，台化(1326)橡膠列；可能是旭化成 Asahi Kasei(TSE:3407)，也可能是其他旭字頭公司，未查證
+ASHON INTERNATIONAL DMCC,ext_ashon_international_dmcc,foreign_ext,medium,ASHON INTERNATIONAL DMCC(杜拜)；台塑(1301)屑煤
+Apex Energy International Pte Ltd.,ext_apex_energy_international,foreign_ext,medium,Apex Energy International Pte Ltd(新加坡)；FY2025 丙烯列簡寫為 APEX ENERGY，推定同一家；台塑(1301)乙烯、丙烯
+"CAETANOBUS - FABRICAÇÃO DE CARROÇARIAS, S.A.",ext_caetanobus,foreign_ext,medium,CaetanoBus(葡萄牙客車車體廠)，未查到上市；和泰車(2207)大客車(FY2025)
+CARBO LOGIC LLC FZ,ext_carbo_logic_llc_fz,foreign_ext,medium,CARBO LOGIC LLC FZ(杜拜自由區公司)；台塑(1301)屑煤(FY2023)
+CENTURY COMMODITIES SOLUTION PTE. LTD.,ext_century_commodities_solution,foreign_ext,high,Century Commodities Solution Pte Ltd(新加坡)；台塑(1301)屑煤
+CENTURY COMMODITIES SOLUTION PTE.LTD,ext_century_commodities_solution,foreign_ext,high,Century Commodities Solution Pte Ltd(新加坡)；台塑(1301)屑煤
+Carbo One Limited,ext_carbo_one_limited,foreign_ext,low,Carbo One Limited，註冊地不明，不與 CARBO LOGIC LLC FZ 併；台塑(1301)屑煤(FY2022)
+Century Commodities Solution Pte.Ltd,ext_century_commodities_solution,foreign_ext,high,Century Commodities Solution Pte Ltd(新加坡)；台塑(1301)屑煤
+DANKA MINERALS JOINT STOCK COMPAMY,ext_danka_minerals,foreign_ext,medium,DANKA MINERALS JSC，越南；FY2024 原文拼寫 COMPAMY 為同一家的筆誤，併為同一節點；台塑(1301)屑煤
+DANKA MINERALS JOINT STOCK COMPANY,ext_danka_minerals,foreign_ext,medium,DANKA MINERALS JSC，越南；FY2024 原文拼寫 COMPAMY 為同一家的筆誤，併為同一節點；台塑(1301)屑煤
+ETi 公司,ext_eti_maden,foreign_ext,medium,ETi 公司，土耳其硬硼酸鈣供應商，推定為 Eti Maden(土耳其國營硼礦)，未查證；台玻(1802)硬硼酸鈣(FY2022–FY2023)
+Ecocarbon Limited,ext_ecocarbon,foreign_ext,low,Ecocarbon Limited，註冊地不明；台塑(1301)屑煤(FY2022)
+FORMOSA PLASTICS CORPORATION U.S.A,ext_formosa_plastics_usa,foreign_ext,medium,FORMOSA PLASTICS CORPORATION U.S.A=台塑美國，與既有節點同一法人的全名寫法；台塑(1301)EDC(FY2025)
+HELM ASIA PTE.LTD,ext_helm_asia,foreign_ext,medium,HELM ASIA Pte Ltd(新加坡)，德國 Helm AG(未上市)子公司，未併入母公司；台塑(1301)醇類(FY2025)
+KRU OVERSEAS DMCC,ext_kru_overseas_dmcc,foreign_ext,medium,KRU OVERSEAS DMCC(杜拜 DMCC 自由區公司)；台塑(1301)屑煤(FY2023)
+Kru Overseas Limited,ext_kru_overseas_limited,foreign_ext,low,Kru Overseas Limited(FY2022)，註冊地不明；可能與 FY2023 的 KRU OVERSEAS DMCC 是同集團但法人未確認，不併；台塑(1301)屑煤
+LX INTERNATIONAL CORP.,KRX:001120,foreign_ticker,high,LX International Corp.(舊 LG International，LG 集團商社)；台塑(1301)屑煤
+Lx International Corp.,KRX:001120,foreign_ticker,high,LX International Corp.(舊 LG International，LG 集團商社)；台塑(1301)屑煤
+MATSUMOTO YUSHI-SEIYAKU CO.LTD.,TSE:4365,foreign_ticker,high,"Matsumoto Yushi-Seiyaku Co., Ltd.(松本油脂製薬)；台塑(1301)醇類"
+METHANEX ASIA PACIFIC LIMITED,ext_methanex_asia_pacific,foreign_ext,medium,Methanex Asia Pacific Ltd，Methanex Corporation(TSX/NASDAQ)子公司，國別依推定(香港)，未併入母公司；台塑(1301)醇類
+MITSUI&CO.LTD,TSE:8031,foreign_ticker,high,"三井物產=Mitsui & Co., Ltd.(日本商社)；台塑(1301)"
+Methanex Asia Pacific Ltd.,ext_methanex_asia_pacific,foreign_ext,medium,Methanex Asia Pacific Ltd，Methanex Corporation(TSX/NASDAQ)子公司，國別依推定(香港)，未併入母公司；台塑(1301)醇類
+SABIC ASIA PACIFIC PTE LTD,ext_sabic_asia_pacific,foreign_ext,high,SABIC Asia Pacific Pte Ltd(新加坡)，SABIC(TADAWUL:2010)子公司，用自己的名稱印出，未併入母公司；台塑(1301)醇類
+SABIC ASIA PACIFIC PTE LTD.,ext_sabic_asia_pacific,foreign_ext,high,SABIC Asia Pacific Pte Ltd(新加坡)，SABIC(TADAWUL:2010)子公司，用自己的名稱印出，未併入母公司；台塑(1301)醇類
+SIBUR(LRD),ext_sibur,foreign_ext,medium,SIBUR(LRD)，俄羅斯 SIBUR 集團，未上市；括號內 LRD 意義不明；台化(1326)橡膠(FY2024 起)
+Sabic Asia Pacific Pte Ltd.,ext_sabic_asia_pacific,foreign_ext,high,SABIC Asia Pacific Pte Ltd(新加坡)，SABIC(TADAWUL:2010)子公司，用自己的名稱印出，未併入母公司；台塑(1301)醇類
+"Suek Ag,Taiwan Branch",ext_suek_ag,foreign_ext,medium,SUEK AG(瑞士煤炭商，俄羅斯 SUEK 集團)，台灣分公司與總公司同一法人；台塑(1301)屑煤(FY2022)
+"TAIWAN YA DE DING CO., LTD.",twp_ya_de_ding,tw_private,medium,"Taiwan Ya De Ding Co., Ltd.；FY2025 寫成 YA DE DING COMPANY LIMITED，去掉 TAIWAN 前綴且同為屑煤列，推定同一家；國別依名稱推定台灣；台塑(1301)"
+TOSOH CORPORATION,TSE:4042,foreign_ticker,high,東曹=Tosoh Corporation；台塑(1301)VCM
+TOYOTA MOTOR ASIA (SINGAPORE) PTE LTD,ext_toyota_motor_asia_singapore,foreign_ext,medium,Toyota Motor Asia (Singapore) Pte Ltd，Toyota(TSE:7203)子公司，未併入母公司；與 FY2022–FY2023 的 TOYOTA MOTOR ASIA PACIFIC PTE LTD. 是否同一法人未查證，same_as 候選；和泰車(2207)
+TOYOTA MOTOR ASIA PACIFIC PTE LTD.,ext_toyota_motor_asia_pacific,foreign_ext,medium,Toyota Motor Asia Pacific Pte Ltd(新加坡)，Toyota(TSE:7203)子公司，未併入母公司；FY2024 起寫成 TOYOTA MOTOR ASIA (SINGAPORE) PTE LTD，是否同一法人改名未查證，same_as 候選 ext_toyota_motor_asia_singapore；和泰車(2207)
+TRIGON,ext_trigon,foreign_ext,low,TRIGON，台化(1326)橡膠(FY2022–FY2023)，法人與國別不明
+TRINITY WAY DMCC,ext_trinity_way_dmcc,foreign_ext,medium,TRINITY WAY DMCC(杜拜)；台塑(1301)屑煤(FY2024，名稱跨頁，已對照圖片)
+VINACOMIN-COAL IMPORT EXPORT JOINT STOCK COMPANY,ext_vinacomin_coal_import_export,foreign_ext,medium,VINACOMIN-COAL IMPORT EXPORT JSC，越南煤礦集團 Vinacomin 旗下進出口公司，未併入母公司；台塑(1301)屑煤(FY2025)
+WE SODA LTD.,ext_we_soda,foreign_ext,medium,WE SODA LTD.(土耳其 Ciner 集團的純鹼公司，註冊地未查證)；台玻(1802)純鹼(FY2025)
+"WELHUNT MATERIALS ENTERPRISE CO., LTD.",twp_welhunt_materials_enterprise,tw_private,medium,"Welhunt Materials Enterprise Co., Ltd.，兩種大小寫與標點寫法為同一家，國別依推定台灣，未查證；台塑(1301)屑煤"
+Wakinson 公司,ext_wakinson,foreign_ext,low,Wakinson 公司(美國，原文拼寫如此)，法人未查證；台玻(1802)高嶺土
+"Wel-Hunt Materials Enterprise Co.,Ltd.",twp_welhunt_materials_enterprise,tw_private,medium,"Welhunt Materials Enterprise Co., Ltd.，兩種大小寫與標點寫法為同一家，國別依推定台灣，未查證；台塑(1301)屑煤"
+"XIAMEN HAITOU SUPPLY CHAIN OPERATION CO.,LTD.",ext_xiamen_haitou_supply_chain,foreign_ext,medium,廈門海投供應鏈運營(XIAMEN HAITOU SUPPLY CHAIN OPERATION)，中國法人，母公司未查證；台塑(1301)屑煤(FY2023)
+YA DE DING COMPANY LIMITED,twp_ya_de_ding,tw_private,medium,"Taiwan Ya De Ding Co., Ltd.；FY2025 寫成 YA DE DING COMPANY LIMITED，去掉 TAIWAN 前綴且同為屑煤列，推定同一家；國別依名稱推定台灣；台塑(1301)"
+三菱商事,TSE:8058,foreign_ticker,high,三菱商事=Mitsubishi Corporation(日本商社)；台塑(1301)、台玻(1802)原料供應商
+三菱商事株式會社,TSE:8058,foreign_ticker,high,三菱商事=Mitsubishi Corporation(日本商社)；台塑(1301)、台玻(1802)原料供應商
+三菱商事,TSE:8058,foreign_ticker,high,三菱商事=Mitsubishi Corporation(日本商社)；台塑(1301)、台玻(1802)原料供應商
+上海富田電氣技術有限公司,ext_shanghai_futian_electric,foreign_ext,medium,上海富田電氣技術，中國法人，母公司與關係未查證；新代(7750)敘述句「進貨比例超過10%」
+世平,twp_世平興業,tw_alias,high,世平=世平興業，與既有別名「世平興業股份有限公司」同一法人；鈊象(3293)積體電路通路商
+中國中化,ext_sinochem_holdings,foreign_ext,medium,中國中化=中國中化控股(國有，未上市)；台塑(1301)丙烷(FY2024)
+中國中石化,SSE:600028,foreign_ticker,high,中國石化=China Petroleum & Chemical Corporation(Sinopec)，A 股 SSE:600028(H 股 HKEX:0386，Yahoo 兩者皆驗證為該公司)；台塑(1301)丙烯、醇類
+中國石化,SSE:600028,foreign_ticker,high,中國石化=China Petroleum & Chemical Corporation(Sinopec)，A 股 SSE:600028(H 股 HKEX:0386，Yahoo 兩者皆驗證為該公司)；台塑(1301)丙烯、醇類
+中石化,SSE:600028,foreign_ticker,medium,台化(1326)己內醯胺、橡膠列的「中石化」依脈絡推定為中國石化(Sinopec)而非台灣中石化(1314)，字典精確比對的 1314 已用 no_resolve 取消
+丸紅,TSE:8002,foreign_ticker,high,丸紅=Marubeni Corporation(日本商社)；台塑(1301)
+伊德石化,ext_yide_petrochemical,foreign_ext,low,伊德石化，身分與國別不明；台塑(1301)鹽(FY2024 起)
+伯東,twp_伯東,tw_private,medium,伯東，通路商，上市櫃狀態與全名未查證；鈊象(3293)積體電路
+偉凱實業股份有限公司,twp_偉凱實業,tw_private,medium,偉凱實業股份有限公司，尼龍鍊帶供應商；智通(8932)
+億進實業(股)公司,twp_億進實業,tw_private,medium,億進實業(股)公司，經／緯紗供應商；智通(8932)
+劦聯(股)公司,twp_劦聯,tw_private,medium,劦聯(股)公司，拉頭供應商；智通(8932)
+協祐(股)公司,twp_協祐,tw_private,medium,協祐(股)公司，塑膠粒供應商；智通(8932)
+南亞公司,1303,tw_alias,high,南亞公司=南亞塑膠工業(1303)；台化(1326)丙二酚
+南非Sappi,OTC:SPPJY,foreign_ticker,medium,南非 Sappi=Sappi Limited(主要上市地 JSE:SAP，ADR 為 OTC:SPPJY，Yahoo 驗證名稱 Sappi Limited)；台化(1326)木漿
+台塑石化公司,6505,tw_alias,high,台塑石化公司=台塑石化股份有限公司(6505)，與既有別名「台塑石化」同一法人；台化(1326)、華航(2610)
+台橡,2103,dict_exact,high,
+台灣三井物產,twp_台灣三井物產,tw_private,medium,台灣三井物產，Mitsui & Co.(TSE:8031)的台灣子公司，用自己的名稱印出，未併入母公司；台塑(1301)丙烯(FY2024)
+台灣中油,twp_台灣中油,tw_private,high,"台灣中油(CPC Corporation, Taiwan)，國營事業，未上市；台塑(1301)、華航(2610)"
+台灣中油公司,twp_台灣中油,tw_private,high,"台灣中油(CPC Corporation, Taiwan)，國營事業，未上市；台塑(1301)、華航(2610)"
+合暉(股)公司,twp_合暉,tw_private,medium,合暉(股)公司，聚酯線供應商；智通(8932)(FY2023)
+品佳,twp_品佳,tw_private,medium,品佳，大聯大(3702)旗下通路子公司，用自己的名稱印出，未併入母公司；鈊象(3293)積體電路(FY2022–FY2023)
+品安,8088,dict_exact,high,
+嘉善志偉五金有限公司,ext_jiashan_zhiwei_hardware,foreign_ext,medium,嘉善志偉五金，中國法人；智通(8932)拉頭
+國瑞汽車股份有限公司,twp_國瑞汽車,tw_private,medium,國瑞汽車(Kuozui Motors)，和泰車集團關係企業，未查到上市櫃；和泰車(2207)國產車
+天津渤化紅三角,ext_tianjin_bohua_hongsanjiao,foreign_ext,medium,天津渤化紅三角(渤海化工集團旗下貿易公司推定)，未查證；台塑(1301)醇類
+奇美,twp_奇美,tw_private,low,奇美，可能是奇美實業、奇美材料或奇美電子(群創)等奇美集團公司，法人不明；台化(1326)橡膠
+安富利,NASDAQ:AVT,foreign_ticker,medium,與既有別名「安富利」只差相容字元(NFKC 相同)
+宜鼎,5289,dict_exact,high,
+寧波化工原料,ext_ningbo_chemical_materials,foreign_ext,low,寧波化工原料，名稱不完整，法人不明；台塑(1301)醇類
+強鼎勝工業有限公司,twp_強鼎勝工業,tw_private,medium,強鼎勝工業有限公司，尼龍鍊帶供應商；智通(8932)
+彰信實業股份有限公司,twp_彰信實業,tw_private,medium,彰信實業股份有限公司，塑鋼布帶供應商；智通(8932)
+微星,2377,dict_exact,high,
+技嘉,2376,dict_exact,high,
+摩科,ext_moke,foreign_ext,low,摩科，名稱不完整(可能是某石油貿易商)，身分與國別不明；台塑(1301)丙烷(FY2024)
+擎亞,8096,dict_exact,high,
+日本NPI,TSE:3863,foreign_ticker,medium,NPI=Nippon Paper Industries(日本製紙)，簡稱推定；台化(1326)木漿
+日本UBE,TSE:4208,foreign_ticker,high,UBE Corporation(舊名宇部興產 UBE Industries，2022-04 改名)；台化(1326)己內醯胺
+日本三井,ext_nihon_mitsui,foreign_ext,low,「日本三井」未指明法人：可能是三井物產(TSE:8031)或三井化學(TSE:4183)，不對到任何一家，自己一個節點(Opus 審核後決定，不併)；台塑(1301)乙烯、VCM、丙烯
+日本三井物產,TSE:8031,foreign_ticker,high,"三井物產=Mitsui & Co., Ltd.(日本商社)；台塑(1301)"
+日本三井物產株式會社,TSE:8031,foreign_ticker,high,"三井物產=Mitsui & Co., Ltd.(日本商社)；台塑(1301)"
+日本三菱化學,TSE:4188,foreign_ticker,medium,三菱化學印成品牌名，對到上市母公司 Mitsubishi Chemical Group Corp(TSE:4188)；實際往來法人可能是子公司三菱ケミカル，未區分；台塑(1301)乙烯、VCM、鹽(FY2022)
+日本住友,ext_nihon_sumitomo,foreign_ext,low,「日本住友」未指明法人：可能是住友化學(TSE:4005)或住友商事(TSE:8053)，不對到任何一家，自己一個節點(Opus 審核後決定，不併)；台化(1326)己內醯胺(FY2022)
+日本出光,TSE:5019,foreign_ticker,high,出光=Idemitsu Kosan；台化(1326)丙二酚
+日本東曹,TSE:4042,foreign_ticker,high,東曹=Tosoh Corporation；台塑(1301)VCM
+日本王子,TSE:3861,foreign_ticker,medium,日本王子=Oji Holdings(王子製紙集團)，推定；台化(1326)木漿
+日野自動車株式會社,ext_hino_motors,foreign_ext,medium,"日野自動車=Hino Motors, Ltd.(舊 TSE:7205，2023-04 下市，併入 ARCHION 集團)；和泰車(2207)貨車與大客車"
+晉侑工業股份有限公司,twp_晉侑工業,tw_private,medium,晉侑工業股份有限公司，拉頭供應商；智通(8932)(FY2025)
+智利Arauco,ext_arauco,foreign_ext,medium,智利 Arauco=Celulosa Arauco y Constitución(智利木漿廠，Empresas Copec 子公司)，未併入母公司；台化(1326)木漿
+智利Arauco,ext_arauco,foreign_ext,medium,智利 Arauco=Celulosa Arauco y Constitución(智利木漿廠，Empresas Copec 子公司)，未併入母公司；台化(1326)木漿
+東莞同舟化工,ext_dongguan_tongzhou_chemical,foreign_ext,medium,東莞同舟化工，中國法人，母公司未查證；台塑(1301)醇類
+東衍化工,ext_dongyan_chemical,foreign_ext,low,東衍化工，身分與國別不明；台塑(1301)醇類
+殼牌公司,LSE:SHEL,foreign_ticker,medium,殼牌公司=Shell plc(品牌名對到上市母公司，實際往來法人可能是子公司)；台塑(1301)丙烷
+江蘇瑞恒,ext_jiangsu_ruiheng,foreign_ext,low,江蘇瑞恒，名稱不完整，推定為江蘇瑞恒新材料(雙酚 A)；台化(1326)丙二酚(FY2025)
+江蘇龍一拉鏈科技有限公司,ext_jiangsu_longyi_zipper,foreign_ext,medium,江蘇龍一拉鏈科技，中國法人；智通(8932)拉頭
+浙商中拓,SZSE:000906,foreign_ticker,medium,浙商中拓集團(SZSE:000906，Yahoo 現名 Zhejiang Development Group，視為同一法人改名)；台塑(1301)醇類
+浙商中拓集團,SZSE:000906,foreign_ticker,medium,浙商中拓集團(SZSE:000906，Yahoo 現名 Zhejiang Development Group，視為同一法人改名)；台塑(1301)醇類
+福昌石化,ext_fuchang_petrochemical,foreign_ext,low,福昌石化，身分與國別不明；台塑(1301)醇類
+索泰,ext_zotac,foreign_ext,low,索泰=ZOTAC(顯卡品牌，PC Partner 集團；Yahoo 查無 PC Partner 的 1263.HK 報價，不對到上市母公司)；鈊象(3293)顯卡
+群聯,8299,dict_exact,high,
+群聯,8299,dict_exact,high,
+聚萬實業(有)公司,twp_聚萬實業,tw_private,medium,聚萬實業(有)公司，經／緯紗供應商；智通(8932)(FY2023)
+華碩,2357,dict_exact,high,
+豐田自動車株式會社,TSE:7203,foreign_ticker,high,豐田自動車株式會社=Toyota Motor Corporation；和泰車(2207)進口車
+貢沃爾,ext_gunvor,foreign_ext,medium,貢沃爾=Gunvor Group(瑞士商品貿易商，未上市)；台塑(1301)丙烷(FY2025)
+道達爾,EURONEXT:TTE,foreign_ticker,medium,道達爾=TotalEnergies SE(品牌名對到上市母公司，實際往來法人可能是子公司)；台塑(1301)丙烷(FY2025)
+金山聯合貿易,ext_jinshan_lianmao,foreign_ext,medium,金山聯貿與 FY2025 的金山聯合貿易推定為同一家(同為台塑(1301)丙烯列，簡稱與全名)；法人與國別未查證
+金橋化工,ext_jinqiao_chemical,foreign_ext,low,金橋化工，身分與國別不明；台塑(1301)醇類
+金貿國際,ext_jinmao_international,foreign_ext,low,金貿國際，身分與國別不明(與金耘國際 4950 不同)；台塑(1301)乙烯、丙烯
+鍾萊,twp_鍾萊,tw_private,medium,鍾萊，電路板供應商，未查到上市櫃；鈊象(3293)
+鑫隆,twp_鑫隆,tw_private,low,鑫隆，名稱常見，無法確認法人；鈊象(3293)記憶體(FY2025)
+長春,twp_長春石化,tw_private,medium,長春石化(長春集團)；FY2022–FY2024 寫成「長春」、FY2025 寫成「長春石化」，同為台化(1326)丙二酚列，推定同一家；「長春」亦可能指長春人造樹脂，未查證
+長春石化,twp_長春石化,tw_private,medium,長春石化(長春集團)；FY2022–FY2024 寫成「長春」、FY2025 寫成「長春石化」，同為台化(1326)丙二酚列，推定同一家；「長春」亦可能指長春人造樹脂，未查證
+雙日,TSE:2768,foreign_ticker,high,雙日=Sojitz(日本商社)，與既有 Sojitz 同一節點；台塑(1301)鹽
+雪佛龍,NYSE:CVX,foreign_ticker,medium,雪佛龍=Chevron Corporation(品牌名對到上市母公司，實際往來法人可能是子公司)；台塑(1301)丙烷(FY2025)
+韓國韓華化學,KRX:009830,foreign_ticker,medium,韓華化學 Hanwha Chemical 於 2020-01 與 Hanwha Q CELLS & Advanced Materials 合併並改名 Hanwha Solutions(Yahoo 009830.KS 名稱為 Hanwha Solutions Corporation)，依次級來源視為同一法人改名；台塑(1301)VCM
+韓華,ext_hanwha,foreign_ext,low,「韓華」未指明法人：台塑(1301)FY2024 丙烯列，可能是 Hanwha Solutions、Hanwha TotalEnergies 或其他韓華集團公司，不併
+金山聯貿,ext_jinshan_lianmao,foreign_ext,medium,金山聯貿與 FY2025 的金山聯合貿易推定為同一家(同為台塑(1301)丙烯列，簡稱與全名)；法人與國別未查證
+金橋化工,ext_jinqiao_chemical,foreign_ext,low,金橋化工，身分與國別不明；台塑(1301)醇類
+金貿國際,ext_jinmao_international,foreign_ext,low,金貿國際，身分與國別不明(與金耘國際 4950 不同)；台塑(1301)乙烯、丙烯
+索泰,ext_zotac,foreign_ext,low,索泰=ZOTAC(顯卡品牌，PC Partner 集團；Yahoo 查無 PC Partner 的 1263.HK 報價，不對到上市母公司)；鈊象(3293)顯卡

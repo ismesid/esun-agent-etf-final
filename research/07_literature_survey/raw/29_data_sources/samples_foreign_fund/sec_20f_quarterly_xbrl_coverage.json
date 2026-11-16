@@ -1,0 +1,126 @@
+{
+ "HIMX": {
+  "quarter_facts": 0,
+  "forms": {},
+  "first_q_end": null,
+  "last_q_end": null,
+  "annual_facts": 47
+ },
+ "SIMO": {
+  "quarter_facts": 0,
+  "forms": {},
+  "first_q_end": null,
+  "last_q_end": null,
+  "annual_facts": 46
+ },
+ "GFS": {
+  "quarter_facts": 40,
+  "forms": {
+   "6-K": 40
+  },
+  "first_q_end": "2021-03-31",
+  "last_q_end": "2025-09-30",
+  "annual_facts": 30
+ },
+ "IMOS": {
+  "quarter_facts": 0,
+  "forms": {},
+  "first_q_end": null,
+  "last_q_end": null,
+  "annual_facts": 47
+ },
+ "SQNS": {
+  "quarter_facts": 0,
+  "forms": {},
+  "first_q_end": null,
+  "last_q_end": null,
+  "annual_facts": 6
+ },
+ "AOSL": {
+  "quarter_facts": 98,
+  "forms": {
+   "10-Q": 98
+  },
+  "first_q_end": "2010-09-30",
+  "last_q_end": "2026-03-31",
+  "annual_facts": 54
+ },
+ "SLAIY": {
+  "quarter_facts": 0,
+  "forms": {},
+  "first_q_end": null,
+  "last_q_end": null,
+  "annual_facts": 35
+ },
+ "FXHO": {
+  "quarter_facts": 0,
+  "forms": {},
+  "first_q_end": null,
+  "last_q_end": null,
+  "annual_facts": 23
+ },
+ "VLN": {
+  "quarter_facts": 14,
+  "forms": {
+   "6-K": 14
+  },
+  "first_q_end": "2021-06-30",
+  "last_q_end": "2025-09-30",
+  "annual_facts": 15
+ },
+ "SELXF": {
+  "quarter_facts": 0,
+  "forms": {},
+  "first_q_end": null,
+  "last_q_end": null,
+  "annual_facts": 8
+ },
+ "LHSW": {
+  "quarter_facts": 0,
+  "forms": {},
+  "first_q_end": null,
+  "last_q_end": null,
+  "annual_facts": 9
+ },
+ "ASML": {
+  "quarter_facts": 0,
+  "forms": {},
+  "first_q_end": null,
+  "last_q_end": null,
+  "annual_facts": 63
+ },
+ "SHEL": {
+  "quarter_facts": 24,
+  "forms": {
+   "6-K": 24
+  },
+  "first_q_end": "2017-09-30",
+  "last_q_end": "2025-06-30",
+  "annual_facts": 42
+ },
+ "TM": {
+  "quarter_facts": 2,
+  "forms": {
+   "6-K/A": 2
+  },
+  "first_q_end": "2019-12-31",
+  "last_q_end": "2020-12-31",
+  "annual_facts": 80
+ },
+ "TTE": {
+  "quarter_facts": 24,
+  "forms": {
+   "6-K": 24
+  },
+  "first_q_end": "2017-06-30",
+  "last_q_end": "2025-06-30",
+  "annual_facts": 27
+ },
+ "LPL": {
+  "quarter_facts": 0,
+  "forms": {},
+  "first_q_end": null,
+  "last_q_end": null,
+  "annual_facts": 28
+ }
+}

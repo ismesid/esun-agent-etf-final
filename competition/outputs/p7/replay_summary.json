@@ -1,0 +1,32 @@
+{
+ "days": 20,
+ "statuses": {
+  "DEGRADED": 20
+ },
+ "all_valid": true,
+ "max_warns": 0,
+ "selfcheck_failures": 0,
+ "reconcile": {
+  "MATCH": 20
+ },
+ "n_hold_range": [
+  21,
+  22
+ ],
+ "cash_ratio_range": [
+  0.00043479969165476724,
+  0.08218382624262632
+ ],
+ "unfilled_total": 0,
+ "final_nav": 1017372113.1010073,
+ "idempotent_rerun": {
+  "day": "2026-10-02",
+  "reused": true,
+  "same_id": true
+ },
+ "holdings_overlap_vs_research": {
+  "median": 17.5,
+  "min": 17
+ },
+ "note": "synthetic DataPack: 只驗證流程一致性; AS 快照為 10/15–16, 之前的日子依規則不得使用未來快照 → AS 未檢查 (DEGRADED)"
+}

@@ -1,0 +1,87 @@
+loaded 12 s
+<string>:12: RuntimeWarning: Mean of empty slice
+top-tail series 157 21 s
+loaded funnel code; candidates 271 main-candidates 157
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+[2020] cutoff 2019-12-31 train 2018-08-01..2019-12-02 (328 rows) inner 2 need 2 | gate4 ['MIN5', 'A101_006', 'DY', 'CORR60'] | main [] | MOM keep False {'blocks': 2, 'wins_B': 1, 'mean_A': 0.05452745505318857, 'mean_B': 0.06158826956800012} | 1s
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+[2021] cutoff 2020-12-31 train 2018-08-01..2020-12-02 (573 rows) inner 3 need 3 | gate4 ['A101_006', 'CORR20', 'A101_032', 'F_HOLD', 'A101_050', 'DY'] | main ['F_HOLD'] | MOM keep False {'blocks': 3, 'wins_B': 0, 'mean_A': 0.16499699067250298, 'mean_B': 0.1548445238592008} | 5s
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+[2022] cutoff 2021-12-31 train 2018-08-01..2021-12-01 (817 rows) inner 4 need 3 | gate4 ['A101_032', 'CORR30', 'CORR10', 'A101_050', 'F_HOLD', 'REV_YOY_Z', 'VSTD20', 'CNTD60'] | main ['F_HOLD', 'REV_YOY_Z', 'CNTD60'] | MOM keep False {'blocks': 4, 'wins_B': 2, 'mean_A': 0.189614247732422, 'mean_B': 0.19634970203010865} | 12s
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+[2023] cutoff 2022-12-31 train 2018-08-01..2022-12-01 (1063 rows) inner 5 need 4 | gate4 ['CORR30', 'A101_032', 'REV_YOY_Z', 'A101_050', 'MIN5', 'RSQR60', 'F_HOLD', 'CNTD60', 'VSTD20', 'BP'] | main ['REV_YOY_Z', 'RSQR60', 'F_HOLD'] | MOM keep False {'blocks': 5, 'wins_B': 1, 'mean_A': 0.14327405801906762, 'mean_B': 0.1306846772337025} | 22s
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+[2024] cutoff 2023-12-31 train 2018-08-01..2023-11-30 (1302 rows) inner 6 need 5 | gate4 ['CORR20', 'CORR10', 'A101_032', 'DY', 'A101_050', 'REV_YOY_Z', 'F_HOLD', 'RSQR60', 'CNTD60', 'VSTD20', 'RSQR20', 'SUE_BBG'] | main ['DY', 'REV_YOY_Z', 'RSQR60'] | MOM keep True {'blocks': 6, 'wins_B': 5, 'mean_A': 0.14379019633698029, 'mean_B': 0.14736902759877785} | 47s
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+[2025-26_viewed] cutoff 2024-12-31 train 2018-08-01..2024-12-02 (1544 rows) inner 7 need 5 | gate4 ['A101_032', 'CORR20', 'CORR10', 'CORD20', 'SKEW60', 'DY', 'F_HOLD', 'REV_YOY_Z', 'SUE_BBG', 'MIN5', 'EP', 'CNTD60', 'CORR60', 'MOM_12_1_IN', 'RSQR20'] | main ['DY', 'F_HOLD', 'REV_YOY_Z', 'CNTD60'] | MOM keep False {'blocks': 7, 'wins_B': 3, 'mean_A': 0.19354359249076344, 'mean_B': 0.19628833518445576} | 97s
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+<string>:88: RuntimeWarning: Mean of empty slice
+<string>:71: RuntimeWarning: Mean of empty slice
+deployment {'train_start': '2018-08-01', 'train_last_row': '2026-09-10', 'main': ['REV_YOY_Z', 'CNTD60', 'AMIHUD20'], 'mom_keep': False, 'final': ['REV_YOY_Z', 'CNTD60', 'AMIHUD20'], 'weights': {'REV_YOY_Z': 0.02649104823215732, 'CNTD60': 0.02785021103978223, 'AMIHUD20': 0.026354891175331983}, 'mom_stat': {'blocks': 9, 'wins_B': 5, 'mean_A': 0.22403107568560687, 'mean_B': 0.24003248446636632}, 'note': '部署用重訓; 用到 2025–26 已查看資料; 不是歷史 OOS 成績'}
+V3_WF score sha256 a2139f1c4e5c90d354c940b1dc929840920753f1612ae979c7d0c48cc73fcaac done 199s

@@ -1,0 +1,98 @@
+{
+ "DY_anchored_spearman": {
+  "median": 0.9919530534316525,
+  "min": 0.990519985850725,
+  "threshold": 0.99,
+  "pass_": true
+ },
+ "close_eq": {
+  "median": 1.0,
+  "min": 1.0,
+  "threshold": 0.995,
+  "pass_": true
+ },
+ "vwap_rel": {
+  "median": 0.9261744966442953,
+  "min": 0.8866666666666667,
+  "threshold": 0.99,
+  "pass_": false
+ },
+ "ret_sign": {
+  "median": 1.0,
+  "min": 0.9933333333333333,
+  "threshold": 0.995,
+  "pass_": true
+ },
+ "DY_spearman": {
+  "median": 0.9548297340678153,
+  "min": 0.9505754264540464,
+  "threshold": 0.99,
+  "pass_": false
+ },
+ "F_HOLD_spearman": {
+  "median": 0.999998222141626,
+  "min": 0.999995555330754,
+  "threshold": 0.99,
+  "pass_": true
+ },
+ "MCAP_spearman": {
+  "median": 0.997763456153607,
+  "min": 0.9966505178007911,
+  "threshold": 0.99,
+  "pass_": true
+ },
+ "limits_eq": {
+  "median": 1.0,
+  "min": 0.9865771812080537,
+  "threshold": 0.99,
+  "pass_": true
+ },
+ "DY_absdiff_median": 0.0035000000000002807,
+ "F_HOLD_absdiff_median": 1.8310546892053026e-06,
+ "revenue_yoy": {
+  "n": 278,
+  "share_absdiff_lt_0_1pp": 0.9892086330935251,
+  "threshold": 0.95,
+  "pass_": true,
+  "worst": [
+   [
+    "3131",
+    "2026-09-01",
+    "61.88503366131537",
+    "61.89"
+   ],
+   [
+    "2357",
+    "2026-09-01",
+    "17.734896679273128",
+    "17.73"
+   ],
+   [
+    "6121",
+    "2026-09-01",
+    "-20.59511218343263",
+    "-20.6"
+   ],
+   [
+    "6669",
+    "2026-09-01",
+    "99.9851129448436",
+    "99.99"
+   ],
+   [
+    "2059",
+    "2026-08-01",
+    "344.4151275890319",
+    "344.42"
+   ]
+  ]
+ },
+ "F4_score_live_vs_research": {
+  "days": 19,
+  "spearman_median": 0.9940250317431526,
+  "spearman_min": 0.9660112461454744,
+  "top22_overlap_median": 21.0,
+  "top22_overlap_min": 19,
+  "pass_": true
+ }
+}

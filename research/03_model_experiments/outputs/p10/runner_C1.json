@@ -1,0 +1,40 @@
+{
+ "stage": "C1",
+ "state": "done",
+ "started": "2026-10-21T14:39:28+08:00",
+ "pid": 19280,
+ "steps": [
+  {
+   "tag": "audit",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 156
+  },
+  {
+   "tag": "freeze",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 0
+  },
+  {
+   "tag": "produce",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 132
+  },
+  {
+   "tag": "evaluate",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 105
+  },
+  {
+   "tag": "audit_post",
+   "state": "ok",
+   "rc": 0,
+   "seconds": 64
+  }
+ ],
+ "all_ok": true,
+ "finished": "2026-10-21T14:47:05+08:00"
+}

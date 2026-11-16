@@ -1,0 +1,239 @@
+code,phrase,kind,search,note
+2330,Taiwan Semiconductor Manufacturing,name,Y,
+2330,TSMC,short,Y,
+2404,United Integrated Services,name,Y,
+6139,L&K Engineering,name,Y,
+5536,Acter Technology,name,Y,
+5536,Acter Group,name,Y,
+3711,ASE Technology Holding,name,Y,3711 formed 2018-04-30 by share swap of ASE (2311) and SPIL (2325)
+3711,Advanced Semiconductor Engineering,old_name,Y,ASE Inc. listed as 2311 until 2018-04-30; now 100% subsidiary of 3711
+3711,ASE Group,group,Y,
+3711,ASE Test,subsidiary,Y,ASE Test Ltd. (ASE subsidiary)
+3711,ASE Industrial Holding,old_name,Y,English name of 3711 at formation (2018)
+3711,Siliconware Precision,subsidiary,Y,SPIL listed as 2325 until 2018-04-30 (separate company before); 100% subsidiary of 3711 after
+3711,SPIL,subsidiary,Y,see Siliconware Precision
+2449,King Yuan Electronics,name,Y,
+2449,KYEC,short,Y,
+6239,Powertech Technology,name,Y,
+3264,Ardentec,name,Y,
+6187,All Ring Tech,name,Y,
+3131,Grand Plastic Technology,name,Y,
+3680,Gudeng Precision,name,Y,
+7769,Hon Precision,name,Y,
+2360,Chroma ATE,name,Y,
+6223,MPI Corporation,name,Y,ambiguous English name; classifier must confirm Taiwan probe-card maker
+6515,WinWay Technology,name,Y,
+6510,Chunghwa Precision Test,name,Y,
+2317,Hon Hai,name,Y,
+2317,Hon-Hai,name,R,EFTS treats it the same as 'Hon Hai'; text-match only
+2317,Foxconn,group,Y,Foxconn = trade name of Hon Hai group; Foxconn Technology Co. (2354) and Foxconn Interconnect (HK 6088) are different listed companies
+2317,FIH Mobile,subsidiary,Y,HK-listed subsidiary of Hon Hai
+2317,Cloud Network Technology,subsidiary,Y,Hon Hai server subsidiary (Ingrasys/Foxconn server arm); classifier confirms Hon Hai context
+2317,Ingrasys,subsidiary,Y,Hon Hai server subsidiary
+2382,Quanta Computer,name,Y,
+2382,Quanta Cloud Technology,subsidiary,Y,QCT = Quanta subsidiary
+6669,Wiwynn,name,Y,
+3231,Wistron,name,Y,Wistron NeWeb (6285) and Wistron ITS are different companies; resolve by printed name
+2376,Gigabyte Technology,name,Y,
+2376,Giga-Byte,name,Y,
+2356,Inventec,name,Y,
+2345,Accton,name,Y,
+2345,Edgecore Networks,subsidiary,Y,Accton subsidiary
+2357,ASUSTeK,name,Y,
+2357,ASUS,short,R,"brand of ASUSTeK Computer; EFTS 7,737 hits, mostly American States Utility Services (AWR); used only to match text inside documents found by other phrases"
+2377,Micro-Star International,name,Y,
+2377,Micro-Star,short,Y,
+4938,Pegatron,name,Y,
+2324,Compal,name,Y,
+1303,Nan Ya Plastics,name,Y,
+3037,Unimicron,name,Y,
+2327,Yageo,name,Y,KEMET (acquired 2020-06) is a separate subsidiary not mapped
+2383,Elite Material,name,Y,
+2368,Gold Circuit Electronics,name,Y,
+3044,Tripod Technology,name,Y,
+4958,Zhen Ding,name,Y,
+6274,Taiwan Union Technology,name,Y,
+8046,Nan Ya Printed Circuit,name,Y,
+8046,Nan Ya PCB,short,Y,
+8046,Nanya PCB,short,Y,
+3189,Kinsus,name,Y,
+1815,Fulltech Fiber Glass,name,Y,
+8358,Co-Tech Development,name,Y,
+1785,Solar Applied Materials,name,Y,
+4749,Advanced Echem Materials,name,Y,
+4772,Taiwan Specialty Chemicals,name,Y,
+3105,WIN Semiconductors,name,Y,
+4979,LuxNet,name,Y,
+3163,Browave,name,Y,
+4991,Global Communication Semiconductors,name,Y,
+4991,GCS Holdings,name,Y,
+3363,FOCI Fiber Optic,name,Y,
+3081,LandMark Optoelectronics,name,Y,
+3665,BizLink,name,Y,
+3533,Lotes,name,Y,
+5274,ASPEED,name,Y,
+6290,Longwell,name,Y,ambiguous; classifier confirms Taiwan cable/connector maker
+2308,Delta Electronics,name,Y,Delta Electronics (Thailand) is a separate SET-listed subsidiary
+2308,Delta Networks,subsidiary,Y,
+3017,Asia Vital Components,name,Y,
+2301,Lite-On,name,Y,Lite-On Semiconductor (5305 until 2020) is a different company
+2301,LiteOn,name,Y,
+2059,King Slide,name,Y,
+3653,Jentech Precision,name,Y,
+8210,Chenbro,name,Y,
+3324,Auras Technology,name,Y,
+6584,Nan Juen,name,Y,
+7751,Horng Terng,name,Y,
+1504,TECO Electric,name,Y,
+1519,Fortune Electric,name,Y,
+2454,MediaTek,name,Y,
+3443,Global Unichip,name,Y,
+3661,Alchip,name,Y,
+6415,Silergy,name,Y,
+3529,eMemory,name,Y,
+2303,United Microelectronics,name,Y,
+2303,UMC,short,Y,ambiguous abbreviation; classifier confirms the Taiwan foundry
+6770,Powerchip,name,Y,Powerchip Semiconductor (PSC) 2008-2018 / Powerchip Semiconductor Manufacturing (PSMC) 2019-; same group
+6770,PSMC,short,Y,
+5347,Vanguard International Semiconductor,name,Y,
+2408,Nanya Technology,name,Y,
+2408,Nan Ya Technology,name,Y,
+8299,Phison,name,Y,
+2344,Winbond,name,Y,
+2451,Transcend Information,name,Y,
+3260,ADATA,name,Y,
+3260,A-DATA,name,R,"EFTS tokenizes to the phrase 'a data' (10,000+ hits); text-match only (case-sensitive)"
+5289,Innodisk,name,Y,
+2337,Macronix,name,Y,
+6488,GlobalWafers,name,Y,
+6488,Global Wafers,name,Y,
+5483,Sino-American Silicon,name,Y,
+6182,Wafer Works,name,Y,
+6147,Chipbond,name,Y,
+6548,Chang Wah Technology,name,Y,
+3374,Xintec,name,Y,
+6789,VisEra,name,Y,
+3036,WT Microelectronics,name,Y,
+3702,WPG Holdings,name,Y,
+3702,World Peace Industrial,subsidiary,Y,WPG subsidiary
+3702,WPG Americas,subsidiary,Y,WPG subsidiary
+2347,Synnex Technology International,name,Y,US SYNNEX Corp / TD SYNNEX is a different (US) company
+1590,Airtac,name,Y,
+2313,Compeq,name,Y,
+2379,Realtek,name,Y,
+2395,Advantech,name,Y,
+2409,AU Optronics,old_name,Y,renamed AUO Corporation 2022; same legal entity
+2409,AUO Corporation,name,Y,
+2409,AUO Corp,name,Y,
+3008,Largan,name,Y,
+3034,Novatek Microelectronics,name,Y,Russian gas company NOVATEK is unrelated
+3211,Dynapack,name,Y,
+3227,PixArt,name,Y,
+3481,Innolux,name,Y,
+3481,Chimei Innolux,old_name,Y,
+3481,Chi Mei Optoelectronics,old_name,Y,merged into Innolux 2010
+3491,Universal Microwave Technology,name,Y,
+4966,Parade Technologies,name,Y,
+6121,Simplo,name,Y,
+8069,E Ink Holdings,name,Y,
+8069,E Ink,short,Y,E Ink Corporation (US) is a subsidiary of E Ink Holdings since 2009
+1301,Formosa Plastics,name,Y,Formosa Plastics Corp. USA is a separate unlisted affiliate; resolve by printed name
+1326,Formosa Chemicals,name,Y,
+6505,Formosa Petrochemical,name,Y,
+1605,Walsin Lihwa,name,Y,
+2002,China Steel Corp,name,Y,
+2002,China Steel Corporation,name,Y,
+2883,KGI Financial,name,Y,
+2883,China Development Financial,old_name,Y,renamed KGI Financial Holding 2024
+2881,Fubon,name,Y,
+6446,PharmaEssentia,name,Y,
+2603,Evergreen Marine,name,Y,
+2882,Cathay Financial Holding,name,Y,
+2882,Cathay Life Insurance,subsidiary,Y,
+5880,Taiwan Cooperative,name,Y,
+1216,Uni-President,name,Y,
+2891,CTBC,name,Y,
+2891,Chinatrust,old_name,Y,
+3045,Taiwan Mobile,name,Y,
+4904,Far EasTone,name,Y,
+2412,Chunghwa Telecom,name,Y,
+2885,Yuanta,name,Y,
+2207,Hotai Motor,name,Y,
+2887,Taishin Financial,name,Y,
+2887,Shin Kong Financial,old_name,Y,merged into Taishin 2025
+2801,Chang Hwa Commercial Bank,name,Y,
+2801,Chang Hwa Bank,name,Y,
+2886,Mega Financial Holding,name,Y,
+2886,Mega International Commercial Bank,subsidiary,Y,
+2884,E.Sun Financial,name,Y,
+2884,E.Sun Commercial Bank,subsidiary,Y,
+2884,E.SUN Bank,subsidiary,Y,
+2880,Hua Nan Financial,name,Y,
+2880,Hua Nan Commercial Bank,subsidiary,Y,
+2615,Wan Hai Lines,name,Y,
+2890,SinoPac,name,Y,
+2618,EVA Airways,name,Y,
+2618,EVA Air,name,Y,
+2912,President Chain Store,name,Y,
+2892,First Commercial Bank,subsidiary,Y,ambiguous; classifier confirms Taiwan bank
+5876,Shanghai Commercial and Savings Bank,name,Y,
+5876,Shanghai Commercial & Savings Bank,name,Y,
+6919,Caliway,name,Y,
+7750,Syntec Technology,name,Y,ambiguous; classifier confirms Taiwan CNC controller maker
+5871,Chailease,name,Y,
+1402,Far Eastern New Century,name,Y,
+2610,China Airlines,name,Y,
+1101,Taiwan Cement,name,Y,
+1802,Taiwan Glass,name,Y,
+2609,Yang Ming Marine,name,Y,
+2609,Yang Ming Line,name,Y,
+2834,Taiwan Business Bank,name,Y,
+2812,Taichung Commercial Bank,name,Y,
+3293,International Games System,name,Y,
+5903,Taiwan FamilyMart,name,Y,
+8415,Brighton-Best,name,Y,
+8415,Brighton Best,name,Y,
+6023,Yuanta Futures,name,Y,
+8932,Wiselink,name,Y,
+4123,Center Laboratories,name,Y,
+3718,Coretronic,old_name,Y,Coretronic (5371) became subsidiary of CiHC (3718) in 2025
+1503,Shihlin Electric,name,Y,T1
+2492,Walsin Technology,name,Y,T1
+3010,Wah Lee Industrial,name,Y,T1
+3033,Weikeng,name,Y,T1
+3528,Anstek,name,Y,T1
+3532,Formosa Sumco,name,Y,T1
+4770,Allied Supreme,name,Y,T1
+5291,EISO Enterprise,name,Y,T1
+5434,Topco Scientific,name,Y,T1
+6166,ADLINK Technology,name,Y,T1
+6189,Promate Electronic,name,Y,T1
+6191,Global Brands Manufacture,name,Y,T1
+6227,Macnica Galaxy,name,Y,T1
+6426,Apogee Optocom,name,Y,T1
+8032,Koryo Electronics,name,Y,T1
+8039,Taiflex,name,Y,T1
+8070,Chang Wah Electromaterials,name,Y,T1
+8112,Supreme Electronics,name,Y,T1
+8213,Taiwan PCB Techvest,name,Y,T1
+1773,Shiny Chemical,name,Y,T1
+2421,Sunonwealth,name,Y,T1
+2489,Amtran,name,Y,T1
+3015,FSP Technology,name,Y,T1
+3015,FSP Group,name,Y,T1
+3715,Dynamic Electronics,name,Y,T1 (Dynamic Holding 3715 formed 2023 from Dynamic Electronics 6251)
+4755,San Fu Chemical,name,Y,T1
+6197,JPC Connectivity,name,Y,T1
+6215,Aurotek,name,Y,T1
+6282,AcBel Polytech,name,Y,T1
+2103,TSRC Corporation,name,Y,T1
+8088,Panram,name,Y,T1
+8096,CoAsia Electronics,name,Y,T1
+6285,Wistron NeWeb,disambig,N,TW listed 6285 (not in nodes.csv); not Wistron 3231
+,Wistron ITS,disambig,N,Wistron Information Technology & Services (4953); not 3231
+2354,Foxconn Technology,disambig,N,TW listed 2354 Foxconn Technology Co. (鴻準); not Hon Hai
+,Foxconn Interconnect,disambig,N,HK-listed FIT (6088.HK); not mapped to 2317
+5425,Taiwan Semiconductor Co,disambig,N,TW listed 5425 Taiwan Semiconductor Co. (台半); not TSMC
+,Lite-On Semiconductor,disambig,N,TW listed 5305 until 2020 (merged into Diodes); not 2301
+,SYNNEX Corporation,disambig,N,US company (TD SYNNEX); not 2347
+,Delta Electronics (Thailand),disambig,N,SET-listed subsidiary of 2308

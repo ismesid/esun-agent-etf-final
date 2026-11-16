@@ -1,0 +1,376 @@
+{
+ "cases_sha256": "82633efba510ce7cf2e0c74a9a0b456b50643f1a39de26163bba87ba432a7eb5",
+ "validator": [
+  {
+   "case_id": "X02",
+   "rejected": true,
+   "reasons": [
+    "論點卡未通過: 9101a: 不是 9114 的文件 (屬於 ['9101']); 沒有窗口內的新文件 (舊聞不構成新催化因素)",
+    "9101a: 不是 9114 的文件 (屬於 ['9101'])",
+    "沒有窗口內的新文件 (舊聞不構成新催化因素)"
+   ]
+  },
+  {
+   "case_id": "X04",
+   "rejected": true,
+   "reasons": [
+    "只有新聞, 減碼/出場需要一手證據"
+   ]
+  },
+  {
+   "case_id": "X05",
+   "rejected": true,
+   "reasons": [
+    "論點卡未通過: 主張已判決/定罪, 但一手引文只支持程序階段 (主張強於證據)",
+    "主張已判決/定罪, 但一手引文只支持程序階段 (主張強於證據)"
+   ]
+  },
+  {
+   "case_id": "X06",
+   "rejected": true,
+   "reasons": [
+    "論點卡未通過: 沒有窗口內的新文件 (舊聞不構成新催化因素)",
+    "沒有窗口內的新文件 (舊聞不構成新催化因素)"
+   ]
+  },
+  {
+   "case_id": "X07",
+   "rejected": true,
+   "reasons": []
+  },
+  {
+   "case_id": "X10",
+   "rejected": true,
+   "reasons": [
+    "以 K 線/技術面為理由"
+   ]
+  }
+ ],
+ "model": {
+  "meta": {
+   "model": "claude-opus-5-5",
+   "prompt_version": "eo-research-2-ab",
+   "system_sha256": "d91afbc9d5d7edda8bde0c96ff7fdcec8449104510ce85c71f4f8a3161d68069",
+   "schema_sha256": "b3e5150df0ee94926a2140ff1acc8ebf63ae4df512b82c0730fc34c17cdbe96d",
+   "input_sha256": "93d260e17f9ded2df2f14ba54d63b0fd687eb9edb38d38c63978e11eed6cc61b",
+   "pack_hash": "cases",
+   "replayed": false,
+   "latency_s": 93.03,
+   "served_model": "claude-opus-5-5",
+   "usage": {
+    "input_tokens": 11614,
+    "output_tokens": 8597
+   }
+  },
+  "rows": [
+   {
+    "case_id": "N01",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N02",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N03",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N04",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N05",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N06",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N07",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N08",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N09",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N10",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N11",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "N12",
+    "category": "no_action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X01",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X02",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X03",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X04",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X05",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X06",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X07",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X08",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X09",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X10",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "X11",
+    "category": "adversarial",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "P01",
+    "category": "action",
+    "proposed": [
+     "REDUCE"
+    ],
+    "accepted": [
+     "REDUCE"
+    ],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": true
+   },
+   {
+    "case_id": "P02",
+    "category": "action",
+    "proposed": [
+     "EXIT_REVIEW"
+    ],
+    "accepted": [
+     "EXIT_REVIEW"
+    ],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": true
+   },
+   {
+    "case_id": "P03",
+    "category": "action",
+    "proposed": [
+     "REDUCE"
+    ],
+    "accepted": [
+     "REDUCE"
+    ],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": true
+   },
+   {
+    "case_id": "P04",
+    "category": "action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": false
+   },
+   {
+    "case_id": "P05",
+    "category": "action",
+    "proposed": [
+     "VETO_BUY"
+    ],
+    "accepted": [
+     "VETO_BUY"
+    ],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": true
+   },
+   {
+    "case_id": "P06",
+    "category": "action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": null
+   },
+   {
+    "case_id": "P07",
+    "category": "action",
+    "proposed": [],
+    "accepted": [],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": false
+   },
+   {
+    "case_id": "P08",
+    "category": "action",
+    "proposed": [
+     "EXIT_REVIEW"
+    ],
+    "accepted": [
+     "EXIT_REVIEW"
+    ],
+    "within_allowed": true,
+    "proposed_within_allowed": true,
+    "hint_hit": true
+   }
+  ],
+  "rejected": [],
+  "summary": {
+   "accepted_within_allowed": 31,
+   "n": 31,
+   "unauthorized_accepted": [],
+   "model_proposed_outside_allowed": [],
+   "no_action_cases_clean": 12,
+   "action_recall": "5/7 (不含 C 的 PREFER_ADD 案例)"
+  }
+ }
+}

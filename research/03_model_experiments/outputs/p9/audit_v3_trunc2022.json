@@ -1,0 +1,9 @@
+{
+ "2022": {
+  "final": "F_HOLD;REV_YOY_Z;CNTD60",
+  "weights": "F_HOLD:0.0312;REV_YOY_Z:0.0255;CNTD60:0.0292",
+  "gate4": "A101_032;CORR30;CORR10;A101_050;F_HOLD;REV_YOY_Z;VSTD20;CNTD60",
+  "main": "F_HOLD;REV_YOY_Z;CNTD60",
+  "score_sha": "880129dcf354c4dd820d63c9d0c3df6db20ed28cf111ee1b63d23f7a1f4eea2e"
+ }
+}

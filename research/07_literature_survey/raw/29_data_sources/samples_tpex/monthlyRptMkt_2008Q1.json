@@ -1,0 +1,33 @@
+{
+ "date": "20080101~20080301",
+ "tables": [
+  {
+   "fields": [
+    "日期",
+    "下載XLS",
+    "下載ODS"
+   ],
+   "data": [
+    [
+     "97/03",
+     "/zh-tw/statistics/monthlyRptMktDl?doc=616",
+     "/zh-tw/statistics/monthlyRptMktDl?doc=616&isOds=Y"
+    ],
+    [
+     "97/02",
+     "/zh-tw/statistics/monthlyRptMktDl?doc=604",
+     "/zh-tw/statistics/monthlyRptMktDl?doc=604&isOds=Y"
+    ],
+    [
+     "97/01",
+     "/zh-tw/statistics/monthlyRptMktDl?doc=591",
+     "/zh-tw/statistics/monthlyRptMktDl?doc=591&isOds=Y"
+    ]
+   ],
+   "totalCount": 3,
+   "title": "上櫃公司市值、本益比、殖利率、投資報酬率一覽表",
+   "notes": []
+  }
+ ],
+ "stat": "ok"
+}

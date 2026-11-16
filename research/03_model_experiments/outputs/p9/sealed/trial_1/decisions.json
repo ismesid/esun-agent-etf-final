@@ -1,0 +1,64 @@
+{
+ "H1": {
+  "pair": "LGB_SCORE-F4",
+  "pass_": false,
+  "gates": {
+   "mean_ge_0_20": false,
+   "holm_lt_0_05": false,
+   "p10_ge_m1": false,
+   "worst_ge_m3": false,
+   "warns_le_F4": true,
+   "turnover_le_1_5x": false,
+   "cost_mean_gt_0": false
+  }
+ },
+ "H2": {
+  "pair": "LGB_SEL-F4",
+  "pass_": false,
+  "gates": {
+   "mean_ge_0_20": false,
+   "holm_lt_0_05": false,
+   "p10_ge_m1": false,
+   "worst_ge_m3": false,
+   "warns_le_F4": true,
+   "turnover_le_1_5x": false,
+   "cost_mean_gt_0": false
+  }
+ },
+ "H3": {
+  "pair": "LGB_SCORE-V3_TEJ",
+  "pass_": false,
+  "gates": {
+   "mean_ge_0_20": false,
+   "holm_lt_0_05": false,
+   "p10_ge_m1": false
+  }
+ },
+ "H4": {
+  "pair": "LGB_SEL-V3_TEJ",
+  "pass_": false,
+  "gates": {
+   "mean_ge_0_20": false,
+   "holm_lt_0_05": false,
+   "p10_ge_m1": false
+  }
+ },
+ "switch_to": "keep_F4",
+ "SPA": {
+  "pvalues": {
+   "lower": 0.5344,
+   "consistent": 0.5344,
+   "upper": 0.9991
+  },
+  "candidates": [
+   "V3_TEJ",
+   "V3_TEJ_A101",
+   "LGB_SEL",
+   "LGB_SCORE",
+   "EN_SEL",
+   "EN_SCORE",
+   "ENS",
+   "LGB_SCORE_noCS"
+  ]
+ }
+}

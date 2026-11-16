@@ -1,0 +1,27 @@
+{
+ "train_start": "2018-08-01",
+ "train_last_row": "2026-09-10",
+ "main": [
+  "REV_YOY_Z",
+  "CNTD60",
+  "AMIHUD20"
+ ],
+ "mom_keep": false,
+ "final": [
+  "REV_YOY_Z",
+  "CNTD60",
+  "AMIHUD20"
+ ],
+ "weights": {
+  "REV_YOY_Z": 0.02649104823215732,
+  "CNTD60": 0.02785021103978223,
+  "AMIHUD20": 0.026354891175331983
+ },
+ "mom_stat": {
+  "blocks": 9,
+  "wins_B": 5,
+  "mean_A": 0.22403107568560687,
+  "mean_B": 0.24003248446636632
+ },
+ "note": "部署用重訓; 用到 2025–26 已查看資料; 不是歷史 OOS 成績"
+}

@@ -1,0 +1,8 @@
+file,url,fetched,sha256
+data/rev_L.json,https://openapi.twse.com.tw/v1/opendata/t187ap05_L,2026-10-11,83480ff80b337e936821b45e2cef1c2a48ba92f112fb3e31027501810e8bccf5
+data/rev_O.json,https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O,2026-10-11,82e93e2b7a8895e2c3507ef766bee34c5a9b467b9aebc6c9067ec3278e9ad607
+data/is_L_ci.json,https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci,2026-10-11,f08ad6c6a395de1880bab16a4cdb2efd45207efd67111f732b1db24f097eefaa
+data/is_O_ci.json,https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci,2026-10-11,57593f465e71ff680252cac55833e8851b03694a88af59d0bc383f795ccaa83b
+data/is_L_fh.json,https://openapi.twse.com.tw/v1/opendata/t187ap06_L_fh,2026-10-11,22911407269c485d9f26c79d2b822ccddcb4e34b9ff59cd601def1de9555cebd
+data/is_L_bd.json,https://openapi.twse.com.tw/v1/opendata/t187ap06_L_bd,2026-10-11,1b6a5f2bd97e9a8c8d93aa682d6a65a028df608157b9cde2ce080d05e8ff9e21
+data/is_L_basi.json,https://openapi.twse.com.tw/v1/opendata/t187ap06_L_basi,2026-10-11,ee7b33d2dfa9f8faac89917c3dae808b99f461b395f31bce1b921ba1ded65751

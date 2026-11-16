@@ -1,0 +1,18 @@
+{
+ "sentinel": -2.4245362661989844e-14,
+ "events": 21241,
+ "flagged_events": 8906,
+ "flagged_with_zero_analysts": 7991,
+ "flagged_n_analysts_median": 0.0,
+ "unflagged_n_analysts_median": 9.0,
+ "exact_zero_kept": 25,
+ "sign_flip_kept": 383,
+ "same_day_duplicates_resolved": 119,
+ "IC5_dev_original_full": 0.019789503921110427,
+ "IC5_dev_fixed_full": 0.027853242664055984,
+ "IC5_dev_original_common": 0.02866329493191708,
+ "IC5_dev_fixed_common": 0.027853242664055984,
+ "cells_dev_original": 215383,
+ "cells_dev_fixed": 187696,
+ "policy": "SUE 不進正式策略 (延後項目); 只作資料修正與診斷"
+}

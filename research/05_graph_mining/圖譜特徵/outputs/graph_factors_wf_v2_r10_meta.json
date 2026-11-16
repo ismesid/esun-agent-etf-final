@@ -1,0 +1,13 @@
+{
+ "inputs": {
+  "edges_all.csv (v2)": "c54737b7d3fed4154ead2dfe2880e3b88427e693cd590619ecec499d5d932b9e",
+  "residual_return.parquet": "c64866befa99e7c97d358355505a9dc91c32189432d9c39735a8a6d6c505ea9f"
+ },
+ "output": "e16a9ad752eaf1d3c8fb624beb5793fc8ff9937068276e30a5825481dd186750",
+ "rows": 399779,
+ "mean_daily_count_official150_2013_2024": {
+  "tech_peer_r10": 71.0,
+  "group_peer_r10": 62.8,
+  "supply_down_r10": 47.4
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "summary": {
+  "n_trials_total": 60,
+  "team_threshold": 0.0008333333333333334,
+  "passed": [
+   "V4a_supply_down_r5",
+   "V4b_text_peer_r1"
+  ],
+  "hashes": {
+   "trial_long_v2.py": "dd4f8c81f329e76e024b5dddc72af0996121993dc7d98cd89be463268c74f6f6",
+   "trial_long.py": "04012b38a159319479db7a21ad36766c71c3159e386965652724399c5b42b693",
+   "graphfeat/family.py": "342c9a534426c6220db865ba1f4579cb543d2f3f51b5403c9cebd3f1d2c3bc1a",
+   "graphfeat/marginal.py": "11974ba781d2d9a38d7bdc171127c0a7893465c0aab3b6fac9c9f9dba9750dfb",
+   "graphfeat/evaluate.py": "17536f4fcd00cc08a07cb20cf7908aaa5a769ca1ff6a92e0c318723deb9880fe",
+   "graphfeat/sector.py": "e499146d4dcb55a1039b1af77fae7888b0a5d27d525aa1842458156166bcc56e",
+   "residual_return.parquet": "c64866befa99e7c97d358355505a9dc91c32189432d9c39735a8a6d6c505ea9f",
+   "label_h5.parquet": "022542e4f88fdbd4c81a7b3a243226174cc3d4d483d5f264b1ec1be34d67951d",
+   "TWSE_t187ap03_L.json": "1e98b93b7a0f0ba5062eaddf189400303ce3004e9d5a067ec3154b3076fa31ad",
+   "TPEx_mopsfin_t187ap03_O.json": "2a88c98473730bb43bb2f109008c2eadf35b0e96df8e8eefd7256fd78eedb5f8",
+   "node_sources.csv": "5eb2ef378a0c70aad99369b02fb65ab19da8ae9d77041fe9eed8d866d75a1f2b",
+   "trial_long_v4.py": "1d696b26114b60f4eead5e655e475ef445d02d448bc7902caeef76e1b971181d",
+   "edges_all.csv (v3)": "1d1741393da9df00068bc468ad0da1bbd3b5ea8c275e97ccd0283734b4cb42d8"
+  },
+  "seconds": 688
+ },
+ "tests": {
+  "V4a_supply_down_r5": {
+   "slope": 0.011726446450732632,
+   "t": 2.7141583106477727,
+   "p": 0.007462136423903714,
+   "months": 144,
+   "days": 2917,
+   "ic": 0.013371380557418142,
+   "ic_t": 2.980304808320416,
+   "mean_n": 48.740486801508396,
+   "mt": {
+    "mean": 0.012375087595225535,
+    "t": 2.7141583106477727,
+    "p": 0.007462136423903714,
+    "months": 144,
+    "se": 0.0045594568108564175
+   },
+   "h1": 0.007362292715765546,
+   "h2": 0.017387882474685527,
+   "edges": 10863,
+   "evaluable": true,
+   "mde": 0.012766479070397968,
+   "p_perm": 0.0297029702970297,
+   "p_holm": 0.014924272847807427,
+   "pass_holm": true,
+   "pass_perm": true,
+   "pass_halves": true,
+   "useful": true,
+   "pass_team_wide": false
+  },
+  "V4b_text_peer_r1": {
+   "slope": 0.005341094579942915,
+   "t": 2.205460743765206,
+   "p": 0.02908898322213961,
+   "months": 138,
+   "days": 2783,
+   "ic": 0.002878238350986388,
+   "ic_t": 1.0825546726508068,
+   "mean_n": 132.3395616241466,
+   "mt": {
+    "mean": 0.005562879590856097,
+    "t": 2.205460743765206,
+    "p": 0.02908898322213961,
+    "months": 138,
+    "se": 0.002522320837757937
+   },
+   "h1": 0.004387424329065235,
+   "h2": 0.0066403802474977215,
+   "edges": 15323,
+   "evaluable": true,
+   "mde": 0.007062498345722223,
+   "p_perm": 0.04950495049504951,
+   "p_holm": 0.02908898322213961,
+   "pass_holm": true,
+   "pass_perm": true,
+   "pass_halves": true,
+   "useful": true,
+   "pass_team_wide": false
+  }
+ }
+}

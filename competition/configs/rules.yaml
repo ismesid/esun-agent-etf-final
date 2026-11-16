@@ -1,0 +1,101 @@
+# 官方規則可執行契約 (Phase 1)。時間一律 Asia/Taipei。
+# status: confirmed = 官方原文直接寫明 / assumption = 內部假設 (可切換) / unknown = 原文未定或互相矛盾, 待主辦方答覆
+# 來源代號: REG = 「AI CUP 2026 玉山人工智慧公開挑戰賽_比賽辦法」(PDF sha256 55a26bb7…; 文字版 examination/audit_inlcude_bloombreg/evidence)
+#          GUIDE = 「D-Plan_撰寫指南_v4.2.md」(sha256 48336584…; esun-agent-fund/docs/official)
+#          SCHEMA = D-Plan.schema_v4.2.json ; ETFLIST = 主動型ETF列表_v1 ; U150 = 150檔清單_v1
+#          TWSE115 = 證交所 115 年開休市 (evidence/twse_holidaySchedule_115.json, 2026-10-17 下載)
+#          QA1018 = 使用者 2026-10-18 轉貼之主辦方問答/公告 (evidence/official_1018/organizer_QA_pasted_20261018.md; 1005 版辦法 PDF 未取得)
+#          DP43 = DataPack_規格書_v4.3.md ; G43 = D-Plan_撰寫指南_v4.3.md ; BACKEND = 後台操作說明 PDF (evidence/official_1018, sha256 見 SHA256SUMS.txt)
+# 查證: 2026-10-18 搜尋官方 FAQ/公告 → 競技場網站為 SPA 只回標題; 無公開 FAQ。所有 unknown 以 OPEN_QUESTIONS.md 列出。
+version: rules-v2 2026-10-18 (納入 QA1018 / DP43 / G43 / BACKEND)
+timezone: Asia/Taipei
+
+capital:
+  initial_cash_ntd: {value: 1000000000, status: confirmed, src: "REG 一、競賽說明 (10 億虛擬本金)"}
+universe:
+  list: {value: U150, status: confirmed, src: "REG 六(七): 2026/7 底上市前100+上櫃前50, 共150檔"}
+  holding_outside_list: {value: warning, status: confirmed, src: "REG 六(十四)(5)"}
+trading:
+  lot_size: {value: 1000, status: confirmed, src: "REG 六(十) 整股; GUIDE ⑥ 股數為1000倍數"}
+  odd_lot_trading: {value: forbidden, status: confirmed, src: "REG 六(十)"}
+  short_margin_daytrade: {value: forbidden, status: confirmed, src: "REG 六(十); GUIDE ⑥ 不能放空、當沖"}
+  oversell: {value: "當日委託整批作廢 (void_reasons=oversell) 並計違規", status: confirmed, src: "DP43 §2.3、§3.4 範例 (oversell fail); G43 ⑥"}
+  insufficient_funds: {value: "整批作廢 (void_reasons=insufficient_funds)", status: confirmed, src: "DP43 §2.3"}
+  holdings_source: {value: "每日下載 DataPack: as_of_date 收盤結算後的 shares/cash/nav_tradable; 前日淨值 = nav_tradable", status: confirmed, src: "G43 ⑥; DP43 §2.4–2.5; BACKEND 4.1"}
+  order_formula:
+    value: "目標股數 = floor(target_weight × 前日淨值 ÷ 前日收盤價 ÷ 1000) × 1000; 委託 = 目標 − 目前持有"
+    status: confirmed
+    src: "GUIDE ⑥ (必須用官方演算法, 不能手調)"
+  fill_price: {value: "當日成交均價 = 交易所公布之當日成交金額 ÷ 成交股數", status: confirmed, src: "REG 六(五); GUIDE ⑥"}
+  fill_policy:
+    value: no_vwap_no_fill
+    detail: "缺當日成交均價的委託僅排除該檔 (excluded_codes), 其餘照常成交; 若缺均價且不在標的池內 → 整批作廢 (no_price)"
+    status: confirmed
+    src: "DP43 §2.3 (excluded_codes、void_reasons); G43 ⑥ 『委託未必全部成交』。REG 六(四) 全數成交 = 有均價者皆成交"
+  price_bounds_for_budget:
+    value: "次日開盤參考價 ±10% 並依升降單位取整 (漲停價向下取 tick, 跌停價向上取 tick)"
+    status: assumption
+    src: "台股一般漲跌幅 10%; 例外(新上市前5日、除權息參考價改變)以 TEJ 次日開盤參考價處理; 無參考價 → 該股不下買單"
+fees:
+  buy_commission: {value: 0.001425, status: confirmed, src: "REG 六(十一)"}
+  sell_commission: {value: 0.001425, status: confirmed, src: "REG 六(十一)"}
+  sell_tax: {value: 0.003, status: confirmed, src: "REG 六(十一) 證交稅 0.3%"}
+  rounding: {value: none_in_research, status: unknown, src: "原文未寫取整; Agent 研究假設 0.01 元 ROUND_HALF_UP (cash_rounding_confirmed=false)"}
+  min_commission: {value: none, status: assumption, src: "原文只寫費率; 實務 20 元最低手續費未提及"}
+constraints:
+  holdings_count: {min: 20, max: 30, status: confirmed, src: "REG 六(八)、六(十四)(3)"}
+  weight_cap_2330: {value: 0.25, status: confirmed, src: "REG 六(八)"}
+  weight_cap_other: {value: 0.10, status: confirmed, src: "REG 六(八)"}
+  cap_breach_by_price: {grace_trading_days: 5, warn_on_day: 6, status: confirmed, src: "REG 註3"}
+  cap_breach_by_add: {value: immediate_warning, status: confirmed, src: "REG 註3"}
+  cap_timer_reset: {value: "回到上限內即重設", status: assumption, src: "原文未定義中途回落再超限的計時"}
+  cash_ratio: {lower_exclusive: 0.0, condition: "cash >= 0 且 cash/nav_tradable < 0.25", status: confirmed, src: "REG 六(九)、六(十四)(2); DP43 §2.4 分母 = nav_tradable (不含應收配息配股); BACKEND 2.2"}
+  weight_denominator: {value: nav_tradable, status: confirmed, src: "DP43 §2.4; BACKEND 5.2"}
+  first_day_requirement: {value: "首日亦須 20–30 檔且現金 <25%", status: assumption, src: "REG 六(十四) 『每日』; 首日建倉例外未寫"}
+penalties:
+  warning_events: {value: [no_submission, cash_negative_or_ge25, holdings_count, single_cap, outside_universe, decision_action_mismatch], status: confirmed, src: "REG 六(十四)(1)-(6)"}
+  one_warning_per_day: {value: true, status: confirmed, src: "REG 六(十四) 當日多項僅記一次"}
+  invalid_day: {value: "當日交易視為無效, 以前一日之投資組合計算淨值", status: confirmed, src: "REG 六(十四)"}
+  invalid_day_fees: {value: reversed, status: assumption, src: "BACKEND 5.2 『當日交易全部不成立 (持股沿用前一日)』→ 推定費用不計; 未明寫"}
+  passive_cap_notice: {value: "價格造成超限 = 異常提示 (不計警告), 顯示連續天數; 達 5 交易日前須調整", status: confirmed, src: "BACKEND 5.2、5.3"}
+  invalid_day_corporate_action: {value: "公司行動對前一日持股照常套用", status: assumption, src: "原文未定"}
+  disqualify_warnings: {value: 3, status: confirmed, src: "REG 六(十四)"}
+  active_share_breach: {value: "連續2個交易日 <15% (1005 更新) → 主辦方『有權』取消資格 (非自動)", status: confirmed, src: "REG 六(十三) + QA1018 #6 (1005 版 PDF 未取得)"}
+  not_ranked_if_submissions_lt: {value: 22, of: 24, status: confirmed, src: "REG 四(三)"}
+active_share:
+  formula: {value: "AS = 1/2 × Σ|Wi(投資組合) − Wi(Benchmark)|", status: confirmed, src: "REG 六(十三)"}
+  scope: {value: "我方前15大 vs 每一檔主動ETF前15大", status: confirmed, src: "QA1018 #6 (1005 更新; 原 REG 為前10大)"}
+  threshold: {value: 0.15, consecutive_days: 2, status: confirmed, src: "QA1018 #6 (原 REG 為 20%)"}
+  benchmark_list: {value: ETFLIST (30 檔, 2026/9/11 證交所列表), status: confirmed, src: "REG 註2"}
+  weight_basis: {value: [A_raw_nav_weights, B_topK_renormalized, C_union_raw], status: unknown, src: "原文與 1005 更新均未定義權重分母 (占 NAV 或前 K 正規化)、資料日期、使用哪一天的 ETF 揭露"}
+  internal_buffer: {value: 0.20, status: assumption, src: "內部風控緩衝 (官方門檻 15%), 非官方門檻; 舊建議 30% 不採用"}
+corporate_actions:
+  cash_dividend: {value: "除息日不入現金, 主辦方累積, 期末一次加入最終 NAV", status: confirmed, src: "REG 註1"}
+  stock_dividend_split: {value: "依市場實際情況調整持股數量或現金部位", status: confirmed, src: "REG 六(十二)"}
+  stock_dividend_in_season: {value: "應收配股 receivable_shares: 賽期內不可賣、不計 holdings_count 與權重, 計入 aum (資產規模)", status: confirmed, src: "DP43 §2.5、§3.3; BACKEND 2.1–2.2"}
+  cash_dividend_receivable: {value: "receivable_cash: 計入 aum, 賽期內不到帳, 不可下單", status: confirmed, src: "DP43 §2.4"}
+  odd_lot_from_stock_dividend: {value: "賽期內配股不入帳 → 賽期內不產生可交易零股", status: confirmed, src: "DP43 §2.5 (賽期內不會到帳的推論見 receivable 定義)"}
+  capital_reduction: {value: unknown, status: unknown, src: "DP43/BACKEND 未提減資"}
+nav:
+  formula: {value: "Σ 持股張數 × 1000 × 當日收盤價 + 現金", status: confirmed, src: "REG 五"}
+  halted_close: {value: zero_in_nav_tradable, status: confirmed, src: "DP43 §2.5 『close_price null 表示該檔查無行情, 系統計算 nav_tradable 時以 0 計入』"}
+  aum: {value: "nav_tradable + 應收配息 + 應收配股市值 (排行榜資產規模)", status: confirmed, src: "DP43 §2.4; BACKEND 2.1"}
+  tie_break: {value: "最終 NAV 相同 → MDD 低者勝", status: confirmed, src: "REG 五"}
+  final: {value: "11/27 收盤後最終淨值 (+ 累積現金股利)", status: confirmed, src: "REG 五、註1"}
+submission:
+  window: {value: "交易日前一日 19:30 ~ 當日 08:55, 以主辦方系統時間為準", status: confirmed, src: "REG 六(三)"}
+  max_per_day: {value: 25, status: confirmed, src: "REG 二(八)"}
+  last_submission_counts: {value: true, status: confirmed, src: "BACKEND 4.3 『以截止前最後一次送出的版本為準』; 只上傳未按送出 = 未完成"}
+  channel: {value: "競賽平台網頁上傳 (無 API)", status: confirmed, src: "QA1018 #1"}
+  llm_required: {value: false, status: confirmed, src: "QA1018 #3 (系統化因子策略、無人工介入即可)"}
+  format: {value: "D-Plan JSON schema 4.3; 檔名 D-Plan_<team_id>_<trade_date>.json; code_version 英數與 _ . : / -, 長度 1–64", status: confirmed, src: "G43; D-Plan.schema_v4.3.json"}
+  strategy_document: {window: "2026-10-21 ~ 2026-10-26", overwrite_before_deadline: true, initial_holdings_list_required: false, status: confirmed, src: "REG 二(七)、六(三); QA1018 #2 #4"}
+  run_completed_at_le_server_receipt: {value: true, status: confirmed, src: "GUIDE ⑦"}
+  posture_consistency: {value: "以前日收盤估算委託後現金比須落在宣告區間; hold → |買−賣| ≤ 2% NAV", status: confirmed, src: "GUIDE ③"}
+  coverage: {value: "昨日每檔持股須出現在 decisions 或 no_trade_decisions", status: confirmed, src: "GUIDE ⑤"}
+calendar:
+  period_text: {value: "2026-10-26 ~ 2026-11-27, 扣除例假日共 24 個交易日", status: confirmed, src: "REG 四(三)"}
+  twse_2026_10_26: {value: holiday, status: confirmed, src: "TWSE115: 10/25 光復節, 10/26 (一) 補假"}
+  first_trading_day: {value: "2026-10-27", status: confirmed, src: "QA1018 #5; TWSE115; 10/27–11/27 恰 24 交易日"}
+  first_submission_window: {value: "2026-10-26 19:30 ~ 2026-10-27 08:55", status: confirmed, src: "QA1018 #5"}
+  internal_deadline_10_29: {value: rejected, status: unknown, src: "先前對話提到的 10/29 無官方來源, 不採用"}

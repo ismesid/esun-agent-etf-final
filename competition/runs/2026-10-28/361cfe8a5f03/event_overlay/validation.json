@@ -1,0 +1,34 @@
+{
+ "accepted": {
+  "A": [],
+  "B": [],
+  "LIFT": []
+ },
+ "rejected": [],
+ "cards": {
+  "C1": {
+   "ok": true,
+   "problems": [],
+   "ticker": "2317",
+   "action": "NO_CHANGE",
+   "event_id": "2317:Ne333fabf1fc6"
+  },
+  "C2": {
+   "ok": true,
+   "problems": [],
+   "ticker": "2357",
+   "action": "NO_CHANGE",
+   "event_id": "2357:N99fbaa934561"
+  },
+  "C3": {
+   "ok": false,
+   "problems": [
+    "「超預期/共識」沒有引文支持",
+    "以 K 線/技術面為理由"
+   ],
+   "ticker": "3037",
+   "action": "NO_CHANGE",
+   "event_id": "3037:N58bdfcdcb6d4"
+  }
+ }
+}

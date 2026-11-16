@@ -1,0 +1,38 @@
+{
+ "stage": "S2b",
+ "state": "done",
+ "started": "2026-10-21T02:08:05+08:00",
+ "pid": 26084,
+ "steps": [
+  {
+   "tag": "pytest",
+   "state": "fail",
+   "log": "outputs\\p9\\logs\\S2b_01_pytest.log",
+   "rc": 1,
+   "seconds": 4
+  },
+  {
+   "tag": "funnel_tej_pool",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S2b_02_funnel_tej_pool.log",
+   "rc": 0,
+   "seconds": 86
+  },
+  {
+   "tag": "funnel_tej_subset",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S2b_03_funnel_tej_subset.log",
+   "rc": 0,
+   "seconds": 85
+  },
+  {
+   "tag": "summarize",
+   "state": "fail",
+   "log": "outputs\\p9\\logs\\S2b_04_summarize.log",
+   "rc": 1,
+   "seconds": 1
+  }
+ ],
+ "all_ok": false,
+ "finished": "2026-10-21T02:11:02+08:00"
+}

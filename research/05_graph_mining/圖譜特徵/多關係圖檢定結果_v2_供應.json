@@ -1,0 +1,112 @@
+{
+ "summary": {
+  "synthetic": false,
+  "n_trials_total": 52,
+  "team_threshold": 0.0009615384615384616,
+  "passed": [],
+  "hashes": {
+   "trial_long_v2_supply.py": "a51157e51f62c433378675cea22ae0fb4480570daf2d2d7d1be11569aff8fe1c",
+   "trial_long_v2.py": "dd4f8c81f329e76e024b5dddc72af0996121993dc7d98cd89be463268c74f6f6",
+   "trial_long.py": "04012b38a159319479db7a21ad36766c71c3159e386965652724399c5b42b693",
+   "graphfeat/family.py": "342c9a534426c6220db865ba1f4579cb543d2f3f51b5403c9cebd3f1d2c3bc1a",
+   "graphfeat/marginal.py": "11974ba781d2d9a38d7bdc171127c0a7893465c0aab3b6fac9c9f9dba9750dfb",
+   "graphfeat/evaluate.py": "17536f4fcd00cc08a07cb20cf7908aaa5a769ca1ff6a92e0c318723deb9880fe",
+   "graphfeat/sector.py": "e499146d4dcb55a1039b1af77fae7888b0a5d27d525aa1842458156166bcc56e",
+   "edges_all.csv (v2)": "c54737b7d3fed4154ead2dfe2880e3b88427e693cd590619ecec499d5d932b9e",
+   "residual_return.parquet": "c64866befa99e7c97d358355505a9dc91c32189432d9c39735a8a6d6c505ea9f",
+   "label_h5.parquet": "022542e4f88fdbd4c81a7b3a243226174cc3d4d483d5f264b1ec1be34d67951d",
+   "label_h5_all.parquet": "b84eb810ba93d7fe2758bc8e7292295334fe5fe57af5a9bf53a34152c042e722",
+   "TWSE_t187ap03_L.json": "1e98b93b7a0f0ba5062eaddf189400303ce3004e9d5a067ec3154b3076fa31ad",
+   "TPEx_mopsfin_t187ap03_O.json": "2a88c98473730bb43bb2f109008c2eadf35b0e96df8e8eefd7256fd78eedb5f8",
+   "node_sources.csv": "5eb2ef378a0c70aad99369b02fb65ab19da8ae9d77041fe9eed8d866d75a1f2b"
+  },
+  "seconds": 429
+ },
+ "tests": {
+  "T5_supply_down_pooled": {
+   "slope": 0.0028373430693512964,
+   "t": 1.4711314526740833,
+   "p": 0.14345270062438797,
+   "months": 144,
+   "days": 2912,
+   "ic": 0.003920615775997197,
+   "ic_t": 1.940438473829306,
+   "mean_n": 91.08070054945055,
+   "mt": {
+    "mean": 0.003462159886128118,
+    "t": 1.4711314526740833,
+    "p": 0.14345270062438797,
+    "months": 144,
+    "se": 0.0023533994054949557
+   },
+   "h1": 0.003349953095443089,
+   "h2": 0.0035743666768131475,
+   "edges": 9834,
+   "evaluable": true,
+   "mde": 0.006589518335385875,
+   "pool": "tw_all",
+   "stocks_ever_used": 178,
+   "t0_only": {
+    "slope": 0.006643621031501282,
+    "t": 2.161650722013356,
+    "p": 0.032309344595088454,
+    "months": 144,
+    "days": 2870,
+    "ic": 0.007157615485262,
+    "ic_t": 2.4495920151738333,
+    "mean_n": 44.09512195121951,
+    "mt": {
+     "mean": 0.007118007710033266,
+     "t": 2.161650722013356,
+     "p": 0.032309344595088454,
+     "months": 144,
+     "se": 0.003292857461913908
+    },
+    "h1": 0.005052066934860354,
+    "h2": 0.009183948485206176
+   },
+   "p_perm": 0.16831683168316833,
+   "null_t_sd": 0.9557388237332648,
+   "p_holm": 0.14345270062438797,
+   "pass_holm": false,
+   "pass_perm": false,
+   "pass_halves": true,
+   "pass_t0_sign": true,
+   "useful": false,
+   "pass_team_wide": false
+  },
+  "T6_text_peer": {
+   "slope": 0.007106319314140667,
+   "t": 2.022239501517905,
+   "p": 0.04720780537768182,
+   "months": 67,
+   "days": 1355,
+   "ic": 0.0034879838912252248,
+   "ic_t": 0.8021324965117937,
+   "mean_n": 136.7749077490775,
+   "mt": {
+    "mean": 0.007429363979886677,
+    "t": 2.022239501517905,
+    "p": 0.04720780537768182,
+    "months": 67,
+    "se": 0.003673829916936225
+   },
+   "h1": NaN,
+   "h2": 0.007429363979886677,
+   "edges": 8861,
+   "evaluable": true,
+   "mde": 0.01028672376742143,
+   "pool": "t0",
+   "stocks_ever_used": 142,
+   "p_perm": 0.04950495049504951,
+   "null_t_sd": 0.9508862999679107,
+   "p_holm": 0.09441561075536364,
+   "pass_holm": false,
+   "pass_perm": true,
+   "pass_halves": false,
+   "pass_t0_sign": true,
+   "useful": false,
+   "pass_team_wide": false
+  }
+ }
+}

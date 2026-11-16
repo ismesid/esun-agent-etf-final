@@ -1,0 +1,34 @@
+{
+ "stage": "S3",
+ "state": "running",
+ "started": "2026-10-21T02:34:36+08:00",
+ "pid": 25956,
+ "steps": [
+  {
+   "tag": "v3_base",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S3_01_v3_base.log",
+   "rc": 0,
+   "seconds": 62
+  },
+  {
+   "tag": "v3_trunc2022",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S3_02_v3_trunc2022.log",
+   "rc": 0,
+   "seconds": 21
+  },
+  {
+   "tag": "v3_trunc2024",
+   "state": "ok",
+   "log": "outputs\\p9\\logs\\S3_03_v3_trunc2024.log",
+   "rc": 0,
+   "seconds": 32
+  },
+  {
+   "tag": "audit_pre",
+   "state": "running",
+   "log": "outputs\\p9\\logs\\S3_04_audit_pre.log"
+  }
+ ]
+}

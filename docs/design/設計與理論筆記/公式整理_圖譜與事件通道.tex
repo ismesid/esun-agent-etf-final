@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont{Microsoft JhengHei}[BoldFont={Microsoft JhengHei Bold}]
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\newcommand{\TBD}{\textcolor{orange!85!black}{\textbf{【未定】}}}
+\newcommand{\MINE}{\textcolor{orange!85!black}{\textbf{【原文只有文字，式子是 Claude 依描述寫的】}}}
+
+\title{供應鏈圖譜與事件通道：公式整理}
+\author{整理自 research/21 §5--§7、research/22 §8--§9}
+\date{2026-10-11　示意，未執行，隊伍未確認}
+
+\begin{document}
+\maketitle
+
+\textbf{符號}：$i,j$ 股票（節點）；$\mathcal U$ 可交易的 150 檔；$t$ 月；$d$ 交易日；$R_{i,t}$ 月營收；$u\to v$ 一條邊。
+\textcolor{orange!85!black}{橘色}＝參數未定，或原文沒寫成式子。
+
+\section{數字通道：月營收驚喜 $z$}
+
+YoY：
+\[ g_{i,t}=\frac{R_{i,t}}{R_{i,t-12}}-1 \]
+
+預期（$k\in[3,12]$ \TBD）：
+\[ E_{i,t}=R_{i,t-12}\left(1+\frac{1}{k}\sum_{j=1}^{k}g_{i,t-j}\right) \]
+
+驚喜，跟自己比（$L$ \TBD）：
+\[ \mathrm{SUR}_{i,t}=\frac{R_{i,t}-E_{i,t}}{\sigma_{i,t}},\qquad
+   \sigma_{i,t}=\operatorname{Std}\{\,R_{i,\tau}-E_{i,\tau}:\ t-L\le\tau<t\,\} \]
+
+截面標準化，跟其他股票比：
+\[ z_{i,d}=\frac{\mathrm{SUR}_{i}-\mu_d}{s_d},\qquad
+   \mu_d=\frac{1}{|\mathcal U|}\sum_{j\in\mathcal U}\mathrm{SUR}_{j},\qquad
+   s_d=\operatorname*{Std}_{j\in\mathcal U}\mathrm{SUR}_{j} \]
+
+\begin{itemize}
+  \item $\mathrm{SUR}_i$ 用第 $d$ 日之前已公布的最新一期。可用日是法定截止日（每月 10 日），不用 FinMind 的 date 欄。
+  \item 第三步用平均／標準差還是排名 \TBD。
+\end{itemize}
+
+同表其他數字值：
+\[ \text{創高比}\quad H_{i,t}=\frac{R_{i,t}}{\max_{\tau\le t}R_{i,\tau}} \]
+\[ \text{加速度}\quad C_{i,t}=\frac{\sum_{j=0}^{2}R_{i,t-j}}{\sum_{j=0}^{2}R_{i,t-12-j}}-1,\qquad A_{i,t}=C_{i,t}-C_{i,t-1} \]
+加速度跟哪一期比 \MINE。
+
+\section{事件通道：$e\to S$}
+
+單一事件 $k$ 的衝擊：
+\[ e_k=d_k\cdot G_{\mathrm{type}(k)}\cdot m_k\cdot r_k\cdot n_k\cdot\exp\!\left(-\frac{\Delta t_k}{\tau_{\mathrm{type}(k)}}\right) \]
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+項 & 意思 & 值 \\
+\midrule
+$d_k$ & 方向 & $\pm1$（LLM 抽取） \\
+$G_{\mathrm{type}}$ & 該類事件歷史平均異常報酬（$\sigma$ 單位） & 事件研究估；窗口、基準 \TBD \\
+$m_k$ & 規模＝金額 ÷ 營收 & 規則算 \\
+$r_k$ & 來源可信度 & 公告 1、媒體 0.7、傳聞 0.3 \TBD \\
+$n_k$ & 新穎度 & 首次 1、重複 0.2 \TBD \\
+$\tau_{\mathrm{type}}$ & 衰減期，依類型分開 & \TBD \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$G$ 的階層收縮（子類型 $s$，家族 $f(s)$，$w_s$ 隨有效事件數增加）：
+\[ G_s=w_s\,\hat G_s+(1-w_s)\,\bar G_{f(s)} \]
+
+同股同日加總、壓上限（$c$ \TBD；$K_{i,d}$＝第 $d$ 日 08:55 前已公開、與 $i$ 有關的事件 \TBD）：
+\[ S_{i,d}=\tanh\!\left(\frac{1}{c}\sum_{k\in K_{i,d}}e_k\right) \]
+
+扣已反映（$\gamma$ \TBD）：
+\[ S^{\mathrm{net}}_{i,d}=S_{i,d}-\gamma\cdot AR^{z}_{i,d} \]
+
+\section{初始衝擊}
+
+\[ s^{(0)}_{i,d}=z_{i,d}+S^{\mathrm{net}}_{i,d} \]
+相加還是兩通道分開傳播 \TBD。尺度不同：$z$ 無上限，$S\in(-1,1)$。
+
+\section{邊權重}
+
+收縮組合：
+\[ w^{\mathrm{eff}}_{uv}=\lambda_{uv}\,w^{\mathrm{str}}_{uv}+(1-\lambda_{uv})\,\beta^{\mathrm{emp}}_{uv} \]
+
+結構權重（需求邊：$u$＝客戶、$v$＝供應商）：
+\[ w^{\mathrm{str}}_{uv}=\frac{\mathrm{Sales}_{v\to u}}{\mathrm{Rev}_{v}} \]
+查不到改用 3 級人工分級 $\{w_H,w_M,w_L\}$，數值與判準 \TBD。
+
+經驗權重（事件研究）\MINE：
+\[ \beta^{\mathrm{emp}}_{uv}=\frac{1}{|D_u|}\sum_{d\in D_u}\left(AR_{v,d}-\overline{AR}^{\,\mathrm{ctrl}}_{d}\right) \]
+$D_u$＝$u$ 的歷史事件日（如 NVIDIA 財報後隔日）；ctrl＝圖上與 $u$ 不相連的 150 檔。差異顯著才保留邊。亦可改用領先落後迴歸，形式 \TBD。
+
+縮併（中間節點 $b$ 無可觀測訊號）：
+\[ w_{ac}=w_{ab}\,w_{bc} \]
+
+\begin{itemize}
+  \item $\lambda$：樣本少時大，形式 \TBD；外部邊無結構權重，$\lambda=0$。
+  \item 入圖準則：到 150 檔的路徑權重乘積 $\ge\theta$，門檻 $\theta$ \TBD。
+  \item $w^{\mathrm{str}}$ 是營收占比、$\beta^{\mathrm{emp}}$ 是報酬反應，單位不同，混合前要換到同一尺度 \TBD。
+  \item 供給邊（供應商 → 客戶）的權重沒有定義 \TBD。
+  \item 每條邊有 valid\_from／valid\_to，回測只用當時已知的邊。
+\end{itemize}
+
+\section{傳播}
+
+鄰接矩陣（$E_{uv}(d)$＝第 $d$ 日有效的 $u\to v$ 邊集合，多條相加）：
+\[ W_{uv}(d)=\sum_{\ell\in E_{uv}(d)}w^{\mathrm{eff}}_{\ell}\cdot\mathrm{sign}_{\ell} \]
+
+每一跳：
+\[ s^{(h)}=\delta\,W(d)^{\top}s^{(h-1)},\qquad h=1,2,\qquad \delta=0.5 \]
+
+展開：
+\[ \mathrm{prop}^{(1)}_{v}=\delta\sum_{u}W_{uv}\,s^{(0)}_{u},\qquad
+   \mathrm{prop}^{(2)}_{v}=\delta^{2}\sum_{u}\sum_{w}W_{uw}\,W_{wv}\,s^{(0)}_{u} \]
+
+\begin{itemize}
+  \item 需求邊 $W^{\mathrm{dem}}$（客戶 → 供應商）與供給邊 $W^{\mathrm{sup}}$（供應商 → 客戶）分開建，各傳一次。
+  \item $\delta$ 與跳數不手調。
+  \item 示意程式寫 $\mathrm{out}=\sum_{h=0}^{2}s^{(h)}$（加總），與設計「分開存」矛盾 \TBD。
+\end{itemize}
+
+\section{輸出特徵（只給可交易節點）}
+
+\[ \mathbf x_{i,d}=\left(z_{i,d},\ S^{\mathrm{net}}_{i,d},\ \mathrm{prop}^{(1)}_{i,d},\ \mathrm{prop}^{(2)}_{i,d},\ \mathrm{event\_count},\ \max_k|e_k|,\ \mathrm{attention}\right) \]
+與其他因子一起進 LightGBM 學權重；漏斗第 4 關看邊際 IC，沒增量就丟。
+
+\end{document}

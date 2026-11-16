@@ -1,0 +1,251 @@
+{
+ "T1": {
+  "n": 235,
+  "reads_deployment_metadata": [],
+  "pass_": true
+ },
+ "T2": {
+  "folds": {
+   "2022": {
+    "avail_ok": true,
+    "start_ok": true,
+    "test_after": true,
+    "disjoint": true,
+    "gap": 21,
+    "val_inside": true
+   },
+   "2024": {
+    "avail_ok": true,
+    "start_ok": true,
+    "test_after": true,
+    "disjoint": true,
+    "gap": 21,
+    "val_inside": true
+   }
+  },
+  "pass_": true
+ },
+ "T4": {
+  "pass_": true
+ },
+ "T8": {
+  "suspects": {},
+  "pass_": true
+ },
+ "T3": {
+  "folds": {
+   "2022": {
+    "gap_ok": true,
+    "refit_rows_le_tr": true
+   },
+   "2024": {
+    "gap_ok": true,
+    "refit_rows_le_tr": true
+   }
+  },
+  "pass_": true
+ },
+ "T5": {
+  "folds": {
+   "2022": {
+    "t5_nan": {
+     "LGB_HL": true,
+     "LGB_HL_fixed126": true,
+     "LGB_HL_fixed252": true,
+     "LGB_HL_fixed504": true,
+     "LGB_HL_fixedinf": true
+    },
+    "t5_shuffle": {
+     "LGB_HL": true,
+     "LGB_HL_fixed126": true,
+     "LGB_HL_fixed252": true,
+     "LGB_HL_fixed504": true,
+     "LGB_HL_fixedinf": true
+    }
+   },
+   "2024": {
+    "t5_nan": {
+     "LGB_HL": true,
+     "LGB_HL_fixed126": true,
+     "LGB_HL_fixed252": true,
+     "LGB_HL_fixed504": true,
+     "LGB_HL_fixedinf": true
+    },
+    "t5_shuffle": {
+     "LGB_HL": true,
+     "LGB_HL_fixed126": true,
+     "LGB_HL_fixed252": true,
+     "LGB_HL_fixed504": true,
+     "LGB_HL_fixedinf": true
+    }
+   }
+  },
+  "pass_": true
+ },
+ "T6": {
+  "folds": {
+   "2022": {
+    "n": 10,
+    "all_equal": {
+     "LGB_HL": true,
+     "LGB_HL_fixed126": true,
+     "LGB_HL_fixed252": true,
+     "LGB_HL_fixed504": true,
+     "LGB_HL_fixedinf": true
+    }
+   },
+   "2024": {
+    "n": 10,
+    "all_equal": {
+     "LGB_HL": true,
+     "LGB_HL_fixed126": true,
+     "LGB_HL_fixed252": true,
+     "LGB_HL_fixed504": true,
+     "LGB_HL_fixedinf": true
+    }
+   }
+  },
+  "pass_": true
+ },
+ "T7": {
+  "folds": {
+   "2022": {
+    "mean": 0.0023440965081064275,
+    "sd": 0.037040543392761596,
+    "t": 0.28301739973772394,
+    "any_nan": false
+   },
+   "2024": {
+    "mean": 0.0025132696728553017,
+    "sd": 0.03381281908445771,
+    "t": 0.3324089494138813,
+    "any_nan": false
+   }
+  },
+  "pass_": true,
+  "note": "追查項; 安慰劑, 非候選績效"
+ },
+ "T7+": {
+  "folds": {
+   "2022": {
+    "a_t5": true,
+    "b_t6": true,
+    "c_t8": true,
+    "leak_train_ic5": 0.3547244018696169,
+    "leak_test_ic20": 0.8803864355710816,
+    "c_ic_gt_0_3": true
+   },
+   "2024": {
+    "a_t5": true,
+    "b_t6": true,
+    "c_t8": true,
+    "leak_train_ic5": 0.353705923452045,
+    "leak_test_ic20": 0.8879914989566796,
+    "c_ic_gt_0_3": true
+   }
+  },
+  "pass_": true
+ },
+ "T9": {
+  "folds": {
+   "2022": {
+    "LGB_HL": true,
+    "LGB_HL_fixed126": true,
+    "LGB_HL_fixed252": true,
+    "LGB_HL_fixed504": true,
+    "LGB_HL_fixedinf": true
+   },
+   "2024": {
+    "LGB_HL": true,
+    "LGB_HL_fixed126": true,
+    "LGB_HL_fixed252": true,
+    "LGB_HL_fixed504": true,
+    "LGB_HL_fixedinf": true
+   }
+  },
+  "pass_": true
+ },
+ "T10": {
+  "folds": {
+   "2022": {
+    "LGB_HL": {
+     "outside": 0,
+     "coverage": 1.0
+    },
+    "LGB_HL_fixed126": {
+     "outside": 0,
+     "coverage": 1.0
+    },
+    "LGB_HL_fixed252": {
+     "outside": 0,
+     "coverage": 1.0
+    },
+    "LGB_HL_fixed504": {
+     "outside": 0,
+     "coverage": 1.0
+    },
+    "LGB_HL_fixedinf": {
+     "outside": 0,
+     "coverage": 1.0
+    }
+   },
+   "2024": {
+    "LGB_HL": {
+     "outside": 0,
+     "coverage": 1.0
+    },
+    "LGB_HL_fixed126": {
+     "outside": 0,
+     "coverage": 1.0
+    },
+    "LGB_HL_fixed252": {
+     "outside": 0,
+     "coverage": 1.0
+    },
+    "LGB_HL_fixed504": {
+     "outside": 0,
+     "coverage": 1.0
+    },
+    "LGB_HL_fixedinf": {
+     "outside": 0,
+     "coverage": 1.0
+    }
+   }
+  },
+  "pass_": true
+ },
+ "T12": {
+  "folds": {
+   "2022": {
+    "hl": null,
+    "w_mean": null,
+    "w_last": null,
+    "ok": true
+   },
+   "2024": {
+    "hl": 504,
+    "w_mean": 1.0,
+    "w_last": 2.1480096789339536,
+    "ok": true
+   }
+  },
+  "pass_": true
+ },
+ "summary": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5": true,
+  "T6": true,
+  "T7": true,
+  "T7+": true,
+  "T8": true,
+  "T9": true,
+  "T10": true,
+  "T12": true
+ },
+ "blocking_pass": true,
+ "seconds": 15041,
+ "n_reruns": 74
+}
