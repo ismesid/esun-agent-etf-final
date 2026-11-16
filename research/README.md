@@ -11,3 +11,4 @@
 | [05_graph_mining/](05_graph_mining/) | 供應鏈知識圖譜與圖特徵 | TyrannosaurusR | `圖探勘_圖譜有效性報告.md`、`圖探勘交付文件.md` |
 | [06_risk_flags/](06_risk_flags/) | 交易所注意／處置旗標對 F4 的影響 | TyrannosaurusR | `預登記_F4_風險旗標.md`、`outputs/` |
 | [07_literature_survey/](07_literature_survey/) | 文獻、開源框架、資料源調查（01–31） | TyrannosaurusR | 各篇 md |
+| [08_v3_second_opinion/](08_v3_second_opinion/SECOND_OPINION.md) | 對 V3 系統審查（V6）的第二意見：哪些結論站得住、上場前該優先做什麼（2026-10-17，Codex 協助） | Linda Lin | `SECOND_OPINION.md` |
