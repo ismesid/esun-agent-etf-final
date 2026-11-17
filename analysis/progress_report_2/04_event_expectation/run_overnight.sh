@@ -30,30 +30,14 @@ print("ok" if fs and hit / len(fs) <= 0.20 else f"fail {hit}/{len(fs)}")
 EOF
 )
 echo "[$(date '+%m-%d %H:%M')] 洩漏檢查：$LEAK_OK" >> $LOG/overnight.log
+echo "$LEAK_OK" > leak_status.txt  # Linda 這邊 commit＋push，隊友據此決定能否跑遮名組
 
 # (c) 02 步驟 8-5：另一個程序並行
 ( cd ../02_ai_decisions && python -u step8_5.py run --until "$UNTIL" >> $LOG02/step8_5.log 2>&1
   echo "[$(date '+%m-%d %H:%M')] 8-5 結束" >> ../04_event_expectation/$LOG/overnight.log ) &
 
-# (b) 不遮名前 700 筆
-python -u step4_call.py queue --group named --start 0 --end 700 --wait --until "$UNTIL" >> $LOG/test_named.log 2>&1
-echo "[$(date '+%m-%d %H:%M')] 不遮名 0–699 結束" >> $LOG/overnight.log
-
-# (d) 遮名前 300 筆（洩漏檢查通過才跑）
-if [ "$LEAK_OK" = "ok" ]; then
-  python -u step4_call.py queue --group masked --start 0 --end 300 --wait --until "$UNTIL" >> $LOG/test_masked.log 2>&1
-  echo "[$(date '+%m-%d %H:%M')] 遮名 0–299 結束" >> $LOG/overnight.log
-fi
-
-# (e) 交替延伸，各 100 筆
-n=700; m=300
-while [ "$(date '+%Y-%m-%d %H:%M')" \< "$UNTIL" ] && [ $n -lt 1053 ]; do
-  python -u step4_call.py queue --group named --start $n --end $((n+100)) --wait --until "$UNTIL" >> $LOG/test_named.log 2>&1
-  n=$((n+100))
-  if [ "$LEAK_OK" = "ok" ] && [ $m -lt 1053 ]; then
-    python -u step4_call.py queue --group masked --start $m --end $((m+100)) --wait --until "$UNTIL" >> $LOG/test_masked.log 2>&1
-    m=$((m+100))
-  fi
-done
+# (b) 不遮名組全部 1,053 筆（遮名組與 Opus 由隊友跑，見 TEAMMATE_RUN.md）
+python -u step4_call.py queue --group named --start 0 --end 1053 --wait --until "$UNTIL" >> $LOG/test_named.log 2>&1
+echo "[$(date '+%m-%d %H:%M')] 不遮名 0–1052 結束" >> $LOG/overnight.log
 wait
 echo "[$(date '+%m-%d %H:%M')] 全部結束" >> $LOG/overnight.log

@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -23,7 +24,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DER = ROOT / "data/derived/progress_report_2/04"
-CLAUDE = str(Path(os.environ["USERPROFILE"]) / ".vscode/extensions/anthropic.claude-code-2.1.325-win32-x64/resources/native-binary/claude.exe")
+_VSC = Path(os.environ.get("USERPROFILE", str(Path.home()))) / ".vscode/extensions/anthropic.claude-code-2.1.325-win32-x64/resources/native-binary/claude.exe"
+# CLI 位置：環境變數 CLAUDE_BIN ＞ 本機 VS Code 擴充（Linda 的電腦）＞ PATH 上的 claude
+CLAUDE = os.environ.get("CLAUDE_BIN") or (str(_VSC) if _VSC.exists() else (shutil.which("claude") or "claude"))
 MODELS = {"sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5"}
 EFFORT = "medium"
 SEED = 20261117
