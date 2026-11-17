@@ -42,7 +42,7 @@ pip install pandas pyarrow numpy scipy
   ```bash
   python -c "import hashlib;print(hashlib.sha256(open('data/derived/progress_report_2/04/units.parquet','rb').read()).hexdigest())"
   ```
-  應為：`（Linda 產生後填入）`
+  應為：`45b5b60c68e90936bf5a8d6177da22b4ec0b44046a6589cd32686a93fa9d0ac8`
 
 ### 2. 確認洩漏檢查通過（11/18 00:45 之後）
 
