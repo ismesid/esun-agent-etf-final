@@ -68,7 +68,7 @@
 
 ## 03 AI 全權支線檢驗（`03_ai_branch_review/`）— 定案
 
-TyrannosaurusR 已經得到「兩個都未通過」（[verdict.md](../../research/09_ai_branch/reports/verdict.md)、[revtest verdict](../../research/09_ai_branch/revtest/reports/verdict.md)）。這部分是**獨立檢驗設計與結論的說法**，不重做、**不重現數字**（決定：直接採用隊友 `verdict.md` 的數字）。
+TyrannosaurusR 已經得到「兩個都未通過」（[verdict.md](../../research/09_ai_branch/reports/verdict.md)、[revtest verdict](../../research/09_ai_branch/revtest/reports/verdict.md)）。這部分是**獨立檢驗設計與結論的說法**，不重做、**不重現數字**（決定：直接採用 TyrannosaurusR `verdict.md` 的數字）。
 
 1. **設計檢查**（逐項判定「通過／有疑慮」）
    - **標準 3-2（訓練資料截止日）**：組 B 主模型 Sonnet 5.5、對照 Opus 5.5；回測期 7/31～10/21，新聞從 6/28 起。模型截止日須早於最早的輸入資料，不符合 → 回測結果標「可能受訓練資料污染」。與 04 共用同一次查證。
