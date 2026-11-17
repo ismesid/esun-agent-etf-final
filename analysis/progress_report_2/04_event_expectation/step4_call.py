@@ -147,13 +147,16 @@ class Budget(RuntimeError):
 class Runner:
     """token 預算（只算這次新呼叫的輸入）；5 小時額度用完時每 20 分鐘重試一次，最多等 max_wait_h 小時。"""
 
-    def __init__(self, budget, wait, max_wait_h=6):
+    def __init__(self, budget, wait, max_wait_h=6, until=None):
         self.budget, self.wait, self.max_wait = budget, wait, max_wait_h * 3600
+        self.until = until  # time.time() 秒數；到了就停（README「停止規則」）
         self.used = self.n = 0
 
     def __call__(self, tag, group, row, model, pname, ptext, schema=SCHEMA):
         if self.budget and self.used >= self.budget:
             raise Budget(f"已用 {self.used:,} token ≥ 預算 {self.budget:,}")
+        if self.until and time.time() >= self.until:
+            raise Budget("到達停止時間")
         cached = (DER / "calls" / tag / group / f"{row.T}_{row.code}.json").exists()
         waited = 0
         while True:
@@ -163,6 +166,8 @@ class Runner:
             except UsageLimit as e:
                 if not self.wait or waited >= self.max_wait:
                     raise
+                if self.until and time.time() + 1200 >= self.until:
+                    raise Budget("額度用完且等不到停止時間")
                 print(f"[{time.strftime('%m-%d %H:%M')}] 額度用完，20 分鐘後重試（已等 {waited // 60} 分）：{str(e)[:120]}", flush=True)
                 time.sleep(1200)
                 waited += 1200
@@ -174,16 +179,22 @@ class Runner:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["trial", "dev", "test", "opus", "leak"])
+    ap.add_argument("mode", choices=["trial", "dev", "test", "opus", "leak", "order", "queue"])
     ap.add_argument("--prompt", default="v1")
     ap.add_argument("--n", type=int, default=None, help="dev：只跑排序後前 n 筆（量用量用）")
     ap.add_argument("--budget", type=int, default=None, help="這次新呼叫的輸入 token 上限，到了就停（每週額度用）")
     ap.add_argument("--wait", action="store_true", help="5 小時額度用完時等待重試，而不是停止")
+    ap.add_argument("--group", choices=["named", "masked"], help="queue：只跑這一組")
+    ap.add_argument("--start", type=int, default=0, help="queue：固定順序的起點（0 起算，含）")
+    ap.add_argument("--end", type=int, default=None, help="queue：終點（不含）")
+    ap.add_argument("--until", default=None, help="停止時間，例如 '2026-11-19 03:00'（本機時間）")
     a = ap.parse_args()
     prompt_text = (HERE / "prompts" / f"{a.prompt}.txt").read_text(encoding="utf-8")
     U = pd.read_parquet(DER / "units.parquet")
     dev, test = U[U.set == "dev"], U[U.set == "test"]
-    run = Runner(a.budget, a.wait)
+    until = time.mktime(time.strptime(a.until, "%Y-%m-%d %H:%M")) if a.until else None
+    run = Runner(a.budget, a.wait, until=until)
+    ORDER = HERE / "test_order.csv"
 
     def pairs(rows, tag, model):
         for r in rows.itertuples():
@@ -196,6 +207,23 @@ def main():
             print(brief(run("trial", "named", r, MODELS["sonnet"], a.prompt, prompt_text)))
         elif a.mode == "dev":
             pairs(dev.sample(40, random_state=SEED).sort_values(["T", "code"]).head(a.n), f"dev_{a.prompt}", MODELS["sonnet"])
+        elif a.mode == "order":
+            # 測試集固定隨機順序（README「執行順序與停止規則」）；開跑前 commit
+            o = test.sort_values(["T", "code"]).sample(frac=1, random_state=SEED)[["T", "code"]].reset_index(drop=True)
+            o.index.name = "pos"
+            o.to_csv(ORDER, encoding="utf-8")
+            print(f"寫入 {ORDER.name}：{len(o)} 筆")
+        elif a.mode == "queue":
+            o = pd.read_csv(ORDER, dtype=str)
+            keys = set(zip(test["T"].astype(str), test["code"].astype(str)))
+            if set(zip(o["T"], o["code"])) != keys:
+                sys.exit("test_order.csv 與目前測試集單位不一致：先重跑 order 並 commit")
+            idx = test.set_index(["T", "code"])
+            seg = o.iloc[a.start:a.end]
+            print(f"queue {a.group} 第 {a.start}～{(a.end or len(o)) - 1} 筆，共 {len(seg)} 筆", flush=True)
+            for k, (T, code) in enumerate(zip(seg["T"], seg["code"]), start=a.start):
+                r = next(idx.loc[[(T, code)]].reset_index().itertuples())
+                print(f"#{k} " + brief(run(f"test_sonnet_{a.prompt}", a.group, r, MODELS["sonnet"], a.prompt, prompt_text)), flush=True)
         elif a.mode == "test":
             pairs(test.sort_values(["T", "code"]), f"test_sonnet_{a.prompt}", MODELS["sonnet"])
         elif a.mode == "opus":
@@ -207,7 +235,7 @@ def main():
             for r in pick.sort_values(["T", "code"]).itertuples():
                 rec = run("leak_v2", "leak", r, MODELS["sonnet"], "leak_" + hashlib.sha256(LEAK_PROMPT.encode("utf-8")).hexdigest()[:12], LEAK_PROMPT, LEAK_SCHEMA)
                 print(r.T, r.code, rec.get("output"), flush=True)
-    except (UsageLimit, Budget) as e:
+    except (UsageLimit, Budget) as e:  # noqa
         print(f"停止：{e}")
     print(f"這次新呼叫 {run.n} 次、輸入 {run.used:,} token", flush=True)
 
