@@ -111,12 +111,15 @@ def priority():
                 p = row[5]["parameters"]
                 rows.append((code, ts, f"{p['companyId']}_{p['enterDate']}_{p['serialNumber']}"))
     keys = set()
+    t0 = U.loc[U.set == "test", "T"].min()  # 測試集全部單位的記憶窗口（第一個測試日 08:30 往前 30 天起）
+    lo_test = (datetime.fromisoformat(f"{t0}T08:30:00+08:00") - timedelta(days=30)).isoformat()
+    keys |= {k for c, ts, k in rows if ts >= lo_test}
     for r in pick.itertuples():
         cut = datetime.fromisoformat(f"{r.T}T08:30:00+08:00")
         lo = (cut - timedelta(days=30)).isoformat()
         keys |= {k for c, ts, k in rows if c == r.code and lo <= ts <= cut.isoformat()}
     (OUT.parent / "detail_priority.txt").write_text(chr(10).join(sorted(keys)), encoding="utf-8")
-    print(f"抽樣 {len(pick)} 筆、{pick.code.nunique()} 檔；優先內文 {len(keys)} 則")
+    print(f"開發集抽樣 {len(pick)} 筆＋測試集窗口（{lo_test[:10]} 起）；優先內文 {len(keys)} 則")
 
 
 def get_json(url):
