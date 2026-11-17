@@ -1,0 +1,18 @@
+﻿trade_date,run,effective,status,research_ok,research_dir,gap_day,note,n_candidates,n_candidates_with_docs,n_docs,n_llm_calls,input_tokens,output_tokens,web_searches,est_cost_usd,n_cards,cards_no_change,cards_hold,cards_other,n_A,n_B,n_lift,accepted,rejected,active_restrictions,n_orders_F4,n_orders_AI,orders_identical,ai_equals_frozen,shares_F4
+2026-10-27,2d03d204e5c4,True,OK,True,draft_203821,False,,40.0,40.0,162.0,3.0,564968.0,6888.0,8.0,2.4776,4.0,4.0,0.0,0.0,0.0,0.0,0.0,0,0,0,22,22,True,True,2985000
+2026-10-28,aabe1e39f26f,False,OK,True,draft_194654,False,,40.0,40.0,157.0,3.0,535110.0,8310.0,8.0,2.3866,5.0,5.0,0.0,0.0,0.0,0.0,0.0,0,0,0,2,2,True,True,272000
+2026-10-28,361cfe8a5f03,True,OK,True,draft_220118,False,,40.0,40.0,160.0,3.0,575100.0,7162.0,8.0,2.5236,3.0,3.0,0.0,0.0,0.0,0.0,0.0,0,0,0,19,19,True,True,238000
+2026-10-29,f961b8ba3216,True,OK,True,draft_222104,False,,40.0,40.0,210.0,3.0,565963.0,7482.0,8.0,2.4935,4.0,4.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,True,True,0
+2026-10-30,49afb6ebc5c3,True,OK,True,draft_220116,False,,40.0,40.0,246.0,3.0,531944.0,7796.0,8.0,2.3637,5.0,5.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,True,True,0
+2026-11-02,b5e660d96730,True,OK,True,draft_220106,False,,40.0,40.0,270.0,3.0,614814.0,7793.0,8.0,2.6951,4.0,4.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,True,True,0
+2026-11-03,c780eaeb6538,True,OK,True,draft_220446,False,,40.0,40.0,244.0,3.0,607223.0,6243.0,8.0,2.6338,2.0,2.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,True,True,0
+2026-11-04,7aa0747dcf04,True,OK,True,draft_220210,False,,40.0,39.0,249.0,3.0,581524.0,5811.0,8.0,2.5223,2.0,2.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,True,True,0
+2026-11-05,97749a9e433a,True,OK,True,draft_232244,False,,40.0,39.0,262.0,3.0,557808.0,6958.0,8.0,2.4504,4.0,4.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,True,True,0
+2026-11-06,e62d0ab95f26,True,OK,True,draft_220202,False,,40.0,39.0,255.0,3.0,568177.0,8603.0,8.0,2.5248,5.0,5.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,True,True,0
+2026-11-09,5bcde73119b7,True,OK,True,draft_220228,False,,40.0,39.0,281.0,3.0,563238.0,6088.0,8.0,2.4547,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,True,True,0
+2026-11-10,7010e1f152b5,True,OK,True,draft_221654,False,,40.0,39.0,268.0,3.0,581125.0,7885.0,8.0,2.5622,3.0,3.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,True,True,0
+2026-11-11,911ed9055c9c,True,OK,True,draft_220227,False,,40.0,40.0,296.0,3.0,566039.0,7208.0,8.0,2.4883,3.0,3.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,True,True,0
+2026-11-12,cc8c77388e98,True,DEGRADED,False,draft_220259,True,事件研究不可用: BudgetExceeded: analyze: wall time > 1500s; AI 方案 = F4 + 生效中限制,,,,,,,,,,,,,,,,0,0,0,0,0,True,True,0
+2026-11-13,68c8e5b127dc,True,DEGRADED,False,draft_220212,True,"事件研究不可用: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access th",,,,,,,,,,,,,,,,0,0,0,1,1,True,True,88000
+2026-11-16,525665585d0b,True,DEGRADED,False,draft_220215,True,"事件研究不可用: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access th",,,,,,,,,,,,,,,,0,0,0,2,2,True,True,81000
+2026-11-17,15f5c6e9d977,True,DEGRADED,False,draft_011351,True,"事件研究不可用: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access th",,,,,,,,,,,,,,,,0,0,0,0,0,True,True,0

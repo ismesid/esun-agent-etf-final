@@ -1,0 +1,36 @@
+{
+ "n_trade_days": 16,
+ "n_ai_days": 12,
+ "n_gap_days": 4,
+ "submitted_runs_checked": 17,
+ "ai_days_totals": {
+  "cards": 40,
+  "no_change": 39,
+  "hold": 1,
+  "other": 0,
+  "A": 0,
+  "B": 0,
+  "lift": 0,
+  "docs_mean": 241.91666666666666,
+  "docs_min": 160,
+  "docs_max": 296,
+  "llm_calls": 36,
+  "input_tokens": 6877923,
+  "output_tokens": 85917,
+  "est_cost_usd": 30.189999999999998
+ },
+ "accepted_total": 0,
+ "rejected_total": 0,
+ "all_orders_identical": true,
+ "all_ai_equals_frozen": true,
+ "criterion_2_1": "AI 沒有影響交易",
+ "unsubmitted_research": {
+  "dirs": 19,
+  "cards_NO_CHANGE": 67,
+  "A": 0,
+  "B": 0,
+  "lift": 0,
+  "cards_HOLD": 2
+ },
+ "llm_call_files_all": 84
+}

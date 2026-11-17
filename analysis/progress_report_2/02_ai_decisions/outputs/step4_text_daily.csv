@@ -1,0 +1,17 @@
+﻿trade_date,gap_day,has_template_file,model_provider,model_version,fallback_to_template,n_text_fields,n_changed,補充事實,新增判斷,改語氣,n_untraced_fields,orders_same,decision_numbers_same
+2026-10-27,False,True,anthropic,claude-opus-5-5,False,525,68,24,35,29,1,True,True
+2026-10-28,False,True,anthropic,claude-opus-5-5,False,497,110,3,23,87,1,True,True
+2026-10-29,False,True,anthropic,claude-opus-5-5,False,328,55,4,5,50,1,True,True
+2026-10-30,False,True,anthropic,claude-opus-5-5,False,328,55,3,4,51,0,True,True
+2026-11-02,False,True,anthropic,claude-opus-5-5,False,328,55,3,4,51,0,True,True
+2026-11-03,False,True,anthropic,claude-opus-5-5,False,328,55,3,5,50,1,True,True
+2026-11-04,False,True,anthropic,claude-opus-5-5,False,340,57,4,7,50,1,True,True
+2026-11-05,False,True,anthropic,claude-opus-5-5,False,340,59,5,5,52,2,True,True
+2026-11-06,False,True,anthropic,claude-opus-5-5,False,364,63,9,7,52,0,True,True
+2026-11-09,False,True,anthropic,claude-opus-5-5,False,364,67,9,9,57,0,True,True
+2026-11-10,False,True,anthropic,claude-opus-5-5,False,364,67,10,6,57,0,True,True
+2026-11-11,False,True,anthropic,claude-opus-5-5,False,364,67,10,8,57,1,True,True
+2026-11-12,True,True,anthropic,claude-opus-5-5,False,352,63,7,7,54,1,True,True
+2026-11-13,True,False,other,rule-engine remediation_v1 F4 (no LLM),True,337,0,0,0,0,0,True,True
+2026-11-16,True,False,other,rule-engine remediation_v1 F4 (no LLM),True,353,0,0,0,0,0,True,True
+2026-11-17,True,False,other,rule-engine remediation_v1 F4 (no LLM),True,316,0,0,0,0,0,True,True

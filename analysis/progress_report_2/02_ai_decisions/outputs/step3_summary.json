@@ -1,0 +1,172 @@
+{
+ "criterion_2_2": "無樣本：A／B 提案 0 個（少於 30，只描述）",
+ "counterfactual_all_ai_accepted_nav_diff": 0.0,
+ "estimation_window": [
+  "2026-04-22",
+  "2026-10-14"
+ ],
+ "n_card_stock_days": 40,
+ "actions": {
+  "NO_CHANGE": 39,
+  "HOLD": 1
+ },
+ "by_action": {
+  "HOLD": {
+   "ar_1d": {
+    "n": 1,
+    "mean": -0.039182093395756984,
+    "median": -0.039182093395756984,
+    "share_negative": 1.0
+   },
+   "ar_5d": {
+    "n": 1,
+    "mean": 0.011218589401066709,
+    "median": 0.011218589401066709,
+    "share_negative": 0.0
+   }
+  },
+  "NO_CHANGE": {
+   "ar_1d": {
+    "n": 39,
+    "mean": -0.00047398826676276097,
+    "median": 0.0012837833778846924,
+    "share_negative": 0.48717948717948717
+   },
+   "ar_5d": {
+    "n": 36,
+    "mean": -0.007581738548368078,
+    "median": -0.00635051584686349,
+    "share_negative": 0.5833333333333334
+   }
+  }
+ },
+ "all_cards": {
+  "ar_1d": {
+   "n": 40,
+   "mean": -0.0014416908949876172,
+   "median": -0.0001522913271818382,
+   "share_negative": 0.5
+  },
+  "ar_5d": {
+   "n": 37,
+   "mean": -0.0070736215767617325,
+   "median": -0.005930473590422175,
+   "share_negative": 0.5675675675675675
+  }
+ },
+ "all_cards_capw_sensitivity": {
+  "ar_1d": {
+   "n": 40,
+   "mean": -0.002207813745392082,
+   "median": -0.0009109062855856675,
+   "share_negative": 0.5
+  },
+  "ar_5d": {
+   "n": 37,
+   "mean": -0.009765311290848639,
+   "median": -0.003897127453105012,
+   "share_negative": 0.5675675675675675
+  }
+ },
+ "worst5_ar_5d": [
+  {
+   "trade_date": "2026-11-05",
+   "ticker": "5274",
+   "action": "NO_CHANGE",
+   "event_type": "trading_restriction",
+   "ar_5d": -0.14404554312327716
+  },
+  {
+   "trade_date": "2026-11-02",
+   "ticker": "2360",
+   "action": "NO_CHANGE",
+   "event_type": "audit_opinion",
+   "ar_5d": -0.12296420307888889
+  },
+  {
+   "trade_date": "2026-10-27",
+   "ticker": "2303",
+   "action": "NO_CHANGE",
+   "event_type": "management",
+   "ar_5d": -0.10066605980872659
+  },
+  {
+   "trade_date": "2026-11-02",
+   "ticker": "2881",
+   "action": "NO_CHANGE",
+   "event_type": "capital_change",
+   "ar_5d": -0.06464980108609412
+  },
+  {
+   "trade_date": "2026-10-29",
+   "ticker": "2308",
+   "action": "NO_CHANGE",
+   "event_type": "earnings",
+   "ar_5d": -0.05866408855129698
+  }
+ ],
+ "watch": {
+  "days_in_candidates": {
+   "2303": 12,
+   "2360": 12,
+   "2383": 12,
+   "3037": 12
+  },
+  "days_with_window_docs": {
+   "2303": 12,
+   "2360": 6,
+   "2383": 10,
+   "3037": 12
+  },
+  "cards": [
+   {
+    "trade_date": "2026-10-27",
+    "ticker": "2303",
+    "card_action": "NO_CHANGE",
+    "card_event": "management"
+   },
+   {
+    "trade_date": "2026-10-28",
+    "ticker": "3037",
+    "card_action": "NO_CHANGE",
+    "card_event": "earnings"
+   },
+   {
+    "trade_date": "2026-10-29",
+    "ticker": "3037",
+    "card_action": "NO_CHANGE",
+    "card_event": "capital_change"
+   },
+   {
+    "trade_date": "2026-10-29",
+    "ticker": "2383",
+    "card_action": "NO_CHANGE",
+    "card_event": "earnings"
+   },
+   {
+    "trade_date": "2026-10-29",
+    "ticker": "2303",
+    "card_action": "NO_CHANGE",
+    "card_event": "earnings"
+   },
+   {
+    "trade_date": "2026-10-30",
+    "ticker": "2303",
+    "card_action": "NO_CHANGE",
+    "card_event": "earnings"
+   },
+   {
+    "trade_date": "2026-11-02",
+    "ticker": "2360",
+    "card_action": "NO_CHANGE",
+    "card_event": "audit_opinion"
+   },
+   {
+    "trade_date": "2026-11-09",
+    "ticker": "2360",
+    "card_action": "HOLD",
+    "card_event": "trading_restriction"
+   }
+  ]
+ }
+}
