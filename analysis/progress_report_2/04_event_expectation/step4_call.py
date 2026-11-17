@@ -205,7 +205,7 @@ def main():
             stocks = pd.Series(sorted(test.code.unique())).sample(frac=1, random_state=SEED).head(50)
             pick = pd.concat([test[test.code == c].sample(1, random_state=SEED) for c in stocks])
             for r in pick.sort_values(["T", "code"]).itertuples():
-                rec = run("leak_v2", "leak", r, MODELS["sonnet"], "leak", LEAK_PROMPT, LEAK_SCHEMA)
+                rec = run("leak_v2", "leak", r, MODELS["sonnet"], "leak_" + hashlib.sha256(LEAK_PROMPT.encode("utf-8")).hexdigest()[:12], LEAK_PROMPT, LEAK_SCHEMA)
                 print(r.T, r.code, rec.get("output"), flush=True)
     except (UsageLimit, Budget) as e:
         print(f"停止：{e}")
