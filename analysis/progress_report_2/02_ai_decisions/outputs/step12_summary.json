@@ -32,5 +32,13 @@
   "lift": 0,
   "cards_HOLD": 2
  },
- "llm_call_files_all": 84
+ "llm_call_files_all": 84,
+ "research_dirs": {
+  "total": 39,
+  "with_proposal": 32,
+  "with_proposal_submitted": 13,
+  "with_proposal_unsubmitted": 19,
+  "without_proposal": 7,
+  "without_proposal_submitted": 4
+ }
 }

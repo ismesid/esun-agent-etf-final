@@ -97,6 +97,15 @@ def main():
                 other["cards_" + c["proposed_action"]] += 1
             other["A"] += len(pr["layer_A"]); other["B"] += len(pr["layer_B"]); other["lift"] += len(pr["lift"])
     n_calls_all = len(glob.glob(str(RV / "data_live/events/research/*/*/llm_calls/*.json")))
+    # 資料夾名稱（如 final_080040）會跨日重複，用「日期/名稱」當鍵
+    dirs_all = [Path(x) for x in glob.glob(str(RV / "data_live/events/research/*/*/"))]
+    key = lambda d: f"{d.parent.name}/{d.name}"
+    used_k = {f"{r.trade_date}/{r.research_dir}" for r in df.dropna(subset=["research_dir"]).itertuples()}
+    with_prop = {key(d) for d in dirs_all if (d / "proposal.json").exists()}
+    research_dirs = dict(total=len(dirs_all), with_proposal=len(with_prop),
+                         with_proposal_submitted=len(with_prop & used_k), with_proposal_unsubmitted=len(with_prop - used_k),
+                         without_proposal=len(dirs_all) - len(with_prop),
+                         without_proposal_submitted=len(used_k - with_prop))
 
     eff = df[df.effective]
     ai_days = eff[~eff.gap_day]
@@ -114,7 +123,7 @@ def main():
         accepted_total=int(df.accepted.sum()), rejected_total=int(df.rejected.sum()),
         all_orders_identical=bool(df.orders_identical.all()), all_ai_equals_frozen=bool(df.ai_equals_frozen.all()),
         criterion_2_1="AI 沒有影響交易" if crit else "有差異",
-        unsubmitted_research=dict(other), llm_call_files_all=n_calls_all,
+        unsubmitted_research=dict(other), llm_call_files_all=n_calls_all, research_dirs=research_dirs,
     )
     json.dump(summary, open(OUT / "step12_summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(df.drop(columns=["note"]).to_string())

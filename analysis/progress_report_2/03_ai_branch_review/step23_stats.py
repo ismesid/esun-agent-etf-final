@@ -15,7 +15,8 @@ ROOT = HERE.parents[2]
 REP = ROOT / "research/09_ai_branch/reports"
 OUT = HERE / "outputs"
 ALPHA = 0.05
-NW_LAG = 4
+NW_LAG = 19  # 20 日報酬、每天一個決定日 → 序列重疊 19 天（修訂方案 A）
+NW_LAG_OLD = 4
 MDE_BAR = 0.05
 
 
@@ -68,14 +69,19 @@ def main():
     for col in ("inc_ic", "ic"):
         x = D[col].dropna().to_numpy()
         se_nw, n = nw_se(x)
+        se_nw4, _ = nw_se(x, NW_LAG_OLD)
         se_iid = float(x.std(ddof=1) / np.sqrt(n))
         S["mde"][col] = dict(days=n, mean=round(float(x.mean()), 4), sd_daily=round(float(x.std(ddof=1)), 4),
                              se_nw=round(se_nw, 4), se_iid=round(se_iid, 4),
                              t_nw_check=round(float(x.mean()) / se_nw, 3),
                              metrics_json_t=round(M["M1_backtest"][col]["nw_t"], 3),
-                             mde_t2_nw=round(2 * se_nw, 4), mde_t2_iid=round(2 * se_iid, 4),
+                             nw_lag=NW_LAG, se_nw_lag4=round(se_nw4, 4), mde_t2_nw_lag4=round(2 * se_nw4, 4),
+                             mde_t2_nw=round(2 * se_nw, 4), mde_t2_iid_not_valid_overlap=round(2 * se_iid, 4),
                              mde_power80_nw=round((stats.norm.ppf(1 - ALPHA) + stats.norm.ppf(0.8)) * se_nw, 4),
                              days_needed_for_mde_0_05=int(np.ceil((2 * se_nw * np.sqrt(n) / MDE_BAR) ** 2)))
+    lo, hi = M["M1_backtest"]["ic_ci95"]
+    S["mde"]["teammate_block_bootstrap"] = dict(key="M1_backtest.ic_ci95", ci95=[lo, hi], width=round(hi - lo, 4),
+                                                implied_se=round((hi - lo) / 3.92, 4), implied_mde_t2=round(2 * (hi - lo) / 3.92, 4))
     S["mde"]["bar"] = MDE_BAR
     S["mde"]["insufficient"] = bool(S["mde"]["inc_ic"]["mde_t2_nw"] > MDE_BAR)
     # 月營收題（隊友 verdict：Sonnet 39／28，582 個；Opus 36／30）
@@ -85,6 +91,15 @@ def main():
         r.update(ai_wins=b, b1_wins=c, observed_hit_diff=round((b - c) / 582, 4),
                  p_one_sided=round(float(stats.binom.sf(b - 1, b + c, 0.5)), 4))
         S["revtest_power"][tag] = r
+    # 月營收題：配對命中率差的 90% 雙尾區間（＝單尾 5%，對應隊友單尾 p）；修訂方案 A／B 補充的公式
+    S["revtest_ci90"] = {}
+    for tag, b, c in (("sonnet", 39, 28), ("opus", 36, 30)):
+        n = 582
+        d = (b - c) / n
+        se = np.sqrt(b + c - (b - c) ** 2 / n) / n
+        z = stats.norm.ppf(0.95)
+        S["revtest_ci90"][tag] = dict(b=b, c=c, n=n, diff=round(d, 4), se=round(float(se), 4),
+                                      ci90=[round(float(d - z * se), 4), round(float(d + z * se), 4)])
     # ---- 步驟 2：跟正式系統對照 ----
     nav = pd.read_csv(HERE.parent / "01_performance/outputs/daily_nav_check.csv", parse_dates=["date"]).set_index("date")
     act = nav["nav_official_series"]
