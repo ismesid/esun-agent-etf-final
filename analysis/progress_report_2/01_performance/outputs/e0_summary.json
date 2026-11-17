@@ -1,0 +1,23 @@
+{
+  "gate_pass": true,
+  "gate_max_abs_diff": 15.793519377708435,
+  "days": 15,
+  "cum_ours": -0.12514010685,
+  "cum_e0": -0.11971048364526804,
+  "cum_capw150": -0.11018610372344562,
+  "cum_ew150": -0.14284182860724592,
+  "e0_all_valid": true,
+  "e0_trade_days": [
+    "2026-10-27",
+    "2026-10-28"
+  ],
+  "e0_n_orders": 40,
+  "ex_events_150_in_period": [
+    {
+      "code": "3680",
+      "cash": 9.9147456,
+      "stock_ratio": 0.0,
+      "ex_date": "1"
+    }
+  ]
+}
