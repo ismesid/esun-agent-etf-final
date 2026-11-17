@@ -93,6 +93,16 @@ def main():
     # 大跌日：E0 單日 ≤ −3% 的日子，前 50 名中位數 vs 我們 vs E0
     big = D[D.e0_day <= -3][["e0_day", "our_day", "top50_day_median", "our_rank"]]
     s["big_down_days"] = big.round(2).to_dict("index")
+    # 第二輪審查（REVIEW_2026-11-18b）：百分位、隊數變動、α＝0 所需 β、漲跌日分開
+    s["team_count"] = D.total.to_dict()
+    s["our_percentile"] = D.our_pct.round(3).to_dict()
+    e_last = D.e0_cum.iloc[-1]
+    s["beta_needed_alpha0"] = dict(top50=round(D.top50_cum.iloc[-1] / e_last, 3), top10=round(D.top10_cum.iloc[-1] / e_last, 3),
+                                   note="α＝0、報酬≈β×E0 累積（近似，忽略複利與每日再平衡）時，進前 50／前 10 所需的 β 上限")
+    up, dn = D[D.e0_day > 0], D[D.e0_day < 0]
+    s["capture"] = {k: dict(n_days=len(x), e0=round(x.e0_day.sum(), 2), ours=round(x.our_day.sum(), 2), top50_median=round(x.top50_day_median.sum(), 2),
+                            ours_ratio=round(x.our_day.sum() / x.e0_day.sum(), 3), top50_ratio=round(x.top50_day_median.sum() / x.e0_day.sum(), 3))
+                    for k, x in (("up_days", up), ("down_days", dn))}
     s["daily_table"] = D[["our_rank", "our_cum", "e0_cum", "top1_cum", "top50_cum", "top50_day_median", "our_day", "e0_day"]].round(2).to_dict("index")
     json.dump(s, open(OUT / "summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     print(json.dumps({k: v for k, v in s.items() if k != "daily_table"}, ensure_ascii=False, indent=1, default=str))
