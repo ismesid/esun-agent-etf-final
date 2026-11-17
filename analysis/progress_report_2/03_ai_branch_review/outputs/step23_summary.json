@@ -1,0 +1,119 @@
+{
+ "holm": {
+  "p_raw": {
+   "M2": 0.946,
+   "M3": 0.0392
+  },
+  "p_holm": {
+   "M2": 0.946,
+   "M3": 0.0784
+  },
+  "c2_raw": true,
+  "c2_holm": false,
+  "m3_ai_hit_rate": 0.45588235294117646,
+  "m3_mom_hit_rate": 0.3235294117647059,
+  "m3_binom_p_vs_half": 0.8019375798514852
+ },
+ "mde": {
+  "inc_ic": {
+   "days": 56,
+   "mean": 0.0173,
+   "sd_daily": 0.1493,
+   "se_nw": 0.0299,
+   "se_iid": 0.02,
+   "t_nw_check": 0.58,
+   "metrics_json_t": 0.58,
+   "mde_t2_nw": 0.0598,
+   "mde_t2_iid": 0.0399,
+   "mde_power80_nw": 0.0743,
+   "days_needed_for_mde_0_05": 81
+  },
+  "ic": {
+   "days": 56,
+   "mean": -0.0142,
+   "sd_daily": 0.1325,
+   "se_nw": 0.0245,
+   "se_iid": 0.0177,
+   "t_nw_check": -0.58,
+   "metrics_json_t": -0.58,
+   "mde_t2_nw": 0.049,
+   "mde_t2_iid": 0.0354,
+   "mde_power80_nw": 0.061,
+   "days_needed_for_mde_0_05": 54
+  },
+  "bar": 0.05,
+  "insufficient": true
+ },
+ "revtest_power": {
+  "sonnet": {
+   "n_disc": 67,
+   "k_needed": 41,
+   "alpha_exact": 0.04321861713673541,
+   "p1_power50": 0.604,
+   "mde_hit_diff_power50": 0.0239,
+   "p1_power80": 0.6532,
+   "mde_hit_diff_power80": 0.0353,
+   "ai_wins": 39,
+   "b1_wins": 28,
+   "observed_hit_diff": 0.0189,
+   "p_one_sided": 0.1108
+  },
+  "opus": {
+   "n_disc": 66,
+   "k_needed": 41,
+   "alpha_exact": 0.032008752068612825,
+   "p1_power50": 0.6131,
+   "mde_hit_diff_power50": 0.0257,
+   "p1_power80": 0.6624,
+   "mde_hit_diff_power80": 0.0368,
+   "ai_wins": 36,
+   "b1_wins": 30,
+   "observed_hit_diff": 0.0103,
+   "p_one_sided": 0.2693
+  }
+ },
+ "compare": {
+  "actual_1027_1106": -0.1423,
+  "actual_1027_1116": -0.1251,
+  "backtest": {
+   "period": "2026-08-03–2026-10-22",
+   "B": 0.036,
+   "F4": 0.0602,
+   "CAPW": 0.0573,
+   "B_turnover": 9.06,
+   "F4_turnover": 1.91,
+   "B_cost": 0.0251,
+   "F4_cost": 0.0041,
+   "diff_total": -0.0242,
+   "diff_cost": -0.021,
+   "diff_selection": -0.0032
+  },
+  "contest_sonnet": {
+   "period": "2026-10-27–2026-11-06",
+   "B": -0.1179,
+   "F4": -0.1422,
+   "CAPW": -0.1532,
+   "B_turnover": 2.58,
+   "F4_turnover": 0.97,
+   "B_cost": 0.0062,
+   "F4_cost": 0.0014,
+   "diff_total": 0.0242,
+   "diff_cost": -0.0048,
+   "diff_selection": 0.029
+  },
+  "contest_opus": {
+   "period": "2026-10-27–2026-11-06",
+   "B": -0.1235,
+   "F4": -0.1422,
+   "CAPW": -0.1532,
+   "B_turnover": 1.69,
+   "F4_turnover": 0.97,
+   "B_cost": 0.0035,
+   "F4_cost": 0.0014,
+   "diff_total": 0.0186,
+   "diff_cost": -0.0021,
+   "diff_selection": 0.0208
+  },
+  "nav_F4_vs_actual_max_abs_diff_pct": 0.019
+ }
+}

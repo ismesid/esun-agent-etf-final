@@ -35,3 +35,6 @@ venv/
 Thumbs.db
 Desktop.ini
 ~$*
+
+# 03：含鉅亨網新聞摘錄原文，屬資料，不上 GitHub
+analysis/progress_report_2/03_ai_branch_review/outputs/step1_excerpt_dates.csv

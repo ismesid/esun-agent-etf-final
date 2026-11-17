@@ -1,0 +1,48 @@
+{
+ "n_runs": 84,
+ "by_group": {
+  "B/opus": 10,
+  "B/sonnet": 66,
+  "REV/opus": 4,
+  "REV/sonnet": 4
+ },
+ "sha_all_ok": true,
+ "n_news_items": 24037,
+ "n_news_meta_mismatch": 0,
+ "news_viol": 0,
+ "news_unverified": 0,
+ "news_time_mismatch": 0,
+ "index_viol": 0,
+ "price_viol": 0,
+ "price_checked_days": 76,
+ "r5_match_TEJ": {
+  "days": 51,
+  "asof_mean": 1.0,
+  "next_mean": 0.0416,
+  "asof_min": 1.0
+ },
+ "r5_match_live": {
+  "days": 25,
+  "asof_mean": 0.9987,
+  "next_mean": 0.0317,
+  "asof_min": 0.9933
+ },
+ "rev_viol": 0,
+ "violations_total": 0,
+ "excerpt_later_dates": 1274,
+ "cutoff_assumed": "2026-06-30T23:59:59+08:00",
+ "cutoff_B": {
+  "first_news": "2026-07-28T23:00:12+08:00",
+  "first_asof": "2026-07-31",
+  "news_in_cutoff_month": 0,
+  "runs_with_cutoff_news": [],
+  "passed": true
+ },
+ "cutoff_REV": {
+  "first_news": "2026-07-13T14:30:04+08:00",
+  "first_asof": "2026-07-31",
+  "news_in_cutoff_month": 0,
+  "runs_with_cutoff_news": [],
+  "passed": true
+ }
+}
