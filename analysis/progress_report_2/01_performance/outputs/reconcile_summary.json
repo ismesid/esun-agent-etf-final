@@ -1,0 +1,23 @@
+{
+  "baseline_capital": 1000000000.0,
+  "tolerance": 1000000.0,
+  "nav_end_official": 874859893.15,
+  "nav_change": -125140106.85000002,
+  "pnl_sum": -125140106.85,
+  "diff_total": 0.0,
+  "cash_rebuilt_end": 18504993.15,
+  "cash_official_end": 18504993.15,
+  "corporate_actions": {
+    "cash": 0.0,
+    "shares": 0,
+    "count": 0
+  },
+  "share_mismatch_vs_official_holdings": [],
+  "days_checked": 15,
+  "days_missing_price": [],
+  "max_abs_daily_diff_vs_series": 0.0,
+  "max_abs_daily_diff_vs_daily_file": 65583.92,
+  "pass_1_1_total": true,
+  "pass_1_1_daily": true,
+  "pass_1_1": true
+}
