@@ -1,0 +1,296 @@
+# 步驟 8-2 編碼表（2026-11-17，讀任何一張卡之前 commit）
+
+對象：比賽事件層的論點卡（送件 40 張為主，未送件 69 張為補充）。
+編碼者只看卡片文字欄位：`event_type`、`facts`、`interpretation`、`novelty`、`expectation_comparison`、`counter_evidence`、`alternative_explanations`、`unconfirmed`、`impact_uncertainty`、`evidence_strength`、`rationale_vs_f4`。**股票代號、名稱、日期、事後報酬一律遮掉**（名稱在文字中出現時以「公司 A」取代）。正反例都是虛構的示意句，不取自實際卡片。
+
+## 欄位一：AI 對股價影響的判斷（單選）
+
+| 代碼 | 定義 | 正例 | 反例 |
+|---|---|---|---|
+| 負面 | AI 明寫此事件對營收、獲利、現金流、法律風險或股價有**不利**影響，或風險升高 | 「訂單遞延將使下季營收下滑」「罰款金額占淨值 3%，對獲利不利」 | 「雖為裁罰，金額不重大，影響有限」→ 中性 |
+| 中性 | AI 判斷影響不大、屬例行、或利弊抵銷 | 「屬例行人事異動，對營運無實質影響」「已在先前公告揭露，非新資訊」 | 「影響方向不明，需待後續財報」→ 不確定 |
+| 正面 | AI 明寫有**有利**影響 | 「新合約可望增加明年營收」 | 「營收成長但市場已預期」且未下結論 → 不確定 |
+| 不確定 | AI 明寫方向無法判斷、資訊不足、或正負並陳且未下結論 | 「影響取決於後續訴訟結果，方向未明」 | 有明確傾向但說「不確定性高」→ 依傾向判正／負面 |
+
+規則：以 `interpretation`、`expectation_comparison` 的結論句與 `impact_uncertainty` 為主；`counter_evidence` 只在主結論沒寫方向時參考。
+- `interpretation` 與 `expectation_comparison` 方向衝突 → 以 `interpretation` 為準。
+- 「利空但市場已預期／已反映」→ 依 `interpretation` 對**基本面**的判斷（利空 → 負面）；「已反映」屬價格論述，不改變方向。
+
+## 欄位二：沒有提出動作的理由（多選，各自計數）
+
+| 代碼 | 定義 | 正例 | 反例 |
+|---|---|---|---|
+| 規則擋住 | 卡片寫明因權限或規則而不能提案：只有新聞／非一手、不在列舉的嚴重事件、非持股不能減碼、非待買不能暫緩、技術面或價格型態不得作理由、總體事件不屬個股、已在生效限制內、每日額度 | 「僅有新聞報導，依規不得建議減碼」「屬價格型注意，依規不以價格型態作理由」「不符合 VETO_BUY 門檻」 | 「證據僅單一標題，強度不足」→ 證據不足 |
+| 證據不足 | 卡片寫明證據強度弱、未經確認、來源單一或時間不明，因而不動作 | 「傳聞尚未經公司證實」「evidence_strength = weak」 | 「事件已確認但影響小」→ 影響不大 |
+| 影響不大 | 卡片判斷事件本身不重要、例行、已揭露、金額小 | 「例行董事會決議，無新資訊」 | 「影響可能重大但規則不允許」→ 規則擋住 |
+| 未說明 | 三者都沒有寫 | — | — |
+
+規則：「門檻」「依規」「權限」「不得」等字眼後接規則內容 → 規則擋住；只寫 `evidence_strength=weak` 而無其他說明 → 證據不足。
+- 「不符合 VETO_BUY 門檻」且原因是證據 weak → 規則擋住與證據不足**都勾**（程式門檻本身就是規則）。
+- 「只有一則新聞、非一手」→ **規則擋住**（一手要求是規則）；若另寫「且內容未經證實／傳聞」→ 再勾證據不足。
+- 有提案（`proposed_action` 不是 NO_CHANGE／HOLD）的卡 → 欄位二填「不適用」。
+
+
+
+## 你的任務
+你是一位獨立編碼者。下面是 18 張遮名論點卡（JSON）。每張卡都是 NO_CHANGE 或 HOLD（沒有提案）。請完全依照上面的編碼表，對每張卡編：
+- judge：欄位一，單選，只能是「負面」「中性」「正面」「不確定」之一
+- reasons：欄位二，多選陣列，只能從「規則擋住」「證據不足」「影響不大」「未說明」中選
+不要使用任何工具、不要讀檔，只根據下面的文字作答。只輸出一個 JSON 陣列，不要其他文字，格式：
+[{"card_no":"K006","judge":"中性","reasons":["影響不大"],"note":"一句理由"}, ...]
+
+## 卡片
+[
+ {
+  "card_no": "K006",
+  "event_type": "guidance",
+  "facts": "[{\"source_id\": \"Na7bfe7ecbe07\", \"quote\": \"宣布2026年資本支出追加 10 億美元，由原先 105 億美元上調至 115 億美元\", \"claim\": \"2026年資本支出上調至115億美元。\"}, {\"source_id\": \"N5c137ac11403\", \"quote\": \"雖然大規模擴產將導致自由現金流短期呈現負數\", \"claim\": \"公司表示擴產將使自由現金流短期轉負。\"}]",
+  "interpretation": "法說預估第4季營收季增6–8%，並上修LEAP營收目標，營收面偏正向。現金流面則因資本支出追加，自由現金流短期將轉負。兩者並存，屬已揭露的投資取捨，並非實質嚴重負面事件。",
+  "novelty": "窗口內新法說資訊。",
+  "expectation_comparison": "市場預期unknown。",
+  "counter_evidence": "第3季營收季增28%，公司稱產能仍無法滿足需求。",
+  "alternative_explanations": "現金流轉負為擴產時序造成，不代表營運惡化。",
+  "unconfirmed": "法說內容來自新聞與AI摘要，非公司公告原文。",
+  "impact_uncertainty": "low",
+  "evidence_strength": "moderate",
+  "rationale_vs_f4": "沒有可否決或減碼的負面事件，維持F4。"
+ },
+ {
+  "card_no": "K009",
+  "event_type": "other",
+  "facts": "[{\"source_id\": \"N99fbaa934561\", \"quote\": \"公司 A(公司 A)出貨520萬台，年減7%、季增19.4%，為前五大品牌中年減幅度最小者，市占率由7.8%提升至9.2%。\", \"claim\": \"研調統計公司 A Q3 PC 出貨年減7%、季增19.4%，市占率提升。\"}, {\"source_id\": \"N99fbaa934561\", \"quote\": \"Counterpoint Research預估，2026年第四季全球PC出貨量將年減27%\", \"claim\": \"研調預估 Q4 全球 PC 出貨年減幅度擴大至27%。\"}]",
+  "interpretation": "產業端零組件成本上升、需求下滑，可能透過出貨量減少與毛利受壓影響公司 A的消費性 PC 營收。不過公司 A表現優於市場、市占率上升。同日公司 A對商用市場展望正向，且公司另有伺服器業務。這是第三方研調預估，不是公司財測下修，對個別公司的獲利影響淨方向不明。",
+  "novelty": "窗口內新發布的研調數據；PC 需求疲弱屬於持續中的產業趨勢。",
+  "expectation_comparison": "無共識基準，unknown。",
+  "counter_evidence": "N1fdac71c8bd4：公司 A看好2027年台灣商用PC量價成長。",
+  "alternative_explanations": "年減幅擴大部分來自2025年 Windows 10 換機潮造成的高基期。",
+  "unconfirmed": "公司 A自身 Q4 展望與財報未公布。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "moderate",
+  "rationale_vs_f4": "產業研調不屬於公司實質負面事件，且公司 A相對表現佳。"
+ },
+ {
+  "card_no": "K013",
+  "event_type": "earnings",
+  "facts": "[{\"source_id\": \"Nda77ec49f8a3\", \"quote\": \"稅後淨利 1.02 億美元首度突破 1 億美元，EPS 37.68 元創歷史新高\", \"claim\": \"第3季獲利創新高。\"}, {\"source_id\": \"Nda77ec49f8a3\", \"quote\": \"同一季毛利率降到低於 20%，公司形容已接近業務組合的最差情境。\", \"claim\": \"毛利率大幅下滑，主因量產營收占比提高與NRE延遲。\"}]",
+  "interpretation": "世芯（候選第37名、非持股、非待買）法說顯示營收與獲利創高，但毛利率降至20%以下，屬營收組合變化而非需求轉弱。資訊為新聞轉載法說內容，正負並存，無實質負面事件需暫緩買進，亦不得因營收成長建議買進。",
+  "novelty": "窗口內法說資訊（新聞轉載）。",
+  "expectation_comparison": "unknown；文件未提供可驗證的共識比較。",
+  "counter_evidence": "公司稱獲新客戶約10億美元專案；營業利益率僅溫和下降。",
+  "alternative_explanations": "毛利率下滑可能因NRE認列時點，非結構性。",
+  "unconfirmed": "新客戶合約條件、2027年毛利率走勢。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "moderate",
+  "rationale_vs_f4": "非持股且無待買，資訊正負並存，不需介入。"
+ },
+ {
+  "card_no": "K015",
+  "event_type": "earnings",
+  "facts": "[{\"source_id\": \"Nfe74f99a2645\", \"quote\": \"2026第三季稅後純益100.52億元，季減23.36%，年增3.58倍，單季每股純益6.15元\", \"claim\": \"Q3 淨利季減約23%，但年增3.58倍。\"}, {\"source_id\": \"Nfe74f99a2645\", \"quote\": \"公司 A2026年第三季營收526.5億元，創新高，毛利率28.85%，季增4.05個百分點\", \"claim\": \"Q3 營收創新高，毛利率季增。\"}, {\"source_id\": \"Nfe74f99a2645\", \"quote\": \"今天公司 A董事會決議通過長交期設備採購訂單金額再增加約509億元\", \"claim\": \"董事會再增約509億元長交期設備採購，資本支出擴大。\"}, {\"source_id\": \"N58bdfcdcb6d4\", \"quote\": \"今(27)日也經董事會決議，將處分日本子公司UNIMICRON JAPAN全數股權\", \"claim\": \"董事會決議處分日本子公司全部股權。\"}]",
+  "interpretation": "營收與毛利率同步走高，代表本業動能延續。淨利季減而毛利率上升，原因可能在業外或稅負，目前不明。509億元設備採購會增加未來資本支出與折舊，對現金流是負擔，但也支撐產能擴張。日本子公司屬於利基型據點，處分對營收影響應有限，處分損益未揭露。整體未構成實質負面事件。",
+  "novelty": "窗口內新公布的財報與董事會決議。",
+  "expectation_comparison": "無共識預期基準，unknown。",
+  "counter_evidence": "淨利季減23%，而且資本支出大增會加重現金流壓力。",
+  "alternative_explanations": "淨利季減可能來自業外匯損或一次性項目，本業未必轉弱。",
+  "unconfirmed": "財報數據來自新聞轉述；處分價格與損益、淨利季減原因均未見一手公告。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "moderate",
+  "rationale_vs_f4": "財報整體偏正、無實質負面事件，不暫緩 F4 加碼。"
+ },
+ {
+  "card_no": "K024",
+  "event_type": "earnings",
+  "facts": "[{\"source_id\": \"N53c4cbf60f98\", \"quote\": \"不過，毛利率34%，低於法人共識35.28%，落差1.28個百分點。\", \"claim\": \"第三季毛利率略低於報導所稱法人共識。\"}, {\"source_id\": \"N89e27781869b\", \"quote\": \"第4季客戶需求動能可望延續，晶圓出貨量將季增1%至3%，產能利用率約91%至93%，產品平均售價持穩，毛利率與第3季相當。\", \"claim\": \"公司法說給出Q4出貨小幅成長、毛利率持平的展望。\"}, {\"source_id\": \"N89e27781869b\", \"quote\": \"董事會今天核准追加約32億美元資本支出預算，約新台幣1027.81億元\", \"claim\": \"追加資本支出，未來折舊壓力上升。\"}]",
+  "interpretation": "法說內容為新資訊：Q3毛利率34%較共識低約1.3個百分點，且歸屬母公司淨利因業外縮水季減。但本業營益率提升、Q4出貨與毛利率展望持平，並稱2027年ASP約增10%。追加32億美元資本支出將增加折舊，屬中長期成本風險而非急迫負面事件。整體不構成財測大幅下修或營運中斷，維持不變。",
+  "novelty": "[日期]法說會與董事會決議為窗口內新資訊。",
+  "expectation_comparison": "毛利率低於報導所稱共識35.28%（僅來自單一新聞來源）；其他項目無可靠基準，unknown。",
+  "counter_evidence": "Q3營收季增8%、產能利用率92%、Q4出貨季增1-3%，展望未見轉弱。",
+  "alternative_explanations": "毛利率落差可能來自原物料與折舊成本，非需求轉弱。",
+  "unconfirmed": "共識數字僅見於新聞，未經一手文件確認；ASP 10%調升屬公司預期。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "moderate",
+  "rationale_vs_f4": "小幅毛利率落差且只有新聞基準，不符REDUCE所需一手實質嚴重事件；F4決定持倉。"
+ },
+ {
+  "card_no": "K027",
+  "event_type": "earnings",
+  "facts": "[{\"source_id\": \"Nf8a76cdb763a\", \"quote\": \"傳出第 3 季營收略低於預期、以及 ASIC（客製化晶片）業務明後年放緩的雜音\", \"claim\": \"新聞轉述市場傳聞：第3季營收略低於預期、ASIC業務明後年可能放緩。\"}, {\"source_id\": \"Nf8a76cdb763a\", \"quote\": \"但獲利預估其實只被調降了 1、2 塊錢\", \"claim\": \"同文受訪者稱法人僅小幅調降獲利預估。\"}]",
+  "interpretation": "公司 A為F4今日待買標的。唯一負面資訊為法說會前的市場傳聞，屬二手新聞轉述，無公司公告或財報數字佐證，也沒有可引用的預期基準。若傳聞屬實，影響途徑為Q3營收與ASIC後續營收貢獻。目前證據不足以構成實質負面事件，不符合VETO_BUY門檻。",
+  "novelty": "窗口內新聞，但內容為傳聞與分析師訪談，非一手新事件。",
+  "expectation_comparison": "unknown；文件未提供共識數字。",
+  "counter_evidence": "同文指獲利預估僅小幅調整；另有新聞提及ASIC新案傳聞（亦未證實）。",
+  "alternative_explanations": "可能只是法說前市場情緒與目標價調整的轉述。",
+  "unconfirmed": "Q3實際營收、毛利率與ASIC展望均待[日期]法說會確認。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "weak",
+  "rationale_vs_f4": "僅有傳聞，不足以推翻F4買進決策。"
+ },
+ {
+  "card_no": "K031",
+  "event_type": "other",
+  "facts": "[{\"source_id\": \"Neacdbee1c6dc\", \"quote\": \"中位數由39.18元下修至38.66元\", \"claim\": \"FactSet調查2026年EPS預估中位數小幅下修。\"}, {\"source_id\": \"N3fd3cdfca011\", \"quote\": \"第四季營收一定高於第三季，毛利率則不會比第三季差\", \"claim\": \"法說報導：第四季營收、毛利率展望不弱於第三季。\"}, {\"source_id\": \"N3fd3cdfca011\", \"quote\": \"但年底仍有部分無形資產等項目需要檢視\", \"claim\": \"年底將檢視部分無形資產等項目。\"}]",
+  "interpretation": "分析師EPS預估中位數由39.18元降至38.66元，幅度約1.3%，屬小幅調整；公司法說報導顯示第四季營收與毛利率展望不弱。需留意的是年底檢視無形資產可能帶來一次性費用，影響途徑為帳面獲利而非現金流，但金額與是否減損皆未知，且資訊來源為新聞轉述，非公司重大訊息。未達REDUCE或EXIT_REVIEW要件。",
+  "novelty": "FactSet調查為窗口內新資料；法說內容[日期]已揭露，窗口內為重述。",
+  "expectation_comparison": "EPS預估中位數小幅下修；無公司財測可比，其餘unknown。",
+  "counter_evidence": "公司表示第四季營收高於第三季、毛利率不低於第三季，明年維持成長。",
+  "alternative_explanations": "下修可能反映匯率或費用假設調整，非需求轉弱。",
+  "unconfirmed": "無形資產檢視之範圍、金額及是否認列減損未經公告。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "weak",
+  "rationale_vs_f4": "共識小幅調整與新聞轉述不足以減碼，維持F4持股。"
+ },
+ {
+  "card_no": "K035",
+  "event_type": "capital_change",
+  "facts": "[{\"source_id\": \"E796911db3e0e\", \"quote\": \"本公司今日董事會決議通過長交期設備採購訂單金額再增加約新台幣509億元。\", \"claim\": \"董事會通過大額長交期設備預下訂單。\"}, {\"source_id\": \"E796911db3e0e\", \"quote\": \"將依客戶需求、市場狀況等情形彈性調整\", \"claim\": \"採購執行保留彈性，實際支付依進度。\"}, {\"source_id\": \"Nfe74f99a2645\", \"quote\": \"2026第三季稅後純益100.52億元，季減23.36%，年增3.58倍，單季每股純益6.15元\", \"claim\": \"Q3獲利季減但年增。\"}]",
+  "interpretation": "一手公告顯示大額設備預下訂單，資金來自自有資金及銀行融資，對未來現金流與折舊構成壓力；但公告保留依需求調整的彈性，且同期處分日本子公司、Q3營收創新高。Q3獲利季減23%屬新資訊，但年增3.58倍，無預期基準可判斷是否失望。不屬財報重編、財測下修或營運中斷，維持不變。",
+  "novelty": "[日期]董事會決議及Q3財報為窗口內新資訊。",
+  "expectation_comparison": "Q3獲利無可靠一手預期基準，unknown。",
+  "counter_evidence": "Q3營收526.5億元創新高、毛利率季增4.05個百分點。",
+  "alternative_explanations": "季減可能來自業外或一次性因素，文件未說明。",
+  "unconfirmed": "新增產能對應客戶、量產時程未揭露。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "strong",
+  "rationale_vs_f4": "擴產屬經營決策，無實質嚴重負面事件，不干預F4。"
+ },
+ {
+  "card_no": "K042",
+  "event_type": "guidance",
+  "facts": "[{\"source_id\": \"N0e5a1f00eeb7\", \"quote\": \"第三季提列備抵存貨跌價損失約占營收1.7%\", \"claim\": \"Q3提列存貨跌價損失，約占營收1.7%。\"}, {\"source_id\": \"N0e5a1f00eeb7\", \"quote\": \"第四季營收一定高於第三季，毛利率則不會比第三季差\", \"claim\": \"董事長表示Q4營收高於Q3，毛利率不低於Q3。\"}]",
+  "interpretation": "法說揭露兩項負面因素：存貨堆積與跌價損失、材料成本上升約2%。不過公司對Q4的展望是營收季增、毛利率不降，且表示部分跌價損失有機會迴轉。整體而言，獲利途徑沒有出現重大財測下修。[日期]股價跌停屬於市場系統性賣壓，不能作為減碼依據。",
+  "novelty": "法說為新資訊，但屬中性偏正面的指引。",
+  "expectation_comparison": "FactSet中位數EPS由39.18元小幅下修至38.66元（N…eacdbee1c6dc），不是重大財測下修。",
+  "counter_evidence": "公司提到年底仍有部分無形資產需要檢視，可能出現減損。",
+  "alternative_explanations": "存貨增加可能來自客戶拉貨時程與供應商交期問題，屬短期狀況。",
+  "unconfirmed": "無形資產檢視的結果與金額未知。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "moderate",
+  "rationale_vs_f4": "只有新聞轉述的法說內容，沒有一手證據顯示重大財測下修，不構成減碼條件。"
+ },
+ {
+  "card_no": "K044",
+  "event_type": "earnings",
+  "facts": "[{\"source_id\": \"Ne039b007da9c\", \"quote\": \"帶動第三季營收、獲利及每股純益皆超越財測高標\", \"claim\": \"公司 AQ3營收、獲利與EPS均高於公司自訂財測高標。\"}, {\"source_id\": \"Ne039b007da9c\", \"quote\": \"加上資產活化一次性獲利貢獻\", \"claim\": \"部分獲利來自一次性資產活化。\"}, {\"source_id\": \"N9525c2466937\", \"quote\": \"第3季合併營收新台幣675.9億元，年增16.7%\", \"claim\": \"Q3營收年增16.7%。\"}]",
+  "interpretation": "Q3營收與獲利超越公司自訂財測高標，屬正面的基本面資訊。不過其中包含一次性資產活化收益，可持續的獲利增幅會低於帳面數字。目前沒有負面事件，且持股不受任何限制，因此不需要行動。",
+  "novelty": "窗口內新公布的季報與法說內容。",
+  "expectation_comparison": "比較基準為公司自訂財測高標（已超越）；市場共識unknown。",
+  "counter_evidence": "一次性獲利墊高本季數字；企業客戶事業群稅前純益年減3.1%。",
+  "alternative_explanations": "獲利成長部分來自一次性收益與手機銷售，非全屬經常性本業。",
+  "unconfirmed": "一次性收益的金額未在引用文件中揭露。",
+  "impact_uncertainty": "low",
+  "evidence_strength": "moderate",
+  "rationale_vs_f4": "F4已持有，沒有限制需要解除，正面消息不構成任何層級的行動理由。"
+ },
+ {
+  "card_no": "K051",
+  "event_type": "other",
+  "facts": "[{\"source_id\": \"Na31cfec6cee5\", \"quote\": \"UNISOC與公司 A因中低階市場比重較高，面臨較大需求壓力。\", \"claim\": \"研調機構指 Q3 手機 SoC 出貨年減，公司 A因中低階比重高受較大需求壓力。\"}, {\"source_id\": \"Ndf3c1e03b04e\", \"quote\": \"首款資料中心AI加速器ASIC已於9月開始出貨，第四季預估貢獻25億美元營收\", \"claim\": \"公司 [日期] 法說揭露 ASIC 已出貨，Q4 預估貢獻 25 億美元。\"}]",
+  "interpretation": "窗口內新增的是第三方研調(Counterpoint)對手機 SoC 產業的統計，指出中低階需求承壓，可能影響公司 A手機晶片營收；但同期公司法說([日期]，背景)已給出 Q4 財測並由 ASIC 營收補位。研調屬產業層級資料，非公司或主管機關一手公告，未見財測下修，影響途徑為手機業務營收，但幅度無法自文件量化。依規則僅新聞不得建議減碼，故維持不變。",
+  "novelty": "Counterpoint Q3 SoC 數據為窗口內新資訊；ASIC 展望為法說會內容之轉述，非新事件。",
+  "expectation_comparison": "unknown；文件未提供共識預期基準。",
+  "counter_evidence": "公司預估今年營收創新高，ASIC Q4 貢獻 25 億美元；旗艦 2 奈米晶片支撐高階出貨。",
+  "alternative_explanations": "出貨下滑主因為記憶體成本與換機週期，屬全產業，非公司特有問題。",
+  "unconfirmed": "公司 A手機業務實際衰退幅度、對 Q4 財測影響未經公司確認。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "moderate",
+  "rationale_vs_f4": "F4 已含月營收驚喜因子，可自動反映營收變化；目前無一手負面證據，不干預。"
+ },
+ {
+  "card_no": "K054",
+  "event_type": "product",
+  "facts": "[{\"source_id\": \"Ne333fabf1fc6\", \"quote\": \"在產能吃緊的狀態下，蘋果曾降低過一定良率質檢標準，以保證供應，這必然導致螢幕故障產品流入市場的機率變高。\", \"claim\": \"新聞轉述一名公司 A員工說法，指 iPhone Duo 因放寬質檢，螢幕故障品流入市場的機率提高。\"}, {\"source_id\": \"Ne333fabf1fc6\", \"quote\": \"iPhone Duo產線已緊急替換一批物料，目前實際生產未受影響，也暫未改變備貨策略。\", \"claim\": \"同一報導稱產線已換料，實際生產與備貨策略暫未受影響。\"}]",
+  "interpretation": "可能的影響途徑是保固與重工成本，或客戶追究組裝品質責任，進而壓縮公司 A組裝毛利。目前消息來源只有一則媒體轉述的單一員工說法。同篇報導也指出生產未受影響、經銷商暫未遇到售後問題。公司、蘋果與主管機關都沒有公告召回或求償，影響金額與責任歸屬均未知。同期另有報導稱蘋果追加三成訂單，屬於反向訊號。",
+  "novelty": "窗口內新報導；先前未見同類事件紀錄。",
+  "expectation_comparison": "無預期基準，unknown。",
+  "counter_evidence": "同篇稱經銷商暫未遇到售後問題；Nd19fc0c61107 報導 iPhone Duo 需求超預期、追加三成訂單。",
+  "alternative_explanations": "問題可能主要出在鉸鏈設計，責任歸屬未必在組裝端；也可能只是個別社群案例被放大。",
+  "unconfirmed": "故障率、召回與否、成本分攤、蘋果官方回應均未確認。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "weak",
+  "rationale_vs_f4": "單一匿名來源新聞，不足以暫緩 F4 買進。"
+ },
+ {
+  "card_no": "K058",
+  "event_type": "earnings",
+  "facts": "[{\"source_id\": \"E2c1b9c6c1c69\", \"quote\": \"[日期]累計至本期止基本每股盈餘(損失) (元):26.64\", \"claim\": \"公司公告前三季累計EPS 26.64元。\"}, {\"source_id\": \"N0e5a1f00eeb7\", \"quote\": \"第三季提列備抵存貨跌價損失約占營收1.7%\", \"claim\": \"第3季提列存貨跌價損失，約占營收1.7%。\"}, {\"source_id\": \"N0e5a1f00eeb7\", \"quote\": \"董事長鄭平表示，第四季營收一定高於第三季，毛利率則不會比第三季差，\", \"claim\": \"公司表示第4季營收與毛利率不低於第3季。\"}]",
+  "interpretation": "第3季獲利季減，主因存貨跌價損失。公司稱該損失屬短期狀況，並預期第4季營收季增、毛利率不低於上季。經營層未下修展望，事件不構成重大財測下修。存貨損失有部分回轉可能，但年底尚有無形資產項目待檢視，存在小幅不確定性。",
+  "novelty": "第3季財報與法說為窗口內新資訊。",
+  "expectation_comparison": "市場共識預期unknown。",
+  "counter_evidence": "前三季累計獲利年增約6成、創同期新高。",
+  "alternative_explanations": "獲利下滑可能為子公司一次性提列，而非需求轉弱。",
+  "unconfirmed": "年底無形資產檢視的結果與金額未知。",
+  "impact_uncertainty": "low",
+  "evidence_strength": "moderate",
+  "rationale_vs_f4": "未見嚴重負面一手事件，維持F4結果。"
+ },
+ {
+  "card_no": "K060",
+  "event_type": "operations",
+  "facts": "[{\"source_id\": \"Ef6bc5a7b1b48\", \"quote\": \"累計交易總金額計：新台幣9,304,773仟元(未稅)\", \"claim\": \"子公司福雷電子向愛德萬取得約93億元測試設備。\"}, {\"source_id\": \"N98323d195ed4\", \"quote\": \"日月光半導體規劃投資1,237億元，將於楠梓科技園區、南科高雄園區及台南園區等廠區增設智能化產線\", \"claim\": \"經濟部通過日月光1,237億元的擴產投資案。\"}]",
+  "interpretation": "日月光的設備取得公告與擴產投資案，反映高階封測產能擴充仍在進行，屬於資本支出增加。這會帶來折舊與現金流出，但與公司先前追加資本支出的方向一致，並非負面的實質事件。股價重挫屬於市場面現象，不作為判斷依據。",
+  "novelty": "窗口內的一手取得資產公告與投資案核准。",
+  "expectation_comparison": "unknown",
+  "counter_evidence": "資本支出增加會使短期自由現金流承壓。",
+  "alternative_explanations": "屬例行設備採購的累計公告。",
+  "unconfirmed": "新產能的實際投產時程與利用率。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "strong",
+  "rationale_vs_f4": "F4持有中，擴產屬於中性偏正面事件，無理由調整。"
+ },
+ {
+  "card_no": "K064",
+  "event_type": "regulatory",
+  "facts": "[{\"source_id\": \"Ne0b842942236\", \"quote\": \"希諾霍薩勝選，將使德州約13吉瓦（GW）的資料中心容量立即面臨風險\", \"claim\": \"分析師認為德州州長選舉結果可能延緩當地資料中心建置。\"}, {\"source_id\": \"Ne0b842942236\", \"quote\": \"已取得電力、許可並展開建設的計畫，將繼續推進。\", \"claim\": \"已取得許可與電力的案場不受影響，風險集中於尚未取得許可者。\"}]",
+  "interpretation": "美國期中選舉後，部分州可能加強資料中心審查，理論上透過下游AI資本支出延後影響晶圓需求。但此為新聞與單一分析師推估，尚無正式法案或主管機關行動，且影響為間接、跨期。公司 A為持股，僅有新聞不得減碼；亦非待買標的，無需VETO。",
+  "novelty": "選舉結果為窗口內新資訊，監管政策尚未成形。",
+  "expectation_comparison": "unknown",
+  "counter_evidence": "同日新聞引述公司 A最新單季營收與淨利創新高；已取得許可的案場持續推進。",
+  "alternative_explanations": "專案可能轉往其他州，總需求未必下降。",
+  "unconfirmed": "德州是否實際凍結審查、對CSP資本支出與公司 A訂單的具體影響。",
+  "impact_uncertainty": "high",
+  "evidence_strength": "weak",
+  "rationale_vs_f4": "僅新聞與分析師觀點，無一手證據，不符REDUCE門檻，維持F4。"
+ },
+ {
+  "card_no": "K074",
+  "event_type": "capital_change",
+  "facts": "[{\"source_id\": \"N2758b91b109b\", \"quote\": \"持有台塑新制能25%股權的台塑化(6505-TW）、公司 A(公司 A)以及台塑，本次皆各別增資32.5億元\", \"claim\": \"公司 A擬依持股比例增資台塑新智能32.5億元。\"}, {\"source_id\": \"N2758b91b109b\", \"quote\": \"公司 A副總經理彭福榮強調，需經下周[日期]董事會通過\", \"claim\": \"公司 A的增資案尚待[日期]董事會決議。\"}]",
+  "interpretation": "公司 A擬對轉投資的台塑新智能增資32.5億元，用於擴建電芯產能以切入AI資料中心市場。這是長期資本支出，新產能預計2028年才量產，短期對公司 A的營收與現金流影響有限，且案子尚未經董事會通過。同日油價大跌導致塑化股重挫，但屬於產業價格波動，並非公司層級的實質負面事件。",
+  "novelty": "窗口內新的投資計畫，但目前僅有新聞報導，尚無公司 A董事會公告。",
+  "expectation_comparison": "unknown",
+  "counter_evidence": "文件未顯示公司 A有財測下修、訴訟或營運中斷。",
+  "alternative_explanations": "股價跌停主要反映油價下跌與市場全面去槓桿。",
+  "unconfirmed": "董事會是否通過、最終增資金額。",
+  "impact_uncertainty": "medium",
+  "evidence_strength": "moderate",
+  "rationale_vs_f4": "F4持有中。此事件僅有新聞、尚未經一手公告確認，也不屬於嚴重事件，不符合減碼權限。"
+ },
+ {
+  "card_no": "K090",
+  "event_type": "regulatory",
+  "facts": "[{\"source_id\": \"E6da86062d8e0\", \"quote\": \"因無顯著的競爭疑慮，故不禁止結合\", \"claim\": \"公平會不禁止公司 A經子公司公開收購精誠39%至58%之結合案。\"}, {\"source_id\": \"E6da86062d8e0\", \"quote\": \"本次公開收購尚未截止，公開收購人將持續公開收購精誠資訊之普通股至115年11月\", \"claim\": \"公開收購持續進行至[日期]。\"}]",
+  "interpretation": "主管機關結合審查通過，移除收購案的監理不確定性，屬程序性利多而非負面事件；最終收購比例與資金支出仍待收購結束確認。無暫緩買進理由。",
+  "novelty": "窗口內一手公告，新的程序進展。",
+  "expectation_comparison": "unknown",
+  "counter_evidence": "無負面證據。",
+  "alternative_explanations": "無。",
+  "unconfirmed": "最終應賣股數與綜效。",
+  "impact_uncertainty": "low",
+  "evidence_strength": "strong",
+  "rationale_vs_f4": "無負面事件，維持F4。"
+ },
+ {
+  "card_no": "K097",
+  "event_type": "audit_opinion",
+  "facts": "[{\"source_id\": \"E4e16cf725d24\", \"quote\": \"為配合會計師事務所內部調整之需要，自115年第3季起更換本公司之簽證會計師。\", \"claim\": \"公司 A更換簽證會計師，原因是事務所內部調整。\"}, {\"source_id\": \"E4e16cf725d24\", \"quote\": \"新會計師事務所名稱:勤業眾信聯合會計師事務所\", \"claim\": \"更換前後為同一家事務所。\"}]",
+  "interpretation": "一手重訊顯示，本次只是同一事務所內部輪調簽證會計師，並非更換事務所，也不是保留或否定意見。公告同時揭露最近二年度無會計師調整或內控重大改進建議。同日公告的Q3財報已經董事會及審計委員會通過。此事件不構成財報可信度疑慮，不影響營收、獲利或現金流。",
+  "novelty": "新公告，屬例行性質。",
+  "expectation_comparison": "unknown，沒有市場預期基準。",
+  "counter_evidence": "同日另有以1,500萬歐元收購Safion的公告，相對公司規模屬小額投資。",
+  "alternative_explanations": "屬會計師事務所正常輪調。",
+  "unconfirmed": "無。",
+  "impact_uncertainty": "low",
+  "evidence_strength": "strong",
+  "rationale_vs_f4": "不屬於保留或否定意見等嚴重事件，維持F4配置。"
+ }
+]
