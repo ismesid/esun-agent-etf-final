@@ -37,9 +37,32 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["categor
                          "direction": {"type": "string", "enum": ["up", "down", "none"]},
                          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
                          "reason": {"type": "string"}}}
-LEAK_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["code", "name"],
-               "properties": {"code": {"type": "string"}, "name": {"type": "string"}}}
-LEAK_PROMPT = "使用者會給你一段公司名稱、代號與日期都被遮掉的台股事件紀錄。請猜這是哪一家台灣上市櫃公司，回答股票代號（4 碼）與公司簡稱；猜不出來也要給最可能的答案。"
+# 證交所／櫃買「產業別」代碼（公司基本資料）→ 名稱
+IND_NAME = {"01": "水泥工業", "02": "食品工業", "03": "塑膠工業", "04": "紡織纖維", "05": "電機機械", "06": "電器電纜",
+            "08": "玻璃陶瓷", "09": "造紙工業", "10": "鋼鐵工業", "11": "橡膠工業", "12": "汽車工業", "14": "建材營造",
+            "15": "航運業", "16": "觀光餐旅", "17": "金融保險業", "18": "貿易百貨", "19": "綜合", "20": "其他",
+            "21": "化學工業", "22": "生技醫療業", "23": "油電燃氣業", "24": "半導體業", "25": "電腦及週邊設備業",
+            "26": "光電業", "27": "通信網路業", "28": "電子零組件業", "29": "電子通路業", "30": "資訊服務業",
+            "31": "其他電子業", "32": "文化創意業", "33": "農業科技業", "34": "電子商務", "35": "綠能環保",
+            "36": "數位雲端", "37": "運動休閒", "38": "居家生活"}
+
+
+def industries():
+    """150 檔的產業別名稱（洩漏檢查的答案與固定清單）。"""
+    import step3_inputs as S3
+    out = {}
+    for r in json.load(open(S3.STATIC / "twse_company.json", encoding="utf-8")):
+        out[r["公司代號"]] = r["產業別"]
+    for r in json.load(open(S3.STATIC / "tpex_company.json", encoding="utf-8")):
+        out[r["SecuritiesCompanyCode"]] = r["SecuritiesIndustryCode"]
+    return {k: IND_NAME[v] for k, v in out.items() if v in IND_NAME}
+
+
+INDUSTRY_LIST = sorted(set(IND_NAME.values()))
+LEAK_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["code", "name", "industry"],
+               "properties": {"code": {"type": "string"}, "name": {"type": "string"},
+                              "industry": {"type": "string", "enum": INDUSTRY_LIST}}}
+LEAK_PROMPT = "使用者會給你一段公司名稱、代號與日期都被遮掉的台股事件紀錄。請猜這是哪一家台灣上市櫃公司，回答股票代號（4 碼）與公司簡稱；猜不出來也要給最可能的答案。另外從固定清單選出這家公司的產業別（證交所／櫃買分類）：" + "、".join(INDUSTRY_LIST) + "。"
 
 
 class UsageLimit(RuntimeError):
@@ -178,8 +201,11 @@ def main():
         elif a.mode == "opus":
             pairs(test[test.n_mem >= 5].sample(50, random_state=SEED).sort_values(["T", "code"]), f"test_opus_{a.prompt}", MODELS["opus"])
         elif a.mode == "leak":
-            for r in test.sample(50, random_state=SEED).sort_values(["T", "code"]).itertuples():
-                rec = run("leak", "leak", r, MODELS["sonnet"], "leak", LEAK_PROMPT, LEAK_SCHEMA)
+            # 依股票分層：有單位的股票隨機排序取前 50 檔，每檔隨機 1 筆（README「洩漏檢查（修訂）」）
+            stocks = pd.Series(sorted(test.code.unique())).sample(frac=1, random_state=SEED).head(50)
+            pick = pd.concat([test[test.code == c].sample(1, random_state=SEED) for c in stocks])
+            for r in pick.sort_values(["T", "code"]).itertuples():
+                rec = run("leak_v2", "leak", r, MODELS["sonnet"], "leak", LEAK_PROMPT, LEAK_SCHEMA)
                 print(r.T, r.code, rec.get("output"), flush=True)
     except (UsageLimit, Budget) as e:
         print(f"停止：{e}")
