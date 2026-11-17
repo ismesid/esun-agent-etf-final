@@ -12,3 +12,4 @@
 | [06_risk_flags/](06_risk_flags/) | 交易所注意／處置旗標對 F4 的影響 | TyrannosaurusR | `預登記_F4_風險旗標.md`、`outputs/` |
 | [07_literature_survey/](07_literature_survey/) | 文獻、開源框架、資料源調查（01–31） | TyrannosaurusR | 各篇 md |
 | [08_v3_second_opinion/](08_v3_second_opinion/SECOND_OPINION.md) | 對 V3 系統審查（V6）的第二意見：哪些結論站得住、上場前該優先做什麼（2026-10-17，Codex 協助） | Linda Lin | `SECOND_OPINION.md` |
+| [09_ai_branch/](09_ai_branch/README.md) | AI 全權選股支線（組 B）與月營收研究員檢定：放寬 AI 權限能不能勝過 F4（比賽期間 11/8–11/17 另外進行，未上線） | TyrannosaurusR | `reports/verdict.md`、`revtest/reports/verdict.md`；檢驗見 `analysis/progress_report_2/` |

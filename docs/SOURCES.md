@@ -28,6 +28,7 @@
 | `research/01_factor_screening/funnel/` | **不在舊 repo**：Linda 本機 `factor_research/`（2026-10-21），排除 `inlcude_bloomberg/` |
 | `research/01_factor_screening/funnel/round3_20261014/` | **不在舊 repo**：Linda 本機 `Yushan_Project_1017/factor_research/`（2026-10-17），排除 `.gz` |
 | `research/08_v3_second_opinion/` | **不在舊 repo**：Linda 本機 `Yushan_Project_1017/examination/second_opinion_20261017/`（2026-10-17，Linda 用 Codex 產生，依本機 Codex 對話紀錄判定） |
+| `research/09_ai_branch/` | **不在舊 repo**：隊友 11/17 資料包的 `esun-agent-fund/ai_branch/`（不在任何 git repo）。排除 `runs/`、`cache/`、`revtest/runs/`、`revtest/cache/`、`research/manager_behavior/raw/`、`docs/`、log，這些留在本機 `data/` |
 | `research/03_model_experiments/` | `linda/model-experiments-p9-p12` 分支的 `remediation_v1/` 底下新增的檔案（保持原相對路徑） |
 | `research/04_text_mining/` | `text_mining/` |
 | `research/05_graph_mining/` | `archive/TZZ/圖譜特徵/`、`archive/TZZ/圖譜資料/`、`archive/TZZ/圖探勘*.md` |

@@ -21,11 +21,14 @@
 | 資料夾 | 時間 | 負責 | 狀態 |
 |---|---|---|---|
 | [progress_report_1/](progress_report_1/README.md) | 2026-10-29 | TyrannosaurusR | 完成 |
-| progress_report_2/ | 比賽中期 | Linda Lin | 規劃中 |
+| [progress_report_2/](progress_report_2/README.md) | 比賽中期（到 11/16） | Linda Lin | 計畫草稿 |
 
-## 分析列表
+報告裡的每一部分都照上面的流程走（先寫計畫、commit、再寫程式），子資料夾放在該報告的資料夾裡，例如 `progress_report_2/01_performance/`。
+
+## 獨立分析列表
+
+不屬於某次報告的分析，放 `NN_名稱/`。
 
 | # | 名稱 | 問題 | 狀態 |
 |---|---|---|---|
-| 01 | competition_backtest | 用比賽版系統回測，比賽期間的實際績效從哪裡來 | 計畫中 |
-| 02 | ai_decision_review | Claude 每天看了什麼、建議什麼、哪些被採用，事後看判斷對不對 | 計畫中 |
+| — | （目前沒有） | | |
