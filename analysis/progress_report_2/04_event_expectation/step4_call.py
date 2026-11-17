@@ -79,6 +79,7 @@ def call(model, text, prompt_text, schema):
             "--setting-sources", "local", "--system-prompt-file", str(pf), "--json-schema", json.dumps(schema, ensure_ascii=False),
             "--output-format", "json"]
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE_CODE_ENTRYPOINT", "ANTHROPIC_API_KEY", "CLAUDECODE"))}
+    env["DISABLE_PROMPT_CACHING"] = "1"  # 每筆輸入都不同、快取用不到；1 小時快取寫入計價 2 倍，關掉以省額度（不影響輸出）
     t0 = time.time()
     p = subprocess.run(args, input=text.encode("utf-8"), capture_output=True, cwd=iso, env=env, timeout=TIMEOUT_S)
     out = p.stdout.decode("utf-8", errors="replace").strip()
@@ -90,7 +91,8 @@ def call(model, text, prompt_text, schema):
     j.update(_wall_s=round(time.time() - t0, 1), _returncode=p.returncode, _stderr=err)
     msg = (str(j.get("result", "")) + " " + err).lower()
     if j.get("is_error") or p.returncode != 0 or "structured_output" not in j:
-        if any(k in msg for k in ("usage limit", "rate limit", "limit reached", "credit", "quota", "429")):
+        if any(k in msg for k in ("usage limit", "rate limit", "limit reached", "credit", "quota", "429",
+                                  "5-hour limit", "weekly limit", "hit your", "limit · resets")):
             raise UsageLimit(msg[:300])
         raise RuntimeError(f"CLI 失敗 rc={p.returncode}: {msg[:500]}")
     probs = []
