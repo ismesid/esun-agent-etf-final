@@ -1,0 +1,239 @@
+{
+ "last_date": "2026-11-16",
+ "total": 393,
+ "counterfactual_rank": {
+  "實際": {
+   "cum": -12.51,
+   "rank": 217,
+   "how": "內插（第 50 名與我們之間）"
+  },
+  "E0（同規則、照模型權重）": {
+   "cum": -11.97,
+   "rank": 200,
+   "how": "內插（第 50 名與我們之間）"
+  },
+  "永遠 24% 現金（05 近似）": {
+   "cum": -9.39,
+   "rank": 121,
+   "how": "內插（第 50 名與我們之間）"
+  },
+  "完美預知現金（05 近似）": {
+   "cum": -7.14,
+   "rank": 52,
+   "how": "內插（第 50 名與我們之間）"
+  }
+ },
+ "gap_pp": {
+  "to_top50": 5.42,
+  "to_top10": 7.56,
+  "to_top1": 10.42
+ },
+ "top50_pooled_beta_vs_e0": {
+  "beta": 0.478,
+  "alpha_pp_per_day": 0.349,
+  "n": 750
+ },
+ "our_beta_vs_e0_platform": {
+  "beta": 0.864,
+  "alpha_pp_per_day": -0.139,
+  "n": 15
+ },
+ "team_beta": {
+  "n_teams": 31,
+  "beta_median": 0.337,
+  "beta_q25_q75": [
+   0.27,
+   0.387
+  ]
+ },
+ "top50_persistence": {
+  "2026-10-27": 12,
+  "2026-11-02": 23,
+  "2026-11-09": 34,
+  "2026-11-13": 31
+ },
+ "big_down_days": {
+  "2026-11-03": {
+   "e0_day": -4.48,
+   "our_day": -4.17,
+   "top50_day_median": -1.92,
+   "our_rank": 235
+  },
+  "2026-11-05": {
+   "e0_day": -4.18,
+   "our_day": -3.77,
+   "top50_day_median": -1.16,
+   "our_rank": 228
+  },
+  "2026-11-06": {
+   "e0_day": -4.56,
+   "our_day": -4.29,
+   "top50_day_median": -2.11,
+   "our_rank": 238
+  },
+  "2026-11-12": {
+   "e0_day": -3.03,
+   "our_day": -2.9,
+   "top50_day_median": -0.75,
+   "our_rank": 188
+  },
+  "2026-11-16": {
+   "e0_day": -6.76,
+   "our_day": -6.06,
+   "top50_day_median": -2.5,
+   "our_rank": 217
+  }
+ },
+ "daily_table": {
+  "2026-10-27": {
+   "our_rank": 252,
+   "our_cum": -0.35,
+   "e0_cum": -0.37,
+   "top1_cum": 0.18,
+   "top50_cum": 0.0,
+   "top50_day_median": 0.0,
+   "our_day": 0.0,
+   "e0_day": -0.37
+  },
+  "2026-10-28": {
+   "our_rank": 174,
+   "our_cum": 1.9,
+   "e0_cum": 2.2,
+   "top1_cum": 5.4,
+   "top50_cum": 3.27,
+   "top50_day_median": 4.84,
+   "our_day": 2.27,
+   "e0_day": 2.58
+  },
+  "2026-10-29": {
+   "our_rank": 147,
+   "our_cum": 0.17,
+   "e0_cum": 0.26,
+   "top1_cum": 3.62,
+   "top50_cum": 0.92,
+   "top50_day_median": -1.82,
+   "our_day": -1.7,
+   "e0_day": -1.9
+  },
+  "2026-10-30": {
+   "our_rank": 224,
+   "our_cum": -2.19,
+   "e0_cum": -2.45,
+   "top1_cum": 0.5,
+   "top50_cum": -0.95,
+   "top50_day_median": -0.51,
+   "our_day": -2.36,
+   "e0_day": -2.7
+  },
+  "2026-11-02": {
+   "our_rank": 205,
+   "our_cum": -2.41,
+   "e0_cum": -2.47,
+   "top1_cum": -0.07,
+   "top50_cum": -1.28,
+   "top50_day_median": -0.2,
+   "our_day": -0.22,
+   "e0_day": -0.03
+  },
+  "2026-11-03": {
+   "our_rank": 235,
+   "our_cum": -6.47,
+   "e0_cum": -6.84,
+   "top1_cum": -2.03,
+   "top50_cum": -3.72,
+   "top50_day_median": -1.92,
+   "our_day": -4.17,
+   "e0_day": -4.48
+  },
+  "2026-11-04": {
+   "our_rank": 239,
+   "our_cum": -6.88,
+   "e0_cum": -7.4,
+   "top1_cum": -1.98,
+   "top50_cum": -4.13,
+   "top50_day_median": -0.39,
+   "our_day": -0.44,
+   "e0_day": -0.59
+  },
+  "2026-11-05": {
+   "our_rank": 228,
+   "our_cum": -10.39,
+   "e0_cum": -11.26,
+   "top1_cum": -3.31,
+   "top50_cum": -5.55,
+   "top50_day_median": -1.16,
+   "our_day": -3.77,
+   "e0_day": -4.18
+  },
+  "2026-11-06": {
+   "our_rank": 238,
+   "our_cum": -14.23,
+   "e0_cum": -15.32,
+   "top1_cum": -5.43,
+   "top50_cum": -7.7,
+   "top50_day_median": -2.11,
+   "our_day": -4.29,
+   "e0_day": -4.56
+  },
+  "2026-11-09": {
+   "our_rank": 212,
+   "our_cum": -10.68,
+   "e0_cum": -10.53,
+   "top1_cum": -4.03,
+   "top50_cum": -6.75,
+   "top50_day_median": 0.94,
+   "our_day": 4.15,
+   "e0_day": 5.66
+  },
+  "2026-11-10": {
+   "our_rank": 147,
+   "our_cum": -7.93,
+   "e0_cum": -7.64,
+   "top1_cum": -0.44,
+   "top50_cum": -6.16,
+   "top50_day_median": 0.57,
+   "our_day": 3.07,
+   "e0_day": 3.22
+  },
+  "2026-11-11": {
+   "our_rank": 141,
+   "our_cum": -5.34,
+   "e0_cum": -4.53,
+   "top1_cum": 2.98,
+   "top50_cum": -4.02,
+   "top50_day_median": 2.59,
+   "our_day": 2.81,
+   "e0_day": 3.37
+  },
+  "2026-11-12": {
+   "our_rank": 188,
+   "our_cum": -8.09,
+   "e0_cum": -7.43,
+   "top1_cum": 0.92,
+   "top50_cum": -5.22,
+   "top50_day_median": -0.75,
+   "our_day": -2.9,
+   "e0_day": -3.03
+  },
+  "2026-11-13": {
+   "our_rank": 199,
+   "our_cum": -6.87,
+   "e0_cum": -5.59,
+   "top1_cum": 2.88,
+   "top50_cum": -3.66,
+   "top50_day_median": 1.76,
+   "our_day": 1.33,
+   "e0_day": 1.99
+  },
+  "2026-11-16": {
+   "our_rank": 217,
+   "our_cum": -12.51,
+   "e0_cum": -11.97,
+   "top1_cum": -2.09,
+   "top50_cum": -7.09,
+   "top50_day_median": -2.5,
+   "our_day": -6.06,
+   "e0_day": -6.76
+  }
+ }
+}
