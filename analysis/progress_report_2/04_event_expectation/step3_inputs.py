@@ -23,6 +23,7 @@ STATIC = PACK / "esun-agent-fund/ai_branch/cache/static"
 DEV = ("2026-09-01", "2026-10-23")
 TEST = ("2026-10-26", "2026-11-16")
 MEMORY_DAYS = 30
+CAP_CHARS = 17000  # 每筆輸入上限 ≈ 2 萬 token（試呼叫實測 1 字 ≈ 1.17 token）；11/17 使用者選 A
 SRC_NAME = {"twse_material": "重大訊息", "tpex_material": "重大訊息", "twse_attention": "注意股公告",
             "tpex_attention": "注意股公告", "twse_disposal": "處置股公告", "tpex_disposal": "處置股公告", "cnyes": "鉅亨網新聞"}
 
@@ -125,7 +126,7 @@ def mask_dates(text, T):
 
 
 # ---------- 輸入 ----------
-def render(code, T, mem, new_ids, info, masked, terms=None, subs=None, people=(), en=()):
+def render(code, T, mem, new_ids, info, masked, terms=None, subs=None, people=(), en=(), brief=frozenset()):
     head_co = "公司A" if masked else f"{info['short'] if info else ''}（{code}）"
     head_t = "D+0 08:30" if masked else f"{T} 08:30"
     lines = [f"預測時點：{head_t}", f"公司：{head_co}", f"事件（共 {len(mem)} 則，依時間排序；★ 表示上一個預測時點之後的新事件）："]
@@ -133,6 +134,8 @@ def render(code, T, mem, new_ids, info, masked, terms=None, subs=None, people=()
         pub = datetime.fromisoformat(r.published_at)
         when = pub.strftime("%Y-%m-%d") + ("" if r.precision == "date" else pub.strftime(" %H:%M"))
         body = f"{r.title}\n{r.text}" if not r.text.startswith(r.title[:10]) else r.text
+        if r.event_id in brief:
+            body = f"{r.title}（僅列標題）"
         if masked:
             k = (pub.date() - date.fromisoformat(T)).days
             when = f"D{k:+d}" + ("" if r.precision == "date" else pub.strftime(" %H:%M"))
@@ -158,16 +161,24 @@ def main():
             terms, subs, en = name_terms(code, info, mem.text.tolist())
             people = {p.strip() for p in (info or {}).get("people", [])}
             nid = set(new[new.code == code].event_id)
+            brief = set()  # 超過上限：從最舊的非★事件開始只留標題（以不遮名輸入判斷，兩組同一套）
             a = render(code, T, mem, nid, info, False)
-            b = render(code, T, mem, nid, info, True, terms, subs, people, en)
+            n_full = len(a)
+            for eid in [e for e in mem.event_id if e not in nid]:
+                if len(a) <= CAP_CHARS:
+                    break
+                brief.add(eid)
+                a = render(code, T, mem, nid, info, False, brief=brief)
+            b = render(code, T, mem, nid, info, True, terms, subs, people, en, brief=brief)
             units.append(dict(T=T, code=code, set="dev" if T <= DEV[1] else "test", n_mem=len(mem), n_new=len(nid),
-                              input_named=a, input_masked=b, chars=len(a),
+                              input_named=a, input_masked=b, chars=len(a), chars_full=n_full, n_brief=len(brief),
                               sha_named=hashlib.sha256(a.encode()).hexdigest(), sha_masked=hashlib.sha256(b.encode()).hexdigest()))
     U = pd.DataFrame(units)
     U.to_parquet(DER / "units.parquet", index=False)
     S = U.groupby("set").agg(units=("code", "size"), days=("T", "nunique"), stocks=("code", "nunique"),
                              mem_mean=("n_mem", "mean"), mem_median=("n_mem", "median"), mem_max=("n_mem", "max"),
-                             mem_ge5=("n_mem", lambda s: int((s >= 5).sum())), chars_mean=("chars", "mean"), chars_max=("chars", "max"))
+                             mem_ge5=("n_mem", lambda s: int((s >= 5).sum())), chars_mean=("chars", "mean"), chars_max=("chars", "max"),
+                             chars_full_mean=("chars_full", "mean"), capped=("n_brief", lambda s: int((s > 0).sum())))
     S.to_csv(HERE / "outputs/units_summary.csv", encoding="utf-8-sig")
     print(S.round(1).to_string())
 

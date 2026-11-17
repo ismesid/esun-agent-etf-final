@@ -4,7 +4,7 @@ r"""04 步驟 4：呼叫 Claude CLI（本地訂閱額度）。每筆一個新對
   python step4_call.py trial                 # 1 筆試呼叫（開發集，不遮名），量 token
   python step4_call.py dev  --prompt v1      # 開發集抽 40 筆 × 兩組
   python step4_call.py test --prompt vN      # 測試集全部，依日期、每天兩組一起（中斷可接續）
-  python step4_call.py opus --prompt vN      # 測試集記憶 ≥5 則抽 200 筆 × 兩組，Opus
+  python step4_call.py opus --prompt vN      # 測試集記憶 ≥5 則抽 50 筆 × 兩組，Opus
   python step4_call.py leak --prompt vN      # 遮名輸入抽 50 筆，請 Sonnet 猜公司
 結果：data/derived/progress_report_2/04/calls/<tag>/<group>/<T>_<code>.json；已存在就跳過。
 """
@@ -116,6 +116,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["trial", "dev", "test", "opus", "leak"])
     ap.add_argument("--prompt", default="v1")
+    ap.add_argument("--n", type=int, default=None, help="dev：只跑排序後前 n 筆（量用量用）")
     a = ap.parse_args()
     prompt_text = (HERE / "prompts" / f"{a.prompt}.txt").read_text(encoding="utf-8")
     U = pd.read_parquet(DER / "units.parquet")
@@ -125,7 +126,7 @@ def main():
             r = next(dev.sample(1, random_state=SEED).itertuples())
             print(brief(run_one("trial", "named", r, MODELS["sonnet"], a.prompt, prompt_text)))
         elif a.mode == "dev":
-            for r in dev.sample(40, random_state=SEED).sort_values(["T", "code"]).itertuples():
+            for r in dev.sample(40, random_state=SEED).sort_values(["T", "code"]).head(a.n).itertuples():
                 for g in ("named", "masked"):
                     print(brief(run_one(f"dev_{a.prompt}", g, r, MODELS["sonnet"], a.prompt, prompt_text)), flush=True)
         elif a.mode == "test":
@@ -133,7 +134,7 @@ def main():
                 for g in ("named", "masked"):
                     print(brief(run_one(f"test_sonnet_{a.prompt}", g, r, MODELS["sonnet"], a.prompt, prompt_text)), flush=True)
         elif a.mode == "opus":
-            for r in test[test.n_mem >= 5].sample(200, random_state=SEED).sort_values(["T", "code"]).itertuples():
+            for r in test[test.n_mem >= 5].sample(50, random_state=SEED).sort_values(["T", "code"]).itertuples():
                 for g in ("named", "masked"):
                     print(brief(run_one(f"test_opus_{a.prompt}", g, r, MODELS["opus"], a.prompt, prompt_text)), flush=True)
         elif a.mode == "leak":
