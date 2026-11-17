@@ -3,7 +3,7 @@ r"""04 步驟 4：呼叫 Claude CLI（本地訂閱額度）。每筆一個新對
 用法：
   python step4_call.py trial                 # 1 筆試呼叫（開發集，不遮名），量 token
   python step4_call.py dev  --prompt v1      # 開發集抽 40 筆 × 兩組
-  python step4_call.py test --prompt vN      # 測試集全部，依日期、每天兩組一起（中斷可接續）
+  python step4_call.py test --prompt vN --budget 30000000 --wait   # 測試集全部，依日期、每筆兩組一起（中斷可接續）
   python step4_call.py opus --prompt vN      # 測試集記憶 ≥5 則抽 50 筆 × 兩組，Opus
   python step4_call.py leak --prompt vN      # 遮名輸入抽 50 筆，請 Sonnet 猜公司
 結果：data/derived/progress_report_2/04/calls/<tag>/<group>/<T>_<code>.json；已存在就跳過。
@@ -112,37 +112,78 @@ def brief(rec):
     return f"{rec['T']} {rec['code']} {rec['group']:6s} {o.get('category')} {o.get('direction')} {o.get('confidence')} in={tin} out={u.get('output_tokens')} {rec.get('wall_s')}s"
 
 
+def tokens_in(rec):
+    u = rec.get("usage") or {}
+    return (u.get("input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0) + (u.get("cache_creation_input_tokens") or 0)
+
+
+class Budget(RuntimeError):
+    pass
+
+
+class Runner:
+    """token 預算（只算這次新呼叫的輸入）；5 小時額度用完時每 20 分鐘重試一次，最多等 max_wait_h 小時。"""
+
+    def __init__(self, budget, wait, max_wait_h=6):
+        self.budget, self.wait, self.max_wait = budget, wait, max_wait_h * 3600
+        self.used = self.n = 0
+
+    def __call__(self, tag, group, row, model, pname, ptext, schema=SCHEMA):
+        if self.budget and self.used >= self.budget:
+            raise Budget(f"已用 {self.used:,} token ≥ 預算 {self.budget:,}")
+        cached = (DER / "calls" / tag / group / f"{row.T}_{row.code}.json").exists()
+        waited = 0
+        while True:
+            try:
+                rec = run_one(tag, group, row, model, pname, ptext, schema)
+                break
+            except UsageLimit as e:
+                if not self.wait or waited >= self.max_wait:
+                    raise
+                print(f"[{time.strftime('%m-%d %H:%M')}] 額度用完，20 分鐘後重試（已等 {waited // 60} 分）：{str(e)[:120]}", flush=True)
+                time.sleep(1200)
+                waited += 1200
+        if not cached:
+            self.used += tokens_in(rec)
+            self.n += 1
+        return rec
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["trial", "dev", "test", "opus", "leak"])
     ap.add_argument("--prompt", default="v1")
     ap.add_argument("--n", type=int, default=None, help="dev：只跑排序後前 n 筆（量用量用）")
+    ap.add_argument("--budget", type=int, default=None, help="這次新呼叫的輸入 token 上限，到了就停（每週額度用）")
+    ap.add_argument("--wait", action="store_true", help="5 小時額度用完時等待重試，而不是停止")
     a = ap.parse_args()
     prompt_text = (HERE / "prompts" / f"{a.prompt}.txt").read_text(encoding="utf-8")
     U = pd.read_parquet(DER / "units.parquet")
     dev, test = U[U.set == "dev"], U[U.set == "test"]
+    run = Runner(a.budget, a.wait)
+
+    def pairs(rows, tag, model):
+        for r in rows.itertuples():
+            for g in ("named", "masked"):  # 每筆兩組一起，中途停下兩組筆數相同
+                print(brief(run(tag, g, r, model, a.prompt, prompt_text)), flush=True)
+
     try:
         if a.mode == "trial":
             r = next(dev.sample(1, random_state=SEED).itertuples())
-            print(brief(run_one("trial", "named", r, MODELS["sonnet"], a.prompt, prompt_text)))
+            print(brief(run("trial", "named", r, MODELS["sonnet"], a.prompt, prompt_text)))
         elif a.mode == "dev":
-            for r in dev.sample(40, random_state=SEED).sort_values(["T", "code"]).head(a.n).itertuples():
-                for g in ("named", "masked"):
-                    print(brief(run_one(f"dev_{a.prompt}", g, r, MODELS["sonnet"], a.prompt, prompt_text)), flush=True)
+            pairs(dev.sample(40, random_state=SEED).sort_values(["T", "code"]).head(a.n), f"dev_{a.prompt}", MODELS["sonnet"])
         elif a.mode == "test":
-            for r in test.sort_values(["T", "code"]).itertuples():
-                for g in ("named", "masked"):
-                    print(brief(run_one(f"test_sonnet_{a.prompt}", g, r, MODELS["sonnet"], a.prompt, prompt_text)), flush=True)
+            pairs(test.sort_values(["T", "code"]), f"test_sonnet_{a.prompt}", MODELS["sonnet"])
         elif a.mode == "opus":
-            for r in test[test.n_mem >= 5].sample(50, random_state=SEED).sort_values(["T", "code"]).itertuples():
-                for g in ("named", "masked"):
-                    print(brief(run_one(f"test_opus_{a.prompt}", g, r, MODELS["opus"], a.prompt, prompt_text)), flush=True)
+            pairs(test[test.n_mem >= 5].sample(50, random_state=SEED).sort_values(["T", "code"]), f"test_opus_{a.prompt}", MODELS["opus"])
         elif a.mode == "leak":
             for r in test.sample(50, random_state=SEED).sort_values(["T", "code"]).itertuples():
-                rec = run_one("leak", "leak", r, MODELS["sonnet"], "leak", LEAK_PROMPT, LEAK_SCHEMA)
+                rec = run("leak", "leak", r, MODELS["sonnet"], "leak", LEAK_PROMPT, LEAK_SCHEMA)
                 print(r.T, r.code, rec.get("output"), flush=True)
-    except UsageLimit as e:
-        print(f"額度用完，停止：{e}")
+    except (UsageLimit, Budget) as e:
+        print(f"停止：{e}")
+    print(f"這次新呼叫 {run.n} 次、輸入 {run.used:,} token", flush=True)
 
 
 if __name__ == "__main__":
