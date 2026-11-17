@@ -178,7 +178,7 @@ def mask_v2(text, lex, industries):
     text = en.sub("某公司", text)
     for ind in industries:
         text = text.replace(ind, "某產業")
-    text = re.sub(r"(主要業務為|主要經營|主要產品為)[^。\n]*", r"\1〔遮〕", text)  # 鉅亨營收速報的公司業務描述
+    text = re.sub(r"(主要業務為|主要經營|主要產品為).*?(?=註：|\n|$)", r"\1〔遮〕", text)  # 鉅亨營收速報的公司業務描述
     text = re.sub(r"(?<![\d.,])\d{4}(?:-TW|\.TW)?(?=\s*[)）】]?\s*某公司|-TW|\.TW)", "某代號", text)  # 其他公司的代號
     text = re.sub(r"(某公司\s*[(（【]?\s*)\d{4}(?!\d)", r"\1某代號", text)
     text = AMOUNT.sub(lambda m: m[0].lstrip()[:1].strip("0123456789") + "X" + re.sub(r"[\d,.\s+\-]", "", m[0]), text)  # 金額、股價、張數只留正負號與單位（買超／賣超方向保留）
