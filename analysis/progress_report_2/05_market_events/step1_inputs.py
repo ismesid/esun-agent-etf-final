@@ -37,7 +37,7 @@ def news():
             seen.add(it["newsId"])
             txt = re.sub(r"<[^>]+>", "", html.unescape(html.unescape(it.get("content") or "")))
             txt = re.sub(r"\s+", " ", txt).strip()
-            rows.append(dict(t=datetime.fromtimestamp(int(it["publishAt"]), TW), title=it["title"].strip(), summary=txt[:120]))
+            rows.append(dict(t=datetime.fromtimestamp(int(it["publishAt"]), TW), title=it["title"].strip(), summary=txt[:120], newsId=str(it["newsId"])))
     return pd.DataFrame(rows).sort_values("t").reset_index(drop=True)
 
 

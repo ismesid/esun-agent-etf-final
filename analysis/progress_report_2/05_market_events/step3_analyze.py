@@ -94,6 +94,7 @@ def s51(C, S, Sfill):
         act = v[f"a{h}"]
         prev = pd.Series([lab(Sfill.get(Sfill.index[Sfill.index.get_loc(T) - 1])) if T in Sfill.index else None for T in v.index], index=v.index)
         out[f"{h}d"] = dict(ai=hitrate(v[col], act), always_up=hitrate(pd.Series("up", index=v.index), act),
+                            always_down=hitrate(pd.Series("down", index=v.index), act),
                             prev_day=hitrate(prev.fillna("flat"), act),
                             confusion=pd.crosstab(v[col], act.fillna("NA")).to_dict())
     out["cash_counts"] = v.cash.value_counts().to_dict()
@@ -146,6 +147,9 @@ def s53(C, S):
         res["ai"] = simulate(pd.Series({T: adv.get(T) for T in days}))
     summ = {k: dict(cum=round(float(v.nav_sim.iloc[-1] - 1), 5), cost=round(float(v.cost.sum()), 5),
                     days_raised=int((v.cash_sim > v.cash_act + 1e-9).sum())) for k, v in res.items()}
+    if "ai" in res:  # 5-f：每天「AI 版 − 實際」的報酬差，正負各列前 3 天
+        dd = (res["ai"].ret_sim - res["ai"].ret_ours).round(5)
+        summ["5f_daily_contrib"] = dict(top_pos=dd.nlargest(3).to_dict(), top_neg=dd.nsmallest(3).to_dict(), total=round(float(dd.sum()), 5))
     return res, summ
 
 
@@ -159,10 +163,190 @@ def cases(C, S):
     return pd.concat(out)
 
 
+# ---------------- 第三次修訂（README 第 10 點）
+US = re.compile(r"美股|美國股市|華爾街|道瓊|那指|那斯達克|費半|標普|ADR")
+# 字表 11/18 在開發集輸入標題上檢查覆蓋率後凍結（補「摔、跌至、暴跌、漲至、暴漲、連 N 跌／黑／漲／紅」；不看答案）
+UPW = ["收紅", "收漲", "上漲", "大漲", "暴漲", "漲逾", "漲至", "收高", "走高", "走揚", "創高", "勁揚", "飆"]
+DNW = ["收黑", "收跌", "下跌", "大跌", "暴跌", "跌逾", "跌至", "重挫", "收低", "走低", "崩", "摔"]
+UPR, DNR = re.compile(r"連\d+[漲紅]"), re.compile(r"連\d+[跌黑]")
+SEED, B = 20261117, 2000
+
+
+def load_s1():
+    spec = importlib.util.spec_from_file_location("s1", HERE / "step1_inputs.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def day_lists(Ts):
+    """依 step1_inputs 同一套規則重建每天的新聞清單（含 newsId），並用 sha 核對與 inputs.parquet 一致"""
+    import hashlib
+    from datetime import datetime, timedelta
+    S1 = load_s1(); N = S1.news()
+    X = pd.read_parquet(DER / "inputs.parquet").set_index("T")
+    out = {}
+    for T in Ts:
+        cut = datetime.fromisoformat(T + "T08:30:00+08:00")
+        x = N[(N.t > cut - timedelta(days=3)) & (N.t <= cut)].reset_index(drop=True)
+        lines = [f"[{i}] D{(r.t.date() - cut.date()).days:+d} {r.t:%H:%M} {r.title}｜{r.summary}" for i, r in enumerate(x.itertuples(), 1)]
+        assert hashlib.sha256("\n".join(lines).encode()).hexdigest() == X.loc[T, "sha"], f"{T} 重建輸入與 inputs.parquet 不一致"
+        x.index = range(1, len(x) + 1)
+        out[T] = x
+    return out
+
+
+def us_score(title):
+    if not US.search(title):
+        return None
+    u = any(w in title for w in UPW) or bool(UPR.search(title))
+    d = any(w in title for w in DNW) or bool(DNR.search(title))
+    return 0 if u == d else (1 if u else -1)
+
+
+def us_rule(x, T):
+    """T 日 04:00（T ≥ 11/02 起 05:00）～08:30 的美股標題加總；回傳 up/down/None 與明細"""
+    from datetime import datetime
+    start = datetime.fromisoformat(T + ("T05:00:00+08:00" if T >= "2026-11-02" else "T04:00:00+08:00"))
+    w = x[x.t >= start]
+    sc = [(r.title, us_score(r.title)) for r in w.itertuples() if us_score(r.title) is not None]
+    tot = sum(v for _, v in sc)
+    return ("up" if tot > 0 else "down" if tot < 0 else None), sc
+
+
+def flat_oc():
+    """持平門檻（開盤到收盤）＝0.5% × sd(開盤到收盤)/sd(收盤到收盤)，9/1 前最後 120 個交易日、150 檔代理"""
+    s5 = load_s5()
+    R, M, _, codes, (o_tej, _) = s5.panel()
+    _, _, MOC, _ = s5.market_oc(R, codes, o_tej)
+    idx = M.index[M.index < pd.Timestamp("2026-09-01")][-120:]
+    thr = FLAT * float(MOC.loc[idx].std() / M.loc[idx].std())
+    M.index = M.index.strftime("%Y-%m-%d"); MOC.index = MOC.index.strftime("%Y-%m-%d")
+    return M, MOC, thr
+
+
+def lab_t(x, thr):
+    if pd.isna(x):
+        return None
+    return "up" if x > thr else "down" if x < -thr else "flat"
+
+
+def s5a(C, Ts, lists):
+    """5-a：收盤到收盤（150 檔代理）vs 開盤到收盤；AI、美股標題規則、永遠猜漲／跌；共同判斷日比較＋措辭"""
+    M, MOC, thr = flat_oc()
+    v = C[~C.invalid].copy()
+    rule, detail = {}, {}
+    for T in Ts:
+        rule[T], detail[T] = us_rule(lists[T], T)
+    v["rule"] = pd.Series(rule).reindex(v.index)
+    v["a_cc"] = [lab(M.get(T)) for T in v.index]
+    v["a_oc"] = [lab_t(MOC.get(T), thr) for T in v.index]
+    out = dict(flat_threshold_oc=thr, n_rule_days=int(v.rule.notna().sum()))
+    for k in ("a_cc", "a_oc"):
+        act = v[k]
+        out[k] = dict(ai=hitrate(v.d1, act), rule=hitrate(v.rule.fillna("flat"), act),
+                      always_up=hitrate(pd.Series("up", index=v.index), act), always_down=hitrate(pd.Series("down", index=v.index), act))
+    both = v[v.d1.isin(["up", "down"]) & v.rule.isin(["up", "down"])]
+    out["both_days"] = len(both)
+    out["agree_ai_rule"] = float((both.d1 == both.rule).mean()) if len(both) else None
+    cmp = {k: dict(ai=hitrate(both.d1, both[k]), rule=hitrate(both.rule, both[k])) for k in ("a_cc", "a_oc")}
+    out["both_compare"] = cmp
+    w = "樣本太少，無法比較"
+    if len(both) >= 5:
+        ai_cc, ru_cc = cmp["a_cc"]["ai"]["rate"], cmp["a_cc"]["rule"]["rate"]
+        ai_oc, ru_oc = cmp["a_oc"]["ai"]["rate"], cmp["a_oc"]["rule"]["rate"]
+        if (ai_cc is not None and ru_cc is not None and ai_cc <= ru_cc) or (ai_oc is not None and ai_oc <= 0.5):
+            w = "沒有證據顯示 AI 在 08:30 之後有可交易的預測力，1 日判斷可能主要反映已公開的隔夜行情"
+        elif None not in (ai_cc, ru_cc, ai_oc, ru_oc) and ai_cc > ru_cc and ai_oc > ru_oc and ai_cc > 0.5 and ai_oc > 0.5:
+            w = "樣本太少，無法區分 AI 是否有超出隔夜行情的判斷"
+    out["wording"] = w
+    return v, out, detail
+
+
+def edited_titles():
+    """5-c：比賽存檔（鉅亨）newsId → 存檔標題"""
+    import glob as G
+    D = ROOT / "data/competition_live/esun-agent-fund_since20261015_20261117/repo_資料探勘/remediation_v1/data_live/events/docs"
+    arch = {}
+    for f in G.glob(str(D / "*.json")):
+        j = json.load(open(f, encoding="utf-8"))
+        if j.get("publisher") == "鉅亨網":
+            m = re.search(r"/id/(\d+)", j.get("canonical_url", ""))
+            if m:
+                arch[m.group(1)] = j["title"].strip()
+    return arch
+
+
+def s5c(C, lists, v):
+    """5-c：每天輸入中改過標題（存檔 vs 列表）的則數；剔除 AI 主導事件含改過標題的日子、剔除任何改過標題的日子"""
+    arch = edited_titles()
+    rows = {}
+    for T, x in lists.items():
+        ed = {i for i, r in x.iterrows() if r.newsId in arch and arch[r.newsId] != r.title}
+        drv = set()
+        f = DER / "calls" / f"{CUR}_v1" / f"{T}.json"
+        if f.exists():
+            drv = set((json.loads(f.read_text(encoding="utf-8")).get("output") or {}).get("drivers") or [])
+        rows[T] = dict(n_matched=int(x.newsId.isin(list(arch)).sum()), n_edited=len(ed), driver_edited=bool(ed & drv))
+    E = pd.DataFrame(rows).T
+    out = dict(per_day=E.to_dict("index"))
+    for name, keep in (("excl_driver_edited", ~E.driver_edited.astype(bool)), ("excl_any_edited", E.n_edited.astype(int) == 0)):
+        days = [T for T in v.index if bool(keep.get(T, True))]
+        out[name] = dict(n_days=len(days), **{f"{h}d": hitrate(v.loc[days, c], v.loc[days, f"a{h}"]) for h, c in ((1, "d1"), (3, "d3"))})
+    return out
+
+
+def s5d(dev_only=False):
+    """5-d：開發＋測試合併（大盤全部用 150 檔代理）；1 日、開盤到收盤做跨日打亂 p 與 Fisher；3 日只描述"""
+    from scipy.stats import fisher_exact
+    M, MOC, thr = flat_oc()
+    C = calls("dev") if dev_only else pd.concat([calls("dev"), calls("test")])  # dev_only：03:00 前除錯用
+    v = C[~C.invalid].copy()
+    rng = np.random.default_rng(SEED)
+    out = dict(n_days=len(C), n_valid=len(v), days=sorted(v.index.tolist()), flat_threshold_oc=thr)
+    for k, act in (("1d_cc", pd.Series({T: lab(M.get(T)) for T in v.index})),
+                   ("1d_oc", pd.Series({T: lab_t(MOC.get(T), thr) for T in v.index})),
+                   ("3d_cc", pd.Series({T: lab(fwd(M, T, 3)) for T in v.index}))):
+        pred = v.d1 if k.startswith("1d") else v.d3
+        r = dict(ai=hitrate(pred, act))
+        m = pred.isin(["up", "down"]) & act.notna()
+        maj = act[act.isin(["up", "down"])].value_counts()  # 全部日子的多數方向
+        r["always_majority"] = hitrate(pd.Series(maj.idxmax() if len(maj) else "up", index=v.index), act)
+        if k.startswith("1d") and m.sum():
+            pr, ac = pred[m].to_numpy(), act[m].to_numpy()
+            obs = (pr == ac).mean()
+            kk = sum((rng.permutation(pr) == ac).mean() >= obs for _ in range(B))
+            r["perm_p"] = (kk + 1) / (B + 1)
+            nf = ac != "flat"
+            tab = pd.crosstab(pd.Categorical(pr[nf], ["up", "down"]), pd.Categorical(ac[nf], ["up", "down"]), dropna=False)
+            r["fisher_table_rows_pred_cols_actual"] = tab.values.tolist()
+            r["fisher_p_onesided"] = float(fisher_exact(tab.values, alternative="greater").pvalue) if tab.values.sum() else None
+            r["verdict"] = "只描述（說漲＋說跌 < 30）" if m.sum() < 30 else ("跨日打亂 p < 0.05" if r["perm_p"] < 0.05 else "沒有證據顯示有預測力")
+        if k.startswith("3d"):
+            r["note"] = "3 日視窗重疊，只描述"
+        out[k] = r
+    return out
+
+
+CUR = None
+
+
 def main():
+    global CUR
     st = sys.argv[1]
-    assert st in ("dev", "test")
+    assert st in ("dev", "test", "merged", "merged_devonly", "keywords")
     OUT.mkdir(exist_ok=True)
+    if st.startswith("merged"):  # 5-d（merged 讀測試集，只在 03:00 後跑）
+        r = s5d(dev_only=(st == "merged_devonly"))
+        (OUT / f"{st}_summary.json").write_text(json.dumps(r, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        print(json.dumps(r, ensure_ascii=False, indent=1, default=str)); return
+    if st == "keywords":  # 只看開發集輸入標題、不看答案：列出窗口內含美股字的標題與判定，檢查字表覆蓋率
+        X = pd.read_parquet(DER / "inputs.parquet"); Ts = X[X.set == "dev"]["T"].tolist()
+        L = day_lists(Ts)
+        for T in Ts:
+            for t, sc in us_rule(L[T], T)[1]:
+                print(T, sc, t)
+        return
+    CUR = st
     S, Sfill = market(st)
     C = calls(st)
     v, summ = s51(C, S, Sfill)
@@ -170,6 +354,10 @@ def main():
     s52(v).to_csv(OUT / f"{st}_bigdays.csv", encoding="utf-8-sig")
     summ["n_days"] = len(C)
     summ["n_bigdays"] = int((v.r1.abs() >= BIG).sum())
+    lists = day_lists(list(C.index))
+    va, summ["5a_overnight"], det = s5a(C, list(C.index), lists)
+    va[["d1", "rule", "a_cc", "a_oc"]].to_csv(OUT / f"{st}_5a_daily.csv", encoding="utf-8-sig")
+    summ["5c_edited_titles"] = s5c(C, lists, v)
     res, summ["5-3"] = s53(C if st == "test" else None, S if st == "test" else market("test")[0])
     for k, D in res.items():
         D.to_csv(OUT / f"{st}_nav_{k}.csv", encoding="utf-8-sig")
