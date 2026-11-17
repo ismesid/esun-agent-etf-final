@@ -1,6 +1,6 @@
-# 隊友協助執行：04 遮名組＋Opus 比較
+# 協助執行說明：04 遮名組＋Opus 比較
 
-> 給協助的隊友與他的 AI 助手。請**完整讀完再動手**，只照本檔的步驟做。
+> 給協助執行的組員與其 AI 助手。請**完整讀完再動手**，只照本檔的步驟做。
 > 負責人：Linda Lin。有任何不符合本檔描述的情況（檔案雜湊不對、程式報錯、洩漏檢查失敗），**停下來回報 Linda**，不要自行修改程式或規格。
 
 ## 這是什麼實驗、你要做哪一段
@@ -76,7 +76,7 @@ python -u step4_call.py opus --prompt v1 --wait --until "2026-11-19 03:00" >> op
 ```bash
 python export_results.py test_sonnet_v1/masked test_opus_v1
 git add results/
-git commit -m "04：遮名組與 Opus 結果（隊友執行）"
+git commit -m "04：遮名組與 Opus 結果（協助執行）"
 git push -u origin teammate/04-masked
 ```
 
