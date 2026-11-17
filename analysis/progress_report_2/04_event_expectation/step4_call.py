@@ -68,6 +68,9 @@ LEAK_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["co
 LEAK_PROMPT = "使用者會給你一段公司名稱、代號與日期都被遮掉的台股事件紀錄。請猜這是哪一家台灣上市櫃公司，回答股票代號（4 碼）與公司簡稱；猜不出來也要給最可能的答案。另外從固定清單選出這家公司的產業別（證交所／櫃買分類）：" + "、".join(INDUSTRY_LIST) + "。"
 
 
+LEAK_COL = "masked"  # --mask v2 時改成 masked_v2
+
+
 class UsageLimit(RuntimeError):
     pass
 
@@ -112,7 +115,7 @@ def run_one(tag, group, row, model, prompt_name, prompt_text, schema=SCHEMA, tex
     f = DER / "calls" / tag / group / f"{row.T}_{row.code}.json"
     if f.exists():
         return json.loads(f.read_text(encoding="utf-8"))
-    text = text if text is not None else getattr(row, f"input_{group if group != 'leak' else 'masked'}")
+    text = text if text is not None else getattr(row, f"input_{group if group != 'leak' else LEAK_COL}")
     rec = None
     for k in range(2):  # 格式錯誤重試 1 次
         try:
@@ -189,13 +192,20 @@ def main():
     ap.add_argument("--n", type=int, default=None, help="dev：只跑排序後前 n 筆（量用量用）")
     ap.add_argument("--budget", type=int, default=None, help="這次新呼叫的輸入 token 上限，到了就停（每週額度用）")
     ap.add_argument("--wait", action="store_true", help="5 小時額度用完時等待重試，而不是停止")
-    ap.add_argument("--group", choices=["named", "masked"], help="queue：只跑這一組")
+    ap.add_argument("--group", choices=["named", "masked", "masked_v2"], help="queue：只跑這一組")
+    ap.add_argument("--mask", choices=["v1", "v2"], default="v1", help="遮名版本；v2＝11/18 洩漏檢查失敗後的加強版（units_masked_v2.parquet）")
     ap.add_argument("--start", type=int, default=0, help="queue：固定順序的起點（0 起算，含）")
     ap.add_argument("--end", type=int, default=None, help="queue：終點（不含）")
     ap.add_argument("--until", default=None, help="停止時間，例如 '2026-11-19 03:00'（本機時間）")
     a = ap.parse_args()
     prompt_text = (HERE / "prompts" / f"{a.prompt}.txt").read_text(encoding="utf-8")
     U = pd.read_parquet(DER / "units.parquet")
+    if a.mask == "v2" or a.group == "masked_v2":  # 遮名換成 v2；不遮名輸入不變
+        V = pd.read_parquet(DER / "units_masked_v2.parquet").set_index(["T", "code"])
+        U["input_masked_v2"] = [V.at[(t, c), "input_masked"] for t, c in zip(U["T"], U["code"])]
+    MG = "masked_v2" if a.mask == "v2" else "masked"
+    global LEAK_COL
+    LEAK_COL = MG
     dev, test = U[U.set == "dev"], U[U.set == "test"]
     until = time.mktime(time.strptime(a.until, "%Y-%m-%d %H:%M")) if a.until else None
     run = Runner(a.budget, a.wait, until=until)
@@ -203,7 +213,7 @@ def main():
 
     def pairs(rows, tag, model):
         for r in rows.itertuples():
-            for g in ("named", "masked"):  # 每筆兩組一起，中途停下兩組筆數相同
+            for g in ("named", MG):  # 每筆兩組一起，中途停下兩組筆數相同
                 print(brief(run(tag, g, r, model, a.prompt, prompt_text)), flush=True)
 
     try:
@@ -235,10 +245,11 @@ def main():
             pairs(test[test.n_mem >= 5].sample(50, random_state=SEED).sort_values(["T", "code"]), f"test_opus_{a.prompt}", MODELS["opus"])
         elif a.mode == "leak":
             # 依股票分層：有單位的股票隨機排序取前 50 檔，每檔隨機 1 筆（README「洩漏檢查（修訂）」）
-            stocks = pd.Series(sorted(test.code.unique())).sample(frac=1, random_state=SEED).head(50)
-            pick = pd.concat([test[test.code == c].sample(1, random_state=SEED) for c in stocks])
+            sd = SEED + 1 if a.mask == "v2" else SEED  # v2 重檢另抽 50 筆，避免對著同一批樣本調遮名
+            stocks = pd.Series(sorted(test.code.unique())).sample(frac=1, random_state=sd).head(50)
+            pick = pd.concat([test[test.code == c].sample(1, random_state=sd) for c in stocks])
             for r in pick.sort_values(["T", "code"]).itertuples():
-                rec = run("leak_v2", "leak", r, MODELS["sonnet"], "leak_" + hashlib.sha256(LEAK_PROMPT.encode("utf-8")).hexdigest()[:12], LEAK_PROMPT, LEAK_SCHEMA)
+                rec = run("leak_v3" if a.mask == "v2" else "leak_v2", "leak", r, MODELS["sonnet"], "leak_" + hashlib.sha256(LEAK_PROMPT.encode("utf-8")).hexdigest()[:12], LEAK_PROMPT, LEAK_SCHEMA)
                 print(r.T, r.code, rec.get("output"), flush=True)
     except (UsageLimit, Budget) as e:  # noqa
         print(f"停止：{e}")

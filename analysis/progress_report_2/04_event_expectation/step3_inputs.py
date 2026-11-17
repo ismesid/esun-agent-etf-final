@@ -145,7 +145,61 @@ def render(code, T, mem, new_ids, info, masked, terms=None, subs=None, people=()
     return "\n".join(lines)
 
 
+# ---------- 遮名 v2（11/18 洩漏檢查 40/50 失敗後追加；疊在 v1 遮名結果上，不動 units.parquet）----------
+AMOUNT = re.compile(r"(?<![A-Za-z\dD])[+\-]?\d[\d,]*(?:\.\d+)?\s*(?:兆|億|萬|仟|千|百萬)?\s*(?:新台幣|台幣|美元)?\s*(?:元|張|股|億|萬|兆)")
+FIELD = re.compile(r"((?:姓名|簡歷|級職|經歷|學歷)[^:：\n]{0,24}[:：])(.*?)(?=\n\s*\d{1,2}[.．]|\Z)", re.S)
+
+
+COMMON = set("新興 世界 中華 互動 傳奇 光明 信義 聯合 農林 漢唐 美食 大眾 大綜 大量 達能 佳能 能率 統一 精華 正文 全球 國際 永續 綜合 科技 投資 營建 生技".split())
+
+
+def v2_lexicon():
+    """全部上市櫃公司的簡稱、全名、金控／控股字根、董事長與總經理、英文簡稱 → 一個正規式。"""
+    names, people, en = set(), set(), set()
+    for c, i in companies().items():
+        names |= {i["short"], i["full"], i["full"].replace("股份有限公司", "")}
+        s = i["short"].replace("-KY", "").replace("*", "")
+        names.add(s)
+        if s[-1:] in "金控" and len(s) >= 3:
+            names.add(s[:-1])  # 華南金 → 華南（華南永昌、華南銀行）
+        people |= {p.strip() for p in i["people"] if len(p.strip()) >= 3 and (not p.strip().isascii() or " " in p.strip())}
+        if len(i.get("en", "")) >= 3:
+            en.add(i["en"])
+    names -= COMMON  # 簡稱剛好是常用詞的不遮（審查 11/18）
+    alt = lambda xs: "|".join(re.escape(x) for x in sorted({x for x in xs if len(x) >= 2}, key=len, reverse=True))
+    return re.compile(alt(names)), re.compile(alt(people)), re.compile(rf"(?<![A-Za-z])(?:{alt(en)})(?![a-z])")
+
+
+def mask_v2(text, lex, industries):
+    names, people, en = lex
+    text = FIELD.sub(lambda m: m[1] + "〔遮〕", text)  # 重訊的人名、簡歷欄整欄遮掉
+    text = people.sub("某經理人", text)
+    text = names.sub("某公司", text)
+    text = en.sub("某公司", text)
+    for ind in industries:
+        text = text.replace(ind, "某產業")
+    text = re.sub(r"(主要業務為|主要經營|主要產品為)[^。\n]*", r"\1〔遮〕", text)  # 鉅亨營收速報的公司業務描述
+    text = re.sub(r"(?<![\d.,])\d{4}(?:-TW|\.TW)?(?=\s*[)）】]?\s*某公司|-TW|\.TW)", "某代號", text)  # 其他公司的代號
+    text = re.sub(r"(某公司\s*[(（【]?\s*)\d{4}(?!\d)", r"\1某代號", text)
+    text = AMOUNT.sub(lambda m: m[0].lstrip()[:1].strip("0123456789") + "X" + re.sub(r"[\d,.\s+\-]", "", m[0]), text)  # 金額、股價、張數只留正負號與單位（買超／賣超方向保留）
+    return text
+
+
+def main_v2():
+    import step4_call as S4
+    U = pd.read_parquet(DER / "units.parquet")
+    lex = v2_lexicon()
+    inds = sorted({v for v in S4.IND_NAME.values() if v not in ("其他", "綜合")}, key=len, reverse=True)
+    out = U[["T", "code", "set"]].copy()
+    out["input_masked"] = [mask_v2(t, lex, inds) for t in U.input_masked]
+    out["sha_masked"] = [hashlib.sha256(t.encode()).hexdigest() for t in out.input_masked]
+    out.to_parquet(DER / "units_masked_v2.parquet", index=False)
+    print(f"units_masked_v2.parquet：{len(out)} 筆；平均字數 v1 {U.input_masked.str.len().mean():.0f} → v2 {out.input_masked.str.len().mean():.0f}")
+
+
 def main():
+    if sys.argv[1:] == ["masked_v2"]:
+        return main_v2()
     E = pd.read_parquet(DER / "events.parquet")
     days = trading_days()
     co = companies()

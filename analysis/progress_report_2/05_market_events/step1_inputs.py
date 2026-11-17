@@ -57,6 +57,8 @@ def main():
         s = "dev" if T <= "2026-10-23" else "test"
         out.append(dict(T=T, set=s, n_news=len(x), chars=len(text), input=text, sha=hashlib.sha256(text.encode()).hexdigest()))
     df = pd.DataFrame(out)
+    tt = df.loc[df.set == "test", "T"].tolist()
+    assert len(tt) == 15 and tt[0] == "2026-10-27" and tt[-1] == "2026-11-16", tt  # 審查：測試集正好 10/27～11/16 的 15 天
     df.to_parquet(OUT / "inputs.parquet")
     print(df.groupby("set").agg(days=("T", "size"), news=("n_news", "mean"), chars=("chars", "mean")))
     print("沒有新聞的日子", df[df.n_news == 0]["T"].tolist())
