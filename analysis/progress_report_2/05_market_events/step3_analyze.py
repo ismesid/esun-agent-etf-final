@@ -145,6 +145,9 @@ def s53(C, S):
     if C is not None:
         adv = {T: (None if C.loc[T, "invalid"] else CASH[C.loc[T, "cash"]]) for T in C.index}
         res["ai"] = simulate(pd.Series({T: adv.get(T) for T in days}))
+        # 第二輪審查（GPT）：同平均現金基準——每天都持有「AI 版平均現金比例」，分出「少曝險」與「擇時」
+        avg_c = float(res["ai"].cash_sim.mean())
+        res["same_avg_cash"] = simulate(pd.Series({T: avg_c for T in days}))
     summ = {k: dict(cum=round(float(v.nav_sim.iloc[-1] - 1), 5), cost=round(float(v.cost.sum()), 5),
                     days_raised=int((v.cash_sim > v.cash_act + 1e-9).sum())) for k, v in res.items()}
     if "ai" in res:  # 5-f：每天「AI 版 − 實際」的報酬差，正負各列前 3 天
