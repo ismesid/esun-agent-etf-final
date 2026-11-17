@@ -1,0 +1,28 @@
+{
+ "asof": "2026-11-06",
+ "trade_date": "2026-11-09",
+ "orders": [],
+ "sha256": "0a10aa5600712b45f416b437cb2be112cd964db9be6ed59c51612287a35e92b1",
+ "evidence": {
+  "nav_prev": 857685740.73,
+  "cash_prev": 27030040.73,
+  "n_held": 22.0,
+  "odd_lot_only": 0.0,
+  "n_target": 22.0,
+  "score_coverage": 1.0,
+  "pool": 149.0,
+  "score_missing_in_pool": 0.0,
+  "budget_scale": 1.0,
+  "budget_slack": 27030040.73,
+  "sell_proceeds_lb": 0.0,
+  "buy_spend_ub": 0.0,
+  "budget_feasible": 1.0,
+  "est_cash_ratio": 0.03151508699094611,
+  "posture": "hold",
+  "buy_value_prev_close": 0.0,
+  "sell_value_prev_close": 0.0,
+  "n_after_est": 22.0,
+  "n_after_if_new_buys_fail": 22.0,
+  "n_after_if_exits_fail": 22.0
+ }
+}

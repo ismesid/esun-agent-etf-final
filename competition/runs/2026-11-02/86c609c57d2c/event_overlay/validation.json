@@ -1,0 +1,50 @@
+{
+ "accepted": {
+  "A": [],
+  "B": [],
+  "LIFT": []
+ },
+ "rejected": [],
+ "cards": {
+  "C1": {
+   "ok": true,
+   "problems": [],
+   "ticker": "3711",
+   "action": "NO_CHANGE",
+   "event_id": "3711:Na7bfe7ecbe07"
+  },
+  "C2": {
+   "ok": false,
+   "problems": [
+    "「超預期/共識」沒有引文支持",
+    "以 K 線/技術面為理由"
+   ],
+   "ticker": "2308",
+   "action": "NO_CHANGE",
+   "event_id": "2308:N0e5a1f00eeb7"
+  },
+  "C3": {
+   "ok": true,
+   "problems": [],
+   "ticker": "2382",
+   "action": "NO_CHANGE",
+   "event_id": "2382:Nb272137cf944"
+  },
+  "C4": {
+   "ok": true,
+   "problems": [],
+   "ticker": "2360",
+   "action": "NO_CHANGE",
+   "event_id": "2360:E4e16cf725d24"
+  },
+  "C5": {
+   "ok": false,
+   "problems": [
+    "以 K 線/技術面為理由"
+   ],
+   "ticker": "2454",
+   "action": "NO_CHANGE",
+   "event_id": "2454:N10fd004cc3c8"
+  }
+ }
+}

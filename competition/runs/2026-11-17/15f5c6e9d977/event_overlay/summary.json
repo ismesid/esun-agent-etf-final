@@ -1,0 +1,353 @@
+{
+ "mode": "enabled",
+ "layers": [
+  "A",
+  "B"
+ ],
+ "status": "DEGRADED",
+ "notes": [
+  "事件研究不可用: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Ch6z2h624r4xyPdnf4qbn'}; AI 方案 = F4 + 生效中限制"
+ ],
+ "research_ok": false,
+ "active": [],
+ "ai_variant": "AI",
+ "accepted": {
+  "A": [],
+  "B": [],
+  "LIFT": []
+ },
+ "rejected": [],
+ "plan": {},
+ "variants": {
+  "F4": {
+   "ok": true,
+   "checks": [
+    {
+     "check": "schema_4.3",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "1_reference_chain",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "2_official_formula",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "3_posture_and_cash_range",
+     "ok": true,
+     "detail": "net=0.0000 est_cash=0.0212 range=[0.0112,0.0312]"
+    },
+    {
+     "check": "4_holdings_weights_cash",
+     "ok": true,
+     "detail": "n=22 max_w=0.2405 est_cash=0.0212"
+    },
+    {
+     "check": "5_theme_consistency",
+     "ok": true,
+     "detail": "N/A: 主題以四因子規則定義, 無產業下限宣告"
+    },
+    {
+     "check": "6_funding_for",
+     "ok": true,
+     "detail": "未使用 funding_for"
+    },
+    {
+     "check": "7_coverage",
+     "ok": true,
+     "detail": "missing=[]"
+    },
+    {
+     "check": "8_filename",
+     "ok": true,
+     "detail": "D-Plan_TEAM_11586_2026-11-17.json"
+    },
+    {
+     "check": "9_datapack_close_match",
+     "ok": true,
+     "detail": "22 檔相符"
+    }
+   ],
+   "as_": {
+    "level": "OK",
+    "mins": {
+     "A_raw_topk_union": 0.3227125391049253,
+     "B_renorm_topk": 0.43770042538936654,
+     "C_raw_full": 0.47087451584099677
+    },
+    "n_bench": 30,
+    "snapshot": "data_live\\etf\\2026-10-18\\snapshot.csv",
+    "notes": [
+     "AS 使用 2026-10-15 的 ETF 持股快照 (33 日前; MoneyDJ 已停用, 期限延長到 45 日)"
+    ],
+    "ok": true
+   },
+   "n_orders": 0,
+   "orders_sha256": "8d4d5907a762fb3befd2cd319dd205289617b3cef66932d099e869e3b95152b3",
+   "est_cash": 0.02115195049503453,
+   "holdings": [
+    "1216",
+    "1303",
+    "2303",
+    "2308",
+    "2317",
+    "2330",
+    "2357",
+    "2379",
+    "2382",
+    "2383",
+    "2412",
+    "2454",
+    "2603",
+    "2615",
+    "2884",
+    "2885",
+    "2891",
+    "3034",
+    "3037",
+    "3045",
+    "3711",
+    "8299"
+   ],
+   "vs_F4": {
+    "added": [],
+    "removed": [],
+    "changed_orders": []
+   }
+  },
+  "R": {
+   "ok": true,
+   "checks": [
+    {
+     "check": "schema_4.3",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "1_reference_chain",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "2_official_formula",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "3_posture_and_cash_range",
+     "ok": true,
+     "detail": "net=0.0000 est_cash=0.0212 range=[0.0112,0.0312]"
+    },
+    {
+     "check": "4_holdings_weights_cash",
+     "ok": true,
+     "detail": "n=22 max_w=0.2405 est_cash=0.0212"
+    },
+    {
+     "check": "5_theme_consistency",
+     "ok": true,
+     "detail": "N/A: 主題以四因子規則定義, 無產業下限宣告"
+    },
+    {
+     "check": "6_funding_for",
+     "ok": true,
+     "detail": "未使用 funding_for"
+    },
+    {
+     "check": "7_coverage",
+     "ok": true,
+     "detail": "missing=[]"
+    },
+    {
+     "check": "8_filename",
+     "ok": true,
+     "detail": "D-Plan_TEAM_11586_2026-11-17.json"
+    },
+    {
+     "check": "9_datapack_close_match",
+     "ok": true,
+     "detail": "22 檔相符"
+    }
+   ],
+   "as_": {
+    "level": "OK",
+    "mins": {
+     "A_raw_topk_union": 0.3227125391049253,
+     "B_renorm_topk": 0.43770042538936654,
+     "C_raw_full": 0.47087451584099677
+    },
+    "n_bench": 30,
+    "snapshot": "data_live\\etf\\2026-10-18\\snapshot.csv",
+    "notes": [
+     "AS 使用 2026-10-15 的 ETF 持股快照 (33 日前; MoneyDJ 已停用, 期限延長到 45 日)"
+    ],
+    "ok": true
+   },
+   "n_orders": 0,
+   "orders_sha256": "8d4d5907a762fb3befd2cd319dd205289617b3cef66932d099e869e3b95152b3",
+   "est_cash": 0.02115195049503453,
+   "holdings": [
+    "1216",
+    "1303",
+    "2303",
+    "2308",
+    "2317",
+    "2330",
+    "2357",
+    "2379",
+    "2382",
+    "2383",
+    "2412",
+    "2454",
+    "2603",
+    "2615",
+    "2884",
+    "2885",
+    "2891",
+    "3034",
+    "3037",
+    "3045",
+    "3711",
+    "8299"
+   ],
+   "vs_F4": {
+    "added": [],
+    "removed": [],
+    "changed_orders": []
+   }
+  },
+  "AI": {
+   "ok": true,
+   "checks": [
+    {
+     "check": "schema_4.3",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "1_reference_chain",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "2_official_formula",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "3_posture_and_cash_range",
+     "ok": true,
+     "detail": "net=0.0000 est_cash=0.0212 range=[0.0112,0.0312]"
+    },
+    {
+     "check": "4_holdings_weights_cash",
+     "ok": true,
+     "detail": "n=22 max_w=0.2405 est_cash=0.0212"
+    },
+    {
+     "check": "5_theme_consistency",
+     "ok": true,
+     "detail": "N/A: 主題以四因子規則定義, 無產業下限宣告"
+    },
+    {
+     "check": "6_funding_for",
+     "ok": true,
+     "detail": "未使用 funding_for"
+    },
+    {
+     "check": "7_coverage",
+     "ok": true,
+     "detail": "missing=[]"
+    },
+    {
+     "check": "8_filename",
+     "ok": true,
+     "detail": "D-Plan_TEAM_11586_2026-11-17.json"
+    },
+    {
+     "check": "9_datapack_close_match",
+     "ok": true,
+     "detail": "22 檔相符"
+    }
+   ],
+   "as_": {
+    "level": "OK",
+    "mins": {
+     "A_raw_topk_union": 0.3227125391049253,
+     "B_renorm_topk": 0.43770042538936654,
+     "C_raw_full": 0.47087451584099677
+    },
+    "n_bench": 30,
+    "snapshot": "data_live\\etf\\2026-10-18\\snapshot.csv",
+    "notes": [
+     "AS 使用 2026-10-15 的 ETF 持股快照 (33 日前; MoneyDJ 已停用, 期限延長到 45 日)"
+    ],
+    "ok": true
+   },
+   "n_orders": 0,
+   "orders_sha256": "8d4d5907a762fb3befd2cd319dd205289617b3cef66932d099e869e3b95152b3",
+   "est_cash": 0.02115195049503453,
+   "holdings": [
+    "1216",
+    "1303",
+    "2303",
+    "2308",
+    "2317",
+    "2330",
+    "2357",
+    "2379",
+    "2382",
+    "2383",
+    "2412",
+    "2454",
+    "2603",
+    "2615",
+    "2884",
+    "2885",
+    "2891",
+    "3034",
+    "3037",
+    "3045",
+    "3711",
+    "8299"
+   ],
+   "vs_F4": {
+    "added": [],
+    "removed": [],
+    "changed_orders": []
+   }
+  }
+ },
+ "research_dir": "data_live\\events\\research\\2026-11-17\\draft_011351",
+ "research_meta": {
+  "phase": "draft",
+  "started_at": "2026-11-17T01:13:51+08:00",
+  "trade_date": "2026-11-17",
+  "asof": "2026-11-16",
+  "news_lists": {
+   "cnyes_tw_stock": "OK (120 items)",
+   "cna_finance": "OK (20 items)"
+  },
+  "search_errors": [
+   "search_00: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go",
+   "search_01: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go"
+  ],
+  "ok": false,
+  "error": "BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Ch6z2h624r4xyPdnf4qbn'}",
+  "budget": {
+   "calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0,
+   "est_cost_usd": 0.0,
+   "wall_seconds": 78.7
+  },
+  "completed_at": "2026-11-17T01:15:10+08:00"
+ },
+ "submittable_variant": "AI"
+}

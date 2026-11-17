@@ -1,0 +1,1229 @@
+{
+ "trade_date": "2026-11-10",
+ "asof": "2026-11-09",
+ "input_hash": "7010e1f152b574a9ff0c64766052200987a4af806a61e1e7853523f0a79b649c",
+ "decision_id": "TEAM_11586-2026-11-10-7010e1f152b5",
+ "code_version": "rv1:247f55e8232d",
+ "status": "DEGRADED",
+ "notes": [
+  "2026-11-06:tpex_exright:FeedMissing",
+  "2026-11-09:tpex_exright:FeedMissing",
+  "AS 使用 2026-10-15 的 ETF 持股快照 (26 日前; MoneyDJ 已停用, 期限延長到 45 日)"
+ ],
+ "run_dir": "runs\\2026-11-10\\7010e1f152b5",
+ "event_overlay": {
+  "mode": "enabled",
+  "layers": [
+   "A",
+   "B"
+  ],
+  "status": "OK",
+  "ai_variant": "AI",
+  "submittable_variant": "AI",
+  "notes": [],
+  "accepted": {
+   "A": [],
+   "B": [],
+   "LIFT": []
+  },
+  "active": [],
+  "research_dir": "data_live\\events\\research\\2026-11-10\\draft_221654",
+  "n_rejected": 0,
+  "research_failed": false
+ },
+ "etf_snapshot": "data_live\\etf\\2026-10-18\\snapshot.csv",
+ "active_share_min": {
+  "A_raw_topk_union": 0.3126212434665084,
+  "B_renorm_topk": 0.4302333748448049,
+  "C_raw_full": 0.4613958118676955
+ },
+ "as_benchmarks_used": 30,
+ "llm": {
+  "attempted": true,
+  "fields": 67,
+  "accepted": 67,
+  "rejected": [],
+  "error": null,
+  "model": "claude-opus-5-5",
+  "input_tokens": 14750,
+  "output_tokens": 8556,
+  "request_id": "req_011CgsWBkETsrLfPsNG5nWYm",
+  "numbers_locked": true,
+  "used": true
+ },
+ "self_check": [
+  {
+   "check": "schema_4.3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "1_reference_chain",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "2_official_formula",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "3_posture_and_cash_range",
+   "ok": true,
+   "detail": "net=0.0000 est_cash=0.0303 range=[0.0203,0.0403]"
+  },
+  {
+   "check": "4_holdings_weights_cash",
+   "ok": true,
+   "detail": "n=22 max_w=0.2377 est_cash=0.0303"
+  },
+  {
+   "check": "5_theme_consistency",
+   "ok": true,
+   "detail": "N/A: 主題以四因子規則定義, 無產業下限宣告"
+  },
+  {
+   "check": "6_funding_for",
+   "ok": true,
+   "detail": "未使用 funding_for"
+  },
+  {
+   "check": "7_coverage",
+   "ok": true,
+   "detail": "missing=[]"
+  },
+  {
+   "check": "8_filename",
+   "ok": true,
+   "detail": "D-Plan_TEAM_11586_2026-11-10.json"
+  },
+  {
+   "check": "9_datapack_close_match",
+   "ok": true,
+   "detail": "22 檔相符"
+  }
+ ],
+ "dplan_file": "D-Plan_TEAM_11586_2026-11-10.json",
+ "n_orders": 0,
+ "est_cash_ratio": 0.030260346630472317,
+ "posture": "hold",
+ "budget_scale": 1.0,
+ "fallback": "",
+ "orders_sha256": "dbe8fded1f5b0d8cace756cc2315abab9b44df48458cb41e057343642d1630fa",
+ "inputs": {
+  "datapack_sha256": "sha256:ab21455cad645d8023092b77ea2bf75c568f1e745ba855801a70525a4a3cc818",
+  "feeds": [
+   {
+    "source": "twse_quotes",
+    "key": "2026-10-15",
+    "sha256": "9f0df6dbcfab3a709ba136d168ae667b91534ae5ef18166af1063a03473431f0",
+    "fetched_at": "2026-10-18T04:29:32+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261015&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-10-15",
+    "sha256": "680e2a5794530824f5354d66c8ffd3b00f5047b44761f9936aaf49efd1175845",
+    "fetched_at": "2026-10-18T04:29:34+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/15&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-10-15",
+    "sha256": "f068a772be97f18da5a23961f073f2bc0ba8e5425ed1a38b61d4cee8fac90ac7",
+    "fetched_at": "2026-10-18T04:29:36+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261015&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-10-15",
+    "sha256": "654b454eb430c25e6ce47b996f1a82875e6f04d4b5cdf261706e4ddc5a6de191",
+    "fetched_at": "2026-10-18T04:29:38+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/15&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-10-15",
+    "sha256": "3d1fbc52cdc3f491d99ac15bcae955c5cfcebfb5c34ba41743cc8455eecff32a",
+    "fetched_at": "2026-10-18T04:29:40+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261015&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-10-15",
+    "sha256": "9e19ce1c4922eb84a62f745b70f5615ab7287e190ff6e7b6a7875ae98ab2099e",
+    "fetched_at": "2026-10-18T04:29:41+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/15&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-10-15",
+    "sha256": "30a616299a8641ad7bf2128bb1ac674b62f48b97ba6339ce00433c3e2a66d926",
+    "fetched_at": "2026-10-18T04:29:43+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261015&endDate=20261129"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-10-15",
+    "sha256": "407bc147570e344531ad3d2976443b398c89f315e567438ccc902e3ec652c9cd",
+    "fetched_at": "2026-10-18T04:29:45+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/15&endDate=2026/11/29&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-10-16",
+    "sha256": "c00391008b8a292dcec991afe102a07ea3e3a49ec42950a90491f3f13fe1a6cf",
+    "fetched_at": "2026-10-18T14:30:11+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261016&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-10-16",
+    "sha256": "c7b0bc4328286dea71197f67b6d90011a7ed7bed138fca15af6c7aa3bc234c97",
+    "fetched_at": "2026-10-18T14:30:13+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/16&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-10-16",
+    "sha256": "c74a77fe8682fb1ef1b97dc8d3b257f60922ed584be05a4c1f5273e02d4ce90a",
+    "fetched_at": "2026-10-18T14:30:15+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261016&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-10-16",
+    "sha256": "b20e8a39ba8335b438ed161c050253f28b3fdcf6bc1a4e7f7157d7fe3451c7f0",
+    "fetched_at": "2026-10-18T14:30:18+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/16&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-10-16",
+    "sha256": "e9643f20e3c0edbc2079d0d1eeedd4bf78557f39b2992126577f77e56129ab00",
+    "fetched_at": "2026-10-18T14:30:19+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261016&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-10-16",
+    "sha256": "f724e883a5c0b248fe2a54fe38ae6d563f4a5a147b58441e50422cb91db38a32",
+    "fetched_at": "2026-10-18T14:30:21+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/16&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-10-16",
+    "sha256": "30a616299a8641ad7bf2128bb1ac674b62f48b97ba6339ce00433c3e2a66d926",
+    "fetched_at": "2026-10-18T14:30:24+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261016&endDate=20261130"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-10-16",
+    "sha256": "091c9f329a82e6efbd119654df2838d77292051c92d9aad5f3e21e02d4123f4e",
+    "fetched_at": "2026-10-18T14:30:25+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/16&endDate=2026/11/30&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-10-19",
+    "sha256": "e161c4d04f5ee05e737257de6d443e9ee7cd17c5e69771a37f02657a30b3c854",
+    "fetched_at": "2026-10-20T01:08:14+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261019&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-10-19",
+    "sha256": "2a85eb38e960014cbc47ebb2be4b8b8da25c802f2cf8119840583d7df5184461",
+    "fetched_at": "2026-10-20T01:08:20+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/19&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-10-19",
+    "sha256": "75e5600faed8ecda895e29a43590fffa5275550b6def80f49bf63712c6d19db1",
+    "fetched_at": "2026-10-20T01:08:22+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261019&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-10-19",
+    "sha256": "bf9d8561d12ecd42dc6321a2f9cce0dc67a19e8a45fe70b7d438147c24e76a69",
+    "fetched_at": "2026-10-20T01:08:24+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/19&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-10-19",
+    "sha256": "218ffdeccce4c358c188879be2592b184f4f1640861c236d30c3e39557c00ae0",
+    "fetched_at": "2026-10-20T01:08:26+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261019&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-10-19",
+    "sha256": "389ef3fed1c6c09ffe0931f44f073622b35e258ecdae70c2122652410c2fa225",
+    "fetched_at": "2026-10-20T01:08:28+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/19&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-10-19",
+    "sha256": "842d8ee504ae9d86fb69406194409b0b2448937893a0f87254bd9be49f244c91",
+    "fetched_at": "2026-10-20T01:08:31+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261019&endDate=20261203"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-10-19",
+    "sha256": "0d85b0c7c509134f4500d64dd3ac294cd4409069e65eed90e914166f2748f4c8",
+    "fetched_at": "2026-10-20T01:08:33+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/19&endDate=2026/12/03&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-10-20",
+    "sha256": "659f639e1a21d2c3601b9667567b209abd7c189465af93e13a3a108201e6fda6",
+    "fetched_at": "2026-10-20T21:58:46+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261020&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-10-20",
+    "sha256": "e1b525081b66a43eb510ae46f13c8adbd8f7491bbf5c7f0dbe7d17805b0ae526",
+    "fetched_at": "2026-10-20T21:58:51+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/20&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-10-20",
+    "sha256": "053a2c22fba7f2df5f9cce2b2822bdbadafa9b4abb9f473f763a6c80dfdd92aa",
+    "fetched_at": "2026-10-20T21:58:53+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261020&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-10-20",
+    "sha256": "b57f8a8d083d4b40e5f55d6d2709d01b44f3aa0a845af6416dabf33f75047b62",
+    "fetched_at": "2026-10-20T21:58:55+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/20&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-10-20",
+    "sha256": "de59a5017080069489b379d9672c9dc70e207a0b26196f00ae0f4e5d5e5633c4",
+    "fetched_at": "2026-10-20T21:58:56+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261020&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-10-20",
+    "sha256": "b4c34da6bf5c007387a27fa8afcb14b1cbc9b660d77502533b90641a9cff4355",
+    "fetched_at": "2026-10-20T21:58:58+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/20&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-10-20",
+    "sha256": "daac714ed105c34fcf1aa6679ecc7c4d16a78c4ca1a511a8fe764ac999206a03",
+    "fetched_at": "2026-10-20T21:59:01+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261020&endDate=20261204"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-10-20",
+    "sha256": "fde5e786f0c13188de360a679ce045d22f821f8aaf7bca6dda8dfa447f1031e6",
+    "fetched_at": "2026-10-20T21:59:03+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/20&endDate=2026/12/04&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-10-21",
+    "sha256": "3ccb61b6a3318afcc0335ae7fecf6ac3b56d2f78d2f38e871b6d52d3f4984389",
+    "fetched_at": "2026-10-21T22:40:39+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261021&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-10-21",
+    "sha256": "e00654236aa5076a1c0dfce650552556f85bedafc789efcdc57889babff3ae89",
+    "fetched_at": "2026-10-21T22:40:43+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/21&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-10-21",
+    "sha256": "4ce59134038157f6a93558b0e4d9b4495764f53283d9db29a2914a75d4b7f4a0",
+    "fetched_at": "2026-10-21T22:40:45+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261021&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-10-21",
+    "sha256": "af54bb02ccd0cc8585785bb66a845cba96711fb4b638c6da017bed09292d68ff",
+    "fetched_at": "2026-10-21T22:40:48+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/21&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-10-21",
+    "sha256": "b41892678ba7f7c43a35fa3ba06317052ae0db10047c2197d254dccff471b321",
+    "fetched_at": "2026-10-21T22:40:50+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261021&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-10-21",
+    "sha256": "3af881e25bd309e7dca9883623253d17ad57fccfeedb166ad5fb07565d4b506f",
+    "fetched_at": "2026-10-21T22:40:54+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/21&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-10-21",
+    "sha256": "6177881ba6d635d69ff6794e8b84ba1d88d01a7491d39673cd45c077fc78cf01",
+    "fetched_at": "2026-10-21T22:40:56+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261021&endDate=20261205"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-10-21",
+    "sha256": "9afad6e738fe1b334f169bf0d375b77fb68e75369ff72aa9396d47eb63d1ce22",
+    "fetched_at": "2026-10-21T22:40:58+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/21&endDate=2026/12/05&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-10-22",
+    "sha256": "8e1631c081785f31ff11db61cdaf9b7312dae44450c2d31ddfe79eedd9648885",
+    "fetched_at": "2026-10-26T20:37:22+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261022&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-10-22",
+    "sha256": "968961200b6563ca6d0aaa53d4378ee122a8a38c7d01a3689e3f871aa1a4a825",
+    "fetched_at": "2026-10-26T20:37:25+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/22&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-10-22",
+    "sha256": "bec0dc65bf48dc6ffbc1f906ffc8352724fd8b5115a92f4e1332957fa19ea355",
+    "fetched_at": "2026-10-26T20:37:28+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261022&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-10-22",
+    "sha256": "b5a75dc4dcb81c95239d5b2d3172c8d1d21b4e2ac46f14fc434c522e9fcf844a",
+    "fetched_at": "2026-10-26T20:37:32+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/22&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-10-22",
+    "sha256": "60c9e4768a6989c57ba2a7b43d7c85d84642368d3aee5f2308c1de497deaf321",
+    "fetched_at": "2026-10-26T20:37:35+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261022&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-10-22",
+    "sha256": "04a96e24c40730cb1ca43db586e8e0b8474bd5285faf6aab1755373b55dcf817",
+    "fetched_at": "2026-10-26T20:37:37+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/22&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-10-22",
+    "sha256": "aea71984eebbccc935ef7b836cc9f7a60ca26febd64db4e73a2e04d3fe7f0b80",
+    "fetched_at": "2026-10-26T20:37:40+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261022&endDate=20261206"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-10-22",
+    "sha256": "7c1e258ba9d14e1fa23eb4a6e0eba1a9d5c61c4faa61f60251ded78087b4b556",
+    "fetched_at": "2026-10-26T20:37:42+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/22&endDate=2026/12/06&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-10-27",
+    "sha256": "f97392357ecb84dfaab20e1f5d4d6695099c28395a04e2b519c47ba9b86f9ed8",
+    "fetched_at": "2026-10-27T22:00:13+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261027&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-10-27",
+    "sha256": "e7789b1e70324428d973c087685eaa1229f92e964359b2c75b3851abfdf1cb93",
+    "fetched_at": "2026-10-27T22:00:17+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/27&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-10-27",
+    "sha256": "9d582b298815ddafdf213f77f0f444cc86a8aa002eb19019752bbf5344c391f5",
+    "fetched_at": "2026-10-27T22:00:20+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261027&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-10-27",
+    "sha256": "ef7558315f9ab6a4543702d7c4bae1cb417b25959df95e0c12e771635c4a0b22",
+    "fetched_at": "2026-10-27T22:00:24+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/27&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-10-27",
+    "sha256": "426b0612fb1dc5e63bb964a83c6af89b69fab52a270c4b9f9a27dcddbbd31f80",
+    "fetched_at": "2026-10-27T22:00:27+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261027&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-10-27",
+    "sha256": "9b55ca7963746f6468949f4b36b7735daf8b95822513e1879ac5026637eede5b",
+    "fetched_at": "2026-10-27T22:00:29+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/27&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-10-27",
+    "sha256": "ce458a2b656d971127ab9b3f7c6ca5bd177caceeed242ea8afd399e120e27c3b",
+    "fetched_at": "2026-10-27T22:00:32+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261027&endDate=20261211"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-10-27",
+    "sha256": "df3118cd58dd701590e3deaf0027aedd3cb0abc0312195c1c5d07696d6a675e1",
+    "fetched_at": "2026-10-27T22:00:34+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/27&endDate=2026/12/11&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-10-28",
+    "sha256": "ab2551c796bfd90d1f300ab427270250416c786010a4edc2ba90c2be978cbfe7",
+    "fetched_at": "2026-10-28T22:20:05+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261028&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-10-28",
+    "sha256": "aaea61b9d0415eaaff47802d0259010adf0d3b14e404cc7481648519a67f65a1",
+    "fetched_at": "2026-10-28T22:20:09+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/28&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-10-28",
+    "sha256": "4dd88e68d07d8724c260fd6259b43ce0f89034f4a94cc2f3c30f793df41678a6",
+    "fetched_at": "2026-10-28T22:20:12+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261028&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-10-28",
+    "sha256": "731159032661b4b9ee546fb0ae56d1047a209641dbb5fab1ae36417595b81529",
+    "fetched_at": "2026-10-28T22:20:18+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/28&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-10-28",
+    "sha256": "afc35dbf8a6dfc935b63bacf8234447fb1d20ab8ae5cb5c7fffb09a98c54f6eb",
+    "fetched_at": "2026-10-28T22:20:20+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261028&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-10-28",
+    "sha256": "22d5dcca9ea99c677794340f8d9885afed038ff69ab1136e1ddd621d5e640474",
+    "fetched_at": "2026-10-28T22:20:22+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/28&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-10-28",
+    "sha256": "97fc878b1136f215a2f8d8b3766408c9601aced964786f04a0ebe8df5cabf2c6",
+    "fetched_at": "2026-10-28T22:20:25+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261028&endDate=20261212"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-10-28",
+    "sha256": "3502acf5ddf18026b270cfafe98a0b08984acbd036b0f4881a7ea5a99e2b4d39",
+    "fetched_at": "2026-10-28T22:20:27+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/28&endDate=2026/12/12&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-10-29",
+    "sha256": "e8bb2a44bbcf685954d6e0d644e85e973824544987bda17f0eb31237d23eb591",
+    "fetched_at": "2026-10-29T22:00:07+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261029&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-10-29",
+    "sha256": "277e1ab370407c55b60848a1779c91c32b57b0927c89fd98215a3b1c77ba4164",
+    "fetched_at": "2026-10-29T22:00:11+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/29&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-10-29",
+    "sha256": "126066ace9b91137c65a509ef114a4a91e5436164c9c8695afb48bf1df412ee4",
+    "fetched_at": "2026-10-29T22:00:13+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261029&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-10-29",
+    "sha256": "4d8bb8300e9023291bf9365f8ddec4a298e85130ef4d39e9bd9e9887ffe1d0bb",
+    "fetched_at": "2026-10-29T22:00:18+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/29&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-10-29",
+    "sha256": "2b5ab9364d4ff541cb7e4fb53d61e3bd0bf30995f6dde44b76e39cc2ef26b5c0",
+    "fetched_at": "2026-10-29T22:00:19+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261029&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-10-29",
+    "sha256": "f638ac21c041821b4f612d541f189c919ff0a0f0bad4691266ea682ee4ec1b5c",
+    "fetched_at": "2026-10-29T22:00:21+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/29&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-10-29",
+    "sha256": "03137c879f31ee959f19d036d39ffa098a5575b20784a45be138f5326b0ee267",
+    "fetched_at": "2026-10-29T22:00:24+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261029&endDate=20261213"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-10-29",
+    "sha256": "7884724a439f4002c3c5cf96c3dc15064343dccbdbac28d005f43fa3d135d760",
+    "fetched_at": "2026-11-02T22:04:24+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/29&endDate=2026/12/13&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-10-30",
+    "sha256": "2cfdd0b508f0174e0d296a8038c113fc0d943d04e01a0e69a3fe3de10f1aff2e",
+    "fetched_at": "2026-11-01T22:00:08+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261030&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-10-30",
+    "sha256": "2bc3bc93be9671008a8a5216372601577fe2ac049f613c2b4b2c6f69cfe5872f",
+    "fetched_at": "2026-11-01T22:00:11+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/30&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-10-30",
+    "sha256": "a36765766445a954dae2983c75d98ca114c3fedc76904ad9a7a454e31c407041",
+    "fetched_at": "2026-11-01T22:00:14+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261030&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-10-30",
+    "sha256": "8fce5f3e1ec10020213adf74a98ddca5bf2c20e47f9f4c37907d7bcbc646b111",
+    "fetched_at": "2026-11-01T22:00:16+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/10/30&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-10-30",
+    "sha256": "ed3bd2c8d0e1a35d1f1cbb476b95c84c8540dc6494035ded009633c909f78713",
+    "fetched_at": "2026-11-01T22:00:17+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261030&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-10-30",
+    "sha256": "890b114f8a72d25dccfa935132d2876be3ec10c777b9113e12a1adc6a5bbd1c3",
+    "fetched_at": "2026-11-01T22:00:19+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/10/30&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-10-30",
+    "sha256": "d6e0f042272ba312d6faa677e666a41adb5f8a6d960465845bd805ec3ea31c80",
+    "fetched_at": "2026-11-01T22:00:22+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261030&endDate=20261214"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-10-30",
+    "sha256": "511f750bc53136a39202aebd15ab2dedf3e4890c7f518cedecbde0b7eeae974d",
+    "fetched_at": "2026-11-02T22:04:27+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/10/30&endDate=2026/12/14&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-11-02",
+    "sha256": "466eca860aaa25a3e20ecf7fa3dbc6f76e497a684f725fbfc3d959333069405f",
+    "fetched_at": "2026-11-02T22:03:22+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261102&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-11-02",
+    "sha256": "31d42b1b626b4f3252d04a138882680b6d83ab3715c4554226ea96290c04cec4",
+    "fetched_at": "2026-11-02T22:03:25+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/11/02&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-11-02",
+    "sha256": "f71d4b04263639090afe35fbb27f0fbd54bc2aab24d3dceeed297ff4bb8d694e",
+    "fetched_at": "2026-11-02T22:03:28+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261102&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-11-02",
+    "sha256": "0280dfba31838ff21a99606a79decaba87d8184aa127705b81ff398496eeda26",
+    "fetched_at": "2026-11-02T22:03:31+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/11/02&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-11-02",
+    "sha256": "b2618a38edeb28efd0742a2cad3fe3518d469c28487a8347850a1e69b9e0fec6",
+    "fetched_at": "2026-11-02T22:03:33+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261102&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-11-02",
+    "sha256": "36545491e746a0ef828b4a52e950b0a97e1f75dd4d70e58a455e31052b280d60",
+    "fetched_at": "2026-11-02T22:03:35+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/11/02&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-11-02",
+    "sha256": "ebfceb6452f06895a84aaa24e479d9b05bf972d34940179c5529009b4c60918a",
+    "fetched_at": "2026-11-02T22:03:38+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261102&endDate=20261217"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-11-02",
+    "sha256": "c1b755c6035f24fc050ded31e4d1aa459f5e5c5e13ed84c7c8010f36eb1aa8d4",
+    "fetched_at": "2026-11-02T22:03:40+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/11/02&endDate=2026/12/17&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-11-03",
+    "sha256": "bc342dafebc1842cb996d75b636ef94a28176a68273312af03a71300351e8ae1",
+    "fetched_at": "2026-11-03T22:00:10+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261103&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-11-03",
+    "sha256": "4b8c433d085b61b7e4cb36a8cfaefe1a9ffe9b75255703961ec02ae99995400a",
+    "fetched_at": "2026-11-03T22:00:41+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/11/03&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-11-03",
+    "sha256": "89b2dedda886793af0af6aa95f3df0ed38c4bc7bf3728384a61f3df0d4aa5350",
+    "fetched_at": "2026-11-03T22:00:44+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261103&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-11-03",
+    "sha256": "dfedfd69e1adff69cd36ccade5951f206d8803072a0318945e0d49c014e10e99",
+    "fetched_at": "2026-11-03T22:00:46+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/11/03&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-11-03",
+    "sha256": "06d34751896d5b29bf6063554d67c0436bbca497afb1ef040fa4531cbf5613b4",
+    "fetched_at": "2026-11-03T22:00:49+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261103&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-11-03",
+    "sha256": "b89af4dc535edc2943318473401401122ce6a23178fb67d93742e8f18bf8d9ad",
+    "fetched_at": "2026-11-03T22:00:52+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/11/03&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-11-03",
+    "sha256": "6f98eb8a09cd8b97270feecc27871687399acd6b58c09cbf8482bd0e5e8c9fea",
+    "fetched_at": "2026-11-03T22:00:55+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261103&endDate=20261218"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-11-03",
+    "sha256": "f739757e89b8d219fbf027cf455375825da4d0f16f7b6f1c8aaec9a525b0323b",
+    "fetched_at": "2026-11-03T22:00:59+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/11/03&endDate=2026/12/18&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-11-04",
+    "sha256": "58cc6d37cd599af3ca7463f25842319e3b9dc596b60728f578afb327172f0e3f",
+    "fetched_at": "2026-11-04T23:17:19+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261104&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-11-04",
+    "sha256": "9a5ab8f668186ea2b36fc93ca6f553ec856e06c374ea712678893d29daaaf0df",
+    "fetched_at": "2026-11-04T23:17:25+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/11/04&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-11-04",
+    "sha256": "123f4fdd90ac6bb35c4da40e080c2b02dfb9bb3f6e6fb4b9e1a2c52d7e6cc197",
+    "fetched_at": "2026-11-04T23:17:28+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261104&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-11-04",
+    "sha256": "773e7415027695b4c9f39fe338a1fde3e207ac19b104f8cc638d4feb8e2d02ec",
+    "fetched_at": "2026-11-04T23:17:30+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/11/04&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-11-04",
+    "sha256": "ba1c348fdc3628593ae37f0cf43cf682250b242ee45964de20c5c737917d137f",
+    "fetched_at": "2026-11-04T23:17:33+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261104&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-11-04",
+    "sha256": "255a18899f18869ea078c776766460614307ccdc33b76c5b6c51948ba9191f7b",
+    "fetched_at": "2026-11-04T23:17:35+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/11/04&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-11-04",
+    "sha256": "16ba3722d2f82eaedf0cebcf9a1d457bece2838758d7f9b184f9ed3a91d39432",
+    "fetched_at": "2026-11-04T23:17:38+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261104&endDate=20261219"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-11-04",
+    "sha256": "89f781c872e70aa9ebc69fb02fa851d05b191b2785e513b3c8b89ee65c637ffe",
+    "fetched_at": "2026-11-04T23:17:41+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/11/04&endDate=2026/12/19&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-11-05",
+    "sha256": "d622493cd9d54183d895b32b94a806d12586af33fd54343c8670305ae1e39484",
+    "fetched_at": "2026-11-05T22:00:09+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261105&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-11-05",
+    "sha256": "ff72a0f5eeade2da76d475a6bf276d583c64fedf16a9f01c4f13040431cda0e9",
+    "fetched_at": "2026-11-05T22:00:27+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/11/05&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-11-05",
+    "sha256": "adddaaf2a9ddb26f83945d9ca027109fc3d2181433af582f72ade2c58a108c96",
+    "fetched_at": "2026-11-05T22:00:30+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261105&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-11-05",
+    "sha256": "838beb46a6794500d48269ee9f3c572df47406eb05350926c9a136d262a56d88",
+    "fetched_at": "2026-11-05T22:00:33+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/11/05&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-11-05",
+    "sha256": "22208ce372b5935bd9c420ca9eae56a288228bd9c35a92009ee332c2642ac368",
+    "fetched_at": "2026-11-05T22:00:35+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261105&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-11-05",
+    "sha256": "9c55819ed90e6581e5dc5403c74f6a44557cd6321910b1ea5629adfd69b2187f",
+    "fetched_at": "2026-11-05T22:00:38+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/11/05&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-11-05",
+    "sha256": "153f60a7a95a46a2d352f24fe9933b8bb0c60adfe958a0d44dabf39f8bf41265",
+    "fetched_at": "2026-11-05T22:00:42+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261105&endDate=20261220"
+   },
+   {
+    "source": "tpex_exright",
+    "key": "2026-11-05",
+    "sha256": "5257e1e5332e0ee6e4ef07aaab8410574c4eab0861d9ebf91ccdefabf440094f",
+    "fetched_at": "2026-11-05T22:00:45+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/11/05&endDate=2026/12/20&response=json"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-11-06",
+    "sha256": "2c58023dc668b201451d8b31cfc914007231aa57a394ec81aea607446af2ecde",
+    "fetched_at": "2026-11-08T22:00:17+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261106&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-11-06",
+    "sha256": "aee417448ca906424c05244948dbfef740cdc220e2466dbd590bab651bc80cbc",
+    "fetched_at": "2026-11-08T22:00:22+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/11/06&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-11-06",
+    "sha256": "5ad003dda24ef912abefaeeae8395e7e5d65a40ab58131c173dea1c9e88141e6",
+    "fetched_at": "2026-11-08T22:00:25+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261106&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-11-06",
+    "sha256": "fbda22615ea92aaa0f470936e291f33de02f1edd39ce0738d7e1efddb32161c2",
+    "fetched_at": "2026-11-08T22:00:28+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/11/06&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-11-06",
+    "sha256": "7ab8f24a29abf62a0e3a7811b8af5fa2dda548c7eb62022c53e85ded9c0c6172",
+    "fetched_at": "2026-11-08T22:00:31+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261106&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-11-06",
+    "sha256": "eb63659deb730eb42825f3968e9aa0260ff91bc183f668f6c4dc70165ce4a26d",
+    "fetched_at": "2026-11-08T22:00:34+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/11/06&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-11-06",
+    "sha256": "de9b4cfd6ab0c48eba8d92fcdc08c1701551afd6b84b38ef13803696ccb3548b",
+    "fetched_at": "2026-11-08T22:00:37+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261106&endDate=20261221"
+   },
+   {
+    "source": "twse_quotes",
+    "key": "2026-11-09",
+    "sha256": "50fb42ec1ed8dbed8e09414aed557525c4d421bd7026c177be32449b81c9c5ec",
+    "fetched_at": "2026-11-09T22:15:06+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261109&type=ALLBUT0999"
+   },
+   {
+    "source": "tpex_quotes",
+    "key": "2026-11-09",
+    "sha256": "b0bd595d641aa7fc91f20ec0a8694f94d513e9e98ea76f14dadde37bde960d0a",
+    "fetched_at": "2026-11-09T22:15:10+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/11/09&response=json"
+   },
+   {
+    "source": "twse_bwibbu",
+    "key": "2026-11-09",
+    "sha256": "767b57aa226490d9726c12a763ae633fa7637f342507596dd798694db67af496",
+    "fetched_at": "2026-11-09T22:15:12+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=json&date=20261109&selectType=ALL"
+   },
+   {
+    "source": "tpex_pe",
+    "key": "2026-11-09",
+    "sha256": "2eb2b217f84f08b9bd55ebb9bce5d406c29891d2946b41e880c2673c2d441980",
+    "fetched_at": "2026-11-09T22:15:15+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/11/09&response=json"
+   },
+   {
+    "source": "twse_qfiis",
+    "key": "2026-11-09",
+    "sha256": "29692a148ae2462a20d1d9c54c895b7e2b989ea7a612795d828a25f14ec6f1e9",
+    "fetched_at": "2026-11-09T22:15:17+08:00",
+    "url": "https://www.twse.com.tw/fund/MI_QFIIS?response=json&date=20261109&selectType=ALLBUT0999"
+   },
+   {
+    "source": "tpex_qfii",
+    "key": "2026-11-09",
+    "sha256": "9ac1a762654cda15aa0c70b73b44e6b9120f5443df4a61aa78e7b9f6b7bbfca1",
+    "fetched_at": "2026-11-09T22:15:19+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/insti/qfii?date=2026/11/09&response=json"
+   },
+   {
+    "source": "twse_exright",
+    "key": "2026-11-09",
+    "sha256": "a80e8634edaf7aec3edbdfe364eba2c8aad793926fd4348d9204b4c8b72cd6dd",
+    "fetched_at": "2026-11-09T22:15:22+08:00",
+    "url": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json&strDate=20261109&endDate=20261224"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-10-20",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-10-20T21:59:05+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-10-20",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-10-20T21:59:07+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-10-21",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-10-21T22:41:09+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-10-21",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-10-21T22:41:14+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-10-22",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-10-22T22:36:36+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-10-22",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-10-22T22:36:39+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-10-27",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-10-27T22:00:46+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-10-27",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-10-27T22:00:48+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-10-28",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-10-28T22:20:38+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-10-28",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-10-28T22:20:41+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-10-29",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-10-29T22:00:43+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-10-29",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-10-29T22:00:45+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-10-30",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-10-30T22:00:33+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-10-30",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-10-30T22:00:36+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-11-02",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-11-02T22:03:52+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-11-02",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-11-02T22:03:55+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-11-03",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-11-03T22:01:11+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-11-03",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-11-03T22:01:13+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-11-04",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-11-04T23:17:56+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-11-04",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-11-04T23:17:59+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-11-05",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-11-05T22:00:58+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-11-05",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-11-05T22:01:08+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-11-06",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-11-06T22:01:15+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-11-06",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-11-06T22:01:19+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_rev",
+    "key": "2026-11-09",
+    "sha256": "a58c04b3bdc2b94632027018ca4f09f6ad053848addb7b9580b372626542fc17",
+    "fetched_at": "2026-11-09T22:15:36+08:00",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
+   },
+   {
+    "source": "tpex_rev",
+    "key": "2026-11-09",
+    "sha256": "a27fea120daa8ef4543bcbf6e31426cad2e0201111ee8d97916fbb5fce2727a6",
+    "fetched_at": "2026-11-09T22:15:39+08:00",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
+   },
+   {
+    "source": "twse_notice",
+    "key": "2026-11-09",
+    "sha256": "8dcb4907d792429828328f432f0bf99acf369790d570c0096627c0edb03ef379",
+    "fetched_at": "2026-11-09T22:15:27+08:00",
+    "url": "https://www.twse.com.tw/announcement/notice?response=json&startDate=20261009&endDate=20261109"
+   },
+   {
+    "source": "twse_disposal",
+    "key": "2026-11-09",
+    "sha256": "4fc531209eb18c864e074238028854ac3d41fc2fd4f18cec8f3e8e7d637081b9",
+    "fetched_at": "2026-11-09T22:15:29+08:00",
+    "url": "https://www.twse.com.tw/announcement/punish?response=json&startDate=20261109&endDate=20261123"
+   },
+   {
+    "source": "tpex_notice",
+    "key": "2026-11-09",
+    "sha256": "f9341007ffba0e75662213eb3c68498f47149baedee8c65c22634f049fbee302",
+    "fetched_at": "2026-11-09T22:15:31+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/attention?startDate=2026/10/09&endDate=2026/11/09&response=json"
+   },
+   {
+    "source": "tpex_disposal",
+    "key": "2026-11-09",
+    "sha256": "02531b9fb299a08ce1860deedfb6d9c7973409254864b069ad3a886e9e580e61",
+    "fetched_at": "2026-11-09T22:15:34+08:00",
+    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/disposal?startDate=2026/11/09&endDate=2026/11/23&response=json"
+   }
+  ],
+  "live_days": [
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09"
+  ],
+  "config": "EngineConfig(lam=1.0, n=22, buffer_extra=10, min_w=0.01, cash_target=0.02, tcap_2330=0.235, tcap_other=0.09, cap_2330=0.25, cap_other=0.1, trig_2330=0.245, trig_other=0.098, rebal_threshold=0.02, cash_topup=0.05, buy_cost=0.001425, sell_cost=0.004425, reserve=0.0, robust_sell_failures=1, min_score_coverage=0.5, n_min=20, n_max=30)"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "orders": [
+  {
+   "ticker": "2317",
+   "side": "BUY",
+   "shares": 88000,
+   "target_weight": 0.0882,
+   "action": "ADD"
+  }
+ ],
+ "sha256": "f7d855b85d52d8b6e2c37ac56020963c981b09cc7be7fcb34a0038c4be9df668"
+}

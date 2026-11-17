@@ -21,7 +21,7 @@ ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=Tru
 a = sub.add_parser("fetch"); a.add_argument("--date", required=True)
 b = sub.add_parser("run"); b.add_argument("--trade-date", required=True); b.add_argument("--datapack"); b.add_argument("--first-day", action="store_true")
 b.add_argument("--offline", action="store_true"); b.add_argument("--force", action="store_true")
-b.add_argument("--llm", action="store_true", help="用 Claude 改寫 D-Plan 文字欄位 (需 ANTHROPIC_API_KEY 或 .env)")
+b.add_argument("--llm", action="store_true", help="用 Claude 改寫 D-Plan 文字欄位 (預設走 Claude Code CLI 訂閱額度; RV1_LLM_BACKEND=api 改用 ANTHROPIC_API_KEY 或 .env)")
 b.add_argument("--events", choices=["off", "shadow", "enabled"], default=None, help="事件層模式 (enabled 還需 configs/event_overlay.json allow_enabled=true, 否則降為 shadow)")
 b.add_argument("--layers", default="", help="事件層層級, 逗號分隔, 例如 A,B")
 b.add_argument("--phase", choices=["draft", "final"], default="draft", help="draft = 晚上草稿; final = 早上複核")

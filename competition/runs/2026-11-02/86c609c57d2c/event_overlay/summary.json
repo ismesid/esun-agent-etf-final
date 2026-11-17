@@ -1,0 +1,373 @@
+{
+ "mode": "enabled",
+ "layers": [
+  "A",
+  "B"
+ ],
+ "status": "OK",
+ "notes": [],
+ "research_ok": true,
+ "active": [],
+ "ai_variant": "AI",
+ "accepted": {
+  "A": [],
+  "B": [],
+  "LIFT": []
+ },
+ "rejected": [],
+ "plan": {},
+ "variants": {
+  "F4": {
+   "ok": true,
+   "checks": [
+    {
+     "check": "schema_4.3",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "1_reference_chain",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "2_official_formula",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "3_posture_and_cash_range",
+     "ok": true,
+     "detail": "net=0.0000 est_cash=0.0276 range=[0.0176,0.0376]"
+    },
+    {
+     "check": "4_holdings_weights_cash",
+     "ok": true,
+     "detail": "n=22 max_w=0.2302 est_cash=0.0276"
+    },
+    {
+     "check": "5_theme_consistency",
+     "ok": true,
+     "detail": "N/A: 主題以四因子規則定義, 無產業下限宣告"
+    },
+    {
+     "check": "6_funding_for",
+     "ok": true,
+     "detail": "未使用 funding_for"
+    },
+    {
+     "check": "7_coverage",
+     "ok": true,
+     "detail": "missing=[]"
+    },
+    {
+     "check": "8_filename",
+     "ok": true,
+     "detail": "D-Plan_TEAM_11586_2026-11-02.json"
+    },
+    {
+     "check": "9_datapack_close_match",
+     "ok": true,
+     "detail": "22 檔相符"
+    }
+   ],
+   "as_": {
+    "level": "OK",
+    "mins": {
+     "A_raw_topk_union": 0.313950510667306,
+     "B_renorm_topk": 0.43992232244481416,
+     "C_raw_full": 0.46525264326453025
+    },
+    "n_bench": 30,
+    "snapshot": "data_live\\etf\\2026-10-18\\snapshot.csv",
+    "notes": [
+     "AS 使用 2026-10-15 的 ETF 持股快照 (18 日前; MoneyDJ 已停用, 期限延長到 45 日)"
+    ],
+    "ok": true
+   },
+   "n_orders": 0,
+   "orders_sha256": "4ad2d1a1221aa43af154d3db27713814c2df6b22b47bb380f26941db4c90d8dd",
+   "est_cash": 0.02763563870018467,
+   "holdings": [
+    "1303",
+    "2303",
+    "2308",
+    "2317",
+    "2330",
+    "2357",
+    "2360",
+    "2379",
+    "2382",
+    "2383",
+    "2412",
+    "2454",
+    "2603",
+    "2615",
+    "2884",
+    "2885",
+    "2891",
+    "3034",
+    "3037",
+    "3045",
+    "3711",
+    "8299"
+   ],
+   "vs_F4": {
+    "added": [],
+    "removed": [],
+    "changed_orders": []
+   }
+  },
+  "R": {
+   "ok": true,
+   "checks": [
+    {
+     "check": "schema_4.3",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "1_reference_chain",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "2_official_formula",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "3_posture_and_cash_range",
+     "ok": true,
+     "detail": "net=0.0000 est_cash=0.0276 range=[0.0176,0.0376]"
+    },
+    {
+     "check": "4_holdings_weights_cash",
+     "ok": true,
+     "detail": "n=22 max_w=0.2302 est_cash=0.0276"
+    },
+    {
+     "check": "5_theme_consistency",
+     "ok": true,
+     "detail": "N/A: 主題以四因子規則定義, 無產業下限宣告"
+    },
+    {
+     "check": "6_funding_for",
+     "ok": true,
+     "detail": "未使用 funding_for"
+    },
+    {
+     "check": "7_coverage",
+     "ok": true,
+     "detail": "missing=[]"
+    },
+    {
+     "check": "8_filename",
+     "ok": true,
+     "detail": "D-Plan_TEAM_11586_2026-11-02.json"
+    },
+    {
+     "check": "9_datapack_close_match",
+     "ok": true,
+     "detail": "22 檔相符"
+    }
+   ],
+   "as_": {
+    "level": "OK",
+    "mins": {
+     "A_raw_topk_union": 0.313950510667306,
+     "B_renorm_topk": 0.43992232244481416,
+     "C_raw_full": 0.46525264326453025
+    },
+    "n_bench": 30,
+    "snapshot": "data_live\\etf\\2026-10-18\\snapshot.csv",
+    "notes": [
+     "AS 使用 2026-10-15 的 ETF 持股快照 (18 日前; MoneyDJ 已停用, 期限延長到 45 日)"
+    ],
+    "ok": true
+   },
+   "n_orders": 0,
+   "orders_sha256": "4ad2d1a1221aa43af154d3db27713814c2df6b22b47bb380f26941db4c90d8dd",
+   "est_cash": 0.02763563870018467,
+   "holdings": [
+    "1303",
+    "2303",
+    "2308",
+    "2317",
+    "2330",
+    "2357",
+    "2360",
+    "2379",
+    "2382",
+    "2383",
+    "2412",
+    "2454",
+    "2603",
+    "2615",
+    "2884",
+    "2885",
+    "2891",
+    "3034",
+    "3037",
+    "3045",
+    "3711",
+    "8299"
+   ],
+   "vs_F4": {
+    "added": [],
+    "removed": [],
+    "changed_orders": []
+   }
+  },
+  "AI": {
+   "ok": true,
+   "checks": [
+    {
+     "check": "schema_4.3",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "1_reference_chain",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "2_official_formula",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "check": "3_posture_and_cash_range",
+     "ok": true,
+     "detail": "net=0.0000 est_cash=0.0276 range=[0.0176,0.0376]"
+    },
+    {
+     "check": "4_holdings_weights_cash",
+     "ok": true,
+     "detail": "n=22 max_w=0.2302 est_cash=0.0276"
+    },
+    {
+     "check": "5_theme_consistency",
+     "ok": true,
+     "detail": "N/A: 主題以四因子規則定義, 無產業下限宣告"
+    },
+    {
+     "check": "6_funding_for",
+     "ok": true,
+     "detail": "未使用 funding_for"
+    },
+    {
+     "check": "7_coverage",
+     "ok": true,
+     "detail": "missing=[]"
+    },
+    {
+     "check": "8_filename",
+     "ok": true,
+     "detail": "D-Plan_TEAM_11586_2026-11-02.json"
+    },
+    {
+     "check": "9_datapack_close_match",
+     "ok": true,
+     "detail": "22 檔相符"
+    }
+   ],
+   "as_": {
+    "level": "OK",
+    "mins": {
+     "A_raw_topk_union": 0.313950510667306,
+     "B_renorm_topk": 0.43992232244481416,
+     "C_raw_full": 0.46525264326453025
+    },
+    "n_bench": 30,
+    "snapshot": "data_live\\etf\\2026-10-18\\snapshot.csv",
+    "notes": [
+     "AS 使用 2026-10-15 的 ETF 持股快照 (18 日前; MoneyDJ 已停用, 期限延長到 45 日)"
+    ],
+    "ok": true
+   },
+   "n_orders": 0,
+   "orders_sha256": "4ad2d1a1221aa43af154d3db27713814c2df6b22b47bb380f26941db4c90d8dd",
+   "est_cash": 0.02763563870018467,
+   "holdings": [
+    "1303",
+    "2303",
+    "2308",
+    "2317",
+    "2330",
+    "2357",
+    "2360",
+    "2379",
+    "2382",
+    "2383",
+    "2412",
+    "2454",
+    "2603",
+    "2615",
+    "2884",
+    "2885",
+    "2891",
+    "3034",
+    "3037",
+    "3045",
+    "3711",
+    "8299"
+   ],
+   "vs_F4": {
+    "added": [],
+    "removed": [],
+    "changed_orders": []
+   }
+  }
+ },
+ "research_dir": "data_live\\events\\research\\2026-11-02\\final_080019",
+ "research_meta": {
+  "phase": "final",
+  "started_at": "2026-11-02T08:00:19+08:00",
+  "trade_date": "2026-11-02",
+  "asof": "2026-10-30",
+  "news_lists": {
+   "cnyes_tw_stock": "OK (120 items)",
+   "cna_finance": "OK (20 items)"
+  },
+  "search_errors": [],
+  "llm": {
+   "model": "claude-opus-5-5",
+   "prompt_version": "eo-research-2-ab",
+   "system_sha256": "7144030343746f7f5250bbaf99d91afed35943653376e416616bd7f555bc97b5",
+   "schema_sha256": "b3e5150df0ee94926a2140ff1acc8ebf63ae4df512b82c0730fc34c17cdbe96d",
+   "input_sha256": "333b1b194276cc73cf382bc5b74da680cc9d56df10b11facb83f6cef2403bcfc",
+   "pack_hash": "8b0a78522fb8f2f1f284e9e8e51573c03f8aead79cf8d97b13ed7eb7f8912185",
+   "replayed": false,
+   "latency_s": 63.25,
+   "served_model": "claude-opus-5-5",
+   "usage": {
+    "input_tokens": 434093,
+    "output_tokens": 5250
+   }
+  },
+  "ok": true,
+  "budget": {
+   "calls": 2,
+   "input_tokens": 520187,
+   "output_tokens": 7136,
+   "web_searches": 4,
+   "est_cost_usd": 2.2635,
+   "wall_seconds": 202.8
+  },
+  "completed_at": "2026-11-02T08:03:42+08:00",
+  "cutoff": "2026-11-02T08:02:38+08:00",
+  "pack_hash": "8b0a78522fb8f2f1f284e9e8e51573c03f8aead79cf8d97b13ed7eb7f8912185",
+  "n_docs": 267,
+  "official_coverage": {
+   "twse_material": "OK",
+   "tpex_material": "OK",
+   "twse_disposal": "OK",
+   "tpex_disposal": "OK",
+   "twse_attention": "EMPTY",
+   "tpex_attention": "OK"
+  }
+ },
+ "submittable_variant": "AI"
+}

@@ -1,0 +1,31 @@
+{
+ "accepted": {
+  "A": [],
+  "B": [],
+  "LIFT": []
+ },
+ "rejected": [],
+ "cards": {
+  "C1": {
+   "ok": true,
+   "problems": [],
+   "ticker": "3045",
+   "action": "NO_CHANGE",
+   "event_id": "3045:Ebf70c2d057c9"
+  },
+  "C2": {
+   "ok": true,
+   "problems": [],
+   "ticker": "2412",
+   "action": "NO_CHANGE",
+   "event_id": "2412:Ne039b007da9c"
+  },
+  "C3": {
+   "ok": true,
+   "problems": [],
+   "ticker": "3711",
+   "action": "NO_CHANGE",
+   "event_id": "3711:Ef6bc5a7b1b48"
+  }
+ }
+}

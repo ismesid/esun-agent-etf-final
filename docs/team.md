@@ -7,7 +7,7 @@
 
 | GitHub 帳號 | 負責 | 主要成果在本 repo 的位置 |
 |---|---|---|
-| TyrannosaurusR | ETF 主題調查、文獻與資料源調查、整體架構與分工規劃；圖探勘（供應鏈圖譜）；λ2 策略檢驗、風險旗標檢驗；系統整合、接手修正 remediation_v1；事件層（AI 決策 A／B 層，與 guaisme 共同）；自動排程送件、儀表板；比賽期間維運 | `research/05_graph_mining/`、`research/06_risk_flags/`、`research/07_literature_survey/`、`research/01_factor_screening/策略檢驗/`、`competition/`（事件層 `src/events/`、`ops/`）、`docs/` |
+| TyrannosaurusR | ETF 主題調查、文獻與資料源調查、整體架構與分工規劃；圖探勘（供應鏈圖譜）；λ2 策略檢驗、風險旗標檢驗；系統整合、接手修正 remediation_v1；事件層（AI 決策 A／B 層，與 guaisme 共同）；自動排程送件、儀表板、週報；比賽期間維運；AI 全權選股支線（組 B）的規劃與月營收方向檢定；第一次期中報告 | `research/05_graph_mining/`、`research/06_risk_flags/`、`research/07_literature_survey/`、`research/01_factor_screening/策略檢驗/`、`competition/`（事件層 `src/events/`、`ops/`）、`docs/` |
 | gracee1109（＝許家炘） | 文字探勘：新聞收集、事件分類、月營收與 MOPS 重大訊息事件、事件研究、Gemini 與關鍵字規則評測、注意／處置風險旗標 | `research/04_text_mining/` |
 | guaisme（＝Joyce） | 因子庫與篩選漏斗（237 個候選因子 → F4）；早期 MVP；remediation_v1：V3 因子系統修復（Phase 0–5）、每日決策管線與 D-Plan v4.3（Phase 6–8）、Claude 文字層；事件層（與 TyrannosaurusR 共同） | `research/01_factor_screening/funnel/`、`prototypes/joyce_mvp/`、`competition/`（引擎、每日管線、`reports/`、`outputs/p0`–`p8`、事件層 `src/events/`） |
 | Linda Lin | 早期多 Agent ETF 決策原型；V3 系統審查的第二意見（10/17）；模型實驗 P9–P12（機器學習挑因子／打分、近期加權、換手控制、LightGBM 交易時機疊加、激進程度分析）；賽後回測與 AI 決策分析 | `prototypes/linda_idea/`、`research/08_v3_second_opinion/`、`research/03_model_experiments/`、`analysis/` |
@@ -40,6 +40,8 @@
 | 2026-10-22 | [4facda1](https://github.com/TyrannosaurusR/DataMiningFinalProject2026/commit/4facda167bbfa06b9ed428e6a886823c9578ffc0) | 給 guaisme 事件層交接、10/23 演練與儀表板，第二階段半成品存檔 |
 | 2026-10-27 | [0d04515](https://github.com/TyrannosaurusR/DataMiningFinalProject2026/commit/0d0451536cb8ba66a1628a22fe27bc1dc80037fb) | 比賽上線：自動排程送件、事件層 A＋B 參與決策、網頁儀表板，release rv1:247f55e8232d |
 | 2026-10-29 | [0ee27fd](https://github.com/TyrannosaurusR/DataMiningFinalProject2026/commit/0ee27fd95af6a7e211d1389e4e820300bf844fc2) | 10/27–10/29 送件紀錄、儀表板排名卡更新，新增期中簡報內容整理 |
+| 2026-11-17 | [a8e84f9](https://github.com/TyrannosaurusR/DataMiningFinalProject2026/commit/a8e84f9ef16a7efb5dc239449c34ca73dd3e782f) | Claude 呼叫改走 Claude Code CLI 訂閱額度，release rv1:8228e1d6ee2b |
+| 2026-11-17 | [d7e397d](https://github.com/TyrannosaurusR/DataMiningFinalProject2026/commit/d7e397deea48ca9910b8909e907e6f8463c378df) | 10/30–11/17 送件紀錄、週報腳本、AI 支線交接與期中報告 |
 
 ### gracee1109
 

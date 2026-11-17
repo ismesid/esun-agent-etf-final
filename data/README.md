@@ -12,7 +12,7 @@
 | 位置 | 內容 | 來源 | 狀態 |
 |---|---|---|---|
 | `tej/` | TEJ 面板 `panel.pkl`（2018-01-02 ～ 2026-10-14）等 | 2026-10-21 隊友打包（本機 `examination/audit_inlcude_bloombreg/repro/factor_research/panel.pkl`，只有 TEJ 欄位） | 已放入 |
-| `competition_live/` | 比賽期間的每日資料、Claude 研究紀錄、新聞快照、排程紀錄 | 隊友電腦 `D:\esun-agent-fund`（2026-10-15 以後新增的部分） | 等隊友打包 |
+| `competition_live/` | 比賽期間的每日資料、Claude 研究紀錄、新聞快照、排程紀錄 | 隊友電腦 `D:\esun-agent-fund`（2026-10-15 以後新增的部分） | 隊友 11/17 已打包：`esun-agent-fund_since20261015_20261117.zip`（1.46 GB，含 TEJ 衍生資料），等傳過來 |
 | `graph_raw/` | 圖探勘原始資料 | 隊友電腦 | 待決定要不要拿 |
 | `factor_research_round3/` | 因子漏斗第三輪的因子值檔（`features_selected_part*.csv.gz`） | 本機 `Yushan_Project_1017/factor_research/` | 已放入 |
 | `derived/` | 分析產生的大檔，依 `analysis/NN_名稱/` 分子資料夾 | 自己產生 | — |

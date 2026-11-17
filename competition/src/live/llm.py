@@ -1,7 +1,8 @@
 """
 Claude 文字層 (D-Plan 敘述 + ETF 投資策略說明文件)。
 原則: LLM 只寫文字, 不碰數字。股數、權重、委託、observations.values 一律由規則引擎決定, LLM 看不到也改不到。
-  - 金鑰: 環境變數 ANTHROPIC_API_KEY, 或 remediation_v1/.env (已 gitignore; 不得放 configs/)
+  - 後端: 環境變數 RV1_LLM_BACKEND = cli (預設, 2026-11-17 起; Claude Code `claude -p` 訂閱額度, 見 claude_cli.py) 或 api
+  - 金鑰 (api 後端): 環境變數 ANTHROPIC_API_KEY, 或 remediation_v1/.env (已 gitignore; 不得放 configs/)
   - 模型: 環境變數 RV1_LLM_MODEL (預設 claude-opus-5-5)
   - 若金鑰未綁定 workspace: 設 ANTHROPIC_WORKSPACE_ID (Console 的 workspace ID), 會自動加 anthropic-workspace-id header
   - 驗證: 只接受既有欄位 key; 長度符合 schema; 新文字中的每個數字必須出現在原文或事實資料中 (擋住捏造數字); 不合格欄位退回模板
@@ -13,6 +14,7 @@ import copy, json, os, re
 
 RV = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEFAULT_MODEL = "claude-opus-5-5"
+CLI_TIMEOUT_S = 600          # CLI 後端單次呼叫上限 (含 Claude Code 啟動); API 後端沿用 client() 的 120 秒
 NUM = re.compile(r"\d+(?:,\d{3}(?!\d))*(?:\.\d+)?")      # 千分位逗號只接受「,三位數」; 「1.945,60日」不會被併成一個數
 
 
@@ -51,7 +53,13 @@ def _num_ok(tok, allowed):
 
 
 def _call_json(system, user, schema, effort="medium", max_tokens=16000):
-    """回傳 (dict, meta)。用 structured outputs 保證 JSON; 拒答/錯誤 → 例外"""
+    """回傳 (dict, meta)。用 structured outputs 保證 JSON; 拒答/錯誤 → 例外。後端見 claude_cli.backend()"""
+    from . import claude_cli as CLI
+    if CLI.backend() == "cli":
+        load_env()
+        r = CLI.json_call(model(), system=system, user=user, schema=schema, effort=effort, timeout=CLI_TIMEOUT_S, retries=2)
+        return json.loads(r.to_dict()["content"][-1]["text"]), dict(model=r.model, input_tokens=int(r.usage.input_tokens),
+                                                                  output_tokens=int(r.usage.output_tokens), request_id=r.id)
     import anthropic
     c = client()
     kw = dict(model=model(), max_tokens=max_tokens, system=system, messages=[{"role": "user", "content": user}],

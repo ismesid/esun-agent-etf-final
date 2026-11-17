@@ -2,6 +2,7 @@
 Claude 事件研究 (兩步):
   1. discover_news: web_search 伺服器工具 (allowed_domains = 白名單 hostname) 只用來找候選網址。模型文字不採用;
      程式只從 web_search_tool_result 取 URL, 再交給 sources.fetch_news (受控抓取、快照)。
+     CLI 後端 (2026-11-17 起預設) 改用 Claude Code 的 WebSearch, 網址同樣只取工具的結構化結果, 並先剔除白名單外的 hostname (見 live/claude_cli.py)。
   2. analyze: 只給 EvidencePack (已快照、已過時點檢查的文件摘錄)、F4 基線與程式產生的 MEMORY.md, 以結構化輸出 (json_schema) 回傳
      投資論點卡、A/B 建議與解除 (LIFT) 提案。模型不能輸出權重、股數、λ、現金或任何上限; 結果一律再經 validate.py 驗證。C (換股) 已關閉。
 預算: 呼叫次數、搜尋次數、token、估計成本、總時間皆有上限 (configs/event_overlay.json limits); 超過 → BudgetExceeded。
@@ -148,7 +149,12 @@ def _inaccessible(e):
 
 
 def _create(client, cfg, *, system, messages, tools=None, effort="medium", max_tokens=16000, output_format=None, stream=False):
-    """Claude 呼叫 (伺服器端 fallback 預設開啟; 舊 SDK 不支援 → 一般呼叫)。拒答/截斷 → 例外"""
+    """Claude 呼叫。後端由 RV1_LLM_BACKEND 決定: cli (預設, 訂閱額度, live/claude_cli.py) 或 api
+    (伺服器端 fallback 預設開啟; 舊 SDK 不支援 → 一般呼叫)。拒答/截斷/CLI 失敗 → 例外"""
+    from ..live import claude_cli as CLI
+    if CLI.backend() == "cli":
+        return CLI.create(cfg["model"], system=system, messages=messages, tools=tools, effort=effort, output_format=output_format,
+                          timeout=cfg["limits"]["api_timeout_s"], retries=cfg["limits"]["api_max_retries"])
     from ..live.llm import client as mk_client
     c = client or mk_client()
     oc = {"effort": effort}

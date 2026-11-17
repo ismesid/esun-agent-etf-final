@@ -1,0 +1,19 @@
+{
+ "accepted": {
+  "A": [],
+  "B": [],
+  "LIFT": []
+ },
+ "rejected": [],
+ "cards": {
+  "C1": {
+   "ok": false,
+   "problems": [
+    "「超預期/共識」沒有引文支持"
+   ],
+   "ticker": "2360",
+   "action": "HOLD",
+   "event_id": "2360:E120c25d56be0"
+  }
+ }
+}

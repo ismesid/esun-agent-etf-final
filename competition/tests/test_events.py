@@ -181,10 +181,20 @@ def test_budget_caps():
     with pytest.raises(R.BudgetExceeded): b.check("x")
 
 
-def test_api_failures_do_not_raise_and_search_degrades():
+def test_api_failures_do_not_raise_and_search_degrades(monkeypatch):
+    monkeypatch.setenv("RV1_LLM_BACKEND", "api")
     class Boom:
         def with_options(self, **k): return self
         @property
         def beta(self): raise RuntimeError("HTTP 529 overloaded")
     urls, cov, errs = R.discover_news([("2330", "台積電")], window_text="x", cfg=CFG, client=Boom())
     assert urls == [] and cov["2330"] == "SEARCH_FAILED" and errs
+
+
+def test_cli_failures_do_not_raise_and_search_degrades(monkeypatch):
+    import subprocess
+    from src.live import claude_cli as CLI
+    monkeypatch.setenv("RV1_LLM_BACKEND", "cli")
+    monkeypatch.setattr(CLI, "_spawn", lambda a, **k: subprocess.CompletedProcess(a, 1, b"", b"Claude AI usage limit reached"))
+    urls, cov, errs = R.discover_news([("2330", "台積電")], window_text="x", cfg=CFG)
+    assert urls == [] and cov["2330"] == "SEARCH_FAILED" and any("usage limit" in e for e in errs)

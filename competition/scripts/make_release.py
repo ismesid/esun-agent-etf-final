@@ -10,7 +10,7 @@ cv = D.code_version(); tz = dt.timezone(dt.timedelta(hours=8)); ec = EC.load()
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 files = sorted(set(glob.glob(os.path.join(RV, "src", "**", "*.py"), recursive=True) + glob.glob(os.path.join(RV, "configs", "*")) +
                    glob.glob(os.path.join(RV, "scripts", "*.py")) + glob.glob(os.path.join(RV, "tests", "*.py")) +
-                   glob.glob(os.path.join(RV, "tests", "event_cases", "*.json")) + [os.path.join(RV, f) for f in ("run_pipeline.py", "README.md")] + glob.glob(os.path.join(RV, "evidence", "official_1018", "*.json"))))
+                   glob.glob(os.path.join(RV, "tests", "event_cases", "*.json")) + glob.glob(os.path.join(RV, "tests", "fixtures", "*.jsonl")) + [os.path.join(RV, f) for f in ("run_pipeline.py", "README.md")] + glob.glob(os.path.join(RV, "evidence", "official_1018", "*.json"))))
 os.makedirs(os.path.join(RV, "releases"), exist_ok=True)
 zp = os.path.join(RV, "releases", f"{cv.replace(':', '_')}.zip")
 with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:

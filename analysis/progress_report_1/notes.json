@@ -1,0 +1,20 @@
+[
+  "Hi, we are Team 11586.",
+  "Here is our outline.",
+  "We compete in E.SUN Bank's AI Agent Fund Manager contest: a simulated one-billion-dollar fund, 150 Taiwan stocks, 24 trading days, ranked only by return, and no human may decide the trades. Our question: can public data reveal signals that are real, and still profitable after costs?",
+  "We follow the five knowledge-discovery stages across three kinds of data; the label at the top left of each slide shows the stage.",
+  "These are the raw data. Licensed TEJ tables, obtained through the Department of Quantitative Finance, QF, are clean but have missing and stale values. The graph comes from annual-report PDFs that name companies, not stock codes. News timestamps are in UTC, numbers often belong to another company, and one story appears many times.",
+  "Exploring changed our plans. Today's stock list makes the past look twice as good, so we rebuild the list every year. Short-term reversal predicted best but traded too fast to beat the market after costs.",
+  "Preprocessing fixes each numbered problem. Above all, every value is used only after it became public; ignoring timing once overstated an effect by half.",
+  "Each of 271 factors becomes a daily percentile rank, rescaled to a z-score. The composite weights factors by their past correlation with returns, and the portfolio tilts market-cap weights toward high scores.",
+  "For the graph, nodes are companies and edges are five public relationships, such as customers named in annual reports, shared shareholders, or similar patents. Each edge counts only from its public date, and all edges weigh the same: few reports give shares, and weighting by them showed no detectable difference.",
+  "For text, the unit is an event, not an article. We fix the time, give each number to the right company, merge duplicate stories, and score growth from minus one to one.",
+  "To mine the tables, a five-gate funnel applies Newey–West tests, Holm and Benjamini–Hochberg corrections, clustering and blocked cross-validation. Four factors survive.",
+  "LightGBM on 235 of those factors ranked slightly better but traded four times as much, so after costs it earned a fifth as much. A slower version fixed turnover but lost the edge.",
+  "A stock's graph signal is its neighbors' average market-adjusted return. In rank regressions with controls and a permutation test, business groups, patent peers, customers and text peers passed, but adding them to the strategy did not help.",
+  "For text, an event study subtracts a placebo built from random days. Revenue news showed nothing; only attention and disposition notices passed, with five out-of-sample events, so they serve as a risk flag.",
+  "Over 48 simulated seasons, the four factors beat the benchmark by 0.71 points a season, with a confidence interval from 0.43 to 1.15. Re-selecting factors from past data gave only 0.25, so part of the edge is hindsight.",
+  "Since October 27 the system submits every night. Rules set every share count; the AI may only pause buying or trim, backed by an official document. Two days in, we were up 1.9 percent: far too early to judge.",
+  "Thank you.",
+  "(Appendix, not narrated.)"
+]

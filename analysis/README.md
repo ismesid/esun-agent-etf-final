@@ -14,6 +14,15 @@
    - 大檔或含新聞原文的，放 `data/derived/NN_名稱/`，不進 git。
 5. **結束**：填 README 的「結果」和「結論」，並在下表加一行。
 
+## 進度報告
+
+每次報告一個資料夾，放在這裡，方便前後對照。
+
+| 資料夾 | 時間 | 負責 | 狀態 |
+|---|---|---|---|
+| [progress_report_1/](progress_report_1/README.md) | 2026-10-29 | TyrannosaurusR | 完成 |
+| progress_report_2/ | 比賽中期 | Linda Lin | 規劃中 |
+
 ## 分析列表
 
 | # | 名稱 | 問題 | 狀態 |

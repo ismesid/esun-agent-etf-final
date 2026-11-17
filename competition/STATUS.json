@@ -1,6 +1,6 @@
 {
  "version": "remediation_v1",
- "updated_at": "2026-10-26 (allow_enabled=true: 事件層 A+B 自 T=10/27 起 enabled, 使用者 10/23 決定、10/26 晚上線; 程式同 rv1:64f7a8079379)",
+ "updated_at": "2026-11-17 (Claude 呼叫改走 Claude Code CLI 訂閱額度 (API 額度 11/12 晚起用完), 使用者 11/17 決定; RV1_LLM_BACKEND=api 可切回; 交易邏輯不變, 回歸雜湊 6ddb5d78 不變)",
  "phases": {
   "P0_baseline": "VERIFIED",
   "P1_rules_contract": "VERIFIED (rules-v2; AS 權重口徑、減資、費用取整、作廢日費用 = UNKNOWN)",
@@ -13,7 +13,7 @@
   "P8_final_delivery": "VERIFIED"
  },
  "preregistration_sha256": "61036d4231ba912fb29b09c284192555ddc182a5a777cdaf9b97b206d695e14b",
- "tests": "175 passed, 1 skipped (funnel_result.pkl 不在這台機器; allow_enabled 開關兩種值都過)",
+ "tests": "191 passed, 1 skipped (funnel_result.pkl 不在這台機器; allow_enabled 開關兩種值都過; CLI 後端測試不呼叫真實 CLI)",
  "production_ready": "CONDITIONAL (見 GO_NO_GO.md)",
  "blocking": [
   "10/19–10/23 影子演練需自然時間",
@@ -22,5 +22,5 @@
   "AS 權重口徑 (主辦方)"
  ],
  "next_command": "E2546 的機器每晚 19:30 後: D:\\esun-agent-fund\\daily.cmd (= daily.py fetch --date <d> ; daily.py run --trade-date <T> [--first-day | --datapack ...])",
- "release": "rv1:247f55e8232d"
+ "release": "rv1:8228e1d6ee2b"
 }
