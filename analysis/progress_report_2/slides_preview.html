@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中期檢討簡報</title>
+<style>
+:root{--bg:#FBFBF8;--bg2:#EEF2F7;--ink:#14213D;--soft:#4A5568;--blue:#1F63B8;--orange:#C2501F;--line:#D5DBE3;--dark:#14213D}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#2b2f36;font-family:"Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;overflow:hidden}
+#app{display:flex;height:100%}
+#nav{width:300px;background:#1b1f26;color:#cfd6e2;overflow-y:auto;padding:18px 0;flex-shrink:0}
+#nav h4{font-size:15px;color:#8FB8EE;padding:14px 18px 6px;letter-spacing:1px}
+#nav a{display:block;padding:7px 18px 7px 26px;font-size:14px;color:#cfd6e2;text-decoration:none;cursor:pointer;line-height:1.4}
+#nav a:hover{background:#2a3140}
+#nav a.on{background:#1F63B8;color:#fff}
+#stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
+#hint{position:absolute;bottom:10px;right:18px;color:#8a93a3;font-size:13px}
+.slide{position:absolute;width:1920px;height:1080px;transform-origin:center center;display:none;padding:112px 128px 160px;background:var(--bg);color:var(--ink);flex-direction:column;gap:28px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.slide.on{display:flex}
+.alt{background:var(--bg2)}
+.dark{background:var(--dark);color:#F4F1EA}
+.eyebrow{font-size:26px;font-weight:700;color:var(--blue);letter-spacing:2px}
+.dark .eyebrow{color:#8FB8EE}
+h1{font-size:88px;font-weight:700;line-height:1.15}
+h2{font-size:52px;font-weight:700;line-height:1.25}
+p{font-size:28px;line-height:1.5;color:var(--soft)}
+.dark p{color:#C9D3E3}
+.lead{font-size:34px}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#7A8597}
+.split{display:flex;gap:48px;align-items:flex-start}
+.figure{width:1040px;height:560px;object-fit:contain;background:#FCFCFB;border-radius:12px;border:1px solid var(--line)}
+.fig2{width:808px;height:400px;object-fit:contain;background:#FCFCFB;border-radius:12px;border:1px solid var(--line)}
+.side{display:flex;flex-direction:column;gap:20px;width:576px}
+.row{display:flex;gap:48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:8px}
+.card .tag{font-size:24px;font-weight:700;color:var(--blue)}
+.card.guess{background:#FFF6EE;border-color:#F1C9AE}
+.card.guess .tag{color:var(--orange)}
+.card .body{font-size:26px;line-height:1.5;color:var(--ink)}
+.toc-row{display:flex;gap:32px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.toc-num{font-size:44px;font-weight:700;color:var(--blue);width:80px}
+.toc-name{font-size:34px;font-weight:700;color:var(--ink);width:520px}
+.toc-desc{font-size:28px;width:820px}
+.toc-pg{font-size:28px;color:#7A8597;width:160px;text-align:right}
+.stats{display:flex;gap:40px}
+.stat{display:flex;flex-direction:column;gap:6px;padding:28px 32px;background:#fff;border:1px solid var(--line);border-radius:14px;width:520px}
+.stat .num{font-size:92px;font-weight:700;color:var(--ink);line-height:1.1}
+.stat .num.blue{color:var(--blue)}
+.stat .lab{font-size:26px}
+table{border-collapse:collapse;font-size:26px;color:var(--ink);width:100%}
+th{text-align:left;padding:14px 16px;border-bottom:2px solid var(--ink);font-size:26px}
+td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+.pending{background:#fff;border:2px dashed #AAB4C3;border-radius:14px;padding:32px 40px;display:flex;flex-direction:column;gap:12px}
+.pending .tag{font-size:28px;font-weight:700;color:var(--orange)}
+.notes{position:absolute;left:0;right:0;bottom:0;transform:translateY(100%);}
+#script{position:absolute;left:0;right:0;bottom:0;background:#11151b;color:#dfe5ee;font-size:15px;line-height:1.6;padding:10px 18px;display:none;max-height:120px;overflow:auto}
+#script.on{display:block}
+</style>
+</head>
+<body>
+<div id="app">
+<nav id="nav"></nav>
+<div id="stage">
+<div id="hint">← → 換頁　N 顯示講稿</div>
+<div id="script"></div>
+
+<!-- 1 封面 -->
+<section class="slide dark" data-sec="開場" data-title="封面" data-note="第二次進度報告，比賽中期檢討。">
+<p class="eyebrow">資料探勘期末專題・第二次進度報告</p>
+<div style="height:40px"></div>
+<h1>AI 主動式 ETF<br>比賽中期檢討</h1>
+<p class="lead">成績從哪裡來？AI 幫上忙了嗎？放寬權限會不會更好？</p>
+<div style="height:80px"></div>
+<p>TyrannosaurusR・gracee1109・guaisme・Linda Lin　｜　2026-11-19　｜　資料到 11/16 收盤</p>
+</section>
+
+<!-- 2 目錄 -->
+<section class="slide" data-sec="開場" data-title="目錄" data-note="今天依照五段來報告：先診斷結果，再看 AI 的實際貢獻，接著驗證放寬權限的替代設計，最後總結。">
+<p class="eyebrow">目錄</p>
+<h2>七個問題，分五段回答</h2>
+<div>
+<div class="toc-row" data-go="3"><p class="toc-num">0</p><p class="toc-name">開場</p><p class="toc-desc">比賽與系統、目前排名、思考流程、資料與前處理</p><p class="toc-pg">p.3–6</p></div>
+<div class="toc-row" data-go="7"><p class="toc-num">1</p><p class="toc-name">結果診斷（01、06）</p><p class="toc-desc">賠 12.5% 是誰造成的？為什麼第 217 名？</p><p class="toc-pg">p.7–10</p></div>
+<div class="toc-row" data-go="11"><p class="toc-num">2</p><p class="toc-name">AI 實際貢獻（02、03）</p><p class="toc-desc">比賽中的 AI 改到委託了嗎？全權交給 AI 呢？</p><p class="toc-pg">p.11–13</p></div>
+<div class="toc-row" data-go="14"><p class="toc-num">3</p><p class="toc-name">替代設計驗證（04、05）</p><p class="toc-desc">拿掉規則問個股漲跌；讀市場新聞調現金</p><p class="toc-pg">p.14–17</p></div>
+<div class="toc-row" data-go="18"><p class="toc-num">4</p><p class="toc-name">總結與下一步</p><p class="toc-desc">各環節對淨值的影響、證據強度、困難與計畫</p><p class="toc-pg">p.18–19</p></div>
+</div>
+</section>
+
+<!-- 3 比賽與系統 -->
+<section class="slide alt" data-sec="開場" data-title="比賽與系統" data-note="這是玉山的 AI 主動式 ETF 比賽，一個月、十億模擬資金、三百九十三隊。我們的系統由四因子規則選出二十二檔股票，Claude 只負責在出現重大利空時踩煞車，而且條件定得很嚴。">
+<p class="eyebrow">0・開場｜比賽與系統</p>
+<h2>四因子規則選 22 檔，Claude 只在出事時踩煞車</h2>
+<div class="row">
+<div class="side" style="width:760px">
+<div class="card"><p class="tag">比賽</p><p class="body">玉山 AI 主動式 ETF 模擬交易，10/26～11/27，10 億元模擬資金，393 隊。每日送件、以當日均價成交、現金須低於 25%、違規 3 次取消資格。</p></div>
+<div class="card"><p class="tag">兩條沒接上送件的支線</p><p class="body">Claude 改寫每日報告文字；組員的「AI 全權選股」實驗。</p></div>
+</div>
+<div class="side" style="width:856px">
+<div class="card"><p class="tag">送件流程</p><p class="body">① 150 檔股票池<br>② 四因子分數：殖利率、60 日上漲天數、營收驚喜、外資持股<br>③ 選出 22 檔與權重<br>④ Claude 事件層：只能暫緩買進或減碼，且只限「一手公告證實的重大事件」<br>⑤ 送件</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4 排名 -->
+<section class="slide" data-sec="開場" data-title="目前成績與排名" data-note="到十一月十六日，我們虧損百分之十二點五，排第兩百一十七名，大約在中間。同規則照市值買的基準也虧了百分之十二。">
+<p class="eyebrow">0・開場｜目前成績與排名</p>
+<h2>到 11/16：虧損 12.51%，第 217／393 名，大約在正中間</h2>
+<div class="stats">
+<div class="stat"><p class="num blue">−12.51%</p><p class="lab">累積報酬（10/27～11/16）</p></div>
+<div class="stat"><p class="num blue">217／393</p><p class="lab">總排名（第 55 百分位）；學生組 178／306</p></div>
+<div class="stat"><p class="num">−11.97%</p><p class="lab">同規則、照市值配置的基準 E0</p></div>
+</div>
+<div class="stats">
+<div class="card" style="width:800px"><p class="tag">前段門檻</p><p class="body">第 1 名 −2.09%、第 10 名 −4.95%、第 50 名 −7.09%</p></div>
+<div class="card" style="width:824px"><p class="tag">注意</p><p class="body">平台總隊數每天在變（466 → 393），所以名次一律看百分位</p></div>
+</div>
+</section>
+
+<!-- 5 思考流程 -->
+<section class="slide alt" data-sec="開場" data-title="思考流程" data-note="分析分三步。先診斷結果：虧損和排名是怎麼來的。再看 AI 實際做了什麼。最後測試替代設計：如果放寬 AI 的權限，它能不能幫上忙。所有判斷標準都在看結果之前寫好，並請獨立的 AI 審查。">
+<p class="eyebrow">0・開場｜這次分析的思考流程</p>
+<h2>先找結果從哪來，再看 AI 有沒有幫忙，最後測放寬權限</h2>
+<div class="split">
+<img class="figure" src="figures/f00_flow.png" alt="思考流程圖">
+<div class="side">
+<div class="card"><p class="tag">三個階段</p><p class="body">結果診斷 → AI 實際貢獻 → 替代設計驗證，最後依證據強度排序下一步。</p></div>
+<div class="card"><p class="tag">守則</p><p class="body">判斷標準在看結果前寫死；每個實驗都經獨立 AI 審查；給 AI 的資料只用當時拿得到的，並分開發集與測試集。</p></div>
+</div>
+</div>
+</section>
+
+<!-- 6 資料 -->
+<section class="slide" data-sec="開場" data-title="資料與前處理" data-note="資料方面，所有績效數字都先對帳到官方，差零元。給 AI 預測用的新聞和公告全部重新抓取，只用預測當天早上八點半以前發布的，並把開發集和測試集分開，避免偷看答案。">
+<p class="eyebrow">0・開場｜資料與前處理</p>
+<h2>績效數字先對帳到官方；給 AI 的資料只用當時拿得到的</h2>
+<table>
+<tr><th style="width:32%">資料</th><th style="width:14%">用在</th><th>前處理</th></tr>
+<tr><td>平台每日快照：成交 44 筆、淨值、持股、前 50 名排名</td><td>01、06</td><td>用成交重建每日淨值，與官方差 0 元；名次換成百分位</td></tr>
+<tr><td>TEJ 股價（2018～10/14）＋證交所／櫃買每日行情</td><td>01、04、05 的答案</td><td>含息報酬、兩段銜接；市場模型異常報酬（120 日估計）</td></tr>
+<tr><td>比賽存檔：84 次 AI 呼叫、40 張評估卡、17 個送件紀錄</td><td>02、03</td><td>逐筆比對委託；卡片遮名後由三位 AI 編碼者多數決</td></tr>
+<tr><td>重抓公告與新聞：重大訊息、注意／處置股、鉅亨網</td><td>04、05 的輸入</td><td>只收預測當天 08:30 前發布；遮名組遮公司名、代號、日期、金額</td></tr>
+</table>
+</section>
+
+<!-- 7 01a -->
+<section class="slide" data-sec="結果診斷（01、06）" data-title="01 虧損來自大盤" data-note="第一個問題，虧損從哪來？我們只比基準多輸零點五個百分點，在正常範圍內。曝險比預期保守，少跌了一點六；但幾檔電子股大跌，選股落後二點二。">
+<p class="eyebrow">1・結果診斷｜01 比賽表現</p>
+<h2>虧損幾乎全來自大盤：只比 E0 多輸 0.54 點</h2>
+<div class="split">
+<img class="figure" src="figures/f01_bridge.png" alt="E0 到實際報酬的拆解">
+<div class="side">
+<div class="card"><p class="tag">結論</p><p class="body">差距在回測的正常範圍（±1.95 點）內。實際 β 0.86，比回測估的 1.14 保守，少跌約 1.6 點；選股落後約 2.2 點，集中在 2360、3037（各跌約 35%）、2383、2303。台積電與 E0 同權重，影響趨近於零。</p></div>
+<div class="card guess"><p class="tag">推測</p><p class="body">大跌的幾檔，營收驚喜與外資持股都排前 20%，像熱門電子股一起回吐——事後找到的共同點，尚未驗證。</p></div>
+</div>
+</div>
+</section>
+
+<!-- 8 01b -->
+<section class="slide alt" data-sec="結果診斷（01、06）" data-title="01 分數與持股的落差" data-note="另一個發現：分數越高的股票跌得越少，但我們的持股只有一半在分數前段，可能是組合建構稀釋了訊號，這需要回測確認。">
+<p class="eyebrow">1・結果診斷｜01 比賽表現（探索性）</p>
+<h2>分數有訊號，但沒有充分反映在持股上</h2>
+<div class="split">
+<img class="figure" src="figures/f02_quintile.png" alt="分數五分位報酬">
+<div class="side">
+<div class="card"><p class="tag">觀察</p><p class="body">分數越高跌越少；等權買分數前 22 名 −10.3%，勝過 E0（−12.0%）與我們（−12.5%），但我們只持有其中 10 檔。</p></div>
+<div class="card guess"><p class="tag">推測</p><p class="body">組合仍以市值為主、分數只做小幅調整，稀釋了排序優勢。只有一期、未扣成本，看過結果才做的觀察。</p></div>
+</div>
+</div>
+</section>
+
+<!-- 9 06a -->
+<section class="slide" data-sec="結果診斷（01、06）" data-title="06 排名跟著大盤走" data-note="第二個問題，為什麼排第兩百一十七？我們的名次跟著大盤上下，反彈日升到前三分之一，大跌日掉回中間，選舉那週之後就定型了。">
+<p class="eyebrow">1・結果診斷｜06 排名與同儕</p>
+<h2>名次跟著大盤走，選舉週連續大跌後就定型</h2>
+<div class="split">
+<img class="figure" src="figures/f03_rank.png" alt="每日百分位與累積報酬">
+<div class="side">
+<div class="card"><p class="tag">結論</p><p class="body">反彈日我們升到前 1/3，大跌日掉到中間偏後。最後一天的前 50 名，10/27 時只有 12 隊在前 50，11/09 已有 34 隊。</p></div>
+<div class="card"><p class="tag">注意</p><p class="body">總隊數每天在變，名次以百分位比較。</p></div>
+</div>
+</div>
+</section>
+
+<!-- 10 06b -->
+<section class="slide alt" data-sec="結果診斷（01、06）" data-title="06 差距在大跌日" data-note="我們和第五十名的差距，幾乎都出在五個大跌日。大盤下跌時，前五十名只跟跌四成，我們跟跌九成。這說明我們的落後來自曝險接近大盤；至於前段隊伍是能力還是運氣，十五天分不出來。">
+<p class="eyebrow">1・結果診斷｜06 排名與同儕</p>
+<h2>跟第 50 名的 5.4 點差距，幾乎都在 5 個大跌日</h2>
+<div class="row">
+<img class="fig2" src="figures/f04_bigdays.png" alt="大跌日單日報酬">
+<img class="fig2" src="figures/f05_capture.png" alt="跟漲跟跌比例">
+</div>
+<div class="row">
+<div class="card" style="width:808px"><p class="tag">結論</p><p class="body">下跌時前 50 名只跟跌四成、我們九成。若沒有選股能力，β 要低於 0.59 才進前 50，我們是 0.86——落後用「曝險接近大盤」就足以解釋。</p></div>
+<div class="card guess" style="width:808px"><p class="tag">推測</p><p class="body">前段隊伍跌得少，可能是持股保守、看壞減碼，或 393 隊中押對方向的運氣；15 天分不出來，且只看得到當天前 50 的隊。</p></div>
+</div>
+</section>
+
+<!-- 11 02a -->
+<section class="slide" data-sec="AI 實際貢獻（02、03）" data-title="02 AI 沒改到委託" data-note="第三個問題，AI 有沒有幫上忙？沒有。它十二天讀了近三千則證據、寫了四十張評估卡，但一筆委託都沒改到。不是 AI 看漏，而是規則把煞車條件定得太窄，它判斷是利空的卡，全部被規則擋下。">
+<p class="eyebrow">2・AI 實際貢獻｜02 比賽中的 AI</p>
+<h2>AI 每天都在讀，但一筆委託都沒改到</h2>
+<div class="split">
+<img class="figure" src="figures/f06_funnel.png" alt="證據漏斗">
+<div class="side">
+<div class="card"><p class="tag">結論</p><p class="body">17 個送件紀錄逐筆比對，三份委託完全相同。符合規則的重大事件 0 件；AI 判成利空的 5～7 張卡全部被規則擋住。以規則自己的標準，漏判 0 件。</p></div>
+<div class="card guess"><p class="tag">推測</p><p class="body">AI 真正覺得不妙的消息（需求轉弱、存貨跌價、選後政策）都因「只有新聞」被擋。放寬後對不對，由 04 回答。</p></div>
+</div>
+</div>
+</section>
+
+<!-- 12 02b -->
+<section class="slide alt" data-sec="AI 實際貢獻（02、03）" data-title="02 沒出手吃虧了嗎" data-note="沒出手有沒有吃虧？目前看不出來。幾個事後大跌的個案，AI 對公告的解讀都沒錯，跌幅看起來另有原因。">
+<p class="eyebrow">2・AI 實際貢獻｜02 比賽中的 AI</p>
+<h2>沒出手，事後看吃虧了嗎？目前看不出來</h2>
+<div class="row">
+<div class="side" style="width:808px">
+<div class="card"><p class="tag">描述（只有 11 天）</p><p class="body">AI 寫過卡的股票，之後 5 天反而比同一天沒卡的候選股好約 1.9 點；「之後 5 天跌超過 5%」的比例，有卡 23%、沒卡 27%。</p></div>
+<div class="card"><p class="tag">文字層</p><p class="body">另一個 AI 角色只改寫報告文字（13 天改 841 欄），委託與數值完全相同。</p></div>
+</div>
+<div class="side" style="width:808px">
+<div class="card guess"><p class="tag">兩個大跌個案</p><p class="body">10/27 聯電：AI 讀到子公司人事異動，之後 5 天 −10.1%。<br>11/02 致茂：會計師內部輪調，之後 −13.0%。<br>AI 對公告的解讀都沒錯，跌幅看不出跟公告有關。</p></div>
+</div>
+</div>
+</section>
+
+<!-- 13 03 -->
+<section class="slide" data-sec="AI 實際貢獻（02、03）" data-title="03 全權選股實驗" data-note="第四個問題：如果把選股全權交給 AI 呢？組員的實驗沒有贏過規則，我們檢查過，結論可信。輸的主要是 AI 太常換股造成的交易成本，選股本身差距很小。">
+<p class="eyebrow">2・AI 實際貢獻｜03 AI 全權選股實驗</p>
+<h2>全權交給 AI 選股也沒贏規則，輸在換手成本</h2>
+<div class="split">
+<img class="figure" src="figures/f07_branch.png" alt="回測報酬與落後組成">
+<div class="side">
+<div class="card"><p class="tag">結論</p><p class="body">84 次呼叫逐份檢查：沒看到未來資料、事後沒往有利方向改規則。落後 2.42 點中 2.10 點是交易成本（換手 4.7 倍）。IC 0.05 量級大概沒有額外能力，更小的排除不了。</p></div>
+<div class="card guess"><p class="tag">推測</p><p class="body">若再試，應限制換手，或讓 AI 在規則結果上微調，而不是從頭選股。</p></div>
+</div>
+</div>
+</section>
+
+<!-- 14 04a -->
+<section class="slide alt" data-sec="替代設計驗證（04、05）" data-title="04 設計" data-note="第五個問題：如果拿掉規則呢？我們直接問 AI 每檔股票會漲還是跌，再看它說漲和說跌的股票，事後差多少，並和隨機猜比較。">
+<p class="eyebrow">3・替代設計驗證｜04 事件與 AI 預期</p>
+<h2>拿掉規則，直接問 AI「這檔會漲還是跌」</h2>
+<div class="row">
+<div class="side" style="width:808px">
+<div class="card"><p class="tag">做法</p><p class="body">每檔股票最近 30 天的公告與新聞交給 Sonnet 5.5，回答漲／跌／無影響。測試期 10/27～11/16，1,053 筆，依固定隨機順序跑到 11/19 03:00。</p></div>
+<div class="card"><p class="tag">唯一的主檢定</p><p class="body">「AI 說漲」減「AI 說跌」的事後異常報酬：90% 信賴區間下限 &gt; 0，且贏過同一天隨機打亂答案。</p></div>
+</div>
+<div class="side" style="width:808px">
+<div class="card"><p class="tag">防偷看</p><p class="body">模型訓練資料只到 2026-06；只用 08:30 前的資訊；遮名組測 AI 是否只靠公司印象。</p></div>
+<div class="card"><p class="tag">敏感度（看結果前寫死）</p><p class="body">扣掉產業行情、開盤起算（08:30 後才交易得到）、動能規則對照、逐日剔除、交易成本門檻。</p></div>
+</div>
+</div>
+</section>
+
+<!-- 15 04b -->
+<section class="slide" data-sec="替代設計驗證（04、05）" data-title="04 結果（待補）" data-note="（11/19 03:00 後依結果填入）">
+<p class="eyebrow">3・替代設計驗證｜04 事件與 AI 預期</p>
+<h2>04 結果：11/19 03:00 停跑後填入</h2>
+<div class="pending">
+<p class="tag">四種預備寫法（擇一）</p>
+<p class="body" style="font-size:26px;color:var(--ink)">A. 有預測力，且扣掉產業仍成立 → 規則擋掉了有用的判斷，期末做影子測試<br>B. 有預測力，但大部分來自產業 → 還不能說 AI 會挑個股<br>C. 沒有證據，且可排除付得起交易成本的效果 → 事件層維持或移除<br>D. 沒有證據，樣本也排除不了 → 不足以判斷，期末需更多樣本</p>
+</div>
+</section>
+
+<!-- 16 05a -->
+<section class="slide alt" data-sec="替代設計驗證（04、05）" data-title="05 設計與天花板" data-note="第六個問題：AI 能不能讀總體新聞、幫我們避開大跌？先看天花板：就算每次大跌都事先知道，把現金拉到上限，也只少跌五個百分點，大約到前五十名門檻。">
+<p class="eyebrow">3・替代設計驗證｜05 總體與市場事件</p>
+<h2>讀市場新聞調現金：先看天花板只有約 5 點</h2>
+<div class="row">
+<img class="fig2" src="figures/f08_cash.png" alt="現金情境淨值">
+<img class="fig2" src="figures/f09_where.png" alt="天花板與排名門檻">
+</div>
+<div class="row">
+<div class="card" style="width:808px"><p class="tag">做法</p><p class="body">每天 08:30 讀前 3 天台股新聞，預測大盤 1／3 日方向，建議現金：維持／12%／24%。現金是規則內唯一合法的避險工具。</p></div>
+<div class="card" style="width:808px"><p class="tag">天花板</p><p class="body">每個下跌日都事先知道、拉到 24% 現金，也只少跌約 5 點，大約到前 50 名門檻，離前 10 名還很遠。</p></div>
+</div>
+</section>
+
+<!-- 17 05b -->
+<section class="slide" data-sec="替代設計驗證（04、05）" data-title="05 結果（待補）" data-note="（11/19 03:00 後依結果填入）">
+<p class="eyebrow">3・替代設計驗證｜05 總體與市場事件</p>
+<h2>05 結果：11/19 03:00 停跑後填入</h2>
+<div class="pending">
+<p class="tag">會報的內容</p>
+<p class="body" style="font-size:26px;color:var(--ink)">• 照 AI 建議的淨值，落在「實際」與「完美預知」之間哪裡；有沒有贏過「每天持有同樣平均現金」<br>• AI 的 1 日判斷是否只是反映已公開的隔夜美股<br>• 大跌日 AI 事前說了什麼；選舉與黃仁勳兩個個案（事後挑選，只當說明）</p>
+</div>
+</section>
+
+<!-- 18 總結 -->
+<section class="slide dark" data-sec="總結與下一步" data-title="總結" data-note="總結：我們的成績幾乎就是大盤；AI 在比賽中沒有改到任何一筆委託；放寬權限有沒有價值，看第五個實驗的結果；至於靠 AI 調現金，效果有天花板。">
+<p class="eyebrow">4・總結</p>
+<h2 style="color:#F4F1EA">成績≈大盤；AI 沒改到委託；放寬權限的價值看 04，調現金有天花板</h2>
+<table style="color:#F4F1EA">
+<tr><th style="border-color:#8FB8EE;width:30%">環節</th><th style="border-color:#8FB8EE;width:44%">對淨值的影響</th><th style="border-color:#8FB8EE">證據強度</th></tr>
+<tr><td style="border-color:#3a4766">四因子規則選股</td><td style="border-color:#3a4766">比 E0 少 0.54 點，在正常範圍內</td><td style="border-color:#3a4766">中（只有一期）</td></tr>
+<tr><td style="border-color:#3a4766">組合曝險</td><td style="border-color:#3a4766">排名落後的主因</td><td style="border-color:#3a4766">中（15 天、選擇偏誤）</td></tr>
+<tr><td style="border-color:#3a4766">比賽中的事件層</td><td style="border-color:#3a4766">0</td><td style="border-color:#3a4766">強（逐筆比對）</td></tr>
+<tr><td style="border-color:#3a4766">AI 全權選股（未送件）</td><td style="border-color:#3a4766">回測輸 2.4 點，主要是換手</td><td style="border-color:#3a4766">中</td></tr>
+<tr><td style="border-color:#3a4766">放寬後的個股判斷（04）</td><td style="border-color:#3a4766">待補</td><td style="border-color:#3a4766">待補</td></tr>
+<tr><td style="border-color:#3a4766">AI 調現金（05）</td><td style="border-color:#3a4766">待補；天花板約 5 點</td><td style="border-color:#3a4766">天花板：中</td></tr>
+</table>
+</section>
+
+<!-- 19 下一步 -->
+<section class="slide alt" data-sec="總結與下一步" data-title="困難與下一步" data-note="遇到的困難是 AI 額度與運作穩定，事件層曾停擺四天，現在已修好。下一步依證據強度：先依實驗結果決定事件層要放寬還是移除，再回測組合曝險和組合建構，AI 調現金放最後。謝謝。">
+<p class="eyebrow">4・總結｜困難與下一步</p>
+<h2>下一步依證據強度排序</h2>
+<div class="row">
+<div class="side" style="width:640px">
+<div class="card"><p class="tag">遇到的困難</p><p class="body">事件層 11/12 起因逾時與 API 額度停擺 4 個交易日（已修好）。<br>AI 額度有限，04 只能依隨機順序跑到 03:00。<br>只有 15 天、多數是跌日，很多結論只能描述。</p></div>
+</div>
+<div class="side" style="width:976px">
+<div class="card"><p class="tag">1　依 04 決定事件層</p><p class="body">放寬（先做只記錄、不下單的影子測試）或移除。</p></div>
+<div class="card"><p class="tag">2　回測組合曝險與集中度</p><p class="body">調低曝險等於押大盤方向，要看長期報酬與波動的取捨。</p></div>
+<div class="card"><p class="tag">3　組合更貼近分數</p><p class="body">回測「分數排序充分反映在持股」的組合建構。</p></div>
+<div class="card"><p class="tag">4　AI 調現金</p><p class="body">天花板低，優先度最後。</p></div>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+const nav=document.getElementById('nav'),scr=document.getElementById('script');
+let last='';S.forEach((s,i)=>{const sec=s.dataset.sec;if(sec!==last){const h=document.createElement('h4');h.textContent=sec;nav.appendChild(h);last=sec}
+const a=document.createElement('a');a.textContent=(i+1)+'. '+s.dataset.title;a.onclick=()=>go(i);nav.appendChild(a);
+const f=document.createElement('p');f.className='foot';f.textContent='第二次進度報告　'+(i+1)+' / '+S.length;if(i>0)s.appendChild(f)});
+document.querySelectorAll('[data-go]').forEach(r=>r.onclick=()=>go(+r.dataset.go-1));
+function fit(){const st=document.getElementById('stage');const k=Math.min(st.clientWidth/1920,st.clientHeight/1080)*0.96;S.forEach(s=>s.style.transform='scale('+k+')')}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j===cur));[...nav.querySelectorAll('a')].forEach((a,j)=>a.classList.toggle('on',j===cur));scr.textContent='講稿：'+S[cur].dataset.note;try{location.hash='#'+(cur+1)}catch(e){}}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);if(e.key==='n'||e.key==='N')scr.classList.toggle('on')});
+addEventListener('resize',fit);fit();go((parseInt((location.hash||'#1').slice(1))||1)-1);
+</script>
+</body>
+</html>
