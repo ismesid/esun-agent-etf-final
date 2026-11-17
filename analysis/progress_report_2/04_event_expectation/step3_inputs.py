@@ -37,7 +37,8 @@ def trading_days():
 def companies():
     out = {}
     for r in json.load(open(STATIC / "twse_company.json", encoding="utf-8")):
-        out[r["公司代號"]] = dict(short=r["公司簡稱"], full=r["公司名稱"], people=[r.get("董事長", ""), r.get("總經理", "")])
+        out[r["公司代號"]] = dict(short=r["公司簡稱"], full=r["公司名稱"], people=[r.get("董事長", ""), r.get("總經理", "")],
+                                 en=r.get("英文簡稱", ""))
     for r in json.load(open(STATIC / "tpex_company.json", encoding="utf-8")):
         out[r["SecuritiesCompanyCode"]] = dict(short=r["CompanyAbbreviation"], full=r["CompanyName"],
                                                people=[r.get("Chairman", ""), r.get("GeneralManager", "")])
@@ -46,6 +47,10 @@ def companies():
 
 # ---------- 遮名 ----------
 SUB = re.compile(r"(?:子公司|孫公司)[\s:：]*([^\s，,。、；;()（）「」]{2,30}?(?:股份有限公司|有限公司|\(股\)公司|（股）公司|公司|Inc\.?|Ltd\.?|Corp\.?|Co\.,? ?Ltd\.?))")
+EN_SFX = r"(?:Inc\.?|Ltd\.?|Limited|Corp(?:oration)?\.?|Co\.,? ?Ltd\.?|LLC|L\.L\.C\.|S\.A\.U\.|S\.A\.|S\.R\.L\.|GmbH|B\.V\.|N\.V\.|Pte\.? ?Ltd\.?|Pty\.? ?Ltd\.?|AG|PLC|Sdn\.? ?Bhd\.?|K\.K\.|SAS)"
+SUB_EN = re.compile(r"(?:子公司|孫公司)[\s:：]*([A-Z][A-Za-z0-9&.,'\- ]{1,80}?(?:\([A-Za-z .]+\)\s*)?" + EN_SFX + r")")
+EN_STOP = {"Taiwan", "Global", "International", "Asia", "Pacific", "Holding", "Holdings", "Investment", "Investments", "Technology",
+           "Technologies", "China", "Japan", "Korea", "America", "American", "Europe", "World", "General", "United", "Advanced", "First", "New"}
 
 
 def name_terms(code, info, texts):
@@ -55,15 +60,25 @@ def name_terms(code, info, texts):
         terms |= {p.strip() for p in info["people"] if len(p.strip()) >= 2 and p.strip() not in "－-"}
         if info["full"].startswith("臺灣"):
             terms.add("台灣" + info["full"][2:])
-    subs = set()
+    subs, en = set(), set()
     for t in texts:
         subs |= {m.group(1) for m in SUB.finditer(t)}
-    return sorted({t for t in terms if t and len(t) >= 2}, key=len, reverse=True), sorted(subs, key=len, reverse=True)
+        for m in SUB_EN.finditer(t):
+            subs.add(m.group(1).strip())
+            w = m.group(1).split()[0].strip(",.")
+            if len(w) >= 4 and w not in EN_STOP:
+                en.add(w)  # 英文子公司名的品牌字（例：Evergreen）
+    if info and len(info.get("en", "")) >= 3:
+        en.add(info["en"])
+    terms = sorted({t for t in terms if t and len(t) >= 2}, key=len, reverse=True)
+    return terms, sorted(subs, key=len, reverse=True), sorted(en, key=len, reverse=True)
 
 
-def mask_names(text, terms, subs, people):
+def mask_names(text, terms, subs, people, en=()):
     for s in subs:
         text = text.replace(s, "子公司甲")
+    for w in en:
+        text = re.sub(rf"(?<![A-Za-z]){re.escape(w)}(?![a-z])", "公司A", text)
     for t in terms:
         if t in people:
             text = text.replace(t, "某經理人")
@@ -79,7 +94,7 @@ DATE_PATS = [  # (regex, 轉成 date 的函式)
     (r"(?:民國)?[ \t]*(1[01]\d)[ \t]*[-/.年][ \t]*(\d{1,2})[ \t]*[-/.月][ \t]*(\d{1,2})(?:[ \t]*日)?", lambda m: (int(m[1]) + 1911, int(m[2]), int(m[3]))),
     (r"(?<!\d)(1[01]\d)(\d{2})(\d{2})(?!\d)", lambda m: (int(m[1]) + 1911, int(m[2]), int(m[3]))),
     (r"(?<![\d年])(\d{1,2})[ \t]*月[ \t]*(\d{1,2})[ \t]*日", None),  # 只有月日：用 T 的年份
-    (r"(?<!\d)(\d{1,2})/(\d{1,2})(?![\d/])", None),
+    (r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])", None),
 ]
 
 
@@ -110,7 +125,7 @@ def mask_dates(text, T):
 
 
 # ---------- 輸入 ----------
-def render(code, T, mem, new_ids, info, masked, terms=None, subs=None, people=()):
+def render(code, T, mem, new_ids, info, masked, terms=None, subs=None, people=(), en=()):
     head_co = "公司A" if masked else f"{info['short'] if info else ''}（{code}）"
     head_t = "D+0 08:30" if masked else f"{T} 08:30"
     lines = [f"預測時點：{head_t}", f"公司：{head_co}", f"事件（共 {len(mem)} 則，依時間排序；★ 表示上一個預測時點之後的新事件）："]
@@ -121,7 +136,7 @@ def render(code, T, mem, new_ids, info, masked, terms=None, subs=None, people=()
         if masked:
             k = (pub.date() - date.fromisoformat(T)).days
             when = f"D{k:+d}" + ("" if r.precision == "date" else pub.strftime(" %H:%M"))
-            body = mask_dates(mask_names(body, terms, subs, people), T)
+            body = mask_dates(mask_names(body, terms, subs, people, en), T)
         star = "★" if r.event_id in new_ids else ""
         lines.append(f"\n[{i}]{star} {when}｜{SRC_NAME[r.source]}\n{body}")
     return "\n".join(lines)
@@ -140,11 +155,11 @@ def main():
         for code in sorted(new.code.unique()):
             mem = E[(E.code == code) & (E.published_at >= lo_mem) & (E.published_at <= cut)]
             info = co.get(code)
-            terms, subs = name_terms(code, info, mem.text.tolist())
+            terms, subs, en = name_terms(code, info, mem.text.tolist())
             people = {p.strip() for p in (info or {}).get("people", [])}
             nid = set(new[new.code == code].event_id)
             a = render(code, T, mem, nid, info, False)
-            b = render(code, T, mem, nid, info, True, terms, subs, people)
+            b = render(code, T, mem, nid, info, True, terms, subs, people, en)
             units.append(dict(T=T, code=code, set="dev" if T <= DEV[1] else "test", n_mem=len(mem), n_new=len(nid),
                               input_named=a, input_masked=b, chars=len(a),
                               sha_named=hashlib.sha256(a.encode()).hexdigest(), sha_masked=hashlib.sha256(b.encode()).hexdigest()))

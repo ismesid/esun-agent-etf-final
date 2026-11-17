@@ -122,7 +122,7 @@ def main():
     dev, test = U[U.set == "dev"], U[U.set == "test"]
     try:
         if a.mode == "trial":
-            r = dev.sample(1, random_state=SEED).iloc[0]
+            r = next(dev.sample(1, random_state=SEED).itertuples())
             print(brief(run_one("trial", "named", r, MODELS["sonnet"], a.prompt, prompt_text)))
         elif a.mode == "dev":
             for r in dev.sample(40, random_state=SEED).sort_values(["T", "code"]).itertuples():

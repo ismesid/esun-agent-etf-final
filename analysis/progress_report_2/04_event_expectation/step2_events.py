@@ -35,9 +35,9 @@ def load(f):
 
 
 def ev(source, code, published_at, title, text, precision):
-    t = re.sub(r"\r\n?", "\n", str(text)).strip()
+    t = re.sub(r"\r\n?", "\n", html.unescape(str(text))).replace(" ", " ").replace("\xa0", " ").strip()
     return dict(source=source, code=code, published_at=published_at, precision=precision,
-                title=re.sub(r"\s+", " ", str(title)).strip(), text=t)
+                title=re.sub(r"\s+", " ", html.unescape(str(title))).strip(), text=t)
 
 
 def mops():
