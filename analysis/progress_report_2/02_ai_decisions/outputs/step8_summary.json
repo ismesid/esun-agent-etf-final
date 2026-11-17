@@ -1,0 +1,277 @@
+{
+ "funnel": {
+  "all": {
+   "candidates": 480,
+   "in_window": 407,
+   "valid": 407,
+   "relevant": 407,
+   "primary": 107,
+   "primary_trigger": 50,
+   "card": 40,
+   "card_neg_any": 8,
+   "card_neg_both": 2,
+   "proposal": 0,
+   "accepted": 0
+  },
+  "其他候選": {
+   "candidates": 216,
+   "in_window": 172,
+   "valid": 172,
+   "relevant": 172,
+   "primary": 51,
+   "primary_trigger": 22,
+   "card": 7,
+   "card_neg_any": 1,
+   "card_neg_both": 1,
+   "proposal": 0,
+   "accepted": 0
+  },
+  "待買": {
+   "candidates": 22,
+   "in_window": 19,
+   "valid": 19,
+   "relevant": 19,
+   "primary": 5,
+   "primary_trigger": 3,
+   "card": 3,
+   "card_neg_any": 1,
+   "card_neg_both": 0,
+   "proposal": 0,
+   "accepted": 0
+  },
+  "持股": {
+   "candidates": 242,
+   "in_window": 216,
+   "valid": 216,
+   "relevant": 216,
+   "primary": 51,
+   "primary_trigger": 25,
+   "card": 30,
+   "card_neg_any": 6,
+   "card_neg_both": 1,
+   "proposal": 0,
+   "accepted": 0
+  }
+ },
+ "cards_without_relevant_evidence": 0,
+ "primary_trigger_without_card": [
+  {
+   "trade_date": "2026-10-27",
+   "code": "3711",
+   "group": "待買"
+  },
+  {
+   "trade_date": "2026-10-27",
+   "code": "2317",
+   "group": "待買"
+  },
+  {
+   "trade_date": "2026-10-27",
+   "code": "2884",
+   "group": "待買"
+  },
+  {
+   "trade_date": "2026-10-27",
+   "code": "2883",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-10-27",
+   "code": "4958",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-10-27",
+   "code": "2882",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-10-29",
+   "code": "2891",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-10-29",
+   "code": "3045",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-10-29",
+   "code": "2881",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-10-30",
+   "code": "2383",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-10-30",
+   "code": "2891",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-10-30",
+   "code": "2881",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-10-30",
+   "code": "2883",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-10-30",
+   "code": "2887",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-02",
+   "code": "3711",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-02",
+   "code": "2891",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-02",
+   "code": "3037",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-02",
+   "code": "3231",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-02",
+   "code": "2887",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-04",
+   "code": "2882",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-05",
+   "code": "3711",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-05",
+   "code": "2308",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-05",
+   "code": "3034",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-05",
+   "code": "2882",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-09",
+   "code": "3711",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-09",
+   "code": "2891",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-09",
+   "code": "1303",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-09",
+   "code": "2308",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-09",
+   "code": "2881",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-09",
+   "code": "2886",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-09",
+   "code": "2618",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-09",
+   "code": "6505",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-09",
+   "code": "1326",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-09",
+   "code": "5274",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-10",
+   "code": "5274",
+   "group": "其他候選"
+  },
+  {
+   "trade_date": "2026-11-11",
+   "code": "3711",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-11",
+   "code": "2891",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-11",
+   "code": "2884",
+   "group": "持股"
+  },
+  {
+   "trade_date": "2026-11-11",
+   "code": "2881",
+   "group": "其他候選"
+  }
+ ],
+ "triggers": {
+  "n": 70,
+  "by_class": {
+   "規則允許暫緩買進（模型漏判）": 6,
+   "規則允許減碼（模型漏判）": 41,
+   "規則禁止減碼（暫緩買進無實際效果）": 1,
+   "規則禁止（價格觸發）": 2,
+   "規則禁止（只有新聞）": 20
+  },
+  "by_class_unique_stockday": {
+   "規則允許暫緩買進（模型漏判）": 3,
+   "規則允許減碼（模型漏判）": 23,
+   "規則禁止減碼（暫緩買進無實際效果）": 1,
+   "規則禁止（價格觸發）": 2,
+   "規則禁止（只有新聞）": 16
+  }
+ },
+ "coder_agreement": {
+  "n": 40,
+  "neg_coder1": 8,
+  "neg_coder2_on40": 2,
+  "neg_both": 2
+ }
+}
