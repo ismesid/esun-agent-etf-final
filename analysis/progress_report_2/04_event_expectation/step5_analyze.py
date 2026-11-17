@@ -58,6 +58,71 @@ def panel():
     return R, M, bm["ret_e0"].reindex(R.index), codes, (o_tej, oc_tej)
 
 
+RAWQ = ROOT / "data/competition_live/esun-agent-fund_since20261015_20261117/repo_資料探勘/remediation_v1/data_live/raw"
+
+
+def _num(x):
+    try:
+        return float(str(x).replace(",", ""))
+    except ValueError:
+        return np.nan
+
+
+def open_panel(R, codes, o_tej):
+    """每日開盤價（未調整）：TEJ 到 10/14，之後讀證交所／櫃買每日行情原始檔。回傳 DataFrame（日 × 股）"""
+    P = pd.read_pickle(ROOT / "data/tej/panel.pkl")
+    op = P["open"].reindex(columns=codes)
+    rows = {}
+    for d in R.index[R.index > op.index.max()]:
+        ds = str(d.date()); v = {}
+        for src, key, col in (("twse_quotes", "證券代號", "開盤價"), ("tpex_quotes", "代號", "開盤")):
+            f = RAWQ / src / f"{ds}.raw"
+            if not f.exists():
+                continue
+            for t in json.loads(f.read_text(encoding="utf-8")).get("tables", []):
+                fl = t.get("fields") or []
+                if key in fl and col in fl:
+                    i, j = fl.index(key), fl.index(col)
+                    for r in t["data"]:
+                        if r[i] in codes:
+                            v[r[i]] = _num(r[j])
+        rows[d] = v
+    live = pd.DataFrame.from_dict(rows, orient="index").reindex(columns=codes)
+    return pd.concat([op[op.index < live.index.min()], live]).reindex(R.index).where(lambda x: x > 0)
+
+
+def car_open(R, M, OC, MOC, ab, code, T, h, alpha=True):
+    """T 日開盤到 T+h−1 收盤的累積異常報酬（08:30 看完事件後能交易到的）；第一天用開盤到收盤"""
+    days = R.index; T = pd.Timestamp(T)
+    if T not in days or code not in ab:
+        return np.nan
+    i = days.get_loc(T)
+    if i + h - 1 >= len(days) or days[i + h - 1] > pd.Timestamp(LAST_EVAL):
+        return np.nan
+    r = np.r_[OC[code].iloc[i], R[code].iloc[i + 1:i + h].to_numpy()]
+    m = np.r_[MOC.iloc[i], M.iloc[i + 1:i + h].to_numpy()]
+    if np.isnan(r).any() or np.isnan(m).any():
+        return np.nan
+    a, b = ab[code]
+    return float(np.prod(1 + r) - 1 - ((h * a) if alpha else 0) - b * (np.prod(1 + m) - 1))
+
+
+import re  # noqa: E402
+YOY = re.compile(r"(?<!\d)\d{1,2}\s*月(?:份)?(?:合併)?(?:營收|營業收入)[^。；\n]{0,60}?年(增|減)(?:率)?(?:高達|達|為|約)?\s*(-?\d+(?:\.\d+)?)\s*[%％]")
+
+
+def revenue_rule(text):
+    """README「簡單規則對照組」：輸入裡最近一則含月營收的事件，第一個年增／年減率 > 0 → 漲、< 0 → 跌；沒有 → 不判斷"""
+    for ev in reversed(re.split(r"\n\[\d+\]", text)[1:]):
+        if "營收" not in ev:
+            continue
+        m = YOY.search(ev)
+        if m:
+            v = float(m[2]) * (-1 if m[1] == "減" else 1)  # 只認「X 月營收…年增／年減 N%」句型（不吃財報、累計數字）
+            return 1 if v > 0 else -1 if v < 0 else 0
+    return 0
+
+
 def market_model(R, M, end, codes):
     """end（含）之前最後 120 個交易日，個股對市場 OLS → {code: (a, b)}"""
     idx = R.index[R.index <= pd.Timestamp(end)][-EST_N:]
@@ -135,6 +200,8 @@ def twoway_ci(df, fn):
         if np.isnan(v):
             dropped += 1; continue
         out.append(v)
+    if not out:  # 說漲或說跌其中一邊為 0：無法估計
+        return [np.nan, np.nan], 1.0
     return [float(np.quantile(out, .05)), float(np.quantile(out, .95))], dropped / max(tries, 1)
 
 
@@ -174,7 +241,7 @@ def crit_41(df):
     n_up, n_dn = int((d == 1).sum()), int((d == -1).sum())
     obs = spread(y, d)
     ci, drop = twoway_ci(df, lambda x, w: spread(x.y.to_numpy(), x.d.to_numpy(), w))
-    p, perm_hit = day_perm_p(df, obs)
+    p, perm_hit = day_perm_p(df, obs) if not np.isnan(obs) else (np.nan, np.nan)
     dm = d != 0
     hit = float((np.sign(y[dm]) == d[dm]).mean()) if dm.any() else None
     base_major = float(max((y[dm] > 0).mean(), (y[dm] < 0).mean())) if dm.any() else None
@@ -213,9 +280,20 @@ def main(which):
     ab, win = market_model(R, M, est_end, codes)
     ab_e0 = ab  # E0 敏感度只換評估期市場報酬（估計窗口沒有 E0 歷史）
     days = R.index
-    calls = {g: load_calls(tag, g) for g in ("named", "masked")}
+    MG = "masked_v2" if (DER / "calls" / tag / "masked_v2").exists() else "masked"  # 11/18 遮名 v2
+    calls = {"named": load_calls(tag, "named"), "masked": load_calls(tag, MG)}
     pre = {g: prefix(order, calls[g]) for g in calls}
-    summ = dict(set=which, estimation_window=win, completed_prefix={g: len(p) for g, p in pre.items()})
+    summ = dict(set=which, estimation_window=win, masked_version=MG, completed_prefix={g: len(p) for g, p in pre.items()})
+    OP = open_panel(R, codes, o_tej)
+    CL = pd.read_pickle(ROOT / "data/tej/panel.pkl")["close"].reindex(columns=codes).reindex(R.index)  # 開盤到收盤：TEJ 期用 TEJ 收盤、比賽期用官方收盤
+    md, _ = E.build_market()
+    live_close = pd.DataFrame(md.close, index=md.dates, columns=codes)
+    CL = CL.combine_first(live_close).reindex(R.index)
+    OC = CL / OP - 1
+    Wd = pd.read_pickle(ROOT / "data/tej/panel.pkl")["mcap_m"].reindex(columns=codes).shift(1).reindex(R.index)
+    Wd = Wd.combine_first(pd.DataFrame(md.mcap, index=md.dates, columns=codes).shift(1)).ffill()
+    MOC = (OC * Wd).sum(axis=1) / Wd.where(OC.notna()).sum(axis=1)
+    summ["open_price_missing_share"] = float(OP.loc[OP.index >= pd.Timestamp(order["T"].min())].isna().mean().mean())
 
     def frame(g):
         p = pre[g].merge(calls[g], on=["T", "code"], how="left").merge(U[["T", "code", "n_brief"]], on=["T", "code"], how="left")
@@ -225,12 +303,13 @@ def main(which):
         rows = []
         for r in p.itertuples():
             if not r.valid or pd.isna(r.h):
-                rows.append(dict(y=np.nan, y3=np.nan, y_a0=np.nan, y_e0=np.nan, end=None)); continue
+                rows.append(dict(y=np.nan, y3=np.nan, y_a0=np.nan, y_e0=np.nan, y_open=np.nan, end=None)); continue
             h = int(r.h)
             c = car(R, M, ab, r.code, r.T, h)
             i = days.get_loc(pd.Timestamp(r.T)) if pd.Timestamp(r.T) in days else None
             rows.append(dict(y=c / h, y3=car(R, M, ab, r.code, r.T, 3) / 3, y_a0=car(R, M, ab, r.code, r.T, h, alpha=False) / h,
                              y_e0=(car(R, Me0, ab_e0, r.code, r.T, h) / h) if which == "test" else np.nan,
+                             y_open=car_open(R, M, OC, MOC, ab, r.code, r.T, h) / h,
                              end=str(days[min(i + h, len(days) - 1)].date()) if i is not None else None))
         return pd.concat([p.reset_index(drop=True), pd.DataFrame(rows)], axis=1)
 
@@ -260,7 +339,18 @@ def main(which):
             bs.append(v)
     sens["nonoverlap"] = dict(n=len(no), spread=float(spread(no.y.to_numpy(), no.d.to_numpy())),
                               ci90_day=[float(np.quantile(bs, .05)), float(np.quantile(bs, .95))])
+    sens["open_based"] = crit_41(nv.assign(y=nv.y_open)[["T", "code", "d", "y", "conf"]])  # T 日開盤起算（README 附錄）
     summ["sensitivity_4_1_named"] = sens
+    # 簡單規則對照組（探索性）：同一批筆，最近一則月營收年增率正 → 漲、負 → 跌；期間用「月營收」類別的期間
+    rr = n.merge(U[["T", "code", "input_named"]], on=["T", "code"], how="left")
+    rr["d_rule"] = rr.input_named.fillna("").map(revenue_rule)
+    hr = int(S4.HORIZON["月營收"])
+    rr["y_rule"] = [car(R, M, ab, c, t, hr) / hr for c, t in zip(rr.code, rr["T"])]
+    rule = crit_41(rr.assign(d=rr.d_rule, y=rr.y_rule, conf=1.0)[["T", "code", "d", "y", "conf"]])
+    both = rr[(rr.d_rule != 0) & (rr.valid == True)]  # noqa: E712
+    summ["rule_revenue_4_1"] = dict(rule=rule, n_rule_calls=int((rr.d_rule != 0).sum()),
+                                    ai_same_units=crit_41(both[["T", "code", "d", "y", "conf"]]) if len(both) else None,
+                                    agree_with_ai=float((both.d == both.d_rule).mean()) if len(both) else None)
     # 次要：遮名組 4-1
     m = F["masked"]
     mv = m[m.valid == True]  # noqa: E712
@@ -279,24 +369,25 @@ def main(which):
                                   category_agree=float((pair.category_n == pair.category_m).mean()),
                                   verdict="公司名稱有影響" if (ci[0] > 0 or ci[1] < 0) else "沒有證據顯示公司名稱有影響")
     # 洩漏檢查
-    lf = DER / "calls/leak_v2/leak"
-    if lf.exists():
-        ind = S4.industries()
-        info = {}
-        sys.path.insert(0, str(HERE))
-        import step3_inputs as S3
-        comp = S3.companies()
-        rows = []
-        for f in lf.glob("*.json"):
-            j = json.loads(f.read_text(encoding="utf-8")); o = j.get("output") or {}
-            c = str(j["code"]); short = comp.get(c, {}).get("short", "")
-            rows.append(dict(code=c, hit=(str(o.get("code", "")).strip() == c) or (short and short in str(o.get("name", ""))),
-                             ind_hit=o.get("industry") == ind.get(c), n_units=int((U.code == c).sum())))
-        L = pd.DataFrame(rows)
-        summ["leak"] = dict(n=len(L), hit_rate=float(L.hit.mean()), industry_hit=float(L.ind_hit.mean()),
-                            industry_baseline_semis=float(np.mean([ind.get(c) == "半導體業" for c in codes])),
-                            hit_rate_weighted=float(np.average(L.hit, weights=L.n_units)),
-                            masking_failed=bool(L.hit.mean() > 0.20), guessed_codes=L[L.hit].code.tolist())
+    for ltag in ("leak_v2", "leak_v3"):
+        lf = DER / "calls" / ltag / "leak"
+        if lf.exists():
+            ind = S4.industries()
+            info = {}
+            sys.path.insert(0, str(HERE))
+            import step3_inputs as S3
+            comp = S3.companies()
+            rows = []
+            for f in lf.glob("*.json"):
+                j = json.loads(f.read_text(encoding="utf-8")); o = j.get("output") or {}
+                c = str(j["code"]); short = comp.get(c, {}).get("short", "")
+                rows.append(dict(code=c, hit=(str(o.get("code", "")).strip() == c) or (short and short in str(o.get("name", ""))),
+                                 ind_hit=o.get("industry") == ind.get(c), n_units=int((U.code == c).sum())))
+            L = pd.DataFrame(rows)
+            summ[ltag] = dict(n=len(L), hit_rate=float(L.hit.mean()), industry_hit=float(L.ind_hit.mean()),
+                                industry_baseline_semis=float(np.mean([ind.get(c) == "半導體業" for c in codes])),
+                                hit_rate_weighted=float(np.average(L.hit, weights=L.n_units)),
+                                masking_failed=bool(L.hit.mean() > 0.20), guessed_codes=L[L.hit].code.tolist())
     json.dump(summ, open(OUT / f"step5_{which}_summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     print(json.dumps(summ, ensure_ascii=False, indent=1, default=str))
 
