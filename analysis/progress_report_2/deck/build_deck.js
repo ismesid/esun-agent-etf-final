@@ -338,7 +338,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "03  INSIGHTS · THE PORTFOLIO (EXPLORATORY)", "We held only 10 of the 22 highest-scoring stocks",
-    "We held only ten of our twenty-two highest-scoring stocks. An equal-weight portfolio of all twenty-two lost ten point three percent; we lost twelve and a half. One period, before costs, so next we separate stock selection from weighting.");
+    "We held only ten of our twenty-two highest-scoring stocks. An equal-weight portfolio of all twenty-two lost ten point three percent; we lost twelve and a half. Next we test picking and weighting separately.");
   s.addChart(pres.charts.BAR, [{ name: "Return", labels: ["Lowest", "Q2", "Q3", "Q4", "Highest", "Top 22 (EW)", "E0", "Our fund"], values: [-16.0, -16.7, -15.4, -12.3, -10.7, -10.3, -12.0, -12.5] }], {
     ...chartBase, x: 0.6, y: 1.85, w: 7.2, h: 4.4, barDir: "col", title: "Return during the contest by score group (%)",
     chartColors: [SILVER, SILVER, SILVER, SILVER, SILVER, TEAL, SILVER, NAVY],

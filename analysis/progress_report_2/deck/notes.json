@@ -9,7 +9,7 @@
  "The gap opens on five crash days: the top fifty fell about forty percent as much as the market; we fell ninety. That exposure is enough to explain it; skill or luck, fifteen days cannot tell.",
  "(Optional, skip if short on time.) And the leaders are not a fixed group: about thirty percent change each day.",
  "Against E0, a few tech stocks cost us about two points; TSMC explains nothing.",
- "We held only ten of our twenty-two highest-scoring stocks. An equal-weight portfolio of all twenty-two lost ten point three percent; we lost twelve and a half. One period, before costs, so next we separate stock selection from weighting.",
+ "We held only ten of our twenty-two highest-scoring stocks. An equal-weight portfolio of all twenty-two lost ten point three percent; we lost twelve and a half. Next we test picking and weighting separately.",
  "Now the AI. Level one ran live: a brake. Levels two to four we tested offline, each with its own reason and cost.",
  "Live, the AI wrote forty cards but changed no order: every negative card was blocked by the narrow rules, and holding back did not visibly cost us.",
  "(Optional, skip if short on time.) And holding back did not visibly cost us: stocks with a card did no worse afterwards, and two later crashes were unrelated to what the AI read.",
