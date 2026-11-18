@@ -413,7 +413,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     if (i < 3) arrow(s, x + 2.82, 2.5, 0.26);
   });
   card(s, 0.6, 3.35, 3.9, 2.5, "One main test, fixed in advance", "The 90% CI of the up-minus-down spread must lie above 0 **and** beat shuffling the AI's answers within each day.", { num: 1, bs: 15 });
-  card(s, 4.71, 3.35, 3.9, 2.5, "No peeking", "Training data ends June 2026; only items public before 08:30; dev and test sets split. A masked group hides names, codes, dates and amounts.", { num: 2, bs: 15 });
+  card(s, 4.71, 3.35, 3.9, 2.5, "No peeking", "Training data ends June 2026; only items public before 08:30; dev and test sets split. A masked check was planned, but the AI still recognized most companies (see next page).", { num: 2, bs: 15 });
   card(s, 8.83, 3.35, 3.9, 2.5, "Robustness checks", "Industry-adjusted returns, returns from the open, a momentum rule, leave-one-day-out, and a trading-cost threshold.", { num: 3, bs: 15 });
   takeaway(s, 6.15, "Cost: one AI call per stock-day; 1,053 test stock-days run in a fixed random order until Nov 19, 03:00.", 17, 0.45);
 }
