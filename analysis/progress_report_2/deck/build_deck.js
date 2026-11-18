@@ -359,7 +359,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     ["Level 1", "Brake only", "Live in the contest", "Designed before the start: brake on severe official events", "About 6 min a night, 17 runs", "02", "Never used: 0 orders changed", TEAL],
     ["Level 2", "Judge each stock", "Offline: rules removed, rise or fall?", "Were the 5–7 negative cards right?", "862 of 1,053 stock-days, 1 call each; Nov 18", "04", "No evidence yet; too little data", TEAL],
     ["Level 3", "Judge the market", "Offline: market news; cash keep, 12% or 24%", "Market news had no channel in our rules", "50 calls, about 6 s each", "05", "No evidence of timing; ceiling ≈ 5 pts", TEAL],
-    ["Level 4", "Pick every stock", "Offline: a teammate's full-control test", "Test the other extreme: full AI control", "84 calls, Nov 8–17", "03", "Lost the backtest (turnover)", TEAL],
+    ["Level 4", "Pick every stock", "Offline: our full-control test", "Test the other extreme: full AI control", "84 calls, Nov 8–17", "03", "Lost the backtest (turnover)", TEAL],
   ];
   L.forEach(([lv, t, d, why, time, part, res, col], i) => {
     const x = 0.6 + i * 3.08, h = 2.3 + i * 0.5, y = 5.75 - h;
