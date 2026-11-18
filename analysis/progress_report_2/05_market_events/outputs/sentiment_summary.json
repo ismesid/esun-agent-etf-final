@@ -1,0 +1,99 @@
+{
+ "note": "探索性、事後假說：字表在看過測試集結果後才訂，只描述、不檢定",
+ "test": {
+  "n_days": 15,
+  "bull_share_by_ai_call": {
+   "down": 0.587,
+   "flat": 0.599,
+   "up": 0.336
+  },
+  "corr_bull_share_vs_ai_call": -0.615,
+  "corr_bull_share_vs_next_return": 0.0,
+  "opinion_share_input_mean": 0.272,
+  "drivers": {
+   "n": 45,
+   "opinion_share": 0.356,
+   "bull": 8,
+   "bear": 16
+  },
+  "foreign": {
+   "days_sell": 12,
+   "days_buy": 3,
+   "ai_call_when_selling": {
+    "up": 6,
+    "flat": 5,
+    "down": 1
+   },
+   "actual_when_selling": {
+    "down": 6,
+    "up": 4,
+    "flat": 2
+   },
+   "ai_up_while_selling_hit": "1/5"
+  }
+ },
+ "dev": {
+  "n_days": 35,
+  "bull_share_by_ai_call": {
+   "down": 0.565,
+   "flat": 0.633,
+   "up": 0.564
+  },
+  "corr_bull_share_vs_ai_call": 0.026,
+  "corr_bull_share_vs_next_return": -0.035,
+  "opinion_share_input_mean": 0.292,
+  "drivers": {
+   "n": 105,
+   "opinion_share": 0.419,
+   "bull": 21,
+   "bear": 25
+  },
+  "foreign": {
+   "days_sell": 20,
+   "days_buy": 13,
+   "ai_call_when_selling": {
+    "flat": 9,
+    "down": 7,
+    "up": 4
+   },
+   "actual_when_selling": {
+    "up": 8,
+    "down": 6,
+    "flat": 1
+   },
+   "ai_up_while_selling_hit": "3/3"
+  }
+ },
+ "all": {
+  "n_days": 50,
+  "bull_share_by_ai_call": {
+   "down": 0.57,
+   "flat": 0.625,
+   "up": 0.473
+  },
+  "corr_bull_share_vs_ai_call": -0.146,
+  "corr_bull_share_vs_next_return": 0.094,
+  "opinion_share_input_mean": 0.286,
+  "drivers": {
+   "n": 150,
+   "opinion_share": 0.4,
+   "bull": 29,
+   "bear": 41
+  },
+  "foreign": {
+   "days_sell": 32,
+   "days_buy": 16,
+   "ai_call_when_selling": {
+    "flat": 14,
+    "up": 10,
+    "down": 8
+   },
+   "actual_when_selling": {
+    "up": 12,
+    "down": 12,
+    "flat": 3
+   },
+   "ai_up_while_selling_hit": "4/8"
+  }
+ }
+}

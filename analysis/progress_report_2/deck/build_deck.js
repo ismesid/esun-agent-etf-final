@@ -406,7 +406,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  LINE B · LEVEL 3: JUDGE THE MARKET", "Reading market news, the AI still could not call the market",
-    "The result. Over the fifteen test days, the AI made nine up-or-down calls and got two right, worse than simply saying 'down' every day. On the election-week crash days it expected a rebound. Following its cash advice would have lost eleven point three percent instead of twelve point two, slightly better than holding the same average cash, but almost all of that came from one day, November sixteenth. So reading market news gave the AI no edge, and this route has a low ceiling anyway.");
+    "The result. Over the fifteen test days, the AI made nine up-or-down calls and got two right, worse than simply saying 'down' every day. On the election-week crash days it expected a rebound. Following its cash advice would have lost eleven point three percent instead of twelve point two, slightly better than holding the same average cash, but almost all of that came from one day, November sixteenth. Was it fooled by optimistic news? No: on the days it said 'up', the headlines were mostly bearish and foreign investors were selling. It bet on a rebound against the news, like a dip-buying retail investor. So reading market news gave the AI no edge, and this route has a low ceiling anyway.");
   const nav = (k) => {
     const rows = csv(path.join(PR2, `05_market_events/outputs/test_nav_${k}.csv`));
     let v = 1; const out = [0];
@@ -422,12 +422,12 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     valGridLine: { color: "E3E7E9", style: "solid", size: 0.5 },
   });
   const R = [
-    ["Direction", "1-day calls right **2 of 9**; 'always down' 8 of 15, 'same as yesterday' 7 of 14."],
-    ["Crash days", "Of 5 days with E0 below −3%, it called **up** on 3 (election week: 'oversold, rebound')."],
-    ["Cash", "−11.28% vs actual −12.20%; **+0.4 pts** over the same average cash."],
-    ["One day", "+0.64 pts came from Nov 16 alone; ceiling (perfect timing) −7.14%."],
+    ["Direction", "1-day calls right **2 of 9**; 'always down' got 8 of 15."],
+    ["Crash days", "Of 5 days below −3%, it called **up** on 3 (election week)."],
+    ["Cash", "−11.28% vs −12.20%; **+0.4 pts** over the same average cash, but +0.64 from Nov 16 alone."],
   ];
-  R.forEach(([a, b], i) => row(s, 7.75, 1.95 + i * 1.08, 5.0, 0.98, a, b, { lw: 1.45, size: 14, ls: 15, chip: i === 2 ? TEAL : NAVY }));
+  R.forEach(([a, b], i) => row(s, 7.75, 1.95 + i * 0.95, 5.0, 0.85, a, b, { lw: 1.45, size: 14, ls: 15, chip: i === 2 ? TEAL : NAVY }));
+  guess(s, 7.75, 4.85, 5.0, 1.45, "Not swept up by optimism: on its 'up' days only 34% of market headlines were bullish (59% on 'down' days), and foreign investors were selling. It bought the dip against the news.", 13);
   takeaway(s, 6.45, "No evidence of market timing: the small gain is one lucky day, under a low ceiling.", 17, 0.45);
 }
 
