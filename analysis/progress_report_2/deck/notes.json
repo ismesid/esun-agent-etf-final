@@ -17,7 +17,7 @@
  "The answer: no evidence yet. Up calls beat down calls by just zero point one five percent a day, within chance. One surprise: it mostly bet on reversals, while these weeks rewarded momentum.",
  "Level three: can the AI read market news and raise cash before a crash? Even perfect timing saves only about five points.",
  "No sign of timing. Of nine up-or-down calls, two were right; always saying down on those days got five. Its cash advice beat holding the same average cash by only zero point four points, almost all on one day.",
- "Level four goes all the way: a teammate let the AI pick every stock. It lost the backtest, mostly to turnover; nine contest days are too few to count.",
+ "Level four goes all the way: we let the AI pick every stock. It lost the backtest, mostly to turnover; nine contest days are too few to count.",
  "Back to our two questions. The loss is the market's; the gap to the leaders is crash-day exposure. And the AI has not helped yet: no order changed, no timing edge, no stock-picking edge. That narrows where to look.",
  "Our challenges, AI quota and timeouts, are fixed. Next we backtest exposure and portfolio construction, and keep testing the AI offline before giving it more authority. Thank you.",
  "(Closing slide.)"

@@ -1,7 +1,7 @@
 # 錄影講稿（Progress 2）
 
 > 由 `deck/make_script.py` 從 `deck/notes.json` 與 `SLIDES.md` 產生，不要手改；改講稿請改 `deck/build_deck.js`。
-> **必唸 520 字**（每分鐘 145 字約 3 分 35 秒，加換頁約 3 分 55 秒）；**可省略 57 字**（標 ⏭ 的頁，時間不夠就不唸，畫面停 2～3 秒）。錄完實測不超過 4 分鐘。
+> **必唸 519 字**（每分鐘 145 字約 3 分 35 秒，加換頁約 3 分 55 秒）；**可省略 57 字**（標 ⏭ 的頁，時間不夠就不唸，畫面停 2～3 秒）。錄完實測不超過 4 分鐘。
 > 故事線：第 6 頁拋出兩個問題 → 第 7～11 頁回答「為什麼落後前段」→ 第 12～19 頁回答「AI 有沒有幫上忙」→ 第 20 頁回頭收束。
 > 每頁「關鍵數字」口頭一定要講到；標「推測」的內容口頭也要說是推測。
 
@@ -147,11 +147,11 @@
 
 ### 19. 第 4 級（離線）：全權選股沒贏規則
 
-> Level four goes all the way: a teammate let the AI pick every stock. It lost the backtest, mostly to turnover; nine contest days are too few to count.
+> Level four goes all the way: we let the AI pick every stock. It lost the backtest, mostly to turnover; nine contest days are too few to count.
 
 **關鍵數字**：回測 +3.6% vs 規則 +6.0%（輸在換手）；比賽期只有 9 天
 
-<sub>29 字</sub>
+<sub>28 字</sub>
 
 ## 收束：回答兩個問題
 

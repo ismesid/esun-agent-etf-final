@@ -483,7 +483,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  OFFLINE ATTEMPT · LEVEL 4: PICK EVERY STOCK", "Full AI stock picking lost the backtest, mostly to turnover",
-    "Level four goes all the way: a teammate let the AI pick every stock. It lost the backtest, mostly to turnover; nine contest days are too few to count.");
+    "Level four goes all the way: we let the AI pick every stock. It lost the backtest, mostly to turnover; nine contest days are too few to count.");
   const R = [
     ["No peeking", "All 84 calls checked: 0 of 24,037 news items after the decision time; tools disabled."],
     ["No moving goalposts", "6 changes after pre-registration; none made after seeing results in its favour."],
