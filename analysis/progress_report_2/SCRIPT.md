@@ -1,7 +1,7 @@
 # 錄影講稿（Progress 2）
 
 > 由 `deck/make_script.py` 從 `deck/notes.json` 與 `SLIDES.md` 產生，不要手改；改講稿請改 `deck/build_deck.js`。
-> **必唸 520 字**（每分鐘 145 字約 3 分 35 秒，加換頁約 3 分 55 秒）；**可選 57 字**（標 ⏭ 的頁，時間不夠就不唸，畫面停 2～3 秒）。錄完實測不超過 4 分鐘。
+> **必唸 520 字**（每分鐘 145 字約 3 分 35 秒，加換頁約 3 分 55 秒）；**可省略 57 字**（標 ⏭ 的頁，時間不夠就不唸，畫面停 2～3 秒）。錄完實測不超過 4 分鐘。
 > 故事線：第 6 頁拋出兩個問題 → 第 7～11 頁回答「為什麼落後前段」→ 第 12～19 頁回答「AI 有沒有幫上忙」→ 第 20 頁回頭收束。
 > 每頁「關鍵數字」口頭一定要講到；標「推測」的內容口頭也要說是推測。
 
@@ -13,7 +13,7 @@
 
 <sub>13 字</sub>
 
-### 2. 大綱　⏭ 可選
+### 2. 大綱　⏭ 可省略
 
 > Our route: a recap, our result, what the live run taught us, the AI's four levels, and what comes next.
 
@@ -69,7 +69,7 @@
 
 <sub>29 字</sub>
 
-### 9. 心得：前段沒有固定的領先者　⏭ 可選
+### 9. 心得：前段沒有固定的領先者　⏭ 可省略
 
 > And the leaders are not a fixed club: about thirty percent of the top fifty change every day.
 
@@ -109,7 +109,7 @@
 
 <sub>25 字</sub>
 
-### 14. 第 1 級（線上）：沒出手，看不出吃虧　⏭ 可選
+### 14. 第 1 級（線上）：沒出手，看不出吃虧　⏭ 可省略
 
 > Stocks with a card did no worse afterwards, and two later crashes were unrelated to what the AI read.
 
