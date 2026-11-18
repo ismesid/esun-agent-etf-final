@@ -222,7 +222,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "02  SUBMISSIONS AND RESULT", "Of our 12.51% loss, the market took 11.97%",
-    "The twist: benchmark E0, our own rules weighted by market cap, lost twelve percent; we lost only half a point more. So two questions: why do we trail the leaders, and did the AI help?");
+    "The twist: benchmark E0, our own rules weighted by market cap, lost twelve percent; we lost only half a point more. All three hundred eighty-eight teams lost money. So two questions: why do we trail the leaders, and did the AI help?");
   const R = [
     ["Benchmark E0", "−11.97%: the same 22-stock rules, cap-weighted (our market proxy)"],
     ["Lower exposure", "**+1.6 pts**: beta 0.86, not the 1.14 the backtest expected"],
@@ -423,7 +423,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  OFFLINE ATTEMPT · LEVEL 2: JUDGE EACH STOCK", "No evidence yet that the AI can call stocks",
-    "The answer: no evidence yet. Its up calls did no better than its down calls beyond chance. One surprise: it mostly bet on reversals, while these weeks rewarded momentum.");
+    "The answer: no evidence yet. Up calls beat down calls by just zero point one five percent a day, within chance. One surprise: it mostly bet on reversals, while these weeks rewarded momentum.");
   s.addImage({ path: path.join(PR2, "figures/f10_level2.png"), x: 0.6, y: 1.85, w: 7.9, h: 7.9 * 776 / 1770 });
   card(s, 8.75, 1.85, 4.0, 1.12, "Sample", "**862 of 1,053** stock-days ran in a fixed random order; 683 scored.", { num: 1, bs: 14, hs: 16 });
   card(s, 8.75, 3.04, 4.0, 1.12, "Not a momentum follower", "Agreed with the past-5-day rule only **37%** of the time.", { num: 2, bs: 14, hs: 16 });
