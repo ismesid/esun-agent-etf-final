@@ -424,7 +424,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
   const s = pres.addSlide();
   frame(s, "04  OFFLINE ATTEMPT · LEVEL 2: JUDGE EACH STOCK", "No evidence yet that the AI can call stocks",
     "Result: no evidence yet. The AI's up calls did no better than its down calls beyond chance. One surprise: it mostly bet on reversals, while these weeks rewarded momentum.");
-  s.addImage({ path: path.join(PR2, "figures/f10_level2.png"), x: 0.6, y: 1.85, w: 7.9, h: 7.9 * 763 / 1751 });
+  s.addImage({ path: path.join(PR2, "figures/f10_level2.png"), x: 0.6, y: 1.85, w: 7.9, h: 7.9 * 776 / 1770 });
   card(s, 8.75, 1.85, 4.0, 1.12, "Sample", "**862 of 1,053** stock-days ran in a fixed random order; 683 scored.", { num: 1, bs: 14, hs: 16 });
   card(s, 8.75, 3.04, 4.0, 1.12, "Not a momentum follower", "Agreed with the past-5-day rule only **37%** of the time.", { num: 2, bs: 14, hs: 16 });
   card(s, 8.75, 4.23, 4.0, 1.12, "Cannot rule it out", "CI top over 3 days: **1.2%**, above the 0.585% trading cost.", { num: 3, bs: 14, hs: 16 });
