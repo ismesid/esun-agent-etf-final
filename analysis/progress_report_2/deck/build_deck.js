@@ -137,12 +137,12 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "OUTLINE", "One frozen method, many questions",
-    "We recap progress one, show our submissions and results, what we learned, and what we tested offline.");
+    "(Outline, not narrated.)");
   const items = [
     ["Recap", "Progress 1 in 30 seconds, and why we run only one method"],
     ["Submissions and result", "17 nightly submissions of one frozen system; our rank"],
     ["Insights from the live run", "Why we lost what the market lost, and trail the leaders"],
-    ["Offline attempts: the AI", "What the AI did live, and three higher levels tested offline"],
+    ["The AI: one level live, three offline", "What the AI did live, and three higher levels tested offline"],
     ["Reflection and next steps", "What each finding means, how strong it is, what we do next"],
   ];
   items.forEach(([a, b], i) => {
@@ -170,7 +170,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "01  RECAP · PROGRESS 1", "Progress 1: four factors survived a five-gate funnel",
-    "In progress one we cleaned three kinds of data so every value is used only after it became public. A five-gate funnel cut two hundred seventy-one factors to four. Graph and text signals passed tests but did not improve the strategy. We went live on October twenty-seventh.");
+    "In progress one we cleaned three kinds of data with no look-ahead, and a five-gate funnel cut two hundred seventy-one factors to four. We went live on October twenty-seventh.");
   const R = [
     ["Data", "TEJ tables, a dated company graph and news; every value used only **after it became public**."],
     ["Funnel", "**271 factors → 4**: dividend yield, 60-day up days, revenue surprise, foreign ownership."],
@@ -184,8 +184,8 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 // ---------- 4 Why only one method ----------
 {
   const s = pres.addSlide();
-  frame(s, "01  RECAP · WHY ONE METHOD", "The contest freezes the strategy, so we test alternatives offline",
-    "Unlike a usual competition, we cannot try a new method each day. Trades must come from the AI agent with no human input, the strategy was filed before the start, and the top thirty hand in their code. So one frozen method ran live, and we tested alternatives offline.");
+  frame(s, "01  RECAP · WHY ONE METHOD", "We froze one method to keep the AI autonomous",
+    "Unlike a usual competition, we did not switch methods. Trades must come from the AI agent with no human intervention, and our strategy was filed in advance. To stay clearly inside that rule, we froze one method and tested others offline.");
   const steps = [["Official data", 0], ["Four-factor scores", 0], ["Rules set share counts", 0], ["AI may only pause or trim", 1], ["Checks, then submit", 0]];
   steps.forEach(([t, ai], i) => {
     const x = 0.6 + i * 2.48;
@@ -193,9 +193,9 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     s.addText(t, { x: x + 0.1, y: 1.95, w: 2.0, h: 1.0, margin: 0, align: "center", valign: "middle", fontFace: F, fontSize: 16, bold: true, color: WHITE });
     if (i < 4) arrow(s, x + 2.22, 2.45, 0.24);
   });
-  card(s, 0.6, 3.2, 3.9, 2.75, "The contest rules", "Trades must come from the AI agent; **no human may decide or intervene**. The strategy was filed Oct 21–26; decisions are spot-checked against trades; the top 30 hand in their code.", { num: 1, bs: 15 });
-  card(s, 4.71, 3.2, 3.9, 2.75, "Our one live method", "Four-factor rules set every share; the AI may only pause a buy or trim, on a severe event in an **official filing**. Same code version in all 17 submissions.", { num: 2, bs: 15 });
-  card(s, 8.83, 3.2, 3.9, 2.75, "Our other attempts", "Changing the live method after seeing results would be human intervention. So we **re-ran alternatives offline** on the same data, with tests fixed in advance.", { num: 3, bs: 15 });
+  card(s, 0.6, 3.2, 3.9, 2.75, "The contest rules", "Trades must come from the AI agent; **no human may decide or intervene**. The strategy was filed Oct 21–26; decisions are spot-checked against trades; top teams' code is reviewed.", { num: 1, bs: 15 });
+  card(s, 4.71, 3.2, 3.9, 2.75, "Our one live method", "Our AI agent is this whole automated pipeline: rules set every share; Claude may only pause a buy or trim, on a severe event in an **official filing**. Same code version in all 17 submissions.", { num: 2, bs: 15 });
+  card(s, 8.83, 3.2, 3.9, 2.75, "Our other attempts", "Rewriting the live method after seeing results could count as human intervention, so **we chose not to**. We re-ran alternatives offline on the same data, with tests fixed in advance.", { num: 3, bs: 15 });
   takeaway(s, 6.25, "One live method; every other attempt is an offline test with rules set before the results.", 17, 0.5);
 }
 
@@ -203,15 +203,15 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "02  SUBMISSIONS AND RESULT", "17 nightly submissions, one method: 201st of 388",
-    "We submitted seventeen times, every trading night, always with the same code. Each run took about six minutes. Almost all trades were made in the first two days. As of November seventeenth we are down fourteen point four percent, two hundred first of three hundred eighty-eight. Our analysis runs to November sixteenth.");
+    "We submitted seventeen times, once per trading day, with the same code. A run took about six minutes, and forty-one of forty-four orders came in the first two days. On November seventeenth we were two hundred first of three hundred eighty-eight.");
   const R = [
-    ["Attempts", "**17 submissions**, Oct 27–Nov 17, one per trading day (Oct 28 twice; the last counts). Same code version every time."],
-    ["Time", "Automatic, about 22:00 each night; **6 min** median. Nov 12: 29 min (AI timeout); from Nov 13 the AI layer was down: 2–3 min, rules only."],
+    ["Attempts", "**17 submissions**, Oct 27–Nov 17, one per trading day; same code version every time. Oct 28 twice: the first run lacked foreign-ownership data; the full-data run replaced it."],
+    ["Time", "Scheduled 22:00 the night before (4 runs started 19:46–01:13); **6 min** median. Nov 12: 29 min (AI timed out); Nov 13–17: AI out of credit, 1.5–3 min, rules only."],
     ["Trades", "44 orders: 41 to build the portfolio on Oct 27–28, then 3."],
     ["Result", "Nov 17 close: **−14.36%, 201st of 388** (student 163rd). Our analysis covers Oct 27–Nov 16: −12.51%, 217th of 393."],
   ];
   R.forEach(([a, b], i) => row(s, 0.6, 1.9 + i * 1.08, 6.2, 0.98, a, b, { lw: 1.5, size: 14, ls: 16, chip: i === 3 ? TEAL : NAVY }));
-  s.addText("Public leaderboard, Nov 17 close: our row (top) and the top 3 (bottom)", { x: 7.05, y: 1.9, w: 5.7, h: 0.35, margin: 0, fontFace: F, fontSize: 14, bold: true, color: NAVY });
+  s.addText("Public leaderboard, Nov 17 close: our row (top) and the top 4 (bottom)", { x: 7.05, y: 1.9, w: 5.7, h: 0.35, margin: 0, fontFace: F, fontSize: 14, bold: true, color: NAVY });
   s.addImage({ path: path.join(__dirname, "screenshots/leaderboard_ours_1117_crop.png"), x: 7.05, y: 2.3, w: 5.7, h: 5.7 * 721 / 2238 });
   s.addImage({ path: path.join(__dirname, "screenshots/leaderboard_top3_1117_crop.png"), x: 7.05, y: 4.3, w: 5.7, h: 5.7 * 432 / 2188 });
   s.addText("Full screenshots: deck/screenshots/.", { x: 7.05, y: 5.5, w: 5.7, h: 0.3, margin: 0, fontFace: F, fontSize: 12, italic: true, color: MUTED });
@@ -222,9 +222,9 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "02  SUBMISSIONS AND RESULT", "Of our 12.51% loss, the market took 11.97%",
-    "Benchmark E0 uses our rules but weights stocks by market cap. It lost twelve percent; we lost only half a point more. So: why do we trail the leaders, and did the AI help?");
+    "Benchmark E0, our rules weighted by market cap, lost twelve percent; we lost only half a point more. So why do we trail the leaders, and did the AI help?");
   const R = [
-    ["Benchmark E0", "−11.97%: the same 22-stock rules, cap-weighted"],
+    ["Benchmark E0", "−11.97%: the same 22-stock rules, cap-weighted (our market proxy)"],
     ["Lower exposure", "**+1.6 pts**: beta 0.86, not the 1.14 the backtest expected"],
     ["Stock picking", "**−2.2 pts**: a few tech stocks fell 25–36%"],
     ["Our fund", "−12.51%: 0.54 pts behind E0, inside the normal ±1.95 pts"],
@@ -246,7 +246,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "03  INSIGHTS · THE PORTFOLIO", "Our rank follows the market and set in election week",
-    "First insight: our rank simply follows the market. It rose after rallies and fell on crash days, and it barely moved after election week.");
+    "First insight: our rank follows the market. It rose after rallies, fell on crash days, and barely moved after election week.");
   const L = DAILY.map((d) => md(d.date));
   s.addChart(pres.charts.LINE, [
     { name: "Our fund", labels: L, values: DAILY.map((d) => r2(d.our_cum)) },
@@ -268,7 +268,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "03  INSIGHTS · THE PORTFOLIO", "Our 5.4-pt gap to 50th place opens on 5 crash days",
-    "Our gap to fiftieth place opens on five crash days. When the market fell, the top fifty caught about forty percent of the fall; we caught ninety. Our beta was below the benchmark, but far above the leaders. Exposure is enough to explain the gap; skill or luck, fifteen days cannot tell.");
+    "The gap opens on five crash days: the top fifty fell about forty percent as much as the market; we fell ninety. That exposure is enough to explain it; skill or luck, fifteen days cannot tell.");
   const B = DAILY.filter((d) => d.e0_day <= -3), BL = B.map((d) => md(d.date));
   s.addChart(pres.charts.BAR, [
     { name: "E0", labels: BL, values: B.map((d) => r2(d.e0_day)) },
@@ -295,7 +295,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "03  INSIGHTS · THE PORTFOLIO", "No fixed leaders: about 30% of the top 50 change each day",
-    "And the leaders are not a fixed group: about thirty percent of the top fifty change each day.");
+    "And the leaders are not a fixed group: about thirty percent change each day.");
   const PP = csv(path.join(PR2, "06_ranking/outputs/peers_pairs.csv")).filter((r) => r.main === "True" || r.main === true);
   const PS = JSON.parse(fs.readFileSync(path.join(PR2, "06_ranking/outputs/peers_summary.json"), "utf8"));
   const L = PP.map((r) => md(r.d1));
@@ -323,7 +323,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "03  INSIGHTS · THE PORTFOLIO", "Against E0, a few tech picks cost us; TSMC did not",
-    "Against E0, a few tech stocks cost us about two points; TSMC had the same weight, so it explains nothing.");
+    "Against E0, a few tech stocks cost us about two points; TSMC explains nothing.");
   hbar(s, 0.6, 1.85, 6.6, 4.0, "Contribution to our gap vs E0 (pts)",
     ["2360 Chroma ATE (held, −36%)", "2454 MediaTek (underweight)", "3037 Unimicron (overweight, −35%)", "2308 Delta (underweight, −28%)"],
     [-0.69, -0.38, -0.33, 0.57], [3], { min: -1.0, max: 0.9, fmt: "+0.00;−0.00" });
@@ -337,14 +337,14 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "03  INSIGHTS · THE PORTFOLIO (EXPLORATORY)", "The score had signal, but our holdings did not follow it",
-    "(Shown briefly, not narrated.) Higher-score stocks fell less, but we held only ten of the top twenty-two by score: a lead to backtest.");
+    "(Shown briefly, not narrated.)");
   s.addChart(pres.charts.BAR, [{ name: "Return", labels: ["Lowest", "Q2", "Q3", "Q4", "Highest", "Top 22 (EW)", "E0", "Our fund"], values: [-16.0, -16.7, -15.4, -12.3, -10.7, -10.3, -12.0, -12.5] }], {
     ...chartBase, x: 0.6, y: 1.85, w: 7.2, h: 4.4, barDir: "col", title: "Return during the contest by score group (%)",
     chartColors: [SILVER, SILVER, SILVER, SILVER, SILVER, TEAL, SILVER, NAVY],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: NAVY, dataLabelFormatCode: "0.0",
     catAxisLabelFontSize: 13, valAxisHidden: true, showLegend: false, valAxisMinVal: -20, valAxisMaxVal: 0, barGapWidthPct: 50, catAxisLabelPos: "high",
   });
-  card(s, 8.1, 1.9, 4.65, 2.3, "Observation", "Higher-score groups fell less. An equal-weight **top 22 by score** lost 10.3%, better than E0 (−12.0%) and us (−12.5%), yet we held only 10 of them.", { bs: 16 });
+  card(s, 8.1, 1.9, 4.65, 2.3, "Observation", "Higher-score groups broadly fell less. An equal-weight **top 22 by score** lost 10.3%, better than E0 (−12.0%) and us (−12.5%), yet we held only 10 of them.", { bs: 16 });
   guess(s, 8.1, 4.35, 4.65, 1.9, "Weights stay close to market cap and the score only nudges them, so its edge is diluted.", 15);
   takeaway(s, 6.45, "One period, no costs, seen after the results: a lead to backtest, not a conclusion.", 17, 0.45);
 }
@@ -352,31 +352,33 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 // ---------- 10 Line B: authority ladder ----------
 {
   const s = pres.addSlide();
-  frame(s, "04  OFFLINE ATTEMPTS · THE AI", "Four levels of AI authority: one live, three tested offline",
-    "Now the AI. Level one ran live: a brake. Levels two to four we could only test offline: judge each stock, judge the market, and pick every stock.");
+  frame(s, "04  THE AI · ONE LEVEL LIVE, THREE OFFLINE", "Four levels of AI authority: why, how long, and what we found",
+    "Now the AI. Level one ran live: a brake. Levels two to four we tested offline, each with its own reason and cost.");
   const L = [
-    ["Level 1", "Brake only", "Live in the contest", "02", "Never used: 0 orders changed", TEAL],
-    ["Level 2", "Judge each stock", "Offline: rules removed, rise or fall?", "04", "Results after Nov 19, 03:00", SILVER],
-    ["Level 3", "Judge the market", "Offline: market news; cash keep, 12% or 24%", "05", "No evidence of timing; ceiling ≈ 5 pts", TEAL],
-    ["Level 4", "Pick every stock", "Offline: a teammate's full-control test", "03", "Did not beat the rules", TEAL],
+    ["Level 1", "Brake only", "Live in the contest", "Designed before the start: brake on severe official events", "About 6 min a night, 17 runs", "02", "Never used: 0 orders changed", TEAL],
+    ["Level 2", "Judge each stock", "Offline: rules removed, rise or fall?", "Were the 5–7 negative cards right?", "1,053 stock-days, 1 call each; Nov 18–19", "04", "Results after Nov 19, 03:00", SILVER],
+    ["Level 3", "Judge the market", "Offline: market news; cash keep, 12% or 24%", "Market news had no channel in our rules", "50 calls, about 6 s each", "05", "No evidence of timing; ceiling ≈ 5 pts", TEAL],
+    ["Level 4", "Pick every stock", "Offline: a teammate's full-control test", "Test the other extreme: full AI control", "84 calls, Nov 8–17", "03", "Lost the backtest (turnover)", TEAL],
   ];
-  L.forEach(([lv, t, d, part, res, col], i) => {
-    const x = 0.6 + i * 3.08, h = 1.6 + i * 0.75, y = 5.75 - h;
+  L.forEach(([lv, t, d, why, time, part, res, col], i) => {
+    const x = 0.6 + i * 3.08, h = 2.3 + i * 0.5, y = 5.75 - h;
     rect(s, x, y, 2.85, h, i % 2 ? NAVY : "24506A");
-    s.addText([{ text: lv + "  ·  part " + part, options: { fontSize: 14, color: "CFE3E0", breakLine: true } }, { text: t, options: { fontSize: 20, bold: true, color: WHITE, breakLine: true } }, { text: d, options: { fontSize: 14, color: "DCE5EA" } }],
-      { x: x + 0.15, y: y + 0.12, w: 2.55, h: 1.45, margin: 0, fontFace: F, valign: "top", paraSpaceAfter: 3 });
+    s.addText([{ text: lv + "  ·  part " + part, options: { fontSize: 13, color: "CFE3E0", breakLine: true } }, { text: t, options: { fontSize: 19, bold: true, color: WHITE, breakLine: true } }, { text: d, options: { fontSize: 13, color: "DCE5EA", breakLine: true } },
+      { text: "Why: ", options: { fontSize: 12, bold: true, color: LTEAL } }, { text: why, options: { fontSize: 12, color: "DCE5EA", breakLine: true } },
+      { text: "Time: ", options: { fontSize: 12, bold: true, color: LTEAL } }, { text: time, options: { fontSize: 12, color: "DCE5EA" } }],
+      { x: x + 0.15, y: y + 0.1, w: 2.6, h: h - 0.2, margin: 0, fontFace: F, valign: "top", paraSpaceAfter: 3 });
     rect(s, x, 5.85, 2.85, 0.62, col === TEAL ? TINT : GRAY);
     s.addText(res, { x: x + 0.1, y: 5.85, w: 2.65, h: 0.62, margin: 0, align: "center", valign: "middle", fontFace: F, fontSize: 14, bold: true, color: col === TEAL ? TECH : MUTED });
   });
-  s.addShape(pres.shapes.LINE, { x: 0.9, y: 2.2, w: 6.2, h: 0, line: { color: TEAL, width: 2.5, endArrowType: "triangle" } });
-  s.addText("more authority", { x: 0.9, y: 1.8, w: 3, h: 0.35, margin: 0, fontFace: F, fontSize: 15, italic: true, color: TEAL });
+  s.addShape(pres.shapes.LINE, { x: 0.9, y: 2.75, w: 5.6, h: 0, line: { color: TEAL, width: 2.5, endArrowType: "triangle" } });
+  s.addText("more authority", { x: 0.9, y: 2.35, w: 3, h: 0.35, margin: 0, fontFace: F, fontSize: 15, italic: true, color: TEAL });
 }
 
 // ---------- 11 Level 1: no order changed ----------
 {
   const s = pres.addSlide();
   frame(s, "04  THE AI · LEVEL 1: BRAKE ONLY (LIVE)", "The AI read every day but changed no order",
-    "Live, the AI read nearly three thousand items and wrote forty cards, but changed no order. It missed nothing; every card it judged negative was blocked by the narrow rules.");
+    "Live, the AI wrote forty cards but changed no order: every negative card was blocked by the narrow rules, and holding back did not visibly cost us.");
   hbar(s, 0.6, 1.85, 6.9, 4.2, "From evidence to action (stock-days, 12 normal days × 40 candidates)",
     ["Candidate stock-days", "With new evidence", "Of which official filings", "Severe events under the rules", "AI wrote a card", "AI judged it negative", "Action proposed"],
     [480, 407, 107, 0, 40, 5, 0], [0, 1, 2], { min: 0, max: 560, fmt: "0", size: 14 });
@@ -391,18 +393,18 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  THE AI · LEVEL 1: BRAKE ONLY (LIVE)", "Holding back did not visibly cost us",
-    "(Shown briefly, not narrated.) Holding back did not visibly cost us.");
+    "(Shown briefly, not narrated.)");
   card(s, 0.6, 1.95, 3.9, 3.6, "No sign of missed bad news", "Stocks with a card did about **1.9 pts better** over 5 days than same-day candidates without one. Falling over 5% in 5 days: 23% with a card, 27% without. Only 11 days: description only.", { num: 1, bs: 16 });
   card(s, 4.71, 1.95, 3.9, 3.6, "Two later crashes", "Oct 27, UMC: the AI read a subsidiary's personnel change; −10.1% in 5 days. Nov 2, Chroma ATE: routine auditor rotation; −13.0%. Both readings were correct; the falls look unrelated.", { num: 2, bs: 16 });
   card(s, 8.83, 1.95, 3.9, 3.6, "Report text only", "The other AI role rewrote report wording: 841 fields in 13 days, mostly tone. Every added number was traceable; orders were never touched.", { num: 3, bs: 16 });
-  takeaway(s, 5.9, "The event layer was switched off by its own rules, not by the AI.", 18);
+  takeaway(s, 5.9, "The event layer was kept idle by its own rules, not by the AI.", 18);
 }
 
 // ---------- 13 Level 2 design ----------
 {
   const s = pres.addSlide();
   frame(s, "04  OFFLINE ATTEMPT · LEVEL 2: JUDGE EACH STOCK", "Remove the rules and ask: will this stock rise or fall?",
-    "Level two, offline: we remove the rules and ask the AI whether each stock will rise or fall, then test its calls against shuffled answers.");
+    "Level two, offline: we remove the rules, ask the AI whether each stock will rise or fall, and test its calls against shuffled answers.");
   const steps = [["Filings and news before 08:30", 0], ["Sonnet 5.5: up, down or no effect", 1], ["Abnormal return over 3 or 10 days", 0], ["Up minus down, vs shuffled answers", 0]];
   steps.forEach(([t, ai], i) => {
     const x = 0.6 + i * 3.1;
@@ -433,7 +435,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  OFFLINE ATTEMPT · LEVEL 3: JUDGE THE MARKET", "Market news and cash: the ceiling is only about 5 pts",
-    "Level three, offline: can the AI read market news and raise cash before crashes? Even perfect timing saves only about five points, roughly the top-fifty cut-off.");
+    "Level three, offline: can the AI read market news and raise cash before crashes? Even perfect timing saves only about five points.");
   card(s, 0.6, 1.9, 5.8, 1.5, "Design", "Each day at 08:30 the AI reads three days of Taiwan market news, predicts the market's direction, and suggests cash: keep, 12% or 24%. 50 calls, about 6 s each.", { num: 1, bs: 15, hs: 17 });
   card(s, 0.6, 3.55, 5.8, 1.5, "Cash is the only legal hedge", "Cash must stay below 25%; a rule breach voids that day's trades, so warnings cannot be used as a hedge.", { num: 2, bs: 15, hs: 17 });
   card(s, 0.6, 5.2, 5.8, 1.1, "Fair comparison", "The AI must also beat holding its own average cash every day.", { num: 3, bs: 15, hs: 17 });
@@ -449,7 +451,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  OFFLINE ATTEMPT · LEVEL 3: JUDGE THE MARKET", "Reading market news, the AI did not call the market",
-    "The result: of nine up-or-down calls, two were right, worse than always saying down. In election week it expected rebounds. Its cash advice beat holding the same average cash by only zero point four points, almost all on November sixteenth.");
+    "Of nine up-or-down calls, two were right, worse than always saying down. Its cash advice beat holding the same average cash by only zero point four points, almost all on one day.");
   const nav = (k) => {
     const rows = csv(path.join(PR2, `05_market_events/outputs/test_nav_${k}.csv`));
     let v = 1; const out = [0];
@@ -477,25 +479,25 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 // ---------- 17 Level 4: full control ----------
 {
   const s = pres.addSlide();
-  frame(s, "04  OFFLINE ATTEMPT · LEVEL 4: PICK EVERY STOCK", "Letting the AI pick every stock did not beat the rules",
-    "Level four, offline: a teammate let the AI pick every stock. It did not beat the rules, mostly because of trading costs from frequent turnover.");
+  frame(s, "04  OFFLINE ATTEMPT · LEVEL 4: PICK EVERY STOCK", "Full AI stock picking lost the backtest, mostly to turnover",
+    "Level four, offline: a teammate let the AI pick every stock. It lost the backtest, mostly to turnover costs; it led in nine contest days, too few to count.");
   const R = [
     ["No peeking", "All 84 calls checked: 0 of 24,037 news items after the decision time; tools disabled."],
     ["No moving goalposts", "6 changes after pre-registration; none made after seeing results in its favour."],
-    ["Result", "Backtest Jul 31–Oct 21: +3.6% vs the rules' +6.0%; incremental **IC** +0.017, not significant."],
+    ["Result", "Backtest Jul 31–Oct 21: +3.6% vs the rules' +6.0%. Contest Oct 27–Nov 6: −11.8% vs −14.2%, only 9 days. Incremental **IC** +0.017, not significant."],
     ["Strength", "Probably no extra skill at an IC of 0.05; smallest detectable effect 0.04–0.06, sensitive to method."],
   ];
   R.forEach(([a, b], i) => row(s, 0.6, 1.95 + i * 1.0, 6.9, 0.88, a, b, { lw: 2.1, size: 15, ls: 16, chip: i === 2 ? TEAL : NAVY }));
   hbar(s, 7.8, 1.85, 4.95, 2.9, "Backtest gap to the rules: 2.42 pts", ["Trading costs (4.7× turnover)", "Stock picking"], [2.10, 0.32], [0], { min: 0, max: 2.8, fmt: "0.00" });
   guess(s, 7.8, 4.9, 4.95, 1.05, "A retry should cap turnover, or let the AI fine-tune the rules' picks rather than start from scratch.", 14);
-  takeaway(s, 6.15, "Full AI control lost mainly to turnover costs, not to worse stock picks.", 17, 0.45);
+  takeaway(s, 6.15, "In the backtest, full AI control lost mainly to turnover; 9 contest days are too few to count.", 17, 0.45);
 }
 
 // ---------- 18 Summary ----------
 {
   const s = pres.addSlide();
-  frame(s, "05  REFLECTION", "The loss is the market's; the AI has not helped yet",
-    "Our reflection: we lost what the market lost, and our gap to the leaders is exposure on crash days. The AI changed no order live, and offline it showed no timing edge and lost to turnover. Whether it deserves more authority depends on the stock-level test.");
+  frame(s, "05  REFLECTION", "The loss is the market's; the AI has not shown it helps yet",
+    "Our reflection: we lost what the market lost, and trail the leaders through crash-day exposure. The AI changed no order and showed no timing edge; level two decides whether it earns more authority.");
   const hd = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY } } });
   const tl = (t) => ({ text: t, options: { bold: true, color: TECH } });
   const rows = [
@@ -506,7 +508,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     [tl("AI · L1"), "Brake never used (live)", "Zero: no order changed", "Strong"],
     [tl("AI · L2"), "Judge each stock (offline)", "[pending]", "[pending]"],
     [tl("AI · L3"), "Judge the market (offline)", "+0.4 pts vs same cash, one day; ceiling ≈ 5 pts", "Weak: 15 days, descriptive"],
-    [tl("AI · L4"), "Pick every stock (offline)", "−2.4 pts in backtest, mostly turnover", "Medium"],
+    [tl("AI · L4"), "Pick every stock (offline)", "−2.4 pts in backtest (turnover); +2.4 in 9 contest days", "Medium"],
   ];
   s.addTable(rows, { x: 0.6, y: 1.9, w: 12.13, colW: [1.4, 3.7, 4.2, 2.83], rowH: 0.5, fontFace: F, fontSize: 16, color: BODY, valign: "middle",
     border: { type: "solid", pt: 0.75, color: "D5DBDE" }, fill: { color: WHITE } });
@@ -517,7 +519,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "05  CHALLENGES AND NEXT STEPS", "Next steps, in priority order",
-    "Challenges were AI quota and reliability; the AI layer stopped for four days and is now fixed. Next: decide the event layer from level two, backtest exposure and portfolio construction, and leave AI cash timing last. Thank you.");
+    "Our challenges were AI quota and timeouts, now fixed. Next: decide the event layer from level two, then backtest exposure and portfolio construction. Thank you.");
   card(s, 0.6, 1.9, 4.6, 4.55, "Challenges", "The event layer stopped for 4 trading days from Nov 12 (timeouts, API quota); **now fixed**.\n\nLimited AI quota: the stock test runs in a random order until 03:00, so any stopping point is a random sample.\n\nOnly 15 days, mostly down days: many results are descriptive.", { bs: 15, fill: GRAY });
   const N = [
     ["Event layer (AI)", "Widen it (shadow-test first: log, don't trade) or remove it, based on level 2."],
