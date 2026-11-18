@@ -1,5 +1,5 @@
 [
- "Hi, we are Team 11586. This is our mid-contest review.",
+ "Hi, we are Team 07, TEAM_11586 in the contest. This is our mid-contest review.",
  "We recap progress one, show our submissions and results, what we learned, and what we tested offline.",
  "In progress one we cleaned three kinds of data so every value is used only after it became public. A five-gate funnel cut two hundred seventy-one factors to four. Graph and text signals passed tests but did not improve the strategy. We went live on October twenty-seventh.",
  "Unlike a usual competition, we cannot try a new method each day. Trades must come from the AI agent with no human input, the strategy was filed before the start, and the top thirty hand in their code. So one frozen method ran live, and we tested alternatives offline.",
