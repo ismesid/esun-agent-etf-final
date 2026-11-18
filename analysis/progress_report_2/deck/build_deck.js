@@ -1,7 +1,7 @@
 // 第二次進度報告簡報（沿用 progress_report_1/build_deck.js 的版型與輔助函式）
 // 用法：NODE_PATH=<含 pptxgenjs 的 node_modules> node build_deck.js [輸出檔]
 // 數字來源：01_performance、02_ai_decisions、03_ai_branch_review、05_market_events、06_ranking 的 outputs 與 README。
-// 11/18 依新課程要求改版（P1 回顧、為什麼只有一種方法、17 次送件＋排行榜截圖）並依 REVIEW_2026-11-18_deck.md 修訂；04 結果 11/19 03:00 後再填（Level 2 結果頁是待補頁）。
+// 11/18 依新課程要求改版（P1 回顧、為什麼只有一種方法、17 次送件＋排行榜截圖）並依 11/18 簡報審查 修訂；04 結果 11/19 03:00 後再填（Level 2 結果頁是待補頁）。
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -315,7 +315,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     ["Groups", `Society teams: ${Math.round(PS.unique_top50_1029_1116.society_share * 100)}% of the ${PS.unique_top50_1029_1116.n} teams ever in the top 50, the same as their ${Math.round(PS.unique_top50_1029_1116.society_share_all_1116 * 100)}% of all teams.`],
   ];
   R.forEach(([a, b], i) => row(s, 7.45, 1.9 + i * 1.1, 5.3, 1.0, a, b, { lw: 1.6, size: 14, ls: 16, chip: i === 0 ? TEAL : NAVY }));
-  s.addText("Only the top 50 are visible each day, so we report only measures the cut-off cannot bias; full data from Nov 18.", { x: 7.45, y: 5.25, w: 5.3, h: 0.95, margin: 0, fontFace: F, fontSize: 13, italic: true, color: MUTED, valign: "top" });
+  s.addText("Only the top 50 are visible each day, so we report only measures the cut-off cannot bias; full data from Nov 17.", { x: 7.45, y: 5.25, w: 5.3, h: 0.95, margin: 0, fontFace: F, fontSize: 13, italic: true, color: MUTED, valign: "top" });
   takeaway(s, 6.45, "The leaders are a reshuffling top quarter, not a fixed group; a description, not a verdict on skill.", 17, 0.45);
 }
 

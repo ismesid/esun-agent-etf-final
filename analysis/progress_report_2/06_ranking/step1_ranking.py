@@ -93,7 +93,7 @@ def main():
     # 大跌日：E0 單日 ≤ −3% 的日子，前 50 名中位數 vs 我們 vs E0
     big = D[D.e0_day <= -3][["e0_day", "our_day", "top50_day_median", "our_rank"]]
     s["big_down_days"] = big.round(2).to_dict("index")
-    # 第二輪審查（REVIEW_2026-11-18b）：百分位、隊數變動、α＝0 所需 β、漲跌日分開
+    # 第二輪審查（11/18 第二次審查）：百分位、隊數變動、α＝0 所需 β、漲跌日分開
     s["team_count"] = D.total.to_dict()
     s["our_percentile"] = D.our_pct.round(3).to_dict()
     e_last = D.e0_cum.iloc[-1]
