@@ -406,7 +406,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  LINE B · LEVEL 3: JUDGE THE MARKET", "Reading market news, the AI still could not call the market",
-    "The result. Over the fifteen test days, the AI made nine up-or-down calls and got two right, worse than simply saying 'down' every day. On the election-week crash days it expected a rebound. Following its cash advice would have lost eleven point three percent instead of twelve point two, slightly better than holding the same average cash, but almost all of that came from one day, November sixteenth. Was it fooled by optimistic news? No: on the days it said 'up', the headlines were mostly bearish and foreign investors were selling. It bet on a rebound against the news, like a dip-buying retail investor. So reading market news gave the AI no edge, and this route has a low ceiling anyway.");
+    "The result. Over the fifteen test days, the AI made nine up-or-down calls and got two right, worse than simply saying 'down' every day. On the election-week crash days it expected a rebound. Following its cash advice would have lost eleven point three percent instead of twelve point two, slightly better than holding the same average cash, but almost all of that came from one day, November sixteenth. Was it fooled by optimistic news? No: on the days it said 'up', the headlines were mostly bearish and foreign investors were selling. It bet on a rebound against the news, like a dip-buying retail investor; but it did not do this in September and October, so it may be a crash-week reaction, not a habit. So reading market news gave the AI no edge, and this route has a low ceiling anyway.");
   const nav = (k) => {
     const rows = csv(path.join(PR2, `05_market_events/outputs/test_nav_${k}.csv`));
     let v = 1; const out = [0];
@@ -427,7 +427,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     ["Cash", "−11.28% vs −12.20%; **+0.4 pts** over the same average cash, but +0.64 from Nov 16 alone."],
   ];
   R.forEach(([a, b], i) => row(s, 7.75, 1.95 + i * 0.95, 5.0, 0.85, a, b, { lw: 1.45, size: 14, ls: 15, chip: i === 2 ? TEAL : NAVY }));
-  guess(s, 7.75, 4.85, 5.0, 1.45, "Not swept up by optimism: on its 'up' days only 34% of market headlines were bullish (59% on 'down' days), and foreign investors were selling. It bought the dip against the news.", 13);
+  guess(s, 7.75, 4.85, 5.0, 1.45, "Not swept up by optimism: on its 'up' days only 34% of headlines were bullish (59% on 'down' days) while foreigners sold. It bought the dip, but only in these 15 days, not in Sep–Oct.", 13);
   takeaway(s, 6.45, "No evidence of market timing: the small gain is one lucky day, under a low ceiling.", 17, 0.45);
 }
 
