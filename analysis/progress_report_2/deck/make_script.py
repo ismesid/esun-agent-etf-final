@@ -1,4 +1,4 @@
-"""產生錄影用講稿 SCRIPT.md：英文講稿取自 notes.json（build_deck.js 產生），中文與頁名取自 SLIDES.md。
+"""產生錄影用講稿 SCRIPT.md：英文講稿取自 notes.json（build_deck.js 產生），頁名取自 SLIDES.md（不放中文翻譯）。
 改講稿後：node build_deck.js → 同步 SLIDES.md → python make_script.py
 """
 import json
@@ -59,7 +59,7 @@ for i, n in enumerate(notes, 1):
     if n.startswith("(") and not optional:
         out += ["（不唸，畫面停 2～3 秒）", ""]
         continue
-    out += [f"> {en}", "", f"中文：{zh.get(i, '')}", ""]
+    out += [f"> {en}", ""]
     if i in KEY:
         out += [f"**關鍵數字**：{KEY[i]}", ""]
     out += [f"<sub>{words(en)} 字</sub>", ""]
