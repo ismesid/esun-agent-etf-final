@@ -14,11 +14,11 @@
  "Live, the AI wrote forty cards but changed no order: every negative card was blocked by the narrow rules, and holding back did not visibly cost us.",
  "(Shown briefly, not narrated.)",
  "Level two, offline: we remove the rules, ask the AI whether each stock will rise or fall, and test its calls against shuffled answers.",
- "Result: no evidence. Stocks the AI called up did not beat those it called down beyond chance, but the sample cannot rule out a useful effect either, so we need more data.",
+ "Result: no evidence yet. The AI's up calls did no better than its down calls beyond chance. One surprise: it mostly bet on reversals, while these weeks rewarded momentum.",
  "Level three, offline: can the AI read market news and raise cash before crashes? Even perfect timing saves only about five points.",
  "Of nine up-or-down calls, two were right, worse than always saying down. Its cash advice beat holding the same average cash by only zero point four points, almost all on one day.",
  "Level four, offline: a teammate let the AI pick every stock. It lost the backtest, mostly to turnover costs; it led in nine contest days, too few to count.",
- "Our reflection: we lost what the market lost, and trail the leaders through crash-day exposure. The AI changed no order, showed no timing edge, and no stock-picking edge yet.",
- "Our challenges were AI quota and timeouts, now fixed. Next: keep the event layer narrow and gather more level-two data, then backtest exposure and portfolio construction. Thank you.",
+ "Our reflection: the loss is the market's, and the gap to the leaders is crash-day exposure. The AI has not helped yet: no order changed, no timing edge, no stock-picking edge. That narrows where to look.",
+ "Our challenges were AI quota and timeouts, now fixed. With those options narrowed, next we backtest exposure and portfolio construction, and keep testing the AI offline before giving it more authority. Thank you.",
  "(Closing slide.)"
 ]

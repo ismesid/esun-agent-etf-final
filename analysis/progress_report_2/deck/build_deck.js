@@ -423,7 +423,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  OFFLINE ATTEMPT · LEVEL 2: JUDGE EACH STOCK", "No evidence yet that the AI can call stocks",
-    "Result: no evidence. Stocks the AI called up did not beat those it called down beyond chance, but the sample cannot rule out a useful effect either, so we need more data.");
+    "Result: no evidence yet. The AI's up calls did no better than its down calls beyond chance. One surprise: it mostly bet on reversals, while these weeks rewarded momentum.");
   s.addImage({ path: path.join(PR2, "figures/f10_level2.png"), x: 0.6, y: 1.85, w: 7.9, h: 7.9 * 763 / 1751 });
   card(s, 8.75, 1.85, 4.0, 1.12, "Sample", "**862 of 1,053** stock-days ran in a fixed random order; 683 scored.", { num: 1, bs: 14, hs: 16 });
   card(s, 8.75, 3.04, 4.0, 1.12, "Not a momentum follower", "Agreed with the past-5-day rule only **37%** of the time.", { num: 2, bs: 14, hs: 16 });
@@ -500,7 +500,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "05  REFLECTION", "The loss is the market's; the AI has not shown it helps yet",
-    "Our reflection: we lost what the market lost, and trail the leaders through crash-day exposure. The AI changed no order, showed no timing edge, and no stock-picking edge yet.");
+    "Our reflection: the loss is the market's, and the gap to the leaders is crash-day exposure. The AI has not helped yet: no order changed, no timing edge, no stock-picking edge. That narrows where to look.");
   const hd = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY } } });
   const tl = (t) => ({ text: t, options: { bold: true, color: TECH } });
   const rows = [
@@ -522,7 +522,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "05  CHALLENGES AND NEXT STEPS", "Next steps, in priority order",
-    "Our challenges were AI quota and timeouts, now fixed. Next: keep the event layer narrow and gather more level-two data, then backtest exposure and portfolio construction. Thank you.");
+    "Our challenges were AI quota and timeouts, now fixed. With those options narrowed, next we backtest exposure and portfolio construction, and keep testing the AI offline before giving it more authority. Thank you.");
   card(s, 0.6, 1.9, 4.6, 4.55, "Challenges", "The event layer stopped for 4 trading days from Nov 12 (timeouts, API quota); **now fixed**.\n\nLimited AI quota: the stock test ran 862 of 1,053 stock-days in a random order, so the stopping point still gives a random sample.\n\nOnly 15 days, mostly down days: many results are descriptive.", { bs: 15, fill: GRAY });
   const N = [
     ["Event layer (AI)", "Level 2 found no evidence yet: keep it narrow and gather more samples (shadow test: log, don't trade)."],
