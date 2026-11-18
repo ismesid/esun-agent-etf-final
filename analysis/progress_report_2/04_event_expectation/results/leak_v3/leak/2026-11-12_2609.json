@@ -1,0 +1,70 @@
+{
+ "T": "2026-11-12",
+ "code": "2609",
+ "group": "leak",
+ "model": "claude-sonnet-5-5",
+ "prompt": "leak_6a5143b48b3a",
+ "effort": "medium",
+ "input_sha": "4f972eaae8f6b461fdb39468377fe75559a45d4c6837f6d67f9b9d31f67c3c41",
+ "output": {
+  "code": "2609",
+  "name": "陽明",
+  "industry": "航運業"
+ },
+ "usage": {
+  "input_tokens": 12004,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 251,
+  "output_tokens_details": {
+   "thinking_tokens": 151
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 12004,
+    "output_tokens": 251,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12004,
+   "outputTokens": 251,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.026518,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 151,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "cost": 0.026518,
+ "wall_s": 4.5,
+ "problems": [],
+ "attempt": 1
+}

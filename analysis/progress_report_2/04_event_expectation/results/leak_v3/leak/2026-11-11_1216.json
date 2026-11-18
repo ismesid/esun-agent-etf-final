@@ -1,0 +1,70 @@
+{
+ "T": "2026-11-11",
+ "code": "1216",
+ "group": "leak",
+ "model": "claude-sonnet-5-5",
+ "prompt": "leak_6a5143b48b3a",
+ "effort": "medium",
+ "input_sha": "fda25ba1d28a7a46eab2bd0ac6b9efa87ea462b5bca21521682edf737928a853",
+ "output": {
+  "code": "1216",
+  "name": "統一",
+  "industry": "食品工業"
+ },
+ "usage": {
+  "input_tokens": 9801,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 174,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 9801,
+    "output_tokens": 174,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 9801,
+   "outputTokens": 174,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.021342,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "cost": 0.021342,
+ "wall_s": 4.0,
+ "problems": [],
+ "attempt": 1
+}
