@@ -231,7 +231,8 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
   ];
   R.forEach(([a, b], i) => row(s, 0.6, 1.95 + i * 1.02, 6.6, 0.9, a, b, { lw: 1.9, size: 16, chip: i === 3 ? TEAL : NAVY }));
   s.addText("Oct 27–Nov 16. Exposure and picking are approximate and do not add up exactly.", { x: 0.7, y: 6.05, w: 6.5, h: 0.35, margin: 0, fontFace: F, fontSize: 14, italic: true, color: MUTED });
-  [["Insights · the portfolio", "We match the market, but 50th place lost only 7.09%. Why the 5.4-pt gap, and which picks went wrong?"],
+  s.addText("All-team figures rebuilt from the Nov 17 full leaderboard.", { x: 7.6, y: 6.05, w: 5.13, h: 0.35, margin: 0, fontFace: F, fontSize: 14, italic: true, color: MUTED });
+  [["Insights · the portfolio", "All 388 teams were down by Nov 16 (median −11.81%), yet 50th place lost only 7.09%. Why our 5.4-pt gap, and which picks went wrong?"],
    ["Offline attempts · the AI", "Claude read the news every day. Did it help, and would more authority help?"]].forEach(([h, b], i) => {
     const y = 1.95 + i * 2.1;
     rect(s, 7.6, y, 5.13, 1.9, i ? GRAY : TINT);
