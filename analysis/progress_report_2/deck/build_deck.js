@@ -277,6 +277,34 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
   takeaway(s, 6.45, "Market exposure alone explains our gap; 15 days cannot separate skill from luck.", 17, 0.45);
 }
 
+// ---------- 7b Line A: who are the leaders (06 section 5) ----------
+{
+  const s = pres.addSlide();
+  frame(s, "03  LINE A · THE PORTFOLIO", "No fixed leaders: the top 50 reshuffle every day",
+    "Who are these leaders? Not a fixed group. No team stayed in the top fifty every day from October twenty-ninth, and none stayed in the top ten. Each day about thirty percent of the list changed, and newcomers mostly came from just outside, around the seventeenth percentile. Only in the last seven days did thirteen teams settle in. Rankings get stickier over time by construction, so this is a description, not a verdict on skill.");
+  const PP = csv(path.join(PR2, "06_ranking/outputs/peers_pairs.csv")).filter((r) => r.main === "True" || r.main === true);
+  const PS = JSON.parse(fs.readFileSync(path.join(PR2, "06_ranking/outputs/peers_summary.json"), "utf8"));
+  const L = PP.map((r) => md(r.d1));
+  s.addChart(pres.charts.LINE, [
+    { name: "Top 50", labels: L, values: PP.map((r) => Math.round(r.stay50 * 100)) },
+    { name: "Top 10", labels: L, values: PP.map((r) => Math.round(r.stay10 * 100)) },
+  ], {
+    ...chartBase, ...lineChartDates, x: 0.6, y: 1.85, w: 6.6, h: 4.45, title: "Teams still in the list the next day (%)",
+    chartColors: [TEAL, NAVY], lineSize: 2.5, lineDataSymbol: "circle", lineDataSymbolSize: 7,
+    valAxisLabelFontSize: 12, valAxisLabelFormatCode: "0", valAxisMinVal: 0, valAxisMaxVal: 100,
+    showLegend: true, legendPos: "b", legendFontSize: 13, legendFontFace: F,
+    valGridLine: { color: "E3E7E9", style: "solid", size: 0.5 },
+  });
+  const R = [
+    ["Always on top", `Top 50 every day since Oct 29: **${PS.always_top50_1029_1116.n} teams**; last 7 days: ${PS.always_top50_last7_1106_1116.n}. Top 10 every day: none.`],
+    ["Newcomers", `New top-50 teams sat at the **${Math.round(PS.new_prev_pct_median_of_daily_medians * 100)}th percentile** the day before (median): a swap within the top quarter.`],
+    ["Groups", `Society teams: ${Math.round(PS.unique_top50_1029_1116.society_share * 100)}% of the ${PS.unique_top50_1029_1116.n} teams ever in the top 50, the same as their ${Math.round(PS.unique_top50_1029_1116.society_share_all_1116 * 100)}% of all teams.`],
+  ];
+  R.forEach(([a, b], i) => row(s, 7.45, 1.9 + i * 1.1, 5.3, 1.0, a, b, { lw: 1.6, size: 14, ls: 16, chip: i === 0 ? TEAL : NAVY }));
+  s.addText("Only the top 50 are visible each day, so we report only measures the cut-off cannot bias; full data from Nov 18.", { x: 7.45, y: 5.25, w: 5.3, h: 0.95, margin: 0, fontFace: F, fontSize: 13, italic: true, color: MUTED, valign: "top" });
+  takeaway(s, 6.45, "The leaders are a reshuffling top quarter, not a fixed group; a description, not a verdict on skill.", 17, 0.45);
+}
+
 // ---------- 8 Line A: which picks ----------
 {
   const s = pres.addSlide();
