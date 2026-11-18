@@ -176,6 +176,32 @@ def f09_where():
     save(fig, "f09_where")
 
 
+def f10_level2():
+    """04 第 2 級結果（11/18 停跑後）：多空價差與 90% 雙向群集 CI，對照同日打亂 p。"""
+    S = json.load(open(PR2 / "04_event_expectation/outputs/step5_test_summary.json", encoding="utf-8"))
+    sn = S["sensitivity_4_1_named"]
+    items = [("AI: up minus down\n(main test)", S["main_4_1_named"], OURS),
+             ("AI, industry-adjusted", sn["4b_industry_adj"], OURS),
+             ("AI, tradable from the open\n(3-day calls)", sn["4g_tradable_open_h3"]["crit"], OURS),
+             ("Benchmark: past-5-day\nmomentum rule", sn["4c_momentum"]["rule"], E0LINE)]
+    fig, ax = plt.subplots(figsize=(W, 5.4))
+    y = list(range(len(items)))[::-1]
+    for yi, (lab, c, col) in zip(y, items):
+        lo, hi = (v * 100 for v in c["ci90_twoway"]); m = c["spread"] * 100
+        ax.plot([lo, hi], [yi, yi], color=col, lw=4, solid_capstyle="round")
+        ax.plot(m, yi, "o", color=col, ms=11, mec=SURF, mew=1.5)
+        p = c["perm_p"]
+        ax.text(1.02, yi, f"{m:+.2f}  [{lo:+.2f}, {hi:+.2f}]   shuffle p = {p:.2f}" if p >= 0.01 else f"{m:+.2f}  [{lo:+.2f}, {hi:+.2f}]   shuffle p < 0.01",
+                va="center", ha="left", fontsize=12, color=INK)
+    ax.axvline(0, color=TOP, ls="--", lw=1.5)
+    ax.set_yticks(y); ax.set_yticklabels([l for l, *_ in items]); ax.set_xlim(-0.8, 2.6); ax.set_xticks([-0.6, -0.3, 0, 0.3, 0.6, 0.9])
+    ax.set_ylim(-0.6, len(items) - 0.4); ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Spread in abnormal return (% per day), dot = estimate, bar = 90% CI")
+    n = S["main_4_1_named"]
+    ax.set_title(f"Every AI interval crosses 0  ({n['n']} scored stock-days: {n['n_up']} up, {n['n_down']} down)", loc="left")
+    save(fig, "f10_level2")
+
+
 if __name__ == "__main__":
-    for f in (f01_bridge, f02_quintile, f03_rank, f04_bigdays, f05_capture, f06_funnel, f07_branch, f08_cash, f09_where):
+    for f in (f01_bridge, f02_quintile, f03_rank, f04_bigdays, f05_capture, f06_funnel, f07_branch, f08_cash, f09_where, f10_level2):
         f()

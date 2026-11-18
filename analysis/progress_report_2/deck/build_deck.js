@@ -1,7 +1,7 @@
 // 第二次進度報告簡報（沿用 progress_report_1/build_deck.js 的版型與輔助函式）
 // 用法：NODE_PATH=<含 pptxgenjs 的 node_modules> node build_deck.js [輸出檔]
 // 數字來源：01_performance、02_ai_decisions、03_ai_branch_review、05_market_events、06_ranking 的 outputs 與 README。
-// 11/18 依新課程要求改版（P1 回顧、為什麼只有一種方法、17 次送件＋排行榜截圖）並依 11/18 簡報審查 修訂；04 結果 11/19 03:00 後再填（Level 2 結果頁是待補頁）。
+// 11/18 依新課程要求改版（P1 回顧、為什麼只有一種方法、17 次送件＋排行榜截圖）並依 11/18 簡報審查 修訂；11/18 晚填入 04 結果（不遮名組 862/1,053 筆停跑，結果 D）。
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -356,7 +356,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     "Now the AI. Level one ran live: a brake. Levels two to four we tested offline, each with its own reason and cost.");
   const L = [
     ["Level 1", "Brake only", "Live in the contest", "Designed before the start: brake on severe official events", "About 6 min a night, 17 runs", "02", "Never used: 0 orders changed", TEAL],
-    ["Level 2", "Judge each stock", "Offline: rules removed, rise or fall?", "Were the 5–7 negative cards right?", "1,053 stock-days, 1 call each; Nov 18–19", "04", "Results after Nov 19, 03:00", SILVER],
+    ["Level 2", "Judge each stock", "Offline: rules removed, rise or fall?", "Were the 5–7 negative cards right?", "862 of 1,053 stock-days, 1 call each; Nov 18", "04", "No evidence yet; too little data", TEAL],
     ["Level 3", "Judge the market", "Offline: market news; cash keep, 12% or 24%", "Market news had no channel in our rules", "50 calls, about 6 s each", "05", "No evidence of timing; ceiling ≈ 5 pts", TEAL],
     ["Level 4", "Pick every stock", "Offline: a teammate's full-control test", "Test the other extreme: full AI control", "84 calls, Nov 8–17", "03", "Lost the backtest (turnover)", TEAL],
   ];
@@ -385,7 +385,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
   s.addText("Cards coded blind by three AI coders (two Claude, one GPT), majority vote; 2 more undecided.", { x: 0.7, y: 6.1, w: 6.8, h: 0.35, margin: 0, fontFace: F, fontSize: 13, italic: true, color: MUTED });
   card(s, 7.8, 1.9, 4.95, 1.4, "Zero orders changed", "In all 17 submissions, rule orders, AI-adjusted orders and sent orders were identical.", { num: 1, bs: 15, hs: 17 });
   card(s, 7.8, 3.45, 4.95, 1.6, "Blocked by the rules", "All 5–7 cards judged negative relied on news, which the rules do not accept. Missed events by the rules' own standard: 0.", { num: 2, bs: 15, hs: 17 });
-  guess(s, 7.8, 5.2, 4.95, 1.25, "What worried the AI (weaker demand, inventory write-downs, post-election policy) may have been right; level 2 tests it.", 14);
+  guess(s, 7.8, 5.2, 4.95, 1.25, "What worried the AI (weaker demand, inventory write-downs, post-election policy) might have mattered; level 2 found no evidence it did.", 14);
   takeaway(s, 6.55, "The brake existed, but the rules never let the AI touch it.", 17, 0.42);
 }
 
@@ -415,21 +415,22 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
   card(s, 0.6, 3.35, 3.9, 2.5, "One main test, fixed in advance", "The 90% CI of the up-minus-down spread must lie above 0 **and** beat shuffling the AI's answers within each day.", { num: 1, bs: 15 });
   card(s, 4.71, 3.35, 3.9, 2.5, "No peeking", "Training data ends June 2026; only items public before 08:30; dev and test sets split. A masked check was planned, but the AI still recognized most companies (see next page).", { num: 2, bs: 15 });
   card(s, 8.83, 3.35, 3.9, 2.5, "Robustness checks", "Industry-adjusted returns, returns from the open, a momentum rule, leave-one-day-out, and a trading-cost threshold.", { num: 3, bs: 15 });
-  takeaway(s, 6.15, "Cost: one AI call per stock-day; 1,053 test stock-days run in a fixed random order until Nov 19, 03:00.", 17, 0.45);
+  takeaway(s, 6.15, "Cost: one AI call per stock-day; 862 of 1,053 test stock-days ran in a fixed random order before we stopped.", 17, 0.45);
 }
 
-// ---------- 14 Level 2 results (pending) ----------
+// ---------- 14 Level 2 results（04 step5_test_summary.json；11/18 停跑，862/1,053） ----------
 {
   const s = pres.addSlide();
-  frame(s, "04  OFFLINE ATTEMPT · LEVEL 2: JUDGE EACH STOCK", "[Result headline: filled after Nov 19, 03:00]", "(To be filled after Nov 19, 03:00.)");
-  pending(s, 1.95, 2.7, "Four outcomes written before seeing results (one will apply)", [
-    "A.  Predictive, even after removing industry moves → the rules blocked useful judgment; shadow-test next",
-    "B.  Predictive, but mostly industry moves → no evidence yet that the AI picks stocks",
-    "C.  No evidence, and any effect is too small to pay trading costs (0.585%) → keep or remove the event layer",
-    "D.  No evidence, and the sample cannot rule it out → not enough data; more samples next",
-  ]);
-  row(s, 0.6, 4.8, 12.13, 0.6, "Known", "Masked check dropped: with names and amounts hidden, the AI still named **33 of 50** companies.", { lw: 1.8, size: 16 });
-  row(s, 0.6, 5.55, 12.13, 0.65, "Chart", "[Up-minus-down spread with 90% CI, against the shuffled baseline]", { lw: 1.8, size: 16 });
+  frame(s, "04  OFFLINE ATTEMPT · LEVEL 2: JUDGE EACH STOCK", "No evidence yet that the AI can call stocks",
+    "Result: no evidence. Stocks the AI called up did not beat those it called down beyond chance, but the sample cannot rule out a useful effect either, so we need more data.");
+  s.addImage({ path: path.join(PR2, "figures/f10_level2.png"), x: 0.6, y: 1.85, w: 7.9, h: 7.9 * 763 / 1751 });
+  card(s, 8.75, 1.85, 4.0, 1.12, "Sample", "**862 of 1,053** stock-days ran in a fixed random order; 683 scored.", { num: 1, bs: 14, hs: 16 });
+  card(s, 8.75, 3.04, 4.0, 1.12, "Not a momentum follower", "Agreed with the past-5-day rule only **37%** of the time.", { num: 2, bs: 14, hs: 16 });
+  card(s, 8.75, 4.23, 4.0, 1.12, "Cannot rule it out", "CI top over 3 days: **1.2%**, above the 0.585% trading cost.", { num: 3, bs: 14, hs: 16 });
+  row(s, 0.6, 5.5, 12.13, 0.5, "Known", "Masked check dropped: with names and amounts hidden, the AI still named **33 of 50** companies.", { lw: 1.8, size: 15 });
+  takeaway(s, 6.08, "Outcome **D** of four written in advance: no evidence, and the sample cannot rule it out → more samples next.", 16, 0.45);
+  s.addText("A: predictive beyond industry moves · B: predictive, mostly industry · C: no evidence, too small to pay costs · D: no evidence, cannot rule out",
+    { x: 1.1, y: 6.58, w: 10.9, h: 0.32, margin: 0, fontFace: F, fontSize: 12, italic: true, color: MUTED });
 }
 
 // ---------- 15 Level 3 design and ceiling ----------
@@ -498,7 +499,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "05  REFLECTION", "The loss is the market's; the AI has not shown it helps yet",
-    "Our reflection: we lost what the market lost, and trail the leaders through crash-day exposure. The AI changed no order and showed no timing edge; level two decides whether it earns more authority.");
+    "Our reflection: we lost what the market lost, and trail the leaders through crash-day exposure. The AI changed no order, showed no timing edge, and no stock-picking edge yet.");
   const hd = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY } } });
   const tl = (t) => ({ text: t, options: { bold: true, color: TECH } });
   const rows = [
@@ -507,23 +508,23 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     [tl("Insight"), "Exposure close to the market", "Enough to explain our rank", "Medium: 15 days, bias"],
     [tl("Insight"), "A few tech picks", "About −2.2 pts vs E0", "Medium"],
     [tl("AI · L1"), "Brake never used (live)", "Zero: no order changed", "Strong"],
-    [tl("AI · L2"), "Judge each stock (offline)", "[pending]", "[pending]; mask failed"],
+    [tl("AI · L2"), "Judge each stock (offline)", "No evidence; CI spans 0 (+0.15%/day)", "Weak: 862 stock-days; mask failed"],
     [tl("AI · L3"), "Judge the market (offline)", "+0.4 pts vs same cash, one day; ceiling ≈ 5 pts", "Weak: 15 days, descriptive"],
     [tl("AI · L4"), "Pick every stock (offline)", "−2.4 pts in backtest (turnover); +2.4 in 9 contest days", "Medium"],
   ];
   s.addTable(rows, { x: 0.6, y: 1.9, w: 12.13, colW: [1.4, 3.7, 4.2, 2.83], rowH: 0.5, fontFace: F, fontSize: 16, color: BODY, valign: "middle",
     border: { type: "solid", pt: 0.75, color: "D5DBDE" }, fill: { color: WHITE } });
-  takeaway(s, 6.3, "Backtest exposure and portfolio construction before changing them; widen the AI only if level 2 supports it.", 17, 0.5);
+  takeaway(s, 6.3, "Backtest exposure and portfolio construction before changing them; do not widen the AI until more data supports it.", 17, 0.5);
 }
 
 // ---------- 19 Next steps ----------
 {
   const s = pres.addSlide();
   frame(s, "05  CHALLENGES AND NEXT STEPS", "Next steps, in priority order",
-    "Our challenges were AI quota and timeouts, now fixed. Next: decide the event layer from level two, then backtest exposure and portfolio construction. Thank you.");
-  card(s, 0.6, 1.9, 4.6, 4.55, "Challenges", "The event layer stopped for 4 trading days from Nov 12 (timeouts, API quota); **now fixed**.\n\nLimited AI quota: the stock test runs in a random order until 03:00, so any stopping point is a random sample.\n\nOnly 15 days, mostly down days: many results are descriptive.", { bs: 15, fill: GRAY });
+    "Our challenges were AI quota and timeouts, now fixed. Next: keep the event layer narrow and gather more level-two data, then backtest exposure and portfolio construction. Thank you.");
+  card(s, 0.6, 1.9, 4.6, 4.55, "Challenges", "The event layer stopped for 4 trading days from Nov 12 (timeouts, API quota); **now fixed**.\n\nLimited AI quota: the stock test ran 862 of 1,053 stock-days in a random order, so the stopping point still gives a random sample.\n\nOnly 15 days, mostly down days: many results are descriptive.", { bs: 15, fill: GRAY });
   const N = [
-    ["Event layer (AI)", "Widen it (shadow-test first: log, don't trade) or remove it, based on level 2."],
+    ["Event layer (AI)", "Level 2 found no evidence yet: keep it narrow and gather more samples (shadow test: log, don't trade)."],
     ["Exposure (portfolio)", "Lower exposure is a bet on direction: weigh long-run return against volatility in a backtest."],
     ["Follow the score (portfolio)", "Backtest portfolio construction that reflects the score ranking more fully."],
     ["AI cash timing (AI)", "No evidence of timing skill, and a ceiling of about 5 pts: lowest priority."],

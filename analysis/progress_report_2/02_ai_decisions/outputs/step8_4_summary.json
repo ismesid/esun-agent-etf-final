@@ -1,0 +1,34 @@
+{
+ "n_candidate_units": 480,
+ "n_overlap_evaluable": 213,
+ "n_down": 38,
+ "n_other": 175,
+ "n_days": 12,
+ "mean_down": -0.003540709488366847,
+ "mean_other": -0.003491308833647594,
+ "diff_down_minus_other": -4.9400654719252996e-05,
+ "ci90_twoway": [
+  -0.006874098431018039,
+  0.006464322350575324
+ ],
+ "dropped_draws": 0.0,
+ "verdict": "沒有證據顯示規則擋掉了有用的資訊",
+ "by_group": {
+  "其他候選": {
+   "n": 87,
+   "n_down": 14
+  },
+  "待買": {
+   "n": 12,
+   "n_down": 3
+  },
+  "持股": {
+   "n": 114,
+   "n_down": 21
+  }
+ },
+ "on_carded_units": {
+  "n": 22,
+  "n_down": 9
+ }
+}

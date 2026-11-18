@@ -473,7 +473,10 @@ def main(which):
         summ["secondary_4_1_masked"] = crit_41(mv[["T", "code", "d", "y", "conf"]])
     # 4-2 配對（共同 3 日期間）
     pair = n.merge(m, on=["T", "code"], suffixes=("_n", "_m"))
-    pair = pair[(pair.valid_n == True) & (pair.valid_m == True)].dropna(subset=["y3_n"])  # noqa: E712
+    if len(mv):
+        pair = pair[(pair.valid_n == True) & (pair.valid_m == True)].dropna(subset=["y3_n"])  # noqa: E712
+    else:  # 遮名組沒跑（leak_v3 失敗）→ 無配對筆
+        pair = pair.iloc[0:0]
     if len(pair):
         pair = pair.assign(diff=pair.d_n * pair.y3_n - pair.d_m * pair.y3_n)
         fn = lambda q, w: float(np.average(q["diff"].to_numpy(), weights=w)) if w.sum() > 0 else np.nan  # noqa: E731
