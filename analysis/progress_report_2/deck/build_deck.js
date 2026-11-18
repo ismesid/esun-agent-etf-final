@@ -422,13 +422,14 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  OFFLINE ATTEMPT · LEVEL 2: JUDGE EACH STOCK", "[Result headline: filled after Nov 19, 03:00]", "(To be filled after Nov 19, 03:00.)");
-  pending(s, 1.95, 3.0, "Four outcomes written before seeing results (one will apply)", [
+  pending(s, 1.95, 2.7, "Four outcomes written before seeing results (one will apply)", [
     "A.  Predictive, even after removing industry moves → the rules blocked useful judgment; shadow-test next",
     "B.  Predictive, but mostly industry moves → no evidence yet that the AI picks stocks",
     "C.  No evidence, and any effect is too small to pay trading costs (0.585%) → keep or remove the event layer",
     "D.  No evidence, and the sample cannot rule it out → not enough data; more samples next",
   ]);
-  row(s, 0.6, 5.2, 12.13, 0.9, "Chart", "[Up-minus-down spread with 90% CI, against the shuffled baseline]", { lw: 1.8, size: 16 });
+  row(s, 0.6, 4.8, 12.13, 0.6, "Known", "Masked check dropped: with names and amounts hidden, the AI still named **33 of 50** companies.", { lw: 1.8, size: 16 });
+  row(s, 0.6, 5.55, 12.13, 0.65, "Chart", "[Up-minus-down spread with 90% CI, against the shuffled baseline]", { lw: 1.8, size: 16 });
 }
 
 // ---------- 15 Level 3 design and ceiling ----------
@@ -506,7 +507,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     [tl("Insight"), "Exposure close to the market", "Enough to explain our rank", "Medium: 15 days, bias"],
     [tl("Insight"), "A few tech picks", "About −2.2 pts vs E0", "Medium"],
     [tl("AI · L1"), "Brake never used (live)", "Zero: no order changed", "Strong"],
-    [tl("AI · L2"), "Judge each stock (offline)", "[pending]", "[pending]"],
+    [tl("AI · L2"), "Judge each stock (offline)", "[pending]", "[pending]; mask failed"],
     [tl("AI · L3"), "Judge the market (offline)", "+0.4 pts vs same cash, one day; ceiling ≈ 5 pts", "Weak: 15 days, descriptive"],
     [tl("AI · L4"), "Pick every stock (offline)", "−2.4 pts in backtest (turnover); +2.4 in 9 contest days", "Medium"],
   ];
