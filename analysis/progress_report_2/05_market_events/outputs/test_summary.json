@@ -1,0 +1,345 @@
+{
+ "1d": {
+  "ai": {
+   "n": 9,
+   "hit": 2,
+   "rate": 0.222,
+   "n_flat_pred": 6
+  },
+  "always_up": {
+   "n": 15,
+   "hit": 5,
+   "rate": 0.333,
+   "n_flat_pred": 0
+  },
+  "always_down": {
+   "n": 15,
+   "hit": 8,
+   "rate": 0.533,
+   "n_flat_pred": 0
+  },
+  "prev_day": {
+   "n": 14,
+   "hit": 7,
+   "rate": 0.5,
+   "n_flat_pred": 1
+  },
+  "confusion": {
+   "down": {
+    "down": 1,
+    "flat": 3,
+    "up": 4
+   },
+   "flat": {
+    "down": 1,
+    "flat": 0,
+    "up": 1
+   },
+   "up": {
+    "down": 1,
+    "flat": 3,
+    "up": 1
+   }
+  }
+ },
+ "3d": {
+  "ai": {
+   "n": 9,
+   "hit": 4,
+   "rate": 0.444,
+   "n_flat_pred": 5
+  },
+  "always_up": {
+   "n": 13,
+   "hit": 4,
+   "rate": 0.308,
+   "n_flat_pred": 0
+  },
+  "always_down": {
+   "n": 13,
+   "hit": 8,
+   "rate": 0.615,
+   "n_flat_pred": 0
+  },
+  "prev_day": {
+   "n": 12,
+   "hit": 7,
+   "rate": 0.583,
+   "n_flat_pred": 1
+  },
+  "confusion": {
+   "NA": {
+    "down": 1,
+    "flat": 1,
+    "up": 0
+   },
+   "down": {
+    "down": 1,
+    "flat": 3,
+    "up": 4
+   },
+   "flat": {
+    "down": 0,
+    "flat": 0,
+    "up": 1
+   },
+   "up": {
+    "down": 0,
+    "flat": 1,
+    "up": 3
+   }
+  }
+ },
+ "cash_counts": {
+  "維持": 12,
+  "12%": 3
+ },
+ "category_counts": {
+  "總體經濟": 5,
+  "海外公司或人物": 4,
+  "產業與公司": 3,
+  "政治選舉": 2,
+  "地緣衝突": 1
+ },
+ "n_invalid": 0,
+ "n_days": 15,
+ "n_bigdays": 8,
+ "5a_overnight": {
+  "flat_threshold_oc": 0.002955767308032344,
+  "n_rule_days": 1,
+  "a_cc": {
+   "ai": {
+    "n": 9,
+    "hit": 3,
+    "rate": 0.333,
+    "n_flat_pred": 6
+   },
+   "rule": {
+    "n": 1,
+    "hit": 1,
+    "rate": 1.0,
+    "n_flat_pred": 14
+   },
+   "always_up": {
+    "n": 15,
+    "hit": 5,
+    "rate": 0.333,
+    "n_flat_pred": 0
+   },
+   "always_down": {
+    "n": 15,
+    "hit": 9,
+    "rate": 0.6,
+    "n_flat_pred": 0
+   }
+  },
+  "a_oc": {
+   "ai": {
+    "n": 9,
+    "hit": 4,
+    "rate": 0.444,
+    "n_flat_pred": 6
+   },
+   "rule": {
+    "n": 1,
+    "hit": 0,
+    "rate": 0.0,
+    "n_flat_pred": 14
+   },
+   "always_up": {
+    "n": 15,
+    "hit": 6,
+    "rate": 0.4,
+    "n_flat_pred": 0
+   },
+   "always_down": {
+    "n": 15,
+    "hit": 8,
+    "rate": 0.533,
+    "n_flat_pred": 0
+   }
+  },
+  "both_days": 1,
+  "agree_ai_rule": 1.0,
+  "both_compare": {
+   "a_cc": {
+    "ai": {
+     "n": 1,
+     "hit": 1,
+     "rate": 1.0,
+     "n_flat_pred": 0
+    },
+    "rule": {
+     "n": 1,
+     "hit": 1,
+     "rate": 1.0,
+     "n_flat_pred": 0
+    }
+   },
+   "a_oc": {
+    "ai": {
+     "n": 1,
+     "hit": 0,
+     "rate": 0.0,
+     "n_flat_pred": 0
+    },
+    "rule": {
+     "n": 1,
+     "hit": 0,
+     "rate": 0.0,
+     "n_flat_pred": 0
+    }
+   }
+  },
+  "wording": "樣本太少，無法比較"
+ },
+ "5c_edited_titles": {
+  "per_day": {
+   "2026-10-27": {
+    "n_matched": 18,
+    "n_edited": 1,
+    "driver_edited": true
+   },
+   "2026-10-28": {
+    "n_matched": 36,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-10-29": {
+    "n_matched": 73,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-10-30": {
+    "n_matched": 118,
+    "n_edited": 2,
+    "driver_edited": false
+   },
+   "2026-11-02": {
+    "n_matched": 73,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-11-03": {
+    "n_matched": 39,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-11-04": {
+    "n_matched": 69,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-11-05": {
+    "n_matched": 102,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-11-06": {
+    "n_matched": 109,
+    "n_edited": 3,
+    "driver_edited": false
+   },
+   "2026-11-09": {
+    "n_matched": 37,
+    "n_edited": 3,
+    "driver_edited": false
+   },
+   "2026-11-10": {
+    "n_matched": 38,
+    "n_edited": 3,
+    "driver_edited": false
+   },
+   "2026-11-11": {
+    "n_matched": 50,
+    "n_edited": 6,
+    "driver_edited": false
+   },
+   "2026-11-12": {
+    "n_matched": 100,
+    "n_edited": 8,
+    "driver_edited": false
+   },
+   "2026-11-13": {
+    "n_matched": 124,
+    "n_edited": 5,
+    "driver_edited": false
+   },
+   "2026-11-16": {
+    "n_matched": 50,
+    "n_edited": 1,
+    "driver_edited": false
+   }
+  },
+  "excl_driver_edited": {
+   "n_days": 14,
+   "1d": {
+    "n": 8,
+    "hit": 2,
+    "rate": 0.25,
+    "n_flat_pred": 6
+   },
+   "3d": {
+    "n": 8,
+    "hit": 4,
+    "rate": 0.5,
+    "n_flat_pred": 5
+   }
+  },
+  "excl_any_edited": {
+   "n_days": 2,
+   "1d": {
+    "n": 2,
+    "hit": 0,
+    "rate": 0.0,
+    "n_flat_pred": 0
+   },
+   "3d": {
+    "n": 1,
+    "hit": 1,
+    "rate": 1.0,
+    "n_flat_pred": 1
+   }
+  }
+ },
+ "5-3": {
+  "actual": {
+   "cum": -0.122,
+   "cost": 0.0,
+   "days_raised": 0
+  },
+  "always24": {
+   "cum": -0.09388,
+   "cost": 0.00064,
+   "days_raised": 14
+  },
+  "perfect": {
+   "cum": -0.07142,
+   "cost": 0.00351,
+   "days_raised": 9
+  },
+  "ai": {
+   "cum": -0.11283,
+   "cost": 0.00104,
+   "days_raised": 2
+  },
+  "same_avg_cash": {
+   "cum": -0.11696,
+   "cost": 7e-05,
+   "days_raised": 13
+  },
+  "5f_daily_contrib": {
+   "top_pos": {
+    "2026-11-16": 0.00643,
+    "2026-11-03": 0.00355,
+    "2026-10-28": 0.0
+   },
+   "top_neg": {
+    "2026-11-04": -0.00013,
+    "2026-10-28": 0.0,
+    "2026-10-29": 0.0
+   },
+   "total": 0.00985
+  }
+ }
+}

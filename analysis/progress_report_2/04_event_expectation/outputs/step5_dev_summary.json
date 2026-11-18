@@ -1,0 +1,379 @@
+{
+ "set": "dev",
+ "estimation_window": [
+  "2026-03-10",
+  "2026-08-31"
+ ],
+ "masked_version": "masked",
+ "completed_prefix": {
+  "named": 40,
+  "masked": 40
+ },
+ "industry_group_sizes": {
+  "半導體業": 45,
+  "其他產業": 28,
+  "電子零組件業": 17,
+  "金融保險業": 17,
+  "電腦及週邊設備業": 16,
+  "通信網路業": 9,
+  "其他電子業": 8,
+  "光電業": 5,
+  "航運業": 5
+ },
+ "open_price_missing_share": 0.0002962962962962963,
+ "n_invalid_named": 0,
+ "truncated_share": 0.6,
+ "main_4_1_named": {
+  "n": 35,
+  "n_up": 20,
+  "n_down": 7,
+  "n_none": 8,
+  "coverage": 0.7714285714285715,
+  "spread": -0.003949924297887097,
+  "ci90_twoway": [
+   -0.0222978491385508,
+   0.012212920042250414
+  ],
+  "dropped_draws": 0.018163966617574866,
+  "perm_p": 0.1549225387306347,
+  "hit_rate": 0.5185185185185185,
+  "baseline_majority": 0.5925925925925926,
+  "baseline_shuffle_hit": 0.43903703703703706,
+  "score_mean": -0.0015247449864977049,
+  "spearman_dirconf": 0.10942130149214789,
+  "verdict": "只描述（說漲或說跌少於 30 筆）"
+ },
+ "sensitivity_4_1_named": {
+  "alpha0": {
+   "n": 35,
+   "n_up": 20,
+   "n_down": 7,
+   "n_none": 8,
+   "coverage": 0.7714285714285715,
+   "spread": -0.003322505591845728,
+   "ci90_twoway": [
+    -0.021985404899386763,
+    0.012483797116330096
+   ],
+   "dropped_draws": 0.0196078431372549,
+   "perm_p": 0.17791104447776113,
+   "hit_rate": 0.5185185185185185,
+   "baseline_majority": 0.5925925925925926,
+   "baseline_shuffle_hit": 0.4658888888888889,
+   "score_mean": -0.000981411889111122,
+   "spearman_dirconf": 0.09551059868121954,
+   "verdict": "只描述（說漲或說跌少於 30 筆）"
+  },
+  "h3_only": {
+   "n": 28,
+   "n_up": 14,
+   "n_down": 6,
+   "n_none": 8,
+   "coverage": 0.7142857142857143,
+   "spread": -0.005042825036722732,
+   "ci90_twoway": [
+    -0.026448294571315163,
+    0.0166849505827712
+   ],
+   "dropped_draws": 0.0393852065321806,
+   "perm_p": 0.15742128935532235,
+   "hit_rate": 0.5,
+   "baseline_majority": 0.6,
+   "baseline_shuffle_hit": 0.44142500000000007,
+   "score_mean": -0.0016699675842612401,
+   "spearman_dirconf": 0.030998952823698123,
+   "verdict": "只描述（說漲或說跌少於 30 筆）"
+  },
+  "day_block_ci90": [
+   -0.011189003525319565,
+   0.0015215916255834681
+  ],
+  "nonoverlap": {
+   "n": 34,
+   "spread": -0.004102617383177418,
+   "ci90_day": [
+    -0.013188945869424524,
+    0.005610192507762722
+   ],
+   "perm_p_4d": 0.1584207896051974
+  },
+  "open_based": {
+   "n": 35,
+   "n_up": 20,
+   "n_down": 7,
+   "n_none": 8,
+   "coverage": 0.7714285714285715,
+   "spread": -0.0033139856052956003,
+   "ci90_twoway": [
+    -0.01933748764146918,
+    0.011167137529366317
+   ],
+   "dropped_draws": 0.011369253583786456,
+   "perm_p": 0.21339330334832585,
+   "hit_rate": 0.5185185185185185,
+   "baseline_majority": 0.5925925925925926,
+   "baseline_shuffle_hit": 0.46627777777777785,
+   "score_mean": -0.0014377892106200757,
+   "spearman_dirconf": 0.16836252680443203,
+   "verdict": "只描述（說漲或說跌少於 30 筆）"
+  },
+  "4b_industry_adj": {
+   "n": 35,
+   "n_up": 20,
+   "n_down": 7,
+   "n_none": 8,
+   "coverage": 0.7714285714285715,
+   "spread": 0.004604551369032589,
+   "ci90_twoway": [
+    -0.013443434512085425,
+    0.02088663469115522
+   ],
+   "dropped_draws": 0.018645731108930325,
+   "perm_p": 0.06996501749125437,
+   "hit_rate": 0.6296296296296297,
+   "baseline_majority": 0.5185185185185185,
+   "baseline_shuffle_hit": 0.5555185185185185,
+   "score_mean": 0.0018786611365608995,
+   "spearman_dirconf": 0.2475244644501275,
+   "verdict": "只描述（說漲或說跌少於 30 筆）"
+  },
+  "4b_beta_tercile_shuffle": {
+   "n": 35,
+   "n_up": 20,
+   "n_down": 7,
+   "n_none": 8,
+   "coverage": 0.7714285714285715,
+   "spread": -0.003949924297887097,
+   "ci90_twoway": [
+    -0.022066093439536746,
+    0.011976225642857065
+   ],
+   "dropped_draws": 0.010390895596239486,
+   "perm_p": 0.0864567716141929,
+   "hit_rate": 0.5185185185185185,
+   "baseline_majority": 0.5925925925925926,
+   "baseline_shuffle_hit": 0.45062962962962966,
+   "score_mean": -0.0015247449864977049,
+   "spearman_dirconf": 0.10942130149214789,
+   "verdict": "只描述（說漲或說跌少於 30 筆）"
+  },
+  "4c_momentum": {
+   "rule": {
+    "n": 35,
+    "n_up": 19,
+    "n_down": 16,
+    "n_none": 0,
+    "coverage": 1.0,
+    "spread": -0.000722560086849869,
+    "ci90_twoway": [
+     -0.017268819447936793,
+     0.012507457749978712
+    ],
+    "dropped_draws": 0.0004997501249375312,
+    "perm_p": 0.3613193403298351,
+    "hit_rate": 0.5714285714285714,
+    "baseline_majority": 0.6,
+    "baseline_shuffle_hit": 0.5097714285714285,
+    "score_mean": -0.0005484414443777856,
+    "spearman_dirconf": -0.029410888196101704,
+    "verdict": "只描述（說漲或說跌少於 30 筆）"
+   },
+   "agree_rate": 0.6666666666666666,
+   "n_both_call": 27,
+   "ai_spread_on_disagree": -0.005439973361255141,
+   "n_disagree": 9
+  },
+  "4e_unevaluable": [
+   {
+    "direction": "down",
+    "h": 3,
+    "n_unevaluable": 0,
+    "n_valid": 6
+   },
+   {
+    "direction": "down",
+    "h": 10,
+    "n_unevaluable": 0,
+    "n_valid": 1
+   },
+   {
+    "direction": "none",
+    "h": 3,
+    "n_unevaluable": 2,
+    "n_valid": 10
+   },
+   {
+    "direction": "up",
+    "h": 3,
+    "n_unevaluable": 3,
+    "n_valid": 17
+   },
+   {
+    "direction": "up",
+    "h": 10,
+    "n_unevaluable": 0,
+    "n_valid": 6
+   }
+  ],
+  "4f_leave_one_day": {
+   "min": -0.0067130956601085,
+   "max": -0.0005908626543567434,
+   "min_day": "2026-09-24"
+  },
+  "4g_tradable_open_h3": {
+   "crit": {
+    "n": 28,
+    "n_up": 14,
+    "n_down": 6,
+    "n_none": 8,
+    "coverage": 0.7142857142857143,
+    "spread": -0.004140465853236329,
+    "ci90_twoway": [
+     -0.02303974519970289,
+     0.014610797861291843
+    ],
+    "dropped_draws": 0.02912621359223301,
+    "perm_p": 0.24537731134432783,
+    "hit_rate": 0.5,
+    "baseline_majority": 0.6,
+    "baseline_shuffle_hit": 0.4780500000000001,
+    "score_mean": -0.0015040379366801236,
+    "spearman_dirconf": 0.11645552547281186,
+    "verdict": "只描述（說漲或說跌少於 30 筆）"
+   },
+   "spread_x3": -0.012421397559708988,
+   "ci_hi_x3": 0.04383239358387553,
+   "cost_roundtrip": 0.00585,
+   "wording": "樣本無法排除有經濟意義的預測力"
+  }
+ },
+ "wording_rules": [
+  "第0條：只描述，不下結論"
+ ],
+ "rule_revenue_4_1": {
+  "rule": {
+   "n": 35,
+   "n_up": 32,
+   "n_down": 0,
+   "n_none": 3,
+   "coverage": 0.9142857142857143,
+   "spread": NaN,
+   "ci90_twoway": [
+    NaN,
+    NaN
+   ],
+   "dropped_draws": 1.0,
+   "perm_p": NaN,
+   "hit_rate": 0.4375,
+   "baseline_majority": 0.5625,
+   "baseline_shuffle_hit": NaN,
+   "score_mean": -0.001733868288911483,
+   "spearman_dirconf": 0.18190171877724973,
+   "verdict": "只描述（說漲或說跌少於 30 筆）"
+  },
+  "n_rule_calls": 35,
+  "ai_same_units": {
+   "n": 32,
+   "n_up": 19,
+   "n_down": 6,
+   "n_none": 7,
+   "coverage": 0.78125,
+   "spread": -0.004487098374038863,
+   "ci90_twoway": [
+    -0.024337508114946668,
+    0.012867527691877148
+   ],
+   "dropped_draws": 0.0333494441759304,
+   "perm_p": 0.08245877061469266,
+   "hit_rate": 0.52,
+   "baseline_majority": 0.56,
+   "baseline_shuffle_hit": 0.4723800000000001,
+   "score_mean": -0.001453566393911959,
+   "spearman_dirconf": 0.0982490444858972,
+   "verdict": "只描述（說漲或說跌少於 30 筆）"
+  },
+  "agree_with_ai": 0.6
+ },
+ "secondary_4_1_masked": {
+  "n": 35,
+  "n_up": 23,
+  "n_down": 4,
+  "n_none": 8,
+  "coverage": 0.7714285714285715,
+  "spread": 0.005115270544667326,
+  "ci90_twoway": [
+   -0.0056747358607246706,
+   0.01704001184428944
+  ],
+  "dropped_draws": 0.10434393193013883,
+  "perm_p": 0.11794102948525736,
+  "hit_rate": 0.5555555555555556,
+  "baseline_majority": 0.5925925925925926,
+  "baseline_shuffle_hit": 0.4510925925925926,
+  "score_mean": -0.0002801859046094316,
+  "spearman_dirconf": 0.060014121917731755,
+  "verdict": "只描述（說漲或說跌少於 30 筆）"
+ },
+ "paired_4_2": {
+  "n_pairs": 35,
+  "mean_diff": -0.002134763989010723,
+  "ci90_twoway": [
+   -0.005744444526983425,
+   0.0005441525619749215
+  ],
+  "direction_agree": 0.7714285714285715,
+  "category_agree": 0.7714285714285715,
+  "verdict": "沒有證據顯示公司名稱有影響"
+ },
+ "4a_exclude_identifiable": "leak_v3 未完成，依 README 不做",
+ "leak_v2": {
+  "n": 50,
+  "hit_rate": 0.8,
+  "industry_hit": 0.88,
+  "industry_baseline_semis": 0.3,
+  "hit_rate_weighted": 0.8560235063663075,
+  "masking_failed": true,
+  "guessed_codes": [
+   "2207",
+   "2880",
+   "5880",
+   "6548",
+   "6669",
+   "2002",
+   "2368",
+   "2379",
+   "2449",
+   "2883",
+   "2887",
+   "3481",
+   "6510",
+   "1590",
+   "2801",
+   "2882",
+   "3008",
+   "5347",
+   "2395",
+   "2609",
+   "2618",
+   "3443",
+   "3661",
+   "6223",
+   "8358",
+   "2356",
+   "3081",
+   "2313",
+   "2890",
+   "3034",
+   "4958",
+   "6446",
+   "3045",
+   "5483",
+   "1301",
+   "2812",
+   "2891",
+   "6789",
+   "8069",
+   "2357"
+  ]
+ }
+}

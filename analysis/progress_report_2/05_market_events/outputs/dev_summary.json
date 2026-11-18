@@ -1,85 +1,412 @@
 {
  "1d": {
   "ai": {
-   "n": 8,
-   "hit": 5,
-   "rate": 0.625,
-   "n_flat_pred": 4
+   "n": 15,
+   "hit": 9,
+   "rate": 0.6,
+   "n_flat_pred": 17
   },
   "always_up": {
-   "n": 12,
-   "hit": 4,
-   "rate": 0.333,
+   "n": 30,
+   "hit": 12,
+   "rate": 0.4,
+   "n_flat_pred": 0
+  },
+  "always_down": {
+   "n": 30,
+   "hit": 9,
+   "rate": 0.3,
    "n_flat_pred": 0
   },
   "prev_day": {
-   "n": 8,
-   "hit": 4,
-   "rate": 0.5,
-   "n_flat_pred": 4
+   "n": 20,
+   "hit": 8,
+   "rate": 0.4,
+   "n_flat_pred": 15
   },
   "confusion": {
-   "down": {
+   "NA": {
     "down": 2,
     "flat": 2,
     "up": 1
    },
+   "down": {
+    "down": 4,
+    "flat": 4,
+    "up": 1
+   },
    "flat": {
-    "down": 1,
-    "flat": 2,
-    "up": 0
+    "down": 2,
+    "flat": 5,
+    "up": 2
    },
    "up": {
     "down": 1,
-    "flat": 0,
-    "up": 3
+    "flat": 6,
+    "up": 5
    }
   }
  },
  "3d": {
   "ai": {
-   "n": 5,
-   "hit": 2,
-   "rate": 0.4,
-   "n_flat_pred": 7
+   "n": 14,
+   "hit": 8,
+   "rate": 0.571,
+   "n_flat_pred": 16
   },
   "always_up": {
-   "n": 12,
-   "hit": 5,
-   "rate": 0.417,
+   "n": 30,
+   "hit": 14,
+   "rate": 0.467,
+   "n_flat_pred": 0
+  },
+  "always_down": {
+   "n": 30,
+   "hit": 15,
+   "rate": 0.5,
    "n_flat_pred": 0
   },
   "prev_day": {
-   "n": 8,
-   "hit": 2,
-   "rate": 0.25,
-   "n_flat_pred": 4
+   "n": 20,
+   "hit": 10,
+   "rate": 0.5,
+   "n_flat_pred": 15
   },
   "confusion": {
+   "NA": {
+    "down": 3,
+    "flat": 0,
+    "up": 2
+   },
    "down": {
     "down": 1,
-    "flat": 6,
+    "flat": 11,
+    "up": 3
+   },
+   "flat": {
+    "down": 0,
+    "flat": 1,
     "up": 0
    },
    "up": {
     "down": 3,
-    "flat": 1,
-    "up": 1
+    "flat": 4,
+    "up": 7
    }
   }
  },
  "cash_counts": {
-  "維持": 8,
-  "12%": 4
+  "維持": 26,
+  "12%": 8,
+  "24%": 1
  },
  "category_counts": {
-  "總體經濟": 9,
-  "地緣衝突": 2,
-  "海外公司或人物": 1
+  "總體經濟": 22,
+  "產業與公司": 6,
+  "海外公司或人物": 4,
+  "地緣衝突": 3
  },
  "n_invalid": 0,
- "n_days": 12,
- "n_bigdays": 0,
+ "n_days": 35,
+ "n_bigdays": 1,
+ "5a_overnight": {
+  "flat_threshold_oc": 0.002955767308032344,
+  "n_rule_days": 3,
+  "a_cc": {
+   "ai": {
+    "n": 15,
+    "hit": 9,
+    "rate": 0.6,
+    "n_flat_pred": 17
+   },
+   "rule": {
+    "n": 2,
+    "hit": 2,
+    "rate": 1.0,
+    "n_flat_pred": 32
+   },
+   "always_up": {
+    "n": 30,
+    "hit": 12,
+    "rate": 0.4,
+    "n_flat_pred": 0
+   },
+   "always_down": {
+    "n": 30,
+    "hit": 9,
+    "rate": 0.3,
+    "n_flat_pred": 0
+   }
+  },
+  "a_oc": {
+   "ai": {
+    "n": 15,
+    "hit": 8,
+    "rate": 0.533,
+    "n_flat_pred": 17
+   },
+   "rule": {
+    "n": 2,
+    "hit": 1,
+    "rate": 0.5,
+    "n_flat_pred": 32
+   },
+   "always_up": {
+    "n": 30,
+    "hit": 11,
+    "rate": 0.367,
+    "n_flat_pred": 0
+   },
+   "always_down": {
+    "n": 30,
+    "hit": 9,
+    "rate": 0.3,
+    "n_flat_pred": 0
+   }
+  },
+  "both_days": 3,
+  "agree_ai_rule": 1.0,
+  "both_compare": {
+   "a_cc": {
+    "ai": {
+     "n": 2,
+     "hit": 2,
+     "rate": 1.0,
+     "n_flat_pred": 0
+    },
+    "rule": {
+     "n": 2,
+     "hit": 2,
+     "rate": 1.0,
+     "n_flat_pred": 0
+    }
+   },
+   "a_oc": {
+    "ai": {
+     "n": 2,
+     "hit": 1,
+     "rate": 0.5,
+     "n_flat_pred": 0
+    },
+    "rule": {
+     "n": 2,
+     "hit": 1,
+     "rate": 0.5,
+     "n_flat_pred": 0
+    }
+   }
+  },
+  "wording": "樣本太少，無法比較"
+ },
+ "5c_edited_titles": {
+  "per_day": {
+   "2026-09-01": {
+    "n_matched": 1,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-09-02": {
+    "n_matched": 1,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-09-03": {
+    "n_matched": 2,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-09-04": {
+    "n_matched": 2,
+    "n_edited": 1,
+    "driver_edited": true
+   },
+   "2026-09-07": {
+    "n_matched": 2,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-09-08": {
+    "n_matched": 1,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-09-09": {
+    "n_matched": 1,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-09-10": {
+    "n_matched": 2,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-09-11": {
+    "n_matched": 2,
+    "n_edited": 2,
+    "driver_edited": false
+   },
+   "2026-09-14": {
+    "n_matched": 0,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-09-15": {
+    "n_matched": 0,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-09-16": {
+    "n_matched": 0,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-09-17": {
+    "n_matched": 0,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-09-18": {
+    "n_matched": 0,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-09-21": {
+    "n_matched": 0,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-09-22": {
+    "n_matched": 1,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-09-23": {
+    "n_matched": 3,
+    "n_edited": 2,
+    "driver_edited": true
+   },
+   "2026-09-24": {
+    "n_matched": 4,
+    "n_edited": 2,
+    "driver_edited": false
+   },
+   "2026-09-29": {
+    "n_matched": 0,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-09-30": {
+    "n_matched": 1,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-10-01": {
+    "n_matched": 2,
+    "n_edited": 2,
+    "driver_edited": false
+   },
+   "2026-10-02": {
+    "n_matched": 2,
+    "n_edited": 2,
+    "driver_edited": false
+   },
+   "2026-10-05": {
+    "n_matched": 3,
+    "n_edited": 1,
+    "driver_edited": true
+   },
+   "2026-10-06": {
+    "n_matched": 10,
+    "n_edited": 2,
+    "driver_edited": false
+   },
+   "2026-10-07": {
+    "n_matched": 13,
+    "n_edited": 4,
+    "driver_edited": true
+   },
+   "2026-10-08": {
+    "n_matched": 16,
+    "n_edited": 3,
+    "driver_edited": false
+   },
+   "2026-10-12": {
+    "n_matched": 4,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-10-13": {
+    "n_matched": 9,
+    "n_edited": 2,
+    "driver_edited": false
+   },
+   "2026-10-14": {
+    "n_matched": 15,
+    "n_edited": 6,
+    "driver_edited": true
+   },
+   "2026-10-15": {
+    "n_matched": 17,
+    "n_edited": 8,
+    "driver_edited": false
+   },
+   "2026-10-16": {
+    "n_matched": 18,
+    "n_edited": 10,
+    "driver_edited": true
+   },
+   "2026-10-19": {
+    "n_matched": 6,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-10-20": {
+    "n_matched": 3,
+    "n_edited": 0,
+    "driver_edited": false
+   },
+   "2026-10-21": {
+    "n_matched": 2,
+    "n_edited": 1,
+    "driver_edited": false
+   },
+   "2026-10-22": {
+    "n_matched": 20,
+    "n_edited": 2,
+    "driver_edited": false
+   }
+  },
+  "excl_driver_edited": {
+   "n_days": 29,
+   "1d": {
+    "n": 12,
+    "hit": 7,
+    "rate": 0.583,
+    "n_flat_pred": 15
+   },
+   "3d": {
+    "n": 11,
+    "hit": 7,
+    "rate": 0.636,
+    "n_flat_pred": 14
+   }
+  },
+  "excl_any_edited": {
+   "n_days": 12,
+   "1d": {
+    "n": 6,
+    "hit": 3,
+    "rate": 0.5,
+    "n_flat_pred": 5
+   },
+   "3d": {
+    "n": 5,
+    "hit": 3,
+    "rate": 0.6,
+    "n_flat_pred": 5
+   }
+  }
+ },
  "5-3": {
   "actual": {
    "cum": -0.122,

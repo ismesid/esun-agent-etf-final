@@ -1,0 +1,88 @@
+{
+ "n_days": 12,
+ "n_valid": 12,
+ "days": [
+  "2026-09-01",
+  "2026-09-02",
+  "2026-09-03",
+  "2026-09-04",
+  "2026-09-07",
+  "2026-09-08",
+  "2026-09-09",
+  "2026-09-10",
+  "2026-09-11",
+  "2026-09-14",
+  "2026-09-15",
+  "2026-09-16"
+ ],
+ "flat_threshold_oc": 0.002955767308032344,
+ "1d_cc": {
+  "ai": {
+   "n": 8,
+   "hit": 5,
+   "rate": 0.625,
+   "n_flat_pred": 4
+  },
+  "always_majority": {
+   "n": 12,
+   "hit": 4,
+   "rate": 0.333,
+   "n_flat_pred": 0
+  },
+  "perm_p": 0.25687156421789104,
+  "fisher_table_rows_pred_cols_actual": [
+   [
+    3,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "fisher_p_onesided": 0.3714285714285714,
+  "verdict": "只描述（說漲＋說跌 < 30）"
+ },
+ "1d_oc": {
+  "ai": {
+   "n": 8,
+   "hit": 5,
+   "rate": 0.625,
+   "n_flat_pred": 4
+  },
+  "always_majority": {
+   "n": 12,
+   "hit": 4,
+   "rate": 0.333,
+   "n_flat_pred": 0
+  },
+  "perm_p": 0.12443778110944528,
+  "fisher_table_rows_pred_cols_actual": [
+   [
+    3,
+    0
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "fisher_p_onesided": 0.20000000000000004,
+  "verdict": "只描述（說漲＋說跌 < 30）"
+ },
+ "3d_cc": {
+  "ai": {
+   "n": 5,
+   "hit": 2,
+   "rate": 0.4,
+   "n_flat_pred": 7
+  },
+  "always_majority": {
+   "n": 12,
+   "hit": 5,
+   "rate": 0.417,
+   "n_flat_pred": 0
+  },
+  "note": "3 日視窗重疊，只描述"
+ }
+}
