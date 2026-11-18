@@ -454,7 +454,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  OFFLINE ATTEMPT · LEVEL 3: JUDGE THE MARKET", "Reading market news, the AI did not call the market",
-    "Of nine up-or-down calls, two were right, worse than always saying down. Its cash advice beat holding the same average cash by only zero point four points, almost all on one day.");
+    "Of nine up-or-down calls, two were right; always saying down on those days got five. Its cash advice beat holding the same average cash by only zero point four points, almost all on one day.");
   const nav = (k) => {
     const rows = csv(path.join(PR2, `05_market_events/outputs/test_nav_${k}.csv`));
     let v = 1; const out = [0];
@@ -470,7 +470,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     valGridLine: { color: "E3E7E9", style: "solid", size: 0.5 },
   });
   const R = [
-    ["Direction", "1-day calls right **2 of 9**; 'always down' got 8 of 15."],
+    ["Direction", "1-day calls right **2 of 9**; 'always down' got 5 of the same 9."],
     ["Crash days", "Of 5 days below −3%, it called **up** on 3 (election week)."],
     ["Cash", "−11.28% vs −12.20% (approx.); **+0.4 pts** vs same average cash, +0.64 on Nov 16 alone."],
   ];

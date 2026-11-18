@@ -16,7 +16,7 @@
  "Level two, offline: we remove the rules, ask the AI whether each stock will rise or fall, and test its calls against shuffled answers.",
  "Result: no evidence yet. The AI's up calls did no better than its down calls beyond chance. One surprise: it mostly bet on reversals, while these weeks rewarded momentum.",
  "Level three, offline: can the AI read market news and raise cash before crashes? Even perfect timing saves only about five points.",
- "Of nine up-or-down calls, two were right, worse than always saying down. Its cash advice beat holding the same average cash by only zero point four points, almost all on one day.",
+ "Of nine up-or-down calls, two were right; always saying down on those days got five. Its cash advice beat holding the same average cash by only zero point four points, almost all on one day.",
  "Level four, offline: a teammate let the AI pick every stock. It lost the backtest, mostly to turnover costs; it led in nine contest days, too few to count.",
  "Our reflection: the loss is the market's, and the gap to the leaders is crash-day exposure. The AI has not helped yet: no order changed, no timing edge, no stock-picking edge. That narrows where to look.",
  "Our challenges were AI quota and timeouts, now fixed. With those options narrowed, next we backtest exposure and portfolio construction, and keep testing the AI offline before giving it more authority. Thank you.",
