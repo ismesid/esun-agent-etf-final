@@ -3,6 +3,7 @@
 | 位置 | 內容 |
 |---|---|
 | [比賽期間異常紀錄.md](比賽期間異常紀錄.md) | **分析前必讀**：AI 事件層失敗的日子（T=11/12～11/17）、漏跑補送、資料缺漏 |
+| [platform_official/](platform_official/) | 平台官方數據每日快照（淨值、持股、成交、排行榜）。**11/17 起有排行榜全部隊伍**（`ranking_all`），之前只有前 50 名，平台不給過去的榜 |
 | [submitted_documents/](submitted_documents/) | 送出的 ETF 投資策略說明文件（草稿 2026-10-18）、儀表板 |
 | `competition/runs/` | 每天產生的 D-Plan、委託、事件層結果（系統直接寫在這裡，所以留在 `competition/` 裡） |
 

@@ -1,0 +1,93 @@
+{
+ "fetched_at": "2026-10-26T22:18:17+08:00",
+ "dashboard": {
+  "as_of": {
+   "date": null,
+   "day": null,
+   "is_trading_day": null,
+   "state": "not_scored",
+   "note": ""
+  },
+  "baseline_capital": 1000000000.0,
+  "kpi": null,
+  "aum_series": [],
+  "aum_breakdown": null,
+  "holdings_count": null,
+  "top_holdings": [],
+  "allocation": null,
+  "carry": null
+ },
+ "portfolio": {
+  "date": null,
+  "day": null,
+  "is_trading_day": null,
+  "state": "not_scored",
+  "note": "",
+  "aum": null,
+  "cash": null,
+  "receivable_cash": null,
+  "day_return": null,
+  "cum_return": null,
+  "stock_ratio": null,
+  "cash_ratio": null,
+  "holdings_count": null,
+  "top10_weight": null,
+  "carry": null,
+  "aum_breakdown": null,
+  "corporate_actions": null,
+  "trade_summary": null
+ },
+ "trades": {
+  "scope": "all",
+  "date": null,
+  "day": null,
+  "is_trading_day": null,
+  "state": "all",
+  "note": "",
+  "summary": {
+   "buy_count": 0,
+   "buy_shares": 0,
+   "buy_amount": 0.0,
+   "sell_count": 0,
+   "sell_shares": 0,
+   "sell_amount": 0.0,
+   "fee": 0.0,
+   "tax": 0.0,
+   "voided_count": 0
+  },
+  "corporate_actions": {
+   "cash": 0.0,
+   "shares": 0,
+   "count": 0
+  },
+  "count": 0,
+  "next": null,
+  "previous": null,
+  "results": []
+ },
+ "ranking": {
+  "count": 0,
+  "next": null,
+  "previous": null,
+  "meta": {
+   "as_of": null,
+   "date": null,
+   "day": null,
+   "total_days": 24,
+   "groups": {}
+  },
+  "results": []
+ },
+ "holdings": {
+  "date": null,
+  "day": null,
+  "is_trading_day": null,
+  "state": "not_scored",
+  "note": "",
+  "receivable_cash_unlisted": 0.0,
+  "count": 0,
+  "next": null,
+  "previous": null,
+  "results": []
+ }
+}

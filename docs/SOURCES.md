@@ -6,6 +6,7 @@
 |---|---|
 | `system-skeleton` @ `0ee27fd`（2026-10-29） | 下表大部分內容 |
 | `system-skeleton` @ `d7e397d`（2026-11-17） | 11/17 同步：`0ee27fd..d7e397d` 的全部變動（517 個檔案），照下表的路徑對照套用。包括 10/30–11/17 的送件紀錄、改走 Claude Code CLI 的程式（release `rv1:8228e1d6ee2b`）、週報腳本、AI 支線交接、期中報告簡報 |
+| `system-skeleton` @ `a8fffaa`（2026-11-18） | 11/18 同步（TyrannosaurusR）：`d7e397d..a8fffaa` 的全部變動（43 個檔案），照下表的路徑對照套用。包括排行榜全部頁數（`fetch_official.py`）、19:10 官方數據排程、平台官方數據快照 10/26–11/17、T=11/18 送件紀錄、交接文件 |
 | `linda/model-experiments-p9-p12` @ `2169bd3` | 只取 Linda 在 `a1e110f` 之後新增的 139 個檔案，全部是新增、沒有修改既有檔案 |
 
 `codex/joyce-mvp-snapshot` 裡的 `Linda's idea/`、`joyce's mvp/` 和 `system-skeleton` 的 `archive/` 版本逐檔比對完全相同，所以不另外複製。
@@ -18,6 +19,7 @@
 | `competition/ops/` | `TZZ/系統建置/` |
 | `docs/competition_rules/` | `TZZ/比賽官方文件/`、`TZZ/競賽繳交/`（`我方繳交/` 除外） |
 | `results/submitted_documents/` | `TZZ/競賽繳交/我方繳交/` |
+| `results/platform_official/` | `TZZ/競賽繳交/平台官方數據/`（11/18 新增；本機 `D:\esun-agent-fund\official\` 的複本） |
 | `docs/system/` | 根目錄的 `系統交付文件_20261020.md`、`事件層上線計畫_20261023.md`、`Session操作規則_比賽期間.md`；`TZZ/每日交易系統上線規劃.md` |
 | `docs/handoffs/` | 根目錄的 `交接文件_*.md`、`給guaisme_*.md`；`archive/給guaisme的AI_資料交接與整合需求.md` |
 | `analysis/progress_report_1/` | 根目錄的 `期中報告/`（簡報、講稿、素材，`d7e397d`）和 `期中簡報_內容整理.md` |

@@ -1,0 +1,26 @@
+{
+ "orders": [
+  {
+   "ticker": "2301",
+   "side": "BUY",
+   "shares": 37000,
+   "target_weight": 0.00904928,
+   "action": "BUY"
+  },
+  {
+   "ticker": "2454",
+   "side": "BUY",
+   "shares": 2000,
+   "target_weight": 0.05380682,
+   "action": "ADD"
+  },
+  {
+   "ticker": "3037",
+   "side": "SELL",
+   "shares": 45000,
+   "target_weight": 0.0,
+   "action": "SELL_ALL"
+  }
+ ],
+ "sha256": "22f219b5e40d893e0bae4db488058930d7b4471b3b7871e84be413f509234684"
+}
