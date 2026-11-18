@@ -1,7 +1,7 @@
 // 第二次進度報告簡報（沿用 progress_report_1/build_deck.js 的版型與輔助函式）
 // 用法：NODE_PATH=<含 pptxgenjs 的 node_modules> node build_deck.js [輸出檔]
 // 數字來源：01_performance、02_ai_decisions、03_ai_branch_review、05_market_events、06_ranking 的 outputs 與 README。
-// 04、05 測試集結果 11/19 03:00 後再填（目前是待補頁）。
+// 05 已填（11/18）；04 測試集結果 11/19 03:00 後再填（第 14 頁是待補頁）。
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -315,7 +315,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
   const L = [
     ["Level 1", "Brake only", "What ran in the contest", "02", "Never used: 0 orders changed", TEAL],
     ["Level 2", "Judge each stock", "Rules removed: will it rise or fall?", "04", "Results after Nov 19, 03:00", SILVER],
-    ["Level 3", "Judge the market", "Read market news, set cash 0–24%", "05", "Ceiling ≈ 5 pts; results pending", SILVER],
+    ["Level 3", "Judge the market", "Read market news, set cash 0–24%", "05", "No skill shown; ceiling ≈ 5 pts", TEAL],
     ["Level 4", "Pick every stock", "Teammate's full-control test", "03", "Did not beat the rules", TEAL],
   ];
   L.forEach(([lv, t, d, part, res, col], i) => {
@@ -402,16 +402,33 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
   takeaway(s, 6.45, "Even perfect cash timing reaches only the top-50 cut-off, far from the top 10.", 17, 0.45);
 }
 
-// ---------- 16 Level 3 results (pending) ----------
+// ---------- 16 Level 3 results ----------
 {
   const s = pres.addSlide();
-  frame(s, "04  LINE B · LEVEL 3: JUDGE THE MARKET", "[Result headline: filled after Nov 19, 03:00]", "(To be filled after Nov 19, 03:00.)");
-  pending(s, 1.95, 2.6, "What we will report", [
-    "•  Where following the AI lands between “actual” and “perfect timing”, and whether it beats holding the same average cash",
-    "•  Whether its one-day calls only repeat the overnight US market (open-to-close version, US-headline rule)",
-    "•  What it said before the crash days; the US election and Jensen Huang cases (picked after the fact, illustration only)",
-  ]);
-  row(s, 0.6, 4.8, 12.13, 0.9, "Chart", "[NAV lines: actual, AI advice, same average cash, always 24%, perfect timing]", { lw: 1.8, size: 16 });
+  frame(s, "04  LINE B · LEVEL 3: JUDGE THE MARKET", "Reading market news, the AI still could not call the market",
+    "The result. Over the fifteen test days, the AI made nine up-or-down calls and got two right, worse than simply saying 'down' every day. On the election-week crash days it expected a rebound. Following its cash advice would have lost eleven point three percent instead of twelve point two, slightly better than holding the same average cash, but almost all of that came from one day, November sixteenth. So reading market news gave the AI no edge, and this route has a low ceiling anyway.");
+  const nav = (k) => {
+    const rows = csv(path.join(PR2, `05_market_events/outputs/test_nav_${k}.csv`));
+    let v = 1; const out = [0];
+    rows.forEach((r) => { v = r.nav_sim; out.push(r2((v - 1) * 100)); });
+    return { labels: ["2026-10-27", ...rows.map((r) => r.date)].map(md), values: out };
+  };
+  const series = [["actual", "Actual"], ["ai", "Follow the AI"], ["same_avg_cash", "Same average cash"], ["always24", "Always 24% cash"], ["perfect", "Perfect timing"]]
+    .map(([k, n]) => ({ name: n, ...nav(k) }));
+  s.addChart(pres.charts.LINE, series, {
+    ...chartBase, ...lineChartDates, x: 0.6, y: 1.85, w: 6.9, h: 4.45, title: "Cumulative return, Oct 27 – Nov 16 (%)",
+    chartColors: [SILVER, TEAL, LTEAL, NAVY, "C9B79C"], lineSize: 2.5, lineDataSymbol: "none",
+    valAxisLabelFontSize: 12, valAxisLabelFormatCode: "0", showLegend: true, legendPos: "b", legendFontSize: 12, legendFontFace: F,
+    valGridLine: { color: "E3E7E9", style: "solid", size: 0.5 },
+  });
+  const R = [
+    ["Direction", "1-day calls right **2 of 9**; 'always down' 8 of 15, 'same as yesterday' 7 of 14."],
+    ["Crash days", "Of 5 days with E0 below −3%, it called **up** on 3 (election week: 'oversold, rebound')."],
+    ["Cash", "−11.28% vs actual −12.20%; **+0.4 pts** over the same average cash."],
+    ["One day", "+0.64 pts came from Nov 16 alone; ceiling (perfect timing) −7.14%."],
+  ];
+  R.forEach(([a, b], i) => row(s, 7.75, 1.95 + i * 1.08, 5.0, 0.98, a, b, { lw: 1.45, size: 14, ls: 15, chip: i === 2 ? TEAL : NAVY }));
+  takeaway(s, 6.45, "No evidence of market timing: the small gain is one lucky day, under a low ceiling.", 17, 0.45);
 }
 
 // ---------- 17 Level 4: full control ----------
@@ -435,7 +452,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "05  SUMMARY", "The loss is the market's; the AI has not helped yet",
-    "To sum up. Line A: we lost what the market lost; our gap to the leaders is market exposure on crash days, plus a few tech picks. Line B: the AI changed no order, full control lost to turnover, cash timing has a low ceiling, and the stock-level test decides whether more authority is worth it.");
+    "To sum up. Line A: we lost what the market lost; our gap to the leaders is market exposure on crash days, plus a few tech picks. Line B: the AI changed no order, full control lost to turnover, reading market news gave no timing edge and the ceiling is low, and the stock-level test decides whether more authority is worth it.");
   const hd = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY } } });
   const tl = (t) => ({ text: t, options: { bold: true, color: TECH } });
   const rows = [
@@ -445,7 +462,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     [tl("A"), "A few tech picks", "About −2.2 pts vs E0", "Medium"],
     [tl("B · L1"), "Brake never used", "Zero: no order changed", "Strong"],
     [tl("B · L2"), "Judge each stock", "[pending]", "[pending]"],
-    [tl("B · L3"), "Judge the market", "[pending]; ceiling ≈ 5 pts", "Ceiling: medium"],
+    [tl("B · L3"), "Judge the market", "+0.9 pts, mostly one day; ceiling ≈ 5 pts", "Weak: 15 days, descriptive"],
     [tl("B · L4"), "Pick every stock", "−2.4 pts in backtest, mostly turnover", "Medium"],
   ];
   s.addTable(rows, { x: 0.6, y: 1.9, w: 12.13, colW: [1.4, 3.7, 4.2, 2.83], rowH: 0.5, fontFace: F, fontSize: 16, color: BODY, valign: "middle",
@@ -463,7 +480,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
     ["Event layer (line B)", "Widen it (shadow-test first: log, don't trade) or remove it, based on level 2."],
     ["Exposure (line A)", "Lower exposure is a bet on direction: weigh long-run return against volatility in a backtest."],
     ["Follow the score (line A)", "Backtest portfolio construction that reflects the score ranking more fully."],
-    ["AI cash timing (line B)", "Low ceiling, about 5 pts at best: lowest priority."],
+    ["AI cash timing (line B)", "No timing skill shown, and a ceiling of about 5 pts: lowest priority."],
   ];
   N.forEach(([a, b], i) => card(s, 5.45, 1.9 + i * 1.16, 7.3, 1.06, a, b, { num: i + 1, bs: 15, hs: 17, fill: i % 2 ? GRAY : TINT }));
 }
