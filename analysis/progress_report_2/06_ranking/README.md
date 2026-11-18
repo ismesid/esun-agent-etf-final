@@ -6,8 +6,7 @@
 | 日期 | 2026-11-18 |
 | 狀態 | 完成（依 `../REVIEW_2026-11-18.md` D-1 新增；依第二輪審查 `../REVIEW_2026-11-18b.md` 修訂措辭與指標；不呼叫 AI） |
 | 期間 | 比賽 10/27～11/16（15 個交易日）；11/16 共 393 隊（隊數每天在減少，見附錄 A） |
-| 程式 | `step2_peers.py` | 第五節前 50 名同儕描述（`outputs/peers_pairs.csv`、`peers_daily.csv`、`peers_summary.json`） |
-| `step1_ranking.py` → `outputs/` |
+| 程式 | `step1_ranking.py`、`step2_peers.py`（第五節） → `outputs/` |
 
 ## 摘要
 
@@ -149,7 +148,9 @@
 
 | 檔案 | 內容 |
 |---|---|
-| `step1_ranking.py` | 全部計算 |
+| `step1_ranking.py` | 第一～四節的計算 |
+| `step2_peers.py` | 第五節前 50 名同儕描述 |
+| `outputs/peers_pairs.csv`、`peers_daily.csv`、`peers_summary.json` | 第五節輸出（相鄰日留榜率與進榜距離、逐日組別比例與隊數、摘要） |
 | `outputs/daily.csv` | 每日名次、百分位、門檻、E0、前 50 名中位數 |
 | `outputs/top50_long.csv` | 每日前 50 名逐隊 |
 | `outputs/team_beta.csv` | 每隊 β |
