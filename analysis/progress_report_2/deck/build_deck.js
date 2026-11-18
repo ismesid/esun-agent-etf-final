@@ -137,7 +137,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "OUTLINE", "One frozen method, many questions",
-    "(Outline, not narrated.)");
+    "(Optional, skip if short on time.) First a recap, then our result, what we learned from the live run, the four levels of AI authority, and next steps.");
   const items = [
     ["Recap", "Progress 1 in 30 seconds, and why we run only one method"],
     ["Submissions and result", "17 nightly submissions of one frozen system; our rank"],
@@ -296,7 +296,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "03  INSIGHTS · THE PORTFOLIO", "No fixed leaders: about 30% of the top 50 change each day",
-    "And the leaders are not a fixed group: about thirty percent change each day.");
+    "(Optional, skip if short on time.) And the leaders are not a fixed group: about thirty percent change each day.");
   const PP = csv(path.join(PR2, "06_ranking/outputs/peers_pairs.csv")).filter((r) => r.main === "True" || r.main === true);
   const PS = JSON.parse(fs.readFileSync(path.join(PR2, "06_ranking/outputs/peers_summary.json"), "utf8"));
   const L = PP.map((r) => md(r.d1));
@@ -337,8 +337,8 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 // ---------- 9 Line A: score vs holdings ----------
 {
   const s = pres.addSlide();
-  frame(s, "03  INSIGHTS · THE PORTFOLIO (EXPLORATORY)", "The score had signal, but our holdings did not follow it",
-    "(Shown briefly, not narrated.)");
+  frame(s, "03  INSIGHTS · THE PORTFOLIO (EXPLORATORY)", "We held only 10 of the 22 highest-scoring stocks",
+    "We held only ten of our twenty-two highest-scoring stocks. An equal-weight portfolio of all twenty-two lost ten point three percent; we lost twelve and a half. One period, before costs, so next we separate stock selection from weighting.");
   s.addChart(pres.charts.BAR, [{ name: "Return", labels: ["Lowest", "Q2", "Q3", "Q4", "Highest", "Top 22 (EW)", "E0", "Our fund"], values: [-16.0, -16.7, -15.4, -12.3, -10.7, -10.3, -12.0, -12.5] }], {
     ...chartBase, x: 0.6, y: 1.85, w: 7.2, h: 4.4, barDir: "col", title: "Return during the contest by score group (%)",
     chartColors: [SILVER, SILVER, SILVER, SILVER, SILVER, TEAL, SILVER, NAVY],
@@ -394,7 +394,7 @@ const lineChartDates = { catAxisLabelFontSize: 11, catAxisLabelFrequency: 2 };
 {
   const s = pres.addSlide();
   frame(s, "04  THE AI · LEVEL 1: BRAKE ONLY (LIVE)", "Holding back did not visibly cost us",
-    "(Shown briefly, not narrated.)");
+    "(Optional, skip if short on time.) And holding back did not visibly cost us: stocks with a card did no worse afterwards, and two later crashes were unrelated to what the AI read.");
   card(s, 0.6, 1.95, 3.9, 3.6, "No sign of missed bad news", "Stocks with a card did about **1.9 pts better** over 5 days than same-day candidates without one. Falling over 5% in 5 days: 23% with a card, 27% without. Only 11 days: description only.", { num: 1, bs: 16 });
   card(s, 4.71, 1.95, 3.9, 3.6, "Two later crashes", "Oct 27, UMC: the AI read a subsidiary's personnel change; −10.1% in 5 days. Nov 2, Chroma ATE: routine auditor rotation; −13.0%. Both readings were correct; the falls look unrelated.", { num: 2, bs: 16 });
   card(s, 8.83, 1.95, 3.9, 3.6, "Report text only", "The other AI role rewrote report wording: 841 fields in 13 days, mostly tone. Every added number was traceable; orders were never touched.", { num: 3, bs: 16 });
@@ -551,5 +551,6 @@ const out = process.argv[2] || path.join(__dirname, "Team07_Progress2.pptx");
 fs.writeFileSync(path.join(__dirname, "notes.json"), JSON.stringify(NOTES, null, 1));
 pres.writeFile({ fileName: out }).then(() => {
   const words = NOTES.filter((n) => !n.startsWith("(")).join(" ").split(/\s+/).length;
-  console.log("wrote", out, pageNo, "slides,", words, "narrated words");
+  const opt = NOTES.filter((n) => n.startsWith("(Optional")).map((n) => n.replace(/^\([^)]*\)\s*/, "")).join(" ").split(/\s+/).length;
+  console.log("wrote", out, pageNo, "slides,", words, "narrated words,", opt, "optional words");
 });
