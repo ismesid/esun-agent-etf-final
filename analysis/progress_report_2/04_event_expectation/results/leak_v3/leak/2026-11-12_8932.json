@@ -1,0 +1,70 @@
+{
+ "T": "2026-11-12",
+ "code": "8932",
+ "group": "leak",
+ "model": "claude-sonnet-5-5",
+ "prompt": "leak_6a5143b48b3a",
+ "effort": "medium",
+ "input_sha": "7ded1d17e346ba672600508fcc2f83ec6b35d4605d1fefaa9e22dfd0734af1b0",
+ "output": {
+  "code": "3293",
+  "name": "鈊象",
+  "industry": "數位雲端"
+ },
+ "usage": {
+  "input_tokens": 2282,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1167,
+  "output_tokens_details": {
+   "thinking_tokens": 1064
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2282,
+    "output_tokens": 1167,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2282,
+   "outputTokens": 1167,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.016234,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1064,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "cost": 0.016234,
+ "wall_s": 14.9,
+ "problems": [],
+ "attempt": 1
+}

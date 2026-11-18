@@ -1,0 +1,70 @@
+{
+ "T": "2026-10-27",
+ "code": "2337",
+ "group": "leak",
+ "model": "claude-sonnet-5-5",
+ "prompt": "leak_6a5143b48b3a",
+ "effort": "medium",
+ "input_sha": "ec8b7a81c780cc795d51b98baa76290440ef3b5d604cfd26b7549d13719cc0e4",
+ "output": {
+  "code": "2337",
+  "name": "旺宏",
+  "industry": "半導體業"
+ },
+ "usage": {
+  "input_tokens": 10045,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 152,
+  "output_tokens_details": {
+   "thinking_tokens": 50
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 10045,
+    "output_tokens": 152,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10045,
+   "outputTokens": 152,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.02161,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 50,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "cost": 0.02161,
+ "wall_s": 4.5,
+ "problems": [],
+ "attempt": 1
+}

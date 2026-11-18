@@ -1,0 +1,70 @@
+{
+ "T": "2026-10-30",
+ "code": "2376",
+ "group": "leak",
+ "model": "claude-sonnet-5-5",
+ "prompt": "leak_6a5143b48b3a",
+ "effort": "medium",
+ "input_sha": "f81dfb1350e538308929db12de0b58fbc038915b1f077a440f1dcf93d5265a19",
+ "output": {
+  "code": "2376",
+  "name": "技嘉",
+  "industry": "電腦及週邊設備業"
+ },
+ "usage": {
+  "input_tokens": 15601,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 190,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 15601,
+    "output_tokens": 190,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 15601,
+   "outputTokens": 190,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.033102,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "cost": 0.033102,
+ "wall_s": 4.5,
+ "problems": [],
+ "attempt": 1
+}
