@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team 07 — Final Project Report</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 15mm 14mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Times New Roman", Times, "Noto Serif TC", "PMingLiU", serif; font-size: 10pt; line-height: 1.22; color: #000; margin: 0; }
+  .head { text-align: center; margin-bottom: 6pt; }
+  h1.title { font-size: 15.5pt; font-weight: bold; margin: 0 0 4pt; line-height: 1.2; }
+  .authors { font-size: 10pt; margin: 0 0 1pt; }
+  .affil { font-size: 9pt; font-style: italic; margin: 0; }
+  .abstract { margin: 7pt 8mm 8pt; font-size: 9.2pt; text-align: justify; }
+  .abstract b { font-style: normal; }
+  .cols { column-count: 2; column-gap: 6.5mm; text-align: justify; hyphens: auto; }
+  h2 { font-size: 10.5pt; font-weight: bold; margin: 7pt 0 3pt; break-after: avoid; }
+  h3 { font-size: 10pt; font-weight: bold; font-style: italic; margin: 5pt 0 2pt; break-after: avoid; }
+  p { margin: 0 0 4pt; text-indent: 0; }
+  p + p { text-indent: 1em; }
+  figure { margin: 4pt 0 6pt; break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figure.wide { column-span: all; margin: 4pt 0 8pt; }
+  figcaption { font-size: 8.6pt; line-height: 1.18; margin-top: 2pt; text-align: justify; }
+  figcaption b { font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.4pt; line-height: 1.15; margin: 2pt 0 2pt; break-inside: avoid; }
+  th, td { padding: 1.3pt 3pt; text-align: right; vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { border-top: 1.2px solid #000; border-bottom: 0.7px solid #000; font-weight: bold; }
+  tbody tr:last-child td { border-bottom: 1.2px solid #000; }
+  td.l, th.l { text-align: left; }
+  .tblock td, .tblock th { white-space: nowrap; padding: 1.3pt 2.2pt; font-size: 8pt; }
+  .tcap { font-size: 8.6pt; margin: 5pt 0 1pt; break-after: avoid; }
+  .tblock { break-inside: avoid; margin-bottom: 5pt; }
+  .tnote { font-size: 7.8pt; color: #333; margin-top: 1pt; line-height: 1.15; }
+  .hl { color: #D55E00; font-weight: bold; }
+  ul.tight { margin: 0 0 4pt 1.1em; padding: 0; }
+  ul.tight li { margin: 0 0 1.5pt; }
+  .small { font-size: 8.8pt; }
+  sup, sub { line-height: 0; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1 class="title">Can We at Least Lose Less? Factor Mining, an AI Audit and a Safety Gate<br>for a 24-Day Taiwan Equity Fund Contest</h1>
+  <p class="authors">凃智中 · 張津銪 · 林芷瀅 · 許家炘</p>
+  <p class="affil">Team 07, Data Mining 2026 — AI CUP E.SUN “Building Optimal ETF Portfolios Using AI Agents” (contest ID TEAM_11586)</p>
+</div>
+
+<div class="abstract"><b>Abstract.</b>
+We ran a fully automated fund for E.SUN’s AI fund-manager contest: NT$1 billion of virtual money, 150 Taiwan stocks, 24 trading days, ranked only by return, with no human allowed to decide trades. Before the contest we mined three kinds of data (tables, a company graph and news text) and deployed a four-factor model (F4) that had beaten its benchmark by 0.71 points per simulated season; LightGBM predicted slightly better but lost after trading costs. The market then fell 15.6%. We finished at −15.52%, 117th of 346 teams, and did not reach the semifinal. A mid-contest diagnosis showed that we had simply tracked the market (realized β 0.86), that the AI layer never changed a single order, and that our rank was lost on five large-drop days. The final phase therefore asked whether downside risk can be understood, predicted or managed. Market stress could not be predicted reliably, and holding more names did not help on large-move days (22 stocks behaved like about two). What helped was a simple safety gate that stops adding to the 20% most volatile, most drop-sensitive stocks: it lowered down-capture in all three test periods (Holm <i>p</i> ≤ 0.004), and replaying the real contest with it gives −14.25% instead of −15.60%, an estimated rank of about 89. We report what this does and does not show.</div>
+
+<div class="cols">
+
+<h2>1&nbsp;&nbsp;Introduction</h2>
+<p>In the contest (27 Oct–27 Nov 2026) each team’s agent submits orders every evening for 150 Taiwan stocks; the preliminary round ranks teams by cumulative return alone, and only the top six student teams advance. Our project followed one question that changed as evidence arrived. Progress Report 1 (P1) asked whether public data contain signals that are real <i>and</i> survive trading costs. Progress Report 2 (P2), written after the market had already fallen, asked why we were losing. The final phase asked the question the contest had forced on us: <i>if we cannot beat a falling market, can we at least lose less?</i></p>
+
+<h2>2&nbsp;&nbsp;Data and Preprocessing</h2>
+<p><b>Sources.</b> Licensed TEJ daily tables, 2 Jan 2018–14 Oct 2026 (2,136 trading days: prices, financials, foreign ownership, monthly revenue); annual reports, patents and director holdings for the company graph; financial news and exchange announcements for text; the contest’s official daily files from 15 Oct; and, new in the final phase, the TWSE margin-trading balance for every trading day since 2018 (2,136 days fetched and validated).</p>
+<p><b>Three problems found by exploration.</b> (i) <i>Survivorship</i>: using today’s 150 largest stocks to look back gives 26.0% a year; the stocks that were actually the 150 largest at the time give 12.8%. We rebuild a point-in-time (PIT) universe every year. (ii) <i>Timing</i>: news timestamps were stored in UTC, eight hours off; treating afternoon news as known in the morning overstated one effect by about half. Every value is therefore used only after it became public: revenue from its publication date, a graph edge from the annual-report upload date, news only if published before 08:30. (iii) <i>Speed vs cost</i>: short-term reversal predicted best but replaced 45–83% of holdings a week and lost after costs.</p>
+<p><b>Transformation.</b> Each of 271 candidate factors becomes a daily cross-sectional percentile rank, rescaled to a z-score. Graph edges carry a direction and an effective date; text is parsed into <i>events</i> (several articles about one company and one fact are merged), each answering four questions: which company, usable from when, which number, actual or forecast.</p>
+<p><b>Final-phase splits.</b> No year in our data is a clean out-of-sample test, because earlier research had looked at all of them. We therefore label periods honestly: development 2018-08 to 2024 (exploration and design), validation 2025 (<i>already seen</i>), and a locked evaluation period 2026-01 to 2026-10-13 (<i>viewed by earlier research</i>). Code enforces the split: every loader truncates data to the current stage, and 2026 unlocks only when a freeze file matches the committed code hash; it was run exactly once. All outcome labels must end inside their period.</p>
+
+<h2>3&nbsp;&nbsp;Methodology</h2>
+<h3>3.1&nbsp;&nbsp;Factor funnel and portfolio (P1)</h3>
+<p>Five gates cut 271 factors to four: significance with Newey–West errors and Holm/Benjamini–Hochberg corrections (55 left), clustering to drop duplicates (14), and blocked cross-validation for year-to-year stability, one factor per family (4): dividend yield, foreign holding, 60-day trend (count of up days) and revenue surprise. Their composite weights each factor by its past absolute rank correlation (IC) with 5-day returns. The engine buys 22 stocks, tilting market-cap weights toward high scores, under the contest’s weight and cash limits. Our benchmark E0 is the same engine with no tilt, i.e. a cap-weighted portfolio of the same 150 stocks. We evaluate on non-overlapping 24-day <i>seasons</i>, the length of the contest.</p>
+<h3>3.2&nbsp;&nbsp;Machine-learning challengers (P1, experiments P9–P12)</h3>
+<p>Each round was pre-registered, its plan and code frozen by SHA-256, and evaluated once on sealed 2020–24 seasons (48). P9: LightGBM scoring stocks directly and LightGBM selecting factors. P10: recency-weighted ICs and a LightGBM with 20-day labels and score smoothing to control turnover. P11: LightGBM as a trade-timing overlay on F4, tested against a placebo that delays trades at random. P12 (descriptive): tilt strength and number of holdings, read as a tournament (chance of beating vs trailing the market by 3%).</p>
+<h3>3.3&nbsp;&nbsp;Graph mining</h3>
+<p>Nodes are companies; edges are five public relations, each dated: customers named in annual reports, business groups (shared directors), patent-class similarity, business-text similarity and input–output industry links. Supply-chain edges alone left 83 of 150 stocks isolated, so the layers are stacked. A stock’s signal is its neighbours’ mean market-adjusted recent return, tested in rank regressions with controls and a permutation test, then added to the strategy.</p>
+<h3>3.4&nbsp;&nbsp;Text mining</h3>
+<p>For each event type (monthly revenue news, attention and disposition notices) an event study measures abnormal returns and subtracts a placebo built from random days.</p>
+<h3>3.5&nbsp;&nbsp;The live system</h3>
+<p>Every evening: official data → F4 scores → rules set every share count → an AI event layer (Claude) reads announcements for 40 candidates and may only <i>pause a buy or trim</i>, backed by an official document → an AI text layer writes the rationale with numbers locked → automatic checks → submission. All 17 submissions used the same frozen version; no human edited any order.</p>
+<h3>3.6&nbsp;&nbsp;Mid-contest diagnosis (P2, data to 16 Nov)</h3>
+<p>Six analyses, each with its decision rule written before the results: (01) performance vs E0, realized β, Brinson attribution, and whether the excess return lies within ±2σ of the backtest; (02) an audit of every AI decision against the orders actually sent; (03) a review of a teammate’s “AI picks all stocks” branch; (04) AI event expectations: with the rules removed, Claude Sonnet predicted the direction of 1,053 randomly ordered stock-event units, scored by a long–short abnormal-return spread with industry adjustment and pre-written outcomes A–D; (05) Claude reading market-level news to set cash; (06) our rank against peers.</p>
+<h3>3.7&nbsp;&nbsp;Final-phase experiments</h3>
+<p><b>Capture.</b> On days when E0 rises (falls), up-capture C<sup>+</sup> (down-capture C<sup>−</sup>) is the strategy’s summed return divided by E0’s. Lower C<sup>−</sup> is better; spread = C<sup>+</sup>−C<sup>−</sup>. The primary estimand is ΔC<sup>−</sup>, the cut in down-capture versus F4, pooled over all days of a period.</p>
+<ul class="tight">
+<li><b>E1 Understand:</b> does each factor earn returns or avoid losses? Daily Spearman IC of 12 pre-specified factors against the 24-day return and a <i>safety</i> label (mean return on E0-down days), raw and after controlling size and β.</li>
+<li><b>E2 Predict:</b> can pre-season market stress forecast the next 24 days’ downside? Stress = mean percentile of the share of stocks below their 20-day average and the share with net foreign selling; outcome = E0’s summed downside. Out-of-sample R² gain over a volatility-only model, plus margin balance.</li>
+<li><b>E3 Manage (primary tests):</b> <span class="hl">P1 safety gate</span>: never add to the 20% of stocks with the worst safety score (half 60-day volatility, half down-market β); existing holdings may stay. P2: drop the foreign-holding factor. Controls: C1 a 15% cash target, C2 a low-β gate. One-sided moving-block bootstrap (block 10 days, 10,000 draws), Holm across P1 and P2, family α = 0.10.</li>
+<li><b>E4 Hold:</b> daily re-scoring vs freezing scores at the start vs holding with rebalancing suppressed.</li>
+<li><b>E5 Diversify</b> (teammate): effective number of independent stocks among our 22 on large-drop, large-rally and calm days, and β-sorted capture.</li>
+<li><b>A</b>: live risk–reward vs the first 15 days of every development season.</li>
+<li><b>Live counterfactual</b>: replay the contest with the official data and our own engine, check it reproduces the real orders, then apply the P1 gate from day 1, written down and frozen before it was run once.</li>
+</ul>
+<h3>3.8&nbsp;&nbsp;Evaluation principles</h3>
+<p>Decision rules and wordings are written and committed before results are seen; walk-forward estimation only; every comparison is counted and corrected; deviations are logged; any design flaw goes through a revised plan and a second independent review before re-running. Ranks in the counterfactual are estimates from the final leaderboard.</p>
+
+<h2>4&nbsp;&nbsp;Results</h2>
+<h3>4.1&nbsp;&nbsp;Final standing</h3>
+<p>Our fund ended at <b>−15.52%</b>, rank <b>117 of 346</b> (95th among student teams), and <b>did not advance to the semifinal</b>. The cap-weighted benchmark E0 lost 15.62%: we did almost exactly what the market did. The TAIEX price index fell 14.62%; we trail it by 0.9 points, but it includes about a thousand stocks outside the contest universe and no dividends, so E0 is our fair benchmark. Even the leader lost 8.39% (Fig. 1).</p>
+
+<figure>
+  <img src="leaderboard_crop.png" alt="Final leaderboard">
+  <figcaption><b>Figure 1.</b> Final public leaderboard (27 Nov 2026): TEAM_11586 (our team, highlighted) ranked 117th, −15.52%, NAV NT$844.84 million (team-name column cropped for width).</figcaption>
+</figure>
+
+<h3>4.2&nbsp;&nbsp;Progress 1: a real but modest edge</h3>
+<p>Over 48 simulated seasons (2020–24), F4 beat E0 by <b>0.71 points per season</b> (95% CI 0.43–1.15). Re-selecting factors with past data only gave 0.25, so part of the edge was hindsight. LightGBM ranked stocks slightly better (IC 0.055 vs 0.051) but its rankings changed daily (5-day rank autocorrelation 0.55 vs 0.96), so it traded 4.4 times as much and earned a fifth as much after costs (Fig. 2). Turnover control (P10) lifted it to E0’s level (−0.04 points) but not to F4; recency weighting did not help; the timing overlay (P11) was no better than a placebo (−0.016 points). The graph found signals in business groups, patent peers, customers and text peers, with customers moving suppliers but not the reverse, but adding them to F4 did not raise returns. In text, revenue news showed nothing; attention and disposition notices were followed by a 0.83% five-day underperformance, so they became a risk flag. We deployed F4.</p>
+
+<figure class="wide">
+  <img src="../analysis/final_report/figures/paper/f02_p1.png" alt="Funnel and LightGBM" style="width:78%;margin:0 auto;">
+  <figcaption><b>Figure 2.</b> Progress 1. Left: the funnel from 271 candidate factors to four. Right: LightGBM predicts slightly better than F4 (rank IC) but turns over 4.4 times as much, so its net return per 24-day season falls from 1.99% to 0.38% (2020–24, 48 seasons).</figcaption>
+</figure>
+<figure class="wide">
+  <img src="../analysis/final_report/figures/paper/f06_e3.png" alt="E3 capture plot">
+  <figcaption><b>Figure 3.</b> Up-capture vs down-capture in each period. The dotted line scales F4 toward cash; points above it avoid more downside than they give up upside. The safety gate P1 (vermilion) is above the line in development and 2026 and on it in 2025.</figcaption>
+</figure>
+
+<h3>4.3&nbsp;&nbsp;Progress 2: we lost like the market, and the AI never acted</h3>
+<p><b>01 Performance.</b> To 16 Nov we were −12.51% vs E0’s −11.97%: a −0.54-point gap, well inside the ±2σ range of the backtest, so the model did not “fail”. The surprise was exposure: realized β was 0.863 (90% CI 0.83–0.90), not the backtest’s 1.14. We lagged on up days and led on down days; our 24% in TSMC equalled its benchmark weight.</p>
+<p><b>06 Rank.</b> We were 217th of 393 (55th percentile). The 5.4-point gap to the 50th team came almost entirely from five large-drop days; the top-50 median down-capture was 0.40 against our 0.91. Without stock-picking skill, a β below about 0.59 was needed to reach the top 50; leaders changed by about 30% a day.</p>
+<p><b>02 AI audit.</b> In 480 stock-days, zero events met the rules; the five to seven negative cards the AI raised were all blocked, so <b>the AI changed 0 orders</b> in 17 submissions. The layer also failed from 12 Nov (time-out, then API quota), with no effect because it had never acted. <b>03</b>: the “AI picks everything” branch trailed the rules by 2.4 points in backtest, 2.1 of them from turnover cost.</p>
+<p><b>04 and 05: would a freer AI help?</b> Outcome D, written in advance: the long–short spread was +0.15% a day (90% CI −0.40 to +0.68, permutation <i>p</i> = 0.31) on 862 of 1,053 units; 0.00% after industry adjustment. The sample cannot rule out a useful effect, so we did not loosen the rules; a name-masked check failed because the AI still recognised 33 of 50 masked firms. Reading market news, the AI called the next-day direction right on 2 of 9 calls; following its cash advice would have lost 0.9 points less, 0.4 more than holding the same average cash, almost all from one day. Even perfect foresight of down days, with cash at its cap, saves only about 5 points.</p>
+<p><b>What this changed.</b> We had optimised <i>which stocks rise</i>; the contest was decided by <i>how much we fell</i>. Our rules had no notion of downside, and the AI layer was too constrained to add one.</p>
+
+<h3>4.4&nbsp;&nbsp;Final phase: understand, predict, manage</h3>
+<p><b>E1 Understand.</b> Dividend yield is defensive: its safety IC is 0.122 (t = 8.6), still 0.067 (t = 5.6) after controlling size and β. Foreign holding looked dangerous in falls (safety IC −0.099, t = −8.6), but this is because foreign-held stocks are large and high-β: after the controls it is −0.004 (t = −0.3) while its return IC remains (0.045, t = 3.5). Volatility (60-day s.d.) is the strongest safety signal (IC −0.247).</p>
+<p><b>E2 Predict.</b> The stress score improved the out-of-sample forecast in only one of three periods: R² gain −0.057 (development), +0.044 (2025) and −0.070 (2026). Margin balance added −0.008, +0.027 and +0.205 (2026 has only 163 days). <i>We found no stable advance warning.</i></p>
+<p><b>E5 Diversify.</b> On large-move days our 22 holdings behaved like <b>about 2 independent stocks</b> (1.7 on drops, 2.0 on rallies), versus 12.3 on calm days. Part of this gap is mechanical, since large-move days are selected for strong common movement, but drops were not worse than rallies (test A: +0.004, 90% CI −0.020 to +0.026). Holding more names is no defence; <i>which</i> names we hold is. Stocks the gate blocks captured 1.42× of E0’s drops vs 0.84× for the rest, but also 1.13× vs 0.67× of the rallies.</p>
+
+
+
+<div class="tblock">
+<div class="tcap"><b>Table 1.</b> E3: change in down-capture versus F4 (ΔC<sup>−</sup>, positive = better) and the cost in return. Holm-adjusted one-sided <i>p</i>; 90% block-bootstrap interval. Spread = C<sup>+</sup>−C<sup>−</sup>; Δret = return difference vs F4 per season, in points. P1 = safety gate; P2 = no foreign-holding factor.</div>
+<table>
+<thead><tr><th>Period (seasons)</th><th class="l">Arm</th><th>ΔC<sup>−</sup></th><th>90% CI</th><th>Holm <i>p</i></th><th>Spread</th><th>Δret</th></tr></thead>
+<tbody>
+<tr><td>Dev ’20–24 (50)</td><td class="l">F4</td><td>—</td><td>—</td><td>—</td><td>0.052</td><td>—</td></tr>
+<tr><td></td><td class="l">P1</td><td>0.077</td><td>[0.054, 0.099]</td><td>0.0002</td><td>0.069</td><td>+0.08</td></tr>
+<tr><td></td><td class="l">P2</td><td>0.111</td><td>[0.092, 0.131]</td><td>0.0002</td><td>0.053</td><td>−0.13</td></tr>
+<tr><td>2025 seen (10)</td><td class="l">F4</td><td>—</td><td>—</td><td>—</td><td>−0.001</td><td>—</td></tr>
+<tr><td></td><td class="l">P1</td><td>0.038</td><td>[0.018, 0.058]</td><td>0.0037</td><td>−0.002</td><td>−0.09</td></tr>
+<tr><td></td><td class="l">P2</td><td>0.142</td><td>[0.095, 0.178]</td><td>0.0002</td><td>−0.014</td><td>−0.52</td></tr>
+<tr><td>2026 locked (7)</td><td class="l">F4</td><td>—</td><td>—</td><td>—</td><td>0.022</td><td>—</td></tr>
+<tr><td></td><td class="l">P1</td><td>0.119</td><td>[0.069, 0.166]</td><td>0.0002</td><td>0.058</td><td>−0.19</td></tr>
+<tr><td></td><td class="l">P2</td><td>0.162</td><td>[0.126, 0.192]</td><td>0.0002</td><td>−0.011</td><td>−2.49</td></tr>
+</tbody></table>
+<div class="tnote">Controls (descriptive) in 2026: C1 15% cash target ΔC<sup>−</sup> 0.049 (actual mean cash only 7.7%), Δret −0.50 pp; C2 low-β gate 0.322, Δret −2.79 pp.</div>
+</div>
+
+<p><b>E3 Manage.</b> Both changes cut down-capture in every period (Table 1), but they do it differently (Fig. 3). P2 slides down the line that simply scales F4 toward cash: it gives up rallies as much as it avoids drops, costing 2.5 points a season in 2026. P1 sits <i>above</i> that line in development and 2026, avoiding more downside than upside: its spread rose from 0.022 to 0.058 in 2026 at a cost of 0.19 points a season. The consistent finding across all three periods is only the cut in down-capture; in seen 2025 the spread did not improve (−0.0016 vs −0.0010) and the gate cost 0.09 points a season.</p>
+
+
+
+<p><b>E4 Hold.</b> Holding the opening portfolio instead of re-scoring daily changed season returns by +0.01 points (development), +0.14 (2025) and −0.54 (2026, better in 2 of 7 seasons): no reliable gain either way.</p>
+<p><b>A Live risk.</b> The first 15 contest days saw E0 fall 12.0%, worse than the first 15 days of every development season (worst −8.3%). Our down-capture (0.918) was normal for F4 (36th percentile), but our up-capture (0.810) was at the 6th percentile. In backtest F4 won 60% of seasons with a payoff ratio of 1.49: the strategy was not broken, the season was an outlier.</p>
+
+<h3>4.5&nbsp;&nbsp;Counterfactual: the real contest with the gate</h3>
+<p><b>Fidelity first.</b> Rebuilding each evening from the archived inputs reproduced all 15 audited submissions order by order; our simulated F4 finishes at −15.60% vs −15.52% on the leaderboard (daily NAV gap ≤ 0.016 points), so settlement is simulated but decisions are exact.</p>
+<p><b>Result.</b> With the gate from day 1 the fund ends at <b>−14.25% instead of −15.60%</b> (+1.35 points; Fig. 4), with down-capture lower by 0.074 and up-capture lower by 0.065. Only two stocks were actually blocked: Unimicron (3037), which then fell 40% (+2.02 points), and Nan Ya (1303, +0.77). The freed money bought other names, which cost 1.4 points, including ASPEED (5274, −0.44). The result does not hinge on one day: dropping each down day in turn leaves ΔC<sup>−</sup> between 0.067 and 0.086. Over the first 15 days the gain (+1.04) would sit at the 92nd percentile of development seasons, where the median gain is zero, so luck helped. Placed on the final leaderboard, −14.25% would rank <b>about 89th</b> (student about 73rd), still far from the top six.</p>
+
+<figure>
+  <img src="../analysis/final_report/figures/paper/f01_live.png" alt="Live counterfactual">
+  <figcaption><b>Figure 4.</b> Cumulative return over the 24 contest days: benchmark E0 (dashed), our replayed fund F4 (black) and F4 with the safety gate (vermilion). For reference, the TAIEX price index fell 14.62% over the same days.</figcaption>
+</figure>
+<figure>
+  <img src="../analysis/final_report/figures/paper/f08_waterfall.png" alt="Waterfall">
+  <figcaption><b>Figure 5.</b> Where the +1.35 points came from: two blocked stocks (blue) gained 2.79 points; money moved to other stocks (vermilion) gave back 1.40.</figcaption>
+</figure>
+
+<h2>5&nbsp;&nbsp;Discussion and Reflection</h2>
+<p><b>Which method gave the best result, and why.</b> Among everything we submitted or could have submitted, F4 with the safety gate gives the best result. It works not by predicting the market, which E2 could not do, nor by holding more names, which E5 shows fails exactly when it matters, but by refusing to add to the stocks that fall hardest when everything falls. It is cheap because it only blocks new buying, so turnover barely moves (1.22 vs 1.17).</p>
+<p><b>What we got wrong.</b> We built a careful answer to the wrong question. Our research optimised average excess return per season; the contest rewarded rank in one 24-day draw that turned out to be a crash. Our backtest β of 1.14 became 0.86 live, so even our idea of our own exposure was off. The AI layer was safe by design, and in practice it did nothing; when it broke on 12 Nov no one noticed for days because nothing changed.</p>
+<p><b>What we would keep.</b> Writing decision rules before seeing results stopped us from loosening the AI on a noisy +0.15% (04), and freezing 2026 behind a code hash makes the E3 result believable. Replaying the contest exactly before changing anything turned a story into a measurement.</p>
+<p><b>Limitations.</b> No period is truly unseen: F4 was chosen on 2018–24 and 2025–26 had been viewed. 2026 has only 7 seasons. The counterfactual is one path, its rank is an estimate, and the gate’s gain depends heavily on one stock. P1 is supported only for lower down-capture, not for higher return.</p>
+
+<h2>6&nbsp;&nbsp;Conclusion</h2>
+<p>A four-factor model with a real but modest backtest edge tracked a falling market almost exactly; the AI never acted; and we finished 117th. Downside risk could be understood (volatility and down-market β, not foreign ownership, are the danger) but not predicted, and diversification by count fails in large moves. A one-line safety gate lowered down-capture in every period we tested and, in the real contest, would have lost 1.35 points less. That would have moved us up about 28 places: an improvement, not a win.</p>
+
+<h2>Group Contribution</h2>
+<table class="small">
+<thead><tr><th>Member</th><th class="l">Contribution</th><th>Share</th></tr></thead>
+<tbody>
+<tr><td>凃智中 (TyrannosaurusR)</td><td class="l">Topic, literature and data-source survey; architecture and planning; graph mining; risk-flag and tilt-strength tests; system integration, nightly submission and operations; AI event layer (with 張津銪); AI-picks-all branch; Progress 1 report</td><td>28%</td></tr>
+<tr><td>張津銪 (Joyce)</td><td class="l">Factor library and selection funnel (→ F4); early MVP; factor-system repair, daily decision pipeline and AI text layer; AI event layer (with 凃智中); E5 diversification</td><td>27%</td></tr>
+<tr><td>林芷瀅 (Linda Lin)</td><td class="l">Early multi-agent prototype; second opinion on the factor system; ML experiments P9–P12; Progress 2 analyses; final-phase analysis and report</td><td>30%</td></tr>
+<tr><td>許家炘 (gracee1109)</td><td class="l">Text mining: news collection, event classification and event studies, attention/disposition risk flag; all presentation recordings (P1, P2, final)</td><td>15%</td></tr>
+</tbody></table>
+
+</div>
+</body>
+</html>
