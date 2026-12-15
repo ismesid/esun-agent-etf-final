@@ -44,6 +44,9 @@
 ### 步驟 3（可選，視時間）：完整 24 天
 - 另抓 11/17～11/27 的公開官方資料（與 `data_live/raw` 同格式、同來源；不是第二次交付），讓 F4_sim、P1_sim 都跑完 24 天。
 - 後 9 天沒有實盤淨值可對照，只比 P1_sim 和 F4_sim。
+- 來源：比賽系統原本用的官方端點，都可以指定日期查歷史（`remediation_v1/src`、`TZZ/系統建置/fetch_official.py`）：證交所 MI_INDEX、MI_QFIIS、BWIBBU_d、TWT48U、notice、punish；櫃買 dailyQuotes、qfii、peQryDate、exDailyQ、attention、disposal。約 9 天 × 12 個端點 ≈ 110 次請求，每次間隔 3～5 秒，約 10 分鐘。月營收下一次公布在 12/10，不在範圍內，沿用 10 月。
+- 抓完先比對格式：拿 11/16 重抓一次，和存檔逐位元或逐欄比對，一致才使用。
+- 待查風險：比賽系統若用到 ETF 持股快照（`data_live/etf` 只有 10/18）或只能取「當下」的資料（openapi 的 notice／punish），回放時要確認用的是哪一份，記入偏離。
 
 ## 4. 輸出與報告
 
