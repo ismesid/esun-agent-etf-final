@@ -16,7 +16,20 @@ os.makedirs(OUT, exist_ok=True)
 URL = "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date={}&selectType=MS&response=json"
 
 dates = pd.read_pickle(os.path.join(ROOT, "data", "tej", "panel.pkl"))["close"].index
-todo = [d.strftime("%Y%m%d") for d in dates if not os.path.exists(os.path.join(OUT, d.strftime("%Y%m%d") + ".json"))]
+def valid(d):
+    """已存且內容有效（stat OK、日期相符、有融資金額列）才跳過；否則重抓。"""
+    f = os.path.join(OUT, d + ".json")
+    if not os.path.exists(f):
+        return False
+    try:
+        js = json.load(open(f, encoding="utf-8"))
+        return js.get("stat") == "OK" and js.get("date") == d and any(
+            r[0].startswith("融資金額") for t in js.get("tables", []) for r in t.get("data", []))
+    except Exception:
+        return False
+
+
+todo = [d.strftime("%Y%m%d") for d in dates if not valid(d.strftime("%Y%m%d"))]
 print(f"交易日 {len(dates)}，待抓 {len(todo)}", flush=True)
 
 fail = 0

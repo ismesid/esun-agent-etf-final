@@ -1,7 +1,6 @@
 """期末 v2 的共用接線：本機路徑、2026 鎖、overlay／凍結分數的模擬迴圈。不修改 competition/src/engine。
 
-鎖（PLAN_v2 §1）：預設所有資料截到 LOCK_END=2025-12-31；只有 analysis/final_report/FREEZE.txt 存在且
-內容（第一行）等於 git 中該檔記載的凍結 commit 雜湊、且該 commit 存在時，才放行到 2026-10-14。
+鎖（PLAN_v2 §1＋修訂一）：依階段 set_stage(dev|val|test) 截斷所有資料（預設 val）；test 需要 unlocked()。
 """
 from __future__ import annotations
 import os, sys, subprocess
@@ -31,17 +30,33 @@ from src.engine.snapshot import build_asof_snapshot                            #
 from src.engine.settle import settle                                           # noqa: E402
 
 
+STAGE_END = {"dev": pd.Timestamp("2024-12-31"), "val": pd.Timestamp("2025-12-31"), "test": pd.Timestamp("2026-10-13")}
+_STAGE = {"name": "val"}
+
+
+def set_stage(name):
+    """dev → 資料截到 2024-12-31；val → 2025-12-31；test → 2026-10-13（需 unlocked()）。"""
+    assert name in STAGE_END
+    if name == "test":
+        assert unlocked(), "test 需要 FREEZE.txt＝目前 HEAD 且研究程式無未提交修改"
+    _STAGE["name"] = name
+
+
 def unlocked() -> bool:
+    """FREEZE.txt（不進 git）第一個字＝完整凍結 SHA，必須等於目前 HEAD，且 analysis/final_report 無未提交修改。"""
     f = os.path.join(FR, "FREEZE.txt")
     if not os.path.exists(f):
         return False
     h = open(f, encoding="utf-8").read().split()[0]
-    r = subprocess.run(["git", "-C", ROOT, "cat-file", "-t", h], capture_output=True, text=True)
-    return r.stdout.strip() == "commit"
+    head = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--", "analysis/final_report"],
+                           capture_output=True, text=True).stdout.splitlines()
+    dirty = [x for x in dirty if not x.endswith("FREEZE.txt")]
+    return len(h) == 40 and h == head and not dirty
 
 
 def data_end() -> pd.Timestamp:
-    return DATA_END if unlocked() else LOCK_END
+    return STAGE_END[_STAGE["name"]]
 
 
 def load_panel():
@@ -62,8 +77,10 @@ def load_market(universe="pit"):
 
 
 def load_wf_scores():
+    """同步截斷 dates 與每個分數矩陣到 data_end()。"""
     W = pd.read_pickle(os.path.join(REM_OUT, "p3", "wf_scores.pkl"))
-    return W
+    d = pd.to_datetime(W["dates"]); keep = np.asarray(d <= data_end())
+    return dict(dates=d[keep], codes=W["codes"], scores={k: np.asarray(v)[keep] for k, v in W["scores"].items()})
 
 
 def align_scores(W, name, md):
@@ -74,7 +91,7 @@ def align_scores(W, name, md):
 
 def load_predictors(cols, years=None):
     end = data_end()
-    years = years or range(2018, end.year + 1)
+    years = [y for y in (years or range(2018, end.year + 1)) if y <= end.year]   # 不開超出允許年份的檔
     parts = []
     for y in years:
         x = pd.read_parquet(os.path.join(HANDOFF, f"predictors_{y}.parquet"), columns=["date", "code"] + list(cols))
@@ -94,7 +111,8 @@ def seasons(md, first_decision, last_end, step=24):
     return out
 
 
-def simulate(md, scores, start, end, cfg, *, overlay_fn=None, freeze_scores=False, start_cash=1_000_000_000.0):
+def simulate(md, scores, start, end, cfg, *, overlay_fn=None, freeze_scores=False, start_cash=1_000_000_000.0,
+             dividend_mode="official", stop_on_dq=True):
     """同 competition/src/engine/run.simulate（official 股利、stop_on_dq=True），另加：
     overlay_fn(i) -> Overlay | None：第 i 日（決策日）的 overlay。
     freeze_scores：分數固定為第一個決策日那一列。"""
@@ -111,17 +129,17 @@ def simulate(md, scores, start, end, cfg, *, overlay_fn=None, freeze_scores=Fals
         ov = overlay_fn(i) if overlay_fn else None
         fo = decide(snap, st, cfg, overlay=ov)
         was_dq = st.disqualified
-        st, rec = settle(st, fo, md, i1, fill_policy="no_vwap_no_fill", dividend_mode="official",
+        st, rec = settle(st, fo, md, i1, fill_policy="no_vwap_no_fill", dividend_mode=dividend_mode,
                          universe_mask=md.member[i1], cap_2330=cfg.cap_2330, cap_other=cfg.cap_other,
                          buy_cost=cfg.buy_cost, sell_cost=cfg.sell_cost, n_min=cfg.n_min, n_max=cfg.n_max,
-                         diagnostic_after_dq=False)
+                         diagnostic_after_dq=not stop_on_dq)
         rec.update(post_dq=was_dq, budget_scale=fo.evidence.get("budget_scale"), fallback=fo.evidence.get("fallback", ""))
         rows.append(rec)
-        if st.disqualified and not was_dq:
+        if st.disqualified and stop_on_dq and not was_dq:
             break
     out = pd.DataFrame(rows).set_index("date")
     out.index = pd.to_datetime(out.index)
-    base = out.nav_plus_pot
+    base = out.nav_plus_pot if dividend_mode == "official" else out.nav
     out["ret"] = base.pct_change().fillna(base.iloc[0] / start_cash - 1)
     return out, st
 
