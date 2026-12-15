@@ -66,6 +66,8 @@ def oos(blocks, fam, y="L"):
                            coef_M=coefs["M2"][-1] if fam == "margin" else np.nan,
                            sse_base=float(((Pk.y - Pk[base]) ** 2).sum()), sse_alt=float(((Pk.y - Pk[alt]) ** 2).sum()),
                            sse_M2=float(((Pk.y - Pk["M2"]) ** 2).sum()) if fam == "margin" else np.nan))
+    if not preds:
+        return None, dict(family=fam, target=y, n=0, R2inc=np.nan, note="資料不足（融資未齊）"), pd.DataFrame(yearly)
     Pr = pd.concat(preds); sse = {k: float(((Pr.y - Pr[k]) ** 2).sum()) for k in MODELS}
     ks = list(MODELS)
     r = dict(family=fam, target=y, n=len(Pr), R2inc=1 - sse[ks[1]] / sse[ks[0]])
@@ -88,7 +90,7 @@ for y in ("L", "A"):
         blocks = [(mature("2026-01-01"), (D.index >= pd.Timestamp(B.TEST[0])) & (D.label_end <= pd.Timestamp(B.TEST[1])))]
     for fam in FAMILIES:
         Pr, r, Y_ = oos(blocks, fam, y)
-        Pr.to_csv(os.path.join(OUT, f"oos_{STAGE}_{fam}_{y}.csv"), encoding="utf-8-sig")
+        if Pr is not None: Pr.to_csv(os.path.join(OUT, f"oos_{STAGE}_{fam}_{y}.csv"), encoding="utf-8-sig")
         res.append(r); yr.append(Y_)
 pd.DataFrame(res).to_csv(os.path.join(OUT, f"oos_summary_{STAGE}.csv"), index=False, encoding="utf-8-sig")
 pd.concat(yr).to_csv(os.path.join(OUT, f"oos_yearly_{STAGE}.csv"), index=False, encoding="utf-8-sig")
