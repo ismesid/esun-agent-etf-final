@@ -51,3 +51,16 @@
 
 輸出都在 `data/derived/final_report/live_cf/`（s0_audit.csv、s2_1A.csv、s2_1B.csv、s2_summary.json、F4_sim_1116.csv、e0_cont_2026-11-16.parquet）。執行前 `export PYTHONIOENCODING=utf-8`。
 | 組員 E5（分散效果） | ✅ 12/16 合併進 main（`54b1828`，只新增 3 檔）；結論可用；報告要補「2 對 12 檔有一部分是機械性的」。隊友提醒的 E3 用語（P1 三期一致只限「跟跌減少」，2025 價差 −0.0010→−0.0016、每季少 0.09pp）已核對 `val_e3_table.csv` 無誤，給隊友文件已是正確寫法；最終報告照此寫 |
+
+## 期末交付（12/16 定案，繳交 12/17 23:59，`Team07_Esun.zip`）
+
+課程要求：`C:/Users/User/Downloads/Final Project Requirements 2026 (1).pdf` 與 TA 信（簡報＋≤4 分鐘影片＋英文 PDF ≤6 頁；需排行榜截圖含隊名；未進複賽要寫明）。
+
+| 交付 | 規格 | 狀態 |
+|---|---|---|
+| 圖 | `figures/make_figures.py paper`（PDF：論文風格，白底襯線、黑灰＋朱紅／藍、圖內無標題）／`slide`（簡報：莫蘭迪）；f00 流程、f01 24 天曲線、f02 P1 漏斗與 LightGBM、f03 E1、f04 E2、f05 E5、f06 E3、f07 E4、f08 瀑布、f09 運氣、f10 名次 | ✅ |
+| 排行榜截圖 | `deck/screenshots/leaderboard_final_1127.png`（TEAM_11586 第 117 名 −15.52%） | ✅ |
+| PDF | 英文、論文格式雙欄 10pt：Abstract → 1 Intro（一段）→ 2 Data & Preprocessing → 3 Methodology（3.1 漏斗、3.2 ML P9–P12、3.3 圖探勘、3.4 文字探勘、3.5 上線系統、3.6 P2 六分析設計、3.7 期末設計、3.8 評估原則）→ 4 Results（4.1 最終成績＋截圖＋未進複賽、4.2 P1、4.3 P2 六段各一小段、4.4 E1–E5、4.5 反事實）→ 5 Discussion & Reflection → 6 Conclusion → Group Contribution。故事線：贏不了大盤，能不能少輸？P1 找訊號 → P2 診斷（輸在曝險、AI 沒出手）→ Final 管理風險（預測不了、分散沒用、閘門有用）→ 反事實。PDF 圖約 5 張（f01、f02、f06、f08、截圖），其餘用表。HTML→Edge 印 PDF，放 `report/` | 待做 |
+| 簡報 | pptxgenjs 沿用 P1/P2 版型，13 頁約 3:55：封面 3s／概覽＋P2 回顧 12s／成績＋截圖＋未進複賽 15s／期末問題 15s／E1 20／E2 18／E5 20／E3 35／E4 12／反事實 30／瀑布與運氣 25／反思 25／結尾 5 | 待做 |
+| 分工（本名） | 凃智中（TyrannosaurusR）28%、張津銪（Joyce；含 E5）27%、林芷瀅 30%（期末寫「期末分析與報告」不細分）、許家炘 15%（加：所有報告錄影，含期末）。事件層寫凃、張共同。百分比需四人同意 | 草稿 |
+| 用語 | 2025＝已看過的驗證期；2026＝鎖定評估期（既有研究曾查看）；P1 三期一致只限跟跌減少；E5 附機械性提醒；名次是估計；F4_sim 與實盤差 0.08pp；因子數用 P1 簡報的 271（`research/01` 寫 237，口徑不同） | — |

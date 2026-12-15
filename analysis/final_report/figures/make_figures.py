@@ -1,0 +1,279 @@
+"""期末報告與簡報的圖（英文、論文風格：白底襯線、黑灰＋Okabe-Ito 朱紅／藍）。只讀既有輸出，不重跑任何實驗、不碰 test。
+  python analysis/final_report/figures/make_figures.py paper   → figures/paper/*.png（PDF，論文風格）
+  python analysis/final_report/figures/make_figures.py slide   → figures/slide/*.png（簡報，莫蘭迪，沿用 P2 驗證過的三色）
+配色：黑（F4／我們）、朱紅 #D55E00（P1／強調）、藍 #0072B2（輔助）、淺灰 #BDBDBD（E0 與其他，一律加黑邊與直接標籤）。
+dataviz validate_palette.js --pairs all（白底）：CVD 最差 ΔE 20.9、一般視力 24.6，皆通過；黑與灰的明度帶／彩度不過是刻意的中性色。
+E0 一律虛線。圖內不放標題：說明寫在 PDF 圖說，簡報標題放在投影片上。
+"""
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+D = ROOT / "data/derived/final_report"
+LC = D / "live_cf/p1_2026-11-27"
+import sys
+STYLE = sys.argv[1] if len(sys.argv) > 1 else "paper"   # paper（PDF）或 slide（簡報，莫蘭迪）
+OUT = HERE / STYLE
+OUT.mkdir(exist_ok=True)
+if STYLE == "paper":
+    SURF = "white"
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman"], "mathtext.fontset": "stix", "font.size": 13,
+                         "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "black", "axes.linewidth": 0.8,
+                         "axes.labelcolor": "black", "xtick.color": "black", "ytick.color": "black", "xtick.direction": "in",
+                         "ytick.direction": "in", "axes.grid": False, "figure.facecolor": SURF, "axes.facecolor": SURF,
+                         "savefig.facecolor": SURF, "axes.unicode_minus": True, "legend.frameon": False})
+    OURS, TOP, E0, E0LINE, UP, INK, MUTED, EDGE = "black", "#D55E00", "#BDBDBD", "#7F7F7F", "#0072B2", "black", "#555555", "#555555"
+else:
+    SURF = "#FAF8F4"
+    plt.rcParams.update({"font.family": "Segoe UI", "font.size": 13, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#9C9588", "axes.labelcolor": "#5A5650", "xtick.color": "#5A5650", "ytick.color": "#5A5650",
+                         "axes.grid": True, "grid.color": "#E9E5DD", "grid.linewidth": 0.8, "axes.axisbelow": True,
+                         "figure.facecolor": SURF, "axes.facecolor": SURF, "savefig.facecolor": SURF, "axes.unicode_minus": False,
+                         "legend.frameon": False})
+    OURS, TOP, E0, E0LINE, UP, INK, MUTED, EDGE = "#3F6585", "#C9825F", "#CFC8BA", "#8C857A", "#7BA0C2", "#2F2C28", "#5A5650", "#9C9588"
+W, H = 10, 5.2
+PERIODS = [("dev", "Development\n2020–2024 (50 seasons)"), ("val", "Validation (seen)\n2025 (10 seasons)"),
+           ("test", "Locked evaluation\n2026 (7 seasons)")]
+
+
+def save(fig, name):
+    fig.savefig(OUT / f"{name}.png", dpi=170, bbox_inches="tight")
+    plt.close(fig)
+    print("wrote", name)
+
+
+def md(s):
+    t = pd.Timestamp(s)
+    return f"{t:%b} {t.day}"
+
+
+# ---------- 0 project pipeline ----------
+def f00_pipeline():
+    fig, ax = plt.subplots(figsize=(W, 3.0)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 3)
+    boxes = [("Pre-contest research\n(Progress 1)", "Factor funnel 271→4\nML, graph & text mining\n→ choose F4", OURS),
+             ("Live system\nOct 27 – Nov 27", "F4 + Claude event layer\nautomated daily D-Plan\n24 trading days", OURS),
+             ("Mid-contest diagnosis\n(Progress 2)", "Why we lost: exposure\nDid AI help? 6 analyses", OURS),
+             ("Final study", "Understand → predict →\nmanage risk; live\ncounterfactual", TOP)]
+    for i, (t, b, c) in enumerate(boxes):
+        x = 0.1 + i * 2.5
+        ax.add_patch(plt.Rectangle((x, 0.25), 2.15, 2.5, facecolor=SURF, edgecolor=c, lw=2))
+        ax.add_patch(plt.Rectangle((x, 2.0), 2.15, 0.75, facecolor=c, edgecolor=c, lw=2))
+        ax.text(x + 1.075, 2.375, t, ha="center", va="center", color="white", fontsize=11.5, fontweight="bold")
+        ax.text(x + 1.075, 1.1, b, ha="center", va="center", color=INK, fontsize=11)
+        if i < 3:
+            ax.annotate("", xy=(x + 2.45, 1.5), xytext=(x + 2.2, 1.5), arrowprops=dict(arrowstyle="-|>", color=EDGE, lw=1.6))
+    save(fig, "f00_pipeline")
+
+
+# ---------- 1 live curve ----------
+def f01_live():
+    r = pd.read_csv(LC / "daily_returns.csv", index_col=0)
+    cum = (1 + r).cumprod() - 1
+    x = range(len(cum)); lab = [md(d) for d in cum.index]
+    fig, ax = plt.subplots(figsize=(W, H))
+    ax.plot(x, cum.E0 * 100, color=E0LINE, lw=2, ls="--")
+    ax.plot(x, cum.F4 * 100, color=OURS, lw=2.4, marker="o", ms=4)
+    ax.plot(x, cum.P1 * 100, color=TOP, lw=2.4, marker="s", ms=4)
+    end = len(cum) - 1
+    ax.text(end + 0.3, cum.P1.iloc[-1] * 100 + 0.4, f"With safety gate P1 {cum.P1.iloc[-1]*100:.2f}%", color=INK, va="center", fontsize=12)
+    ax.text(end + 0.3, cum.F4.iloc[-1] * 100 - 0.9, f"Our fund F4 {cum.F4.iloc[-1]*100:.2f}%\n(live leaderboard −15.52%)", color=INK, va="center", fontsize=12)
+    ax.text(end + 0.3, cum.E0.iloc[-1] * 100 - 2.6, f"Benchmark E0 {cum.E0.iloc[-1]*100:.2f}%", color=MUTED, va="center", fontsize=12)
+    i16 = list(cum.index).index("2026-11-16")
+    ax.axvline(i16, color=EDGE, lw=1, ls=":"); ax.text(i16 + 0.2, 1.5, "Nov 16: end of\nProgress 2 window", color=MUTED, fontsize=10.5, va="top")
+    ax.set_xticks(list(x)[::3]); ax.set_xticklabels(lab[::3]); ax.set_xlim(-0.5, end + 8.5)
+    ax.set_ylabel("Cumulative return (%)"); ax.axhline(0, color=EDGE, lw=0.8)
+    save(fig, "f01_live")
+
+
+# ---------- 2 progress-1 funnel & ML ----------
+def f02_p1():
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(W, 4.4), gridspec_kw=dict(width_ratios=[1, 1.25]))
+    st = [("Candidates", 271), ("Significant\n(multiple-test adj.)", 55), ("De-duplicated", 14), ("Stable across\nyears, 1 per group", 4)]
+    for i, (t, n) in enumerate(st):
+        w = 0.25 + 0.75 * np.sqrt(n / 271)
+        a1.barh(-i, w, left=-w / 2, color=OURS if i == 3 else UP, height=0.7)
+        a1.text(0, -i, f"{n}", ha="center", va="center", color="white", fontsize=13, fontweight="bold")
+        a1.text(0.55, -i, t, ha="left", va="center", fontsize=11, color=INK)
+    a1.set_xlim(-0.55, 1.6); a1.axis("off")
+    a1.text(-0.5, -3.75, "F4 = dividend yield, foreign holding,\n60-day trend, revenue surprise", fontsize=10.5, color=MUTED, va="top")
+    met = ["Rank IC", "Turnover\nper season", "Net return\nper season (%)"]
+    f4 = [0.051, 1.35, 1.99]; lg = [0.055, 5.89, 0.38]
+    xs = np.arange(3); w = 0.36
+    norm = [max(a, b) for a, b in zip(f4, lg)]
+    a2.bar(xs - w / 2 - 0.01, [a / n for a, n in zip(f4, norm)], w, color=OURS)
+    a2.bar(xs + w / 2 + 0.01, [b / n for b, n in zip(lg, norm)], w, color=E0, edgecolor=EDGE)
+    for i in range(3):
+        a2.text(i - w / 2, f4[i] / norm[i] + 0.03, f"{f4[i]:g}", ha="center", fontsize=11.5, color=INK)
+        a2.text(i + w / 2, lg[i] / norm[i] + 0.03, f"{lg[i]:g}", ha="center", fontsize=11.5, color=INK)
+    a2.set_xticks(xs); a2.set_xticklabels(met, fontsize=11); a2.set_yticks([]); a2.set_ylim(0, 1.2); a2.grid(False)
+    a2.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=OURS), plt.Rectangle((0, 0), 1, 1, fc=E0, ec=EDGE)],
+              labels=["F4 (4 factors)", "LightGBM"], loc="upper left", ncol=2, fontsize=11)
+    save(fig, "f02_p1")
+
+
+# ---------- 3 E1 factor roles ----------
+def f03_e1():
+    t = pd.read_csv(D / "e1/ic_table.csv")
+    names = {"DY": "Dividend yield", "F_HOLD": "Foreign holding", "CNTD60": "60-day trend", "REV_YOY_Z": "Revenue surprise"}
+    fig, ax = plt.subplots(figsize=(W, H))
+    for f, nm in names.items():
+        g = {v: t[(t.version == v) & (t.factor == f)].set_index("label").ic for v in ["raw", "resid_size_beta"]}
+        x0, y0, x1, y1 = g["raw"]["YR"], g["raw"]["YS"], g["resid_size_beta"]["YR"], g["resid_size_beta"]["YS"]
+        hl = f == "F_HOLD"
+        ax.scatter(x0, y0, s=90, facecolor=E0, edgecolor=EDGE, zorder=3)
+        ax.scatter(x1, y1, s=110, color=TOP if hl else OURS, zorder=4)
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=TOP if hl else EDGE, lw=1.6))
+        dx, dy = {"F_HOLD": (-0.0125, -0.022), "CNTD60": (0.001, 0.012), "DY": (0.002, 0.008), "REV_YOY_Z": (0.002, 0.008)}[f]
+        ax.text(x1 + dx, y1 + dy, nm, fontsize=12, color=INK)
+    ax.axhline(0, color=EDGE, lw=0.8); ax.axvline(0, color=EDGE, lw=0.8)
+    ax.set_xlabel("Return IC  (does it pick winners?)"); ax.set_ylabel("Safety IC  (does it avoid drawdowns?)")
+    ax.scatter([], [], s=90, facecolor=E0, edgecolor=EDGE, label="raw"); ax.scatter([], [], s=110, color=OURS, label="controlling size & beta")
+    ax.legend(loc="upper left", fontsize=11)
+    save(fig, "f03_e1")
+
+
+# ---------- 4 E2 forecast ----------
+def f04_e2():
+    rows = []
+    for p, _ in PERIODS:
+        s = pd.read_csv(D / f"e2/oos_summary_{p}.csv")
+        m = s[(s.family == "main") & (s.target == "L")].iloc[0]; g = s[(s.family == "margin") & (s.target == "L")].iloc[0]
+        rows.append((m.R2inc, g.R2inc_M2_M1, int(m.n)))
+    fig, ax = plt.subplots(figsize=(W, 4.6)); xs = np.arange(3); w = 0.34
+    a = [r[0] * 100 for r in rows]; b = [r[1] * 100 for r in rows]
+    ax.bar(xs - w / 2 - 0.01, a, w, color=OURS); ax.bar(xs + w / 2 + 0.01, b, w, color=E0, edgecolor=EDGE)
+    for i in range(3):
+        for v, dx in [(a[i], -w / 2), (b[i], w / 2)]:
+            ax.text(i + dx, v + (0.6 if v >= 0 else -0.6), f"{v:+.1f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=11.5, color=INK)
+    ax.axhline(0, color=EDGE, lw=1)
+    ax.set_xticks(xs); ax.set_xticklabels([f"{lab}\n{r[2]} days" for (_, lab), r in zip(PERIODS, rows)], fontsize=11)
+    ax.set_ylabel("Out-of-sample R² gain (pts)")
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=OURS), plt.Rectangle((0, 0), 1, 1, fc=E0, ec=EDGE)],
+              labels=["Stress score (breadth + foreign selling)", "Adding margin debt"], loc="upper left", fontsize=11)
+    ax.set_ylim(-11, 24)
+    save(fig, "f04_e2")
+
+
+# ---------- 5 E5 diversification (Chang's results, RESULTS_E5.md) ----------
+def f05_e5():
+    cats = ["Big down days", "Big up days", "Normal days"]
+    dev = [1.7, 2.0, 12.3]; val = [1.5, 1.8, 12.5]
+    fig, ax = plt.subplots(figsize=(W, 4.4)); xs = np.arange(3); w = 0.34
+    ax.bar(xs - w / 2 - 0.01, dev, w, color=OURS); ax.bar(xs + w / 2 + 0.01, val, w, color=E0, edgecolor=EDGE)
+    for i in range(3):
+        ax.text(i - w / 2, dev[i] + 0.2, f"{dev[i]}", ha="center", fontsize=12, color=INK)
+        ax.text(i + w / 2, val[i] + 0.2, f"{val[i]}", ha="center", fontsize=12, color=INK)
+    ax.axhline(22, color=EDGE, lw=1, ls=":"); ax.text(2.55, 21.3, "22 stocks held", ha="right", va="top", fontsize=11, color=MUTED)
+    ax.set_xticks(xs); ax.set_xticklabels(cats); ax.set_ylabel("Effective independent stocks"); ax.set_ylim(0, 23.5)
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=OURS), plt.Rectangle((0, 0), 1, 1, fc=E0, ec=EDGE)],
+              labels=["2020–2024", "2025"], loc="upper left", fontsize=11)
+    save(fig, "f05_e5")
+
+
+# ---------- 6 E3 capture ----------
+def f06_e3():
+    fig, axs = plt.subplots(1, 3, figsize=(W + 2, 4.8), sharex=True, sharey=True)
+    lab = {"P1": "P1 safety gate", "P2": "P2 drop foreign", "C1": "C1 15% cash", "C2": "C2 low beta"}
+    off = {"P1": (-22, -16), "P2": (6, 4), "C1": (6, 4), "C2": (6, 4)}
+    p1off = {"dev": (-26, 2), "val": (8, -2), "test": (-26, -14)}
+    for k, (ax, (p, title)) in enumerate(zip(axs, PERIODS)):
+        off["P1"] = p1off[p]
+        ax.text(0.02, 0.98, f"({'abc'[k]}) " + title.replace("\n", "\n      "), transform=ax.transAxes, va="top", fontsize=11.5, color=INK)
+        t = pd.read_csv(D / f"e3e4/{p}_e3_table.csv").set_index("strategy")
+        f4 = t.iloc[0][["Cplus_F4", "Cminus_F4"]].astype(float)
+        ax.plot([0, f4.Cminus_F4], [0, f4.Cplus_F4], color=EDGE, lw=1, ls=":")
+        ax.plot([0.55, 1.15], [0.55, 1.15], color="#E0DACF", lw=1)
+        ax.scatter(f4.Cminus_F4, f4.Cplus_F4, s=120, color=OURS, zorder=4, marker="D")
+        ax.annotate("F4", (f4.Cminus_F4, f4.Cplus_F4), xytext=(6, 4), textcoords="offset points", fontsize=11, color=INK)
+        for s in ["P2", "C1", "C2", "P1"]:
+            r = t.loc[s]; hl = s == "P1"
+            ax.scatter(r.Cminus, r.Cplus, s=120 if hl else 80, color=TOP if hl else E0, edgecolor=TOP if hl else EDGE, zorder=5 if hl else 3)
+            ax.annotate(s, (r.Cminus, r.Cplus), xytext=off[s], textcoords="offset points", fontsize=11, color=INK,
+                        fontweight="bold" if hl else "normal"); ax.set_xlim(0.55, 1.15); ax.set_ylim(0.6, 1.15)
+        ax.set_xlabel("Down-capture C⁻ (lower = better)")
+        ax.set_ylim(0.6, 1.2)
+    axs[0].set_ylabel("Up-capture C⁺ (higher = better)")
+    axs[2].text(1.14, 0.62, "dotted: scaling F4\ntoward cash", ha="right", fontsize=9.5, color=MUTED)
+    fig.text(0.01, -0.04, "P1 = do not add to the 20% least-safe stocks; P2 = remove foreign-holding factor; "
+             "C1 = 15% cash target; C2 = low-beta tilt. Capture = strategy move / E0 move on up (C⁺) or down (C⁻) days.",
+             fontsize=9.5, color=MUTED)
+    save(fig, "f06_e3")
+
+
+# ---------- 7 E4 hold vs daily ----------
+def f07_e4():
+    fig, ax = plt.subplots(figsize=(W, 3.6))
+    for i, (p, title) in enumerate(PERIODS):
+        r = pd.read_csv(D / f"e3e4/{p}_e4_table.csv").set_index("diff").loc["Hold−Daily"]
+        ax.errorbar(r["mean"] * 100, i, xerr=[[(r["mean"] - r.ci90_lo) * 100], [(r.ci90_hi - r["mean"]) * 100]],
+                    fmt="o", color=OURS, ms=9, capsize=5, lw=2)
+        ax.text(r.ci90_hi * 100 + 0.08, i, f"{r['mean']*100:+.2f} pts/season, wins {r.win:.0%}", va="center", fontsize=11, color=INK)
+    ax.axvline(0, color=EDGE, lw=1); ax.set_yticks(range(3)); ax.set_yticklabels([t.replace("\n", " ") for _, t in PERIODS], fontsize=10.5)
+    ax.invert_yaxis(); ax.set_xlabel("Hold-from-day-1 minus daily rebalance (pts per season, 90% CI)"); ax.set_xlim(-1.3, 1.6)
+    save(fig, "f07_e4")
+
+
+# ---------- 8 counterfactual waterfall ----------
+def f08_waterfall():
+    w = pd.read_csv(LC / "extras/waterfall_P1_minus_F4.csv", index_col=0, dtype={0: str})
+    w.index = w.index.astype(str)
+    res = json.load(open(LC / "summary.json", encoding="utf-8"))["results"]
+    tot = (res["P1"]["cum"] - res["F4"]["cum"]) * 100
+    items = [("3037 Unimicron\n(blocked, −40%)", w.loc["3037"].P1_minus_F4 * 100),
+             ("1303 Nan Ya\n(blocked)", w.loc["1303"].P1_minus_F4 * 100)]
+    rest = w.drop(["3037", "1303"]).P1_minus_F4 * 100
+    items += [("5274 ASPEED\n(new buy)", w.loc["5274"].P1_minus_F4 * 100),
+              ("2301 Lite-On\n(new buy)", w.loc["2301"].P1_minus_F4 * 100),
+              ("Other re-\nallocation", rest.drop(["5274", "2301"]).sum())]
+    items += [("Compounding\nresidual", tot - sum(v for _, v in items))]
+    fig, ax = plt.subplots(figsize=(W, H)); run = 0
+    for i, (lab, v) in enumerate(items):
+        ax.bar(i, v, bottom=run, color=UP if v > 0 else TOP, width=0.6)
+        ax.text(i, run + v + (0.06 if v > 0 else -0.06), f"{v:+.2f}", ha="center", va="bottom" if v > 0 else "top", fontsize=12, color=INK)
+        run += v
+    ax.bar(len(items), tot, color=OURS, width=0.6)
+    ax.text(len(items), tot + 0.06, f"{tot:+.2f}", ha="center", va="bottom", fontsize=12, color=INK, fontweight="bold")
+    ax.set_xticks(range(len(items) + 1)); ax.set_xticklabels([l for l, _ in items] + ["P1 − F4\n(24 days)"], fontsize=10.5)
+    ax.axhline(0, color=EDGE, lw=0.8); ax.set_ylabel("Contribution to P1 − F4 (pts)"); ax.set_ylim(0, 3.2)
+    save(fig, "f08_waterfall")
+
+
+# ---------- 9 was it luck ----------
+def f09_luck():
+    d = pd.read_csv(D / "live_cf/p1_2026-11-16/extras/d_dev_first15.csv")
+    v = d.P1_minus_F4 * 100; case = 1.04
+    fig, ax = plt.subplots(figsize=(W, 4.2))
+    ax.hist(v, bins=np.arange(-2.5, 2.75, 0.25), color=E0, edgecolor=EDGE)
+    ax.axvline(case, color=TOP, lw=2.5); ax.axvline(0, color=EDGE, lw=1)
+    pct = (v < case).mean() * 100
+    ax.text(case + 0.07, ax.get_ylim()[1] * 0.9, f"Live contest (first 15 days)\n+1.04 pts — {pct:.0f}th percentile", color=INK, fontsize=11.5, va="top")
+    ax.set_xlabel("P1 − F4 over the first 15 days of each development season (pts)"); ax.set_ylabel("Seasons")
+    save(fig, "f09_luck")
+
+
+# ---------- 10 rank ----------
+def f10_rank():
+    lb = pd.read_csv(D / "live_cf/leaderboard_1127.csv")
+    re = pd.read_csv(LC / "rank_estimate.csv").set_index("case")
+    fig, ax = plt.subplots(figsize=(W, 4.4))
+    ax.scatter(lb["rank"], lb.ret_pct, s=12, color=E0, edgecolor=EDGE, lw=0.5)
+    ax.scatter(re.loc["real_leaderboard", "rank"], re.loc["real_leaderboard", "ret"], s=130, color=OURS, zorder=4, marker="D")
+    ax.scatter(re.loc["P1_sim", "rank"], re.loc["P1_sim", "ret"], s=130, color=TOP, zorder=4)
+    ax.annotate("Our fund: 117th of 346\n(−15.52%)", (117, -15.52), xytext=(68, -15.9), fontsize=11.5, color=INK,
+                arrowprops=dict(arrowstyle="-", color=EDGE))
+    ax.annotate("With P1 gate: ≈89th\n(−14.25%, estimate)", (89, -14.25), xytext=(30, -14.4), fontsize=11.5, color=INK,
+                arrowprops=dict(arrowstyle="-", color=EDGE))
+    ax.set_xlabel("Final rank (top 129 of 346 shown)"); ax.set_ylabel("24-day return (%)")
+    save(fig, "f10_rank")
+
+
+if __name__ == "__main__":
+    for f in [f00_pipeline, f01_live, f02_p1, f03_e1, f04_e2, f05_e5, f06_e3, f07_e4, f08_waterfall, f09_luck, f10_rank]:
+        f()
