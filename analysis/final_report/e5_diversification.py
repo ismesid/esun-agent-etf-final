@@ -195,6 +195,16 @@ def main(stage):
     Z["p_holm"] = np.where(k, Z.檢定.map(hol), np.nan)
     Z.to_csv(os.path.join(out, f"{stage}_tests.csv"), index=False, encoding="utf-8-sig"); print(Z.round(4).to_string(index=False))
 
+    # ---------------- 事後（看過開發期主結果才加，只描述；PLAN_E5 偏離紀錄）：兩組相減，共同的大盤不對稱會消掉
+    post = []
+    allr = [np.nanmean(np.vstack([ser[f"β第{g}組"][i] for g in range(2, 6)]), axis=0) for i in (0, 1)]
+    for lab, X, Y in (("最低 β 組 − 其他四組", ser["β第1組"], allr), ("閘門擋掉 − 放行", ser["閘門擋掉"], ser["閘門放行"])):
+        for key in ("b_B", "K_dn", "K_up"):
+            f = lambda ix: gaps(mB[ix], X[0][ix], X[1][ix], t80)[key] - gaps(mB[ix], Y[0][ix], Y[1][ix], t80)[key]
+            th, _, lo, hi = boot(f, len(mB), +1); post.append((lab, key, th, lo, hi))
+    post = pd.DataFrame(post, columns=["比較", "量", "差", "lo90", "hi90"])
+    post.to_csv(os.path.join(out, f"{stage}_posthoc.csv"), index=False, encoding="utf-8-sig"); print("事後\n" + post.round(4).to_string(index=False))
+
 
 if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else ""
