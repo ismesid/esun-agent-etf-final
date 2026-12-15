@@ -1,0 +1,14 @@
+You are reviewing a short paper as if you were a senior program-committee member at a good applied data-mining / computational-finance conference (think KDD Applied Data Science track, ICAIF, or a strong workshop). Do NOT do a checklist audit or proofread. Use imagination and judgment.
+
+Paper: report/Team07_Final_Report.html (rendered: report/Team07_Final_Report.pdf, 5 pages, two-column, limit 6 pages). It is a student team's final report on a live 24-day Taiwan-equity AI fund contest. Figures are in analysis/final_report/figures/paper/. Supporting material in the repo (read as needed, all read-only): analysis/final_report/PROGRESS.md, PLAN_v2.md, PLAN_live_cf.md, RESULTS_E5.md; analysis/progress_report_2/README.md and 01-06 READMEs; research/03_model_experiments/reports/; data/derived/final_report/ (results CSV/JSON).
+
+Constraints the authors cannot change: deadline in ~24 hours; no new data; the 2026 locked evaluation has already been run once and must not be re-run; no clean out-of-sample year exists (2025 was seen; 2026 previously viewed by earlier research). Cheap re-analyses of existing outputs, re-framing, re-ordering, new figures from existing data, and rewriting are all possible.
+
+Please answer, in this order:
+1. If this landed on your desk, what would make you accept it, and what would make you reject it? What is the paper's most interesting, publishable contribution — is it the one the authors are selling? Propose the one-sentence claim and title you think a reviewer would find most compelling and defensible.
+2. Imagine the best possible version of this paper within the constraints. How would its story, section structure, and the 4-5 figures/tables differ from now? Be concrete (what each figure would show, what moves to an appendix, what gets cut).
+3. The strongest reviewer objections (identification, multiple testing / garden of forking paths, the counterfactual's dependence on one stock, luck vs skill in a 24-day tournament, benchmark choice incl. TAIEX vs E0, etc.) and for each, what the authors could actually do in a day to pre-empt it (an analysis on existing outputs, a sentence, a framing change).
+4. Any idea the authors have not thought of that would make the paper memorable (e.g. a framing such as "negative results from a live AI agent", a general lesson about AI agents constrained by rules, a tournament-objective argument), with a judgment of whether it is honest given the evidence.
+5. Specific claims in the text you think are overstated, unclear, or that a careful reader would not believe, with the exact sentence.
+
+Write in English, be direct, rank suggestions by value-per-hour. Around 1,200-1,800 words.
