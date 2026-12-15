@@ -22,7 +22,7 @@
 |---|---|---|---|
 | [progress_report_1/](progress_report_1/README.md) | 2026-10-29 | TyrannosaurusR | 完成 |
 | [progress_report_2/](progress_report_2/README.md) | 比賽中期（到 11/16） | Linda Lin | 04 待 11/19 停跑後分析，其餘完成 |
-| [final_report/](final_report/README.md) | 期末（比賽結束後） | Linda Lin | 計畫草稿 |
+| [final_report/](final_report/README.md) | 期末（比賽結束後） | Linda Lin | PDF 報告 `paper/` 完成；簡報製作中 |
 
 報告裡的每一部分都照上面的流程走（先寫計畫、commit、再寫程式），子資料夾放在該報告的資料夾裡，例如 `progress_report_2/01_performance/`。
 

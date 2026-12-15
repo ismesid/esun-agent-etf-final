@@ -1,5 +1,5 @@
-cd "c:/Users/User/Documents/Data Mining/esun-agent-etf-final/report"
-"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="C:/Users/User/Documents/Data Mining/esun-agent-etf-final/report/Team07_Final_Report.pdf" "file:///C:/Users/User/Documents/Data%20Mining/esun-agent-etf-final/report/Team07_Final_Report.html" >/dev/null 2>&1
+cd "c:/Users/User/Documents/Data Mining/esun-agent-etf-final/analysis/final_report/paper"
+"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="C:/Users/User/Documents/Data Mining/esun-agent-etf-final/analysis/final_report/paper/Team07_Final_Report.pdf" "file:///C:/Users/User/Documents/Data%20Mining/esun-agent-etf-final/analysis/final_report/paper/Team07_Final_Report.html" >/dev/null 2>&1
 python -c "
 import pymupdf as f
 from PIL import Image

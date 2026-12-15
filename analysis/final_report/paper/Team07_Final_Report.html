@@ -150,7 +150,7 @@ We ran a fully automated fund in E.SUN’s AI fund-manager contest: NT$1 billion
 <p><b>Selection instability.</b> F4 was chosen with all of 2018–24, which contains the test seasons. Re-running the funnel each year on past data only (Fig. 2) selected no factor at all in 2020, foreign holding alone in 2021, and a different set every year after; its edge over E0 shrank from 0.71 to 0.25 points and was not significant. Part of F4’s edge is hindsight, and selecting factors by this method has no demonstrated value of its own.</p>
 
 <figure>
-  <img src="../analysis/final_report/figures/paper/f11_wf.png" alt="Walk-forward selection">
+  <img src="../figures/paper/f11_wf.png" alt="Walk-forward selection">
   <figcaption><b>Figure 2.</b> Factors selected when the funnel is re-run each year on data before the test year (blue), against the deployed F4 (black, selected on data to 2024). No factor is chosen every year.</figcaption>
 </figure>
 
@@ -166,21 +166,21 @@ We ran a fully automated fund in E.SUN’s AI fund-manager contest: NT$1 billion
 <p><b>E1 Understand.</b> Fig. 3 places each F4 factor by whether it picks winners (return IC) and whether it avoids drawdowns (safety IC). Dividend yield is defensive: safety IC 0.122, still 0.067 after controlling size and β. Foreign holding looked dangerous in falls (−0.099, t = −8.6), but only because foreign-held stocks are large and high-β: after the controls it is −0.004 (t = −0.3), while its return IC remains (0.045). This is confounding, and it is why dropping the factor (P2) was a weaker idea than it first seemed. Volatility is the strongest safety signal (IC −0.247).</p>
 
 <figure>
-  <img src="../analysis/final_report/figures/paper/f03_e1.png" alt="E1 factor roles">
+  <img src="../figures/paper/f03_e1.png" alt="E1 factor roles">
   <figcaption><b>Figure 3.</b> Return IC vs safety IC of the F4 factors, raw (grey) and after controlling for size and β (filled). Foreign holding (vermilion) moves from “dangerous” to neutral: its apparent risk was size and β.</figcaption>
 </figure>
 
 <p><b>E2 Predict.</b> The stress score improved the out-of-sample forecast in only one of three periods (R² gain −0.057 in development, +0.044 in 2025, −0.070 in 2026; Fig. 4). Margin balance added −0.008, +0.027 and +0.205, but the large 2026 gain rests on only 163 days and appears in no earlier period. <i>We found no stable advance warning.</i></p>
 
 <figure>
-  <img src="../analysis/final_report/figures/paper/f04_e2.png" alt="E2 forecast">
+  <img src="../figures/paper/f04_e2.png" alt="E2 forecast">
   <figcaption><b>Figure 4.</b> Out-of-sample R² gain over a volatility-only forecast of the next 24 days’ downside, by period.</figcaption>
 </figure>
 
 <p> <b>E5 Diversify.</b> On large-move days our 22 holdings behaved like <b>about 2 independent stocks</b> (1.7 on drops, 2.0 on rallies), versus 12.3 on calm days (Fig. 5). Part of this gap is mechanical, since large-move days are selected for strong common movement, but drops were not worse than rallies (difference +0.004, 90% CI −0.020 to +0.026). Counting names therefore says little about protection on those days; E5 did not vary portfolio size, so this is a description, not a test of adding holdings. Stocks the gate blocks captured 1.42× of E0’s drops vs 0.84× for the rest, but also 1.13× vs 0.67× of the rallies. <b>E4</b>: holding the opening portfolio instead of re-scoring daily gave no reliable gain either way.</p>
 
 <figure>
-  <img src="../analysis/final_report/figures/paper/f05_e5.png" alt="E5 effective number of stocks">
+  <img src="../figures/paper/f05_e5.png" alt="E5 effective number of stocks">
   <figcaption><b>Figure 5.</b> Effective number of independent stocks among our 22 holdings, by type of day (development 2020–24 and 2025).</figcaption>
 </figure>
 
@@ -202,7 +202,7 @@ We ran a fully automated fund in E.SUN’s AI fund-manager contest: NT$1 billion
 <p><b>E3 Manage.</b> Both changes cut down-capture in every period (Table 4), but neither reliably raised returns: in 2026 the gate lowered down-capture in all 7 seasons yet beat F4 in only 3. They also differ in kind (Fig. 6). P2 slides down the line that simply scales F4 toward cash: it gives up rallies as much as it avoids drops, costing 2.5 points a season in 2026. P1 sits <i>above</i> that line in development and 2026, avoiding more downside than upside: its spread C<sup>+</sup>−C<sup>−</sup> rose from 0.022 to 0.058 in 2026 at a cost of 0.19 points a season; in seen 2025 it did not improve. We had set 0.10 as a practically useful cut; the 2026 estimate 0.119 clears it, but its interval does not exclude smaller effects, so the gate is supported as “some improvement”, not as “meets the target”. The Holm correction covers only this family, not our wider research process.</p>
 
 <figure class="wide">
-  <img src="../analysis/final_report/figures/paper/f06_e3.png" alt="E3 capture plot" style="width:92%;margin:0 auto;">
+  <img src="../figures/paper/f06_e3.png" alt="E3 capture plot" style="width:92%;margin:0 auto;">
   <figcaption><b>Figure 6.</b> Up-capture vs down-capture in each period. The dotted line scales F4 toward cash; points above it avoid more downside than they give up upside. The safety gate P1 (vermilion) is above the line in development and 2026 and on it in 2025.</figcaption>
 </figure>
 
@@ -214,11 +214,11 @@ We ran a fully automated fund in E.SUN’s AI fund-manager contest: NT$1 billion
 <p><b>Mostly exposure.</b> Simply scaling F4’s daily returns by 0.922 (the ratio of gated to ungated down-capture in development) and holding the rest in cash gives −14.38%: about <b>1.22 of the 1.35 points</b> need no stock selection at all. Without Unimicron the gate would have been about 0.67 points behind. The gate was designed after we had seen Unimicron collapse, so the replay is a retrospective case study; freezing it before the single run prevents tuning, not hindsight. Over the first 15 days its gain sits at the 92nd percentile of development seasons, whose median gain is zero. On the final leaderboard −14.25% would rank <b>about 89th</b> (student about 73rd), 4.55 points short of the sixth student team (−9.70%).</p>
 
 <figure>
-  <img src="../analysis/final_report/figures/paper/f01_live.png" alt="Live counterfactual">
+  <img src="../figures/paper/f01_live.png" alt="Live counterfactual">
   <figcaption><b>Figure 7.</b> Cumulative return over the 24 contest days: benchmark E0 (dashed), our replayed fund F4 (black) and F4 with the safety gate (vermilion). The TAIEX price index fell 14.62% over the same days.</figcaption>
 </figure>
 <figure>
-  <img src="../analysis/final_report/figures/paper/f08_waterfall.png" alt="Waterfall">
+  <img src="../figures/paper/f08_waterfall.png" alt="Waterfall">
   <figcaption><b>Figure 8.</b> Where the +1.35 points came from: two blocked stocks (blue) gained 2.79 points; money moved to other stocks (vermilion) gave back 1.40.</figcaption>
 </figure>
 
