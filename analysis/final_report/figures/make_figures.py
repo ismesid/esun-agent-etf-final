@@ -274,6 +274,30 @@ def f10_rank():
     save(fig, "f10_rank")
 
 
+# ---------- 11 walk-forward factor re-selection (P1 funnel, past data only) ----------
+def f11_wf():
+    m = pd.read_csv(ROOT / "competition/outputs/p3/fold_manifest.csv")
+    rows = [("DY", "Dividend yield"), ("F_HOLD", "Foreign holding"), ("CNTD60", "60-day trend"), ("REV_YOY_Z", "Revenue surprise"),
+            ("RSQR60", "Trend fit (R², 60d)"), ("MOM_12_1", "12-month momentum")]
+    cols = list(m.fold)
+    sel = {f: set(str(x).split(";")) if isinstance(x, str) else set() for f, x in zip(m.fold, m.final_factors)}
+    fig, ax = plt.subplots(figsize=(6.4, 3.0))
+    for j, c in enumerate(cols):
+        for i, (k, _) in enumerate(rows):
+            on = k in sel[c]
+            fc = (OURS if j == len(cols) - 1 else UP) if on else "white"
+            ax.add_patch(plt.Rectangle((j, -i - 1), 0.92, 0.84, fc=fc, ec=EDGE, lw=0.6))
+        if not sel[c]:
+            ax.text(j + 0.46, -3.6, "none\n(fallback)", ha="center", va="center", fontsize=9.5, color=MUTED)
+    ax.set_xlim(-0.05, len(cols)); ax.set_ylim(-len(rows) - 0.1, 0.1)
+    ax.set_xticks([j + 0.46 for j in range(len(cols))])
+    ax.set_xticklabels([c if c[0] == "2" and len(c) == 4 else "F4\n(data to 2024)" for c in cols], fontsize=10.5)
+    ax.set_yticks([-i - 0.58 for i in range(len(rows))]); ax.set_yticklabels([n for _, n in rows], fontsize=10.5)
+    ax.tick_params(length=0); [sp.set_visible(False) for sp in ax.spines.values()]
+    ax.set_xlabel("Test year (funnel re-run on data before it)", fontsize=10.5)
+    save(fig, "f11_wf")
+
+
 if __name__ == "__main__":
-    for f in [f00_pipeline, f01_live, f02_p1, f03_e1, f04_e2, f05_e5, f06_e3, f07_e4, f08_waterfall, f09_luck, f10_rank]:
+    for f in [f00_pipeline, f01_live, f02_p1, f03_e1, f04_e2, f05_e5, f06_e3, f07_e4, f08_waterfall, f09_luck, f10_rank, f11_wf]:
         f()
