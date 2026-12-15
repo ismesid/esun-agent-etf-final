@@ -24,3 +24,12 @@
 3. 更新本表、commit。
 4. 凍結：`git rev-parse HEAD > analysis/final_report/FREEZE.txt`（FREEZE.txt 不進 git，確認 `git status analysis/final_report` 只剩它），然後各跑一次：`e2_market_stress.py test`、`e3e4_strategies.py test`、`x_corpaction_exposure.py test`，輸出存 log（`... test 2>&1 | tee data/derived/final_report/test_run_*.log`）。test 只跑一次，有錯只修程式錯誤並記偏離。
 5. 用故事線向使用者報告：理解風險（E1）→ 預測風險（E2）→ 管理風險（E3）→ 要不要每天調整（E4）→ 實盤風險報酬（A）。之後做英文圖與報告（莫蘭迪配色）。
+
+## 實盤反事實（12/16 新增，`PLAN_live_cf.md`）
+
+| 步驟 | 狀態 |
+|---|---|
+| 計畫＋astra 第二審＋修訂一 | ✅ `46c6d6d`（第二次交付維持當作沒有） |
+| 使用者同意執行 | 待確認 |
+| 步驟 0 送件稽核 → 連續 E0 延伸（須與 10/13 快取一致）→ 1A／1B 重現 → 案例凍結 commit → P1 → 加做 (a)～(d) | 待做 |
+| 組員 E5（分散效果，guaisme） | 已看，結論可用；報告要補「2 對 12 檔有一部分是機械性的」 |
