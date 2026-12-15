@@ -2,6 +2,16 @@
 
 計畫：`PLAN_v2.md`。原始討論：scratchpad 的 astra_*_final.txt（不進 git）。
 
+### 檔案地圖（`analysis/final_report/`）
+
+| 主題 | 計畫 | 程式 | 結果／輸出 |
+|---|---|---|---|
+| E1～E4、A、x（主線） | `PLAN_v2.md` | `e1_factor_roles.py`、`e2_market_stress.py`、`e3e4_strategies.py`、`a_risk_reward.py`、`x_corpaction_exposure.py`；共用 `lib/`；抓資料 `data_fetch/` | `data/derived/final_report/{e1,e2,e3e4,a,x}/`；凍結 `ecf564c`，test 不得重跑 |
+| E5 分散效果（隊友，12/16 合併） | `PLAN_E5.md` | `e5_diversification.py`（dev→val，無 test） | `RESULTS_E5.md`；`data/derived/final_report/e5/` |
+| 實盤反事實 | `PLAN_live_cf.md` | `live_cf/`（s0～s4、補抓 `live_cf_fetch.py`、檢查 `live_cf_fetch_check.py`） | `data/derived/final_report/live_cf/` |
+| 給隊友的說明 | — | — | `給隊友_期末進度與實驗方向.md` |
+| 期中 v1 計畫（11/18，已被 v2 取代） | `README.md` | — | — |
+
 | 步驟 | 狀態 |
 |---|---|
 | 計畫 v2 定稿 commit | ✅ 12/15 |
@@ -40,4 +50,4 @@
 | 加做 (a)～(d)（`s4_extras.py`，只讀 P1 輸出與 dev_daily） | ✅ 15 日版（`p1_2026-11-16/extras/`）：(a) 第一張單 F4 22 檔；P1 擋 3037、1303，改買 1216、2886 並把其他 20 檔各加約 10%；(b) 3037 欣興：安全分數第 15／149 名，15 天全被擋，−34.7%，P1 省下 1.74pp；2360 致茂、2454 聯發科、2308 台達電第一天都不在最差 20%（第 35、52、53 名）→ P1 沒救到，反而因資金重分配多虧 0.04～0.08pp；瀑布：P1 新買 5274 信驊 −0.44pp；(c) 11/16 占下跌日 E0 總跌幅 24%，排除它 ΔC⁻ 0.099；逐一排除各下跌日 ΔC⁻ 0.087～0.107，全為正；(d) 開發 50 季前 15 天：本案 E0 −12.0% 比所有開發季都差（最差 −8.3%）；P1−F4 +1.04pp 位於第 92 百分位（開發中位數 0、46% 季 P1 較好）；ΔC⁻ 第 70 百分位（開發 66% 季為正） |
 
 輸出都在 `data/derived/final_report/live_cf/`（s0_audit.csv、s2_1A.csv、s2_1B.csv、s2_summary.json、F4_sim_1116.csv、e0_cont_2026-11-16.parquet）。執行前 `export PYTHONIOENCODING=utf-8`。
-| 組員 E5（分散效果，guaisme） | 已看，結論可用；報告要補「2 對 12 檔有一部分是機械性的」 |
+| 組員 E5（分散效果） | ✅ 12/16 合併進 main（`54b1828`，只新增 3 檔）；結論可用；報告要補「2 對 12 檔有一部分是機械性的」。隊友提醒的 E3 用語（P1 三期一致只限「跟跌減少」，2025 價差 −0.0010→−0.0016、每季少 0.09pp）已核對 `val_e3_table.csv` 無誤，給隊友文件已是正確寫法；最終報告照此寫 |

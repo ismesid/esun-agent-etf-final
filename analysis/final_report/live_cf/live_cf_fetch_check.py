@@ -36,13 +36,17 @@ def tables(b):
 
 
 def relevant(src, key, f, rows, nxt):
-    """查詢時點會影響的來源：只留下 d＝key 當晚可能用到的列。除權息：除權息日 ≤ 下一交易日；注意／處置：公告日 ≤ key。"""
+    """查詢時點會影響的來源：只留下 d＝key 當晚會用到的列。
+    除權息：引擎在 d 晚上只用「除權息日＝下一交易日」的事件（twse_next_limits；結算用的當日事件已在前一日的檔裡）；
+    注意／處置：公告日 ≤ key，去掉「編號」欄（依查詢結果重新編號）與日期前的 * 標記。"""
     if src.endswith("exright"):
         k = next(i for i, x in enumerate(f) if "除權" in x and "日期" in x)
-        return [r for r in rows if F._roc_to_date(r[k]) <= pd.Timestamp(nxt)]
+        return [r for r in rows if F._roc_to_date(r[k]) == pd.Timestamp(nxt)]
     if src.endswith(("notice", "disposal")):
         k = next((i for i, x in enumerate(f) if x in ("日期", "公布日期")), None)
-        return rows if k is None else [r for r in rows if F._roc_to_date(r[k]) <= pd.Timestamp(key)]
+        keep = [i for i, x in enumerate(f) if x != "編號"]
+        rows = rows if k is None else [r for r in rows if F._roc_to_date(r[k]) <= pd.Timestamp(key)]
+        return [[r[i].lstrip("*") for i in keep] for r in rows]
     return rows
 
 
@@ -71,6 +75,10 @@ def check():
             diff_cells = sum(sum(c1 != c2 for c1, c2 in zip(r1, r2)) + abs(len(r1) - len(r2))
                              for (_, x), (_, y) in zip(ta, tb) for r1, r2 in zip(x, y))
             full_equal = same_struct and all(p == q for p, q in n_rows) and diff_cells == 0
+            namecol = lambda f: {i for i, x in enumerate(f) if "名稱" in x}          # 證券名稱改字（如 6949 沛爾生醫→沛爾）不影響數值
+            diff_nonname = sum(sum(c1 != c2 for i, (c1, c2) in enumerate(zip(r1, r2)) if i not in namecol(fa)) + abs(len(r1) - len(r2))
+                               for (fa, x), (_, y) in zip(ta, tb) for r1, r2 in zip(x, y))
+            name_only = same_struct and all(p == q for p, q in n_rows) and diff_cells > 0 and diff_nonname == 0
             # 解析後（比賽版 parser）逐格比對
             try:
                 pa, pb = F.PARSERS[src](a), F.PARSERS[src](b)
@@ -81,14 +89,14 @@ def check():
             if same_struct and not full_equal and src.endswith(("exright", "notice", "disposal")):
                 rel_equal = all(sorted(relevant(src, key, fa, x, nxt_of(key))) == sorted(relevant(src, key, fb, y, nxt_of(key)))
                                 for (fa, x), (fb, y) in zip(ta, tb))
-            res = ("完全一致" if full_equal else
+            res = ("完全一致" if full_equal else "結構一致；只有證券名稱欄改字" if name_only else
                    "結構一致；差異只在 d 當晚用不到的列（查詢時點不同）" if rel_equal else "不一致")
-            r.update(fields_equal=same_struct, rows=str(n_rows), diff_cells=diff_cells, parsed_equal=parsed_equal, relevant_equal=rel_equal, result=res)
+            r.update(fields_equal=same_struct, rows=str(n_rows), diff_cells=diff_cells, diff_nonname=diff_nonname, parsed_equal=parsed_equal, relevant_equal=rel_equal, result=res)
             ok_src &= res != "不一致"
             rows_out.append(r)
         verdict[src] = ok_src
     FO = pd.DataFrame(rows_out); FO.to_csv(os.path.join(OUTD, "format_overlap.csv"), index=False, encoding="utf-8-sig")
-    print(FO[["source", "key", "bytes_equal", "fields_equal", "rows", "diff_cells", "parsed_equal", "relevant_equal", "result"]].to_string())
+    print(FO[["source", "key", "bytes_equal", "fields_equal", "rows", "diff_cells", "diff_nonname", "parsed_equal", "relevant_equal", "result"]].to_string())
     bad = [s for s, v in verdict.items() if not v]
     bad_engine = [s for s in bad if s in USED_BY_ENGINE]
     # ---------- #2 補抓日每個來源都要有、行情要有資料
