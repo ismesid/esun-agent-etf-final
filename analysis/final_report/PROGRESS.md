@@ -16,3 +16,11 @@
 | 2025 驗證全流程 | ✅ E3／E4 val（10 季無 DQ）；E2 val 待融資 |
 | 公司行動暴露（x） | ✅ dev／val 皆 0 筆（重疊的 5876、6669 事件在 2018–19，持有在 2020 後） |
 | 凍結＋開 2026 | 待做 |
+
+## 交接（12/15 12:00，下一個 session 照做）
+
+1. 確認融資抓完：`tail -2 data/derived/final_report/fetch_margin.log` 應到 2136/2136。若程序已中斷或未完，重跑 `python -u analysis/final_report/data_fetch/fetch_margin.py`（只會補抓缺的／無效的檔，每筆約 6 秒）。抓完後**再跑一次**同一指令補失敗。
+2. `export PYTHONIOENCODING=utf-8`，跑 `python analysis/final_report/e2_market_stress.py dev`、`... val`；看 `data/derived/final_report/e2/margin_problems.csv` 與 `oos_summary_*`（margin 族 M0／M1／M2）。
+3. 更新本表、commit。
+4. 凍結：`git rev-parse HEAD > analysis/final_report/FREEZE.txt`（FREEZE.txt 不進 git，確認 `git status analysis/final_report` 只剩它），然後各跑一次：`e2_market_stress.py test`、`e3e4_strategies.py test`、`x_corpaction_exposure.py test`，輸出存 log（`... test 2>&1 | tee data/derived/final_report/test_run_*.log`）。test 只跑一次，有錯只修程式錯誤並記偏離。
+5. 用故事線向使用者報告：理解風險（E1）→ 預測風險（E2）→ 管理風險（E3）→ 要不要每天調整（E4）→ 實盤風險報酬（A）。之後做英文圖與報告（莫蘭迪配色）。
