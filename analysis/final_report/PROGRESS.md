@@ -15,7 +15,7 @@
 | A | ✅ `a_risk_reward.py`（實盤 15 天 vs 開發各季前 15 天） |
 | 2025 驗證全流程 | ✅ E3／E4 val（10 季無 DQ）；E2 val ✅：R²inc main L +0.044、M2−M1 +0.027（與 dev 方向相反） |
 | 公司行動暴露（x） | ✅ dev／val 皆 0 筆（重疊的 5876、6669 事件在 2018–19，持有在 2020 後） |
-| 凍結＋開 2026 | 待做 |
+| 凍結＋開 2026 | ✅ 12/15 凍結於 `ecf564c`，test 三支各跑一次、皆 exit 0（log：data/derived/final_report/test_run_*.log）。**不得再跑 test** |
 
 ## 交接（12/15 12:00，下一個 session 照做）
 
