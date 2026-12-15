@@ -133,7 +133,8 @@ def simulate(md, scores, start, end, cfg, *, overlay_fn=None, freeze_scores=Fals
                          universe_mask=md.member[i1], cap_2330=cfg.cap_2330, cap_other=cfg.cap_other,
                          buy_cost=cfg.buy_cost, sell_cost=cfg.sell_cost, n_min=cfg.n_min, n_max=cfg.n_max,
                          diagnostic_after_dq=not stop_on_dq)
-        rec.update(post_dq=was_dq, budget_scale=fo.evidence.get("budget_scale"), fallback=fo.evidence.get("fallback", ""))
+        rec.update(post_dq=was_dq, budget_scale=fo.evidence.get("budget_scale"), fallback=fo.evidence.get("fallback", ""),
+                   held=";".join(sorted(c for c, q in st.shares.items() if q > 0)))
         rows.append(rec)
         if st.disqualified and stop_on_dq and not was_dq:
             break

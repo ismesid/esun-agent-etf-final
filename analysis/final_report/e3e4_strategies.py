@@ -68,7 +68,7 @@ for nm, (S, kw, ov, frz) in STRAT.items():
     for k, (a, b) in enumerate(win):
         o, st = B.simulate(md, S, a, b, B.cfg(**kw), overlay_fn=ov, freeze_scores=frz)
         ia = int(np.where(md.dates == a)[0][0])
-        daily.append(pd.DataFrame(dict(strategy=nm, season=k, date=o.index, r=o["ret"].to_numpy())))
+        daily.append(pd.DataFrame(dict(strategy=nm, season=k, date=o.index, r=o["ret"].to_numpy(), held=o["held"].to_numpy())))
         seas.append(dict(strategy=nm, season=k, decision=a.date(), end=b.date(), days=len(o), ret=o.nav_plus_pot.iloc[-1] / 1e9 - 1,
                          dq=bool(st.disqualified), warns=int(o.warns.max()), invalid=int((~o.valid.astype(bool)).sum()),
                          unfilled=int(o.unfilled.sum()), turnover=o.turnover.sum(), cost=o.cost.sum(), mean_cash=o.cash_ratio.mean(),

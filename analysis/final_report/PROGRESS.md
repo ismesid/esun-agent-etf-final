@@ -12,6 +12,7 @@
 | E3／E4 開發 | ✅ `e3e4_strategies.py dev`（50 季，無 DQ） |
 | E1 開發 | ✅ `e1_factor_roles.py` |
 | E2 開發（主、ret 族） | ✅；融資族待融資抓完重跑 `e2_market_stress.py dev` |
-| A | 待做 |
-| 2025 驗證全流程 | 待做 |
+| A | ✅ `a_risk_reward.py`（實盤 15 天 vs 開發各季前 15 天） |
+| 2025 驗證全流程 | ✅ E3／E4 val（10 季無 DQ）；E2 val 待融資 |
+| 公司行動暴露（x） | ✅ dev／val 皆 0 筆（重疊的 5876、6669 事件在 2018–19，持有在 2020 後） |
 | 凍結＋開 2026 | 待做 |

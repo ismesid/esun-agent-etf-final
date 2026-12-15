@@ -10,14 +10,14 @@ H = 24
 def e0_continuous(md):
     """PLAN §1＋修訂一：連續 E0（λ=0、n=22）研究用假想基準：research_total_return、DQ 後續跑。回傳 Series m_t。"""
     end = md.dates[-1]
-    f = os.path.join(B.OUT, f"e0_continuous_v2_{end.date()}.parquet")
+    f = os.path.join(B.OUT, f"e0_continuous_v3_{end.date()}.parquet")
     if os.path.exists(f):
         return pd.read_parquet(f)["m"]
     zero = np.where(md.eligible, 0.0, np.nan)
     start = md.dates[md.dates <= pd.Timestamp("2018-08-01")][-1]       # 決策日 7/31，8/1 第一個結算日
     o, st = B.simulate(md, zero, start, end, B.cfg(lam=0.0), dividend_mode="research_total_return", stop_on_dq=False)
     m = o["ret"].rename("m")
-    o[["ret", "warns", "post_dq"] + [c for c in ("valid", "unfilled", "cash_ratio") if c in o]].to_csv(f.replace(".parquet", "_log.csv"))
+    o[["ret", "warns", "post_dq", "held"] + [c for c in ("valid", "unfilled", "cash_ratio") if c in o]].to_csv(f.replace(".parquet", "_log.csv"))
     assert m.index[-1] == md.dates[-1], "連續 E0 未涵蓋完整研究交易日"
     m.to_frame().to_parquet(f)
     return m
