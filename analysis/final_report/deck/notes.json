@@ -1,0 +1,15 @@
+[
+ "Hi, we are Team 07. Our final question: if we cannot beat a falling market, can we at least lose less?",
+ "The contest: one billion virtual dollars, 150 Taiwan stocks, 24 trading days, ranked only by return, with no human trading decisions. Progress one cut 271 factors to four; progress two found we lost like the market, and the AI never acted.",
+ "Our final result: minus 15.52 percent, 117th of 346 teams, so we did not reach the semifinal. One frozen method ran every evening. Our benchmark lost 15.62: we did almost exactly what the market did. Even the leader lost eight percent.",
+ "Progress two showed we had optimised which stocks rise, but the contest was decided by how much we fell. So we measure down-capture: our loss divided by the benchmark's loss on falling days. Lower is better.",
+ "First, understand. For each factor: does it pick winners, and does it avoid drawdowns? Dividend yield is defensive. Foreign holding looked dangerous in falls, but after controlling size and beta it is neutral: that was confounding. Volatility is the strongest warning sign.",
+ "Second, predict. Can market stress before a season forecast its downside better than volatility alone? Only in one of three periods. Margin debt jumps in 2026, but on only 163 days and nowhere earlier. We found no stable warning.",
+ "Third, diversify, our teammate's analysis. On big-move days our 22 stocks behave like about two independent stocks, against twelve on normal days. Part of that is mechanical, but in a crash what you hold matters more than how many.",
+ "Fourth, manage: our main test, frozen before 2026 was opened, and run once. P1, a safety gate: never add to the twenty percent least-safe stocks. P2: drop foreign holding. Both cut down-capture in every period. But P2 just slides toward cash and costs 2.5 points a season, while the gate avoids more downside than upside. Yet in 2026 it lowered down-capture in all seven seasons but beat F4 in only three.",
+ "Fifth, should we simply hold the opening portfolio instead of rebalancing daily? No reliable gain either way: plus 0.01, plus 0.14, and minus 0.54 points a season.",
+ "Finally, we replayed the real contest. Our engine rebuilt all fifteen archived order sets exactly, ending at minus 15.60 against 15.52 on the leaderboard. Then we added the gate from day one, frozen before a single run. The fund ends at minus 14.25: 1.35 points better.",
+ "Where did the 1.35 come from? Two blocked stocks, mainly Unimicron, which then fell forty percent. Money moved elsewhere gave back 1.4. Simply holding less stock gives 1.22 of the 1.35, and the gain sits at the 92nd percentile of past seasons. With the gate we would rank about 89th, still far from the semifinal.",
+ "Our reflection. The best method was F4 with the safety gate, mostly because it holds less of what falls hardest. Three lessons. A better ranking model is not a better portfolio. Look for confounders before acting. And before deploying an AI agent, check it will ever be allowed to act. Above all: mine for the objective that is actually scored.",
+ "Thank you."
+]
