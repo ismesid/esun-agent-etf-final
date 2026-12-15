@@ -51,6 +51,10 @@ def save(source, key, url):
 for u in HOLIDAY_URLS:
     if save("twse_holiday", "115", u) in ("ok", "skip"):
         break
+# 完整性核對用（不當輸入）：證交所除權息計算結果表 TWT49U（事後紀錄，可查歷史），11/17～11/27
+# （舊端點 exchangeReport/TWT49U 回錯誤訊息，存成同目錄無 _rwd 的檔，不使用）
+save("twse_exright_results", "2026-11-17_2026-11-27_rwd",
+     "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20261117&endDate=20261127&response=json")
 n = 0
 for key in OVERLAP + EXT:
     for src in SOURCES:

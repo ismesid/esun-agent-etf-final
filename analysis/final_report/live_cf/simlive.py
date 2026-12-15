@@ -18,7 +18,7 @@ def inputs(asof, td, tag):
             _INP[k] = pickle.load(open(f, "rb"))
         else:
             os.makedirs(os.path.dirname(f), exist_ok=True)
-            _INP[k] = L.D.build_inputs(pd.Timestamp(asof), str(td), offline=True)
+            _INP[k] = L.D.build_inputs(pd.Timestamp(str(asof)), str(td), offline=True)   # 字串 → us 單位（pandas 3：由 date 建會是 s，merge_asof 不相容）
             pickle.dump(_INP[k], open(f, "wb"))
     return _INP[k]
 

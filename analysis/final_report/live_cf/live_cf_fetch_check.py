@@ -98,7 +98,20 @@ def check():
     FO = pd.DataFrame(rows_out); FO.to_csv(os.path.join(OUTD, "format_overlap.csv"), index=False, encoding="utf-8-sig")
     print(FO[["source", "key", "bytes_equal", "fields_equal", "rows", "diff_cells", "diff_nonname", "parsed_equal", "relevant_equal", "result"]].to_string())
     bad = [s for s, v in verdict.items() if not v]
-    bad_engine = [s for s in bad if s in USED_BY_ENGINE]
+    # 證交所 TWT48U 不能查歷史（重抓一律回「今天」起的預告，11/17～11/27 的事件全缺）→ 補抓版本不用；
+    # 後 9 天改用第一次交付 11/16 存檔（11/16 晚上已知的預告，可得日 11/16），並以事後的 TWT49U 計算結果表核對 150 檔完整性。
+    FALLBACK = {"twse_exright": "2026-11-16"}
+    fb_check = {}
+    if "twse_exright" in bad:
+        known = F.PARSERS["twse_exright"](raw(PT.RAW, "twse_exright", FALLBACK["twse_exright"]))
+        known = known[known.code.isin(L.CODES) & (known.ex_date >= pd.Timestamp(EXT[0])) & (known.ex_date <= pd.Timestamp(EXT[-1]))]
+        j = json.loads(raw(PT.REFETCH, "twse_exright_results", "2026-11-17_2026-11-27_rwd").decode("utf-8"))
+        assert str(j["stat"]).upper() == "OK"
+        done = {(r[1].strip(), str(F._roc_to_date(r[0]).date())) for r in j["data"] if r[1].strip() in L.CODES}
+        plan = {(r.code, str(r.ex_date.date())) for r in known.itertuples()}
+        fb_check = dict(twt49u_150=sorted(done), archive1116_150=sorted(plan), complete=done == plan)
+        assert done == plan, fb_check
+    bad_engine = [s for s in bad if s in USED_BY_ENGINE and s not in FALLBACK]
     # ---------- #2 補抓日每個來源都要有、行情要有資料
     miss_ext = [(s, k) for s in SOURCES for k in EXT if raw(PT.REFETCH, s, k) is None]
     empty_quotes = [(s, k) for s in ("twse_quotes", "tpex_quotes") for k in EXT
@@ -110,6 +123,13 @@ def check():
         for p in glob.glob(os.path.join(MERGED, s, "*.raw")):
             if os.path.basename(p)[:10] > "2026-11-16":
                 os.remove(p); os.remove(p.replace(".raw", ".meta.json"))
+    for s, k0 in FALLBACK.items():
+        if verdict[s]: continue
+        b0 = raw(PT.RAW, s, k0); m0 = json.load(open(os.path.join(PT.RAW, s, k0 + ".meta.json"), encoding="utf-8"))
+        for k in EXT:
+            open(os.path.join(MERGED, s, k + ".raw"), "wb").write(b0)
+            json.dump(dict(m0, key=k, copied_from=f"archive {k0}", content_known_at=k0), open(os.path.join(MERGED, s, k + ".meta.json"), "w", encoding="utf-8"),
+                      ensure_ascii=False, indent=1)
     for s in SOURCES:
         if not verdict[s]: continue
         for k in EXT:
@@ -123,7 +143,8 @@ def check():
         for k in [x for x in days if "2026-10-15" <= x <= d]:
             for s in sorted(USED_BY_ENGINE):
                 b = raw(MERGED, s, k); meta = json.load(open(os.path.join(MERGED, s, k + ".meta.json"), encoding="utf-8"))
-                man.append(dict(decision_d=d, source=s, key=k, avail=k, origin="refetch" if meta.get("refetch") else "archive",
+                man.append(dict(decision_d=d, source=s, key=k, avail=meta.get("content_known_at", k),
+                                origin="refetch" if meta.get("refetch") else ("archive_copy_" + meta["content_known_at"]) if meta.get("copied_from") else "archive",
                                 sha256=sha(b), meta_sha_ok=meta["sha256"] == sha(b)))
         for s in ("twse_rev", "tpex_rev"):
             for p in sorted(glob.glob(os.path.join(MERGED, s, "*.raw"))):
@@ -154,7 +175,7 @@ def check():
     v1116 = latest_snapshot("2026-11-16")[1]
     etf_same = all(latest_snapshot(T)[1] == v1116 for T in EXT)
     summ = dict(holiday_year=hol.get("date"), ext_days=EXT, ext_closed=ext_closed, format_verdict=verdict, sources_excluded=bad,
-                engine_sources_excluded=bad_engine, missing_refetch=miss_ext, empty_quotes=empty_quotes,
+                engine_sources_excluded=bad_engine, fallback=FALLBACK if 'twse_exright' in bad else {}, fallback_completeness=fb_check, missing_refetch=miss_ext, empty_quotes=empty_quotes,
                 manifest_rows=len(M), manifest_assert="avail ≤ d 全部通過", exright_events_in_window=used[["code", "ex_date", "seen", "avail", "source"]].to_dict("records"),
                 etf_snapshot=os.path.relpath(v1116, PT.ROOT) if v1116 else None, etf_same_all_T=etf_same,
                 revenue="固定用 ≤11/16 的快照（合併目錄移除 key>11/16 的營收檔）",
