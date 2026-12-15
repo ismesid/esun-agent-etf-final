@@ -6,14 +6,14 @@
 |---|---|
 | 計畫 v2 定稿 commit | ✅ 12/15 |
 | astra 第二次審查 | ✅ 改完 5 項必改（修訂一，`afb699b`），不需第三審 |
-| 融資抓取（背景） | 進行中，log `data/derived/final_report/fetch_margin.log`；中斷就重跑 `python -u analysis/final_report/data_fetch/fetch_margin.py` |
+| 融資抓取 | ✅ 12/15 13:40 完成，log `data/derived/final_report/fetch_margin.log`；中斷就重跑 `python -u analysis/final_report/data_fetch/fetch_margin.py` |
 | bridge 接線＋重現 P5 | ✅ 96/96 季完全一致（`lib/check_reproduce_p5.py`） |
 | 連續 E0（開發） | ✅ 1,564 天、0 警告 |
 | E3／E4 開發 | ✅ `e3e4_strategies.py dev`（50 季，無 DQ） |
 | E1 開發 | ✅ `e1_factor_roles.py` |
-| E2 開發（主、ret 族） | ✅；融資族待融資抓完重跑 `e2_market_stress.py dev` |
+| E2 開發 | ✅ 含融資族（2136 天全抓到，0 問題）：R²inc main L −0.057、M2−M1 −0.0075 |
 | A | ✅ `a_risk_reward.py`（實盤 15 天 vs 開發各季前 15 天） |
-| 2025 驗證全流程 | ✅ E3／E4 val（10 季無 DQ）；E2 val 待融資 |
+| 2025 驗證全流程 | ✅ E3／E4 val（10 季無 DQ）；E2 val ✅：R²inc main L +0.044、M2−M1 +0.027（與 dev 方向相反） |
 | 公司行動暴露（x） | ✅ dev／val 皆 0 筆（重疊的 5876、6669 事件在 2018–19，持有在 2020 後） |
 | 凍結＋開 2026 | 待做 |
 
