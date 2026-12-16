@@ -256,7 +256,7 @@ def f08_waterfall(ax=None, fs=12):
 
 # ---------- 16 live replay + waterfall, one figure (paper) ----------
 def f16_live_combo():
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(15, 4.8), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=0.22))
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.6, 9.2), gridspec_kw=dict(height_ratios=[1.1, 1], hspace=0.42))
     f01_live(a1, fs=11); f08_waterfall(a2, fs=10.5)
     a1.set_title("(a) Cumulative return over the 24 contest days", fontsize=12, loc="left")
     a2.set_title("(b) Where the +1.35 pts came from", fontsize=12, loc="left")
@@ -265,6 +265,8 @@ def f16_live_combo():
     for t in a1.texts:
         if t.get_text().startswith("Nov 16"):
             t.set_text("Nov 16"); t.set_position((t.get_position()[0], -22.5)); t.set_va("bottom")
+        if t.get_text().startswith("Benchmark"):
+            x0, y0 = t.get_position(); t.set_position((x0, y0 - 1.3))
     a2.set_xticklabels(["3037\nblocked\n(−40%)", "1303\nblocked", "5274\nnew buy", "2301\nnew buy", "Other\nre-alloc.",
                         "Residual", "P1 − F4"], fontsize=10.5)
     for t in a1.texts + a2.texts:
@@ -366,18 +368,18 @@ def f13_models():
 
 # ---------- 14 graph and text mining results (research/05 圖譜有效性報告; research/04 README trial 6) ----------
 def f14_graph_text():
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.6), gridspec_kw=dict(width_ratios=[1, 1.25], wspace=0.75))
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(6.4, 7.4), gridspec_kw=dict(height_ratios=[1, 1.15], hspace=0.45))
     g = [("1-day", 0.0061, 1.95, False), ("5-day", 0.0163, 3.52, True), ("20-day", 0.0037, 0.30, False),
-         ("5-day,\nreports\nfrom 2012", 0.0117, 2.71, False)]
+         ("5-day, reports\nfrom 2012", 0.0117, 2.71, False)]
     for i, (lab, b, t, ok) in enumerate(g):
         se = b / t
         c = OURS if ok else E0
         a1.bar(i, b * 100, color=c, edgecolor=EDGE, width=0.6)
         a1.errorbar(i, b * 100, yerr=1.96 * se * 100, color=INK, capsize=4, lw=1)
-        a1.text(i, (b + 1.96 * se) * 100 + 0.08, f"t = {t:.2f}", ha="center", fontsize=9.5, color=INK)
+        a1.text(i, (b + 1.96 * se) * 100 + 0.12, f"t = {t:.2f}", ha="center", fontsize=9.5, color=INK)
     a1.axhline(0, color=EDGE, lw=0.8)
     a1.set_xticks(range(len(g))); a1.set_xticklabels([x[0] for x in g], fontsize=10)
-    a1.set_ylabel("Slope ×100 (95% CI)"); a1.set_title("Customer return → supplier", fontsize=11.5, loc="left")
+    a1.set_ylabel("Slope ×100 (95% CI)"); a1.set_title("(a) Graph: customer return → supplier", fontsize=11.5, loc="left")
     ev = [("Disposition / attention", 489, -0.83, 0.28, True), ("Share buyback", 179, 0.78, 0.37, False),
           ("Media clarification", 534, -0.38, 0.22, False), ("Asset transaction", 1127, -0.19, 0.12, False),
           ("Board resolution", 1986, 0.17, 0.11, False), ("Guarantee / loan", 566, -0.25, 0.22, False),
@@ -388,7 +390,7 @@ def f14_graph_text():
     a2.axvline(0, color=EDGE, lw=0.8)
     a2.set_yticks(y); a2.set_yticklabels([f"{e[0]} (n={e[1]})" for e in ev], fontsize=9.5)
     a2.set_xlabel("5-day excess return after filing (%, 95% CI)", fontsize=10.5)
-    a2.set_title("Exchange filings", fontsize=11.5, loc="left")
+    a2.set_title("(b) Text: exchange filings", fontsize=11.5, loc="left")
     save(fig, "f14_graph_text")
 
 
