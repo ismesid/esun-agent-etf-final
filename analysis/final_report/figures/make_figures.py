@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import matplotlib
+import matplotlib.ticker
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
@@ -74,23 +75,26 @@ def f00_pipeline():
 
 
 # ---------- 1 live curve ----------
-def f01_live():
+def f01_live(ax=None, fs=12):
+    own = ax is None
     r = pd.read_csv(LC / "daily_returns.csv", index_col=0)
     cum = (1 + r).cumprod() - 1
     x = range(len(cum)); lab = [md(d) for d in cum.index]
-    fig, ax = plt.subplots(figsize=(W, H))
+    if own:
+        fig, ax = plt.subplots(figsize=(W, H))
     ax.plot(x, cum.E0 * 100, color=E0LINE, lw=2, ls="--")
     ax.plot(x, cum.F4 * 100, color=OURS, lw=2.4, marker="o", ms=4)
     ax.plot(x, cum.P1 * 100, color=TOP, lw=2.4, marker="s", ms=4)
     end = len(cum) - 1
-    ax.text(end + 0.3, cum.P1.iloc[-1] * 100 + 0.4, f"With safety gate P1 {cum.P1.iloc[-1]*100:.2f}%", color=INK, va="center", fontsize=12)
-    ax.text(end + 0.3, cum.F4.iloc[-1] * 100 - 0.9, f"Our fund F4 {cum.F4.iloc[-1]*100:.2f}%\n(live leaderboard −15.52%)", color=INK, va="center", fontsize=12)
-    ax.text(end + 0.3, cum.E0.iloc[-1] * 100 - 2.6, f"Benchmark E0 {cum.E0.iloc[-1]*100:.2f}%", color=MUTED, va="center", fontsize=12)
+    ax.text(end + 0.3, cum.P1.iloc[-1] * 100 + 0.4, f"With safety gate P1 {cum.P1.iloc[-1]*100:.2f}%", color=INK, va="center", fontsize=fs)
+    ax.text(end + 0.3, cum.F4.iloc[-1] * 100 - 0.9, f"Our fund F4 {cum.F4.iloc[-1]*100:.2f}%\n(live leaderboard −15.52%)", color=INK, va="center", fontsize=fs)
+    ax.text(end + 0.3, cum.E0.iloc[-1] * 100 - 2.6, f"Benchmark E0 {cum.E0.iloc[-1]*100:.2f}%", color=MUTED, va="center", fontsize=fs)
     i16 = list(cum.index).index("2026-11-16")
     ax.axvline(i16, color=EDGE, lw=1, ls=":"); ax.text(i16 + 0.2, 1.5, "Nov 16: end of\nProgress 2 window", color=MUTED, fontsize=10.5, va="top")
     ax.set_xticks(list(x)[::3]); ax.set_xticklabels(lab[::3]); ax.set_xlim(-0.5, end + 8.5)
     ax.set_ylabel("Cumulative return (%)"); ax.axhline(0, color=EDGE, lw=0.8)
-    save(fig, "f01_live")
+    if own:
+        save(fig, "f01_live")
 
 
 # ---------- 2 progress-1 funnel & ML ----------
@@ -222,7 +226,8 @@ def f07_e4():
 
 
 # ---------- 8 counterfactual waterfall ----------
-def f08_waterfall():
+def f08_waterfall(ax=None, fs=12):
+    own = ax is None
     w = pd.read_csv(LC / "extras/waterfall_P1_minus_F4.csv", index_col=0, dtype={0: str})
     w.index = w.index.astype(str)
     res = json.load(open(LC / "summary.json", encoding="utf-8"))["results"]
@@ -234,16 +239,37 @@ def f08_waterfall():
               ("2301 Lite-On\n(new buy)", w.loc["2301"].P1_minus_F4 * 100),
               ("Other re-\nallocation", rest.drop(["5274", "2301"]).sum())]
     items += [("Compounding\nresidual", tot - sum(v for _, v in items))]
-    fig, ax = plt.subplots(figsize=(W, H)); run = 0
+    if own:
+        fig, ax = plt.subplots(figsize=(W, H))
+    run = 0
     for i, (lab, v) in enumerate(items):
         ax.bar(i, v, bottom=run, color=UP if v > 0 else TOP, width=0.6)
-        ax.text(i, run + v + (0.06 if v > 0 else -0.06), f"{v:+.2f}", ha="center", va="bottom" if v > 0 else "top", fontsize=12, color=INK)
+        ax.text(i, run + v + (0.06 if v > 0 else -0.06), f"{v:+.2f}", ha="center", va="bottom" if v > 0 else "top", fontsize=fs, color=INK)
         run += v
     ax.bar(len(items), tot, color=OURS, width=0.6)
-    ax.text(len(items), tot + 0.06, f"{tot:+.2f}", ha="center", va="bottom", fontsize=12, color=INK, fontweight="bold")
-    ax.set_xticks(range(len(items) + 1)); ax.set_xticklabels([l for l, _ in items] + ["P1 − F4\n(24 days)"], fontsize=10.5)
+    ax.text(len(items), tot + 0.06, f"{tot:+.2f}", ha="center", va="bottom", fontsize=fs, color=INK, fontweight="bold")
+    ax.set_xticks(range(len(items) + 1)); ax.set_xticklabels([l for l, _ in items] + ["P1 − F4\n(24 days)"], fontsize=fs - 1.5)
     ax.axhline(0, color=EDGE, lw=0.8); ax.set_ylabel("Contribution to P1 − F4 (pts)"); ax.set_ylim(0, 3.2)
-    save(fig, "f08_waterfall")
+    if own:
+        save(fig, "f08_waterfall")
+
+
+# ---------- 16 live replay + waterfall, one figure (paper) ----------
+def f16_live_combo():
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(15, 4.8), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=0.22))
+    f01_live(a1, fs=11); f08_waterfall(a2, fs=10.5)
+    a1.set_title("(a) Cumulative return over the 24 contest days", fontsize=12, loc="left")
+    a2.set_title("(b) Where the +1.35 pts came from", fontsize=12, loc="left")
+    r = pd.read_csv(LC / "daily_returns.csv", index_col=0); lab = [md(d) for d in r.index]
+    a1.set_xticks(range(0, len(lab), 4)); a1.set_xticklabels(lab[::4], fontsize=10.5)
+    for t in a1.texts:
+        if t.get_text().startswith("Nov 16"):
+            t.set_text("Nov 16"); t.set_position((t.get_position()[0], -22.5)); t.set_va("bottom")
+    a2.set_xticklabels(["3037\nblocked\n(−40%)", "1303\nblocked", "5274\nnew buy", "2301\nnew buy", "Other\nre-alloc.",
+                        "Residual", "P1 − F4"], fontsize=10.5)
+    for t in a1.texts + a2.texts:
+        t.set_text(t.get_text().replace("-", "−").replace("Progress 2", "Progress 2"))
+    save(fig, "f16_live_combo")
 
 
 # ---------- 9 was it luck ----------
@@ -256,6 +282,7 @@ def f09_luck():
     ax.axvline(case, color=TOP, lw=2.5); ax.axvline(0, color=EDGE, lw=1)
     k = int((v >= case).sum())
     ax.text(case + 0.12, ax.get_ylim()[1] * 0.9, f"Contest replay (24 days)\n+1.35 pts: only {k} of {len(v)} seasons\nreached this", color=INK, fontsize=11.5, va="top")
+    ax.set_xlim(-2.5, 4.75); ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
     ax.set_xlabel("P1 − F4 over each 24-day development season, 2020–24 (pts)"); ax.set_ylabel("Seasons")
     save(fig, "f09_luck")
 
@@ -300,6 +327,91 @@ def f11_wf():
     save(fig, "f11_wf")
 
 
+# ---------- 12 factor funnel, five steps (counts: progress_report_1/簡報內容_詳細版.md) ----------
+def f12_funnel():
+    st = [(271, "Candidates", "157 primary, 114 auxiliary"),
+          (170, "Pre-screen", "drop weak or fast-changing (5-day rank AC < 0.2)"),
+          (55, "Significant", "Newey–West IC; Holm / BH adjusted"),
+          (14, "De-duplicated", "one per correlated group, adds information"),
+          (4, "Stable and buyable", "≥5 of 7 year blocks; 1 per family; beats market")]
+    fig, ax = plt.subplots(figsize=(6.4, 3.4)); ax.axis("off")
+    for i, (n, t, s) in enumerate(st):
+        w = 0.18 + 0.82 * np.sqrt(n / 271)
+        ax.barh(-i, w, left=-w / 2, color=OURS if i == len(st) - 1 else UP, height=0.72)
+        ax.text(0, -i, f"{n}", ha="center", va="center", color="white", fontsize=12, fontweight="bold")
+        ax.text(0.56, -i + 0.13, t, ha="left", va="center", fontsize=11.5, color=INK)
+        ax.text(0.56, -i - 0.2, s, ha="left", va="center", fontsize=9.5, color=MUTED)
+    ax.set_xlim(-0.52, 2.15); ax.set_ylim(-len(st) + 0.4, 0.5)
+    save(fig, "f12_funnel")
+
+
+# ---------- 13 ranking accuracy vs portfolio outcome (paper Table 6, 2020–24, 48 seasons) ----------
+def f13_models():
+    pts = [("F4", .051, 1.99, 1.35, OURS), ("LightGBM", .055, 0.38, 5.89, E0),
+           ("Ensemble", .064, 1.38, 3.35, E0), ("Funnel re-run\nyearly", .037, 1.53, 1.30, UP)]
+    fig, ax = plt.subplots(figsize=(6.4, 3.6))
+    ax.axhline(1.28, color=E0LINE, ls="--", lw=1.2)
+    ax.text(0.0335, 1.21, "E0 benchmark 1.28%", fontsize=10, color=MUTED, va="top")
+    off = {"F4": (0.0012, 0.06), "LightGBM": (0.0012, 0.0), "Ensemble": (-0.0012, 0.12), "Funnel re-run\nyearly": (0.0012, 0.05)}
+    for name, ic, ret, to, c in pts:
+        ax.scatter(ic, ret, s=60 + 70 * to, color=c, edgecolor=EDGE, lw=0.8, zorder=3)
+        dx, dy = off[name]
+        ax.text(ic + dx, ret + dy, f"{name}\nturnover {to:.2f}", fontsize=10, color=INK,
+                ha="right" if dx < 0 else "left", va="bottom" if dy > 0 else "center")
+    ax.set_xlim(0.032, 0.070); ax.set_ylim(0, 2.45)
+    ax.set_xlabel("Rank IC with 5-day return (higher = more accurate)")
+    ax.set_ylabel("Net return per season (%)")
+    save(fig, "f13_models")
+
+
+# ---------- 14 graph and text mining results (research/05 圖譜有效性報告; research/04 README trial 6) ----------
+def f14_graph_text():
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.6), gridspec_kw=dict(width_ratios=[1, 1.25], wspace=0.75))
+    g = [("1-day", 0.0061, 1.95, False), ("5-day", 0.0163, 3.52, True), ("20-day", 0.0037, 0.30, False),
+         ("5-day,\nreports\nfrom 2012", 0.0117, 2.71, False)]
+    for i, (lab, b, t, ok) in enumerate(g):
+        se = b / t
+        c = OURS if ok else E0
+        a1.bar(i, b * 100, color=c, edgecolor=EDGE, width=0.6)
+        a1.errorbar(i, b * 100, yerr=1.96 * se * 100, color=INK, capsize=4, lw=1)
+        a1.text(i, (b + 1.96 * se) * 100 + 0.08, f"t = {t:.2f}", ha="center", fontsize=9.5, color=INK)
+    a1.axhline(0, color=EDGE, lw=0.8)
+    a1.set_xticks(range(len(g))); a1.set_xticklabels([x[0] for x in g], fontsize=10)
+    a1.set_ylabel("Slope ×100 (95% CI)"); a1.set_title("Customer return → supplier", fontsize=11.5, loc="left")
+    ev = [("Disposition / attention", 489, -0.83, 0.28, True), ("Share buyback", 179, 0.78, 0.37, False),
+          ("Media clarification", 534, -0.38, 0.22, False), ("Asset transaction", 1127, -0.19, 0.12, False),
+          ("Board resolution", 1986, 0.17, 0.11, False), ("Guarantee / loan", 566, -0.25, 0.22, False),
+          ("Litigation / penalty", 44, 0.66, 0.77, False)]
+    y = np.arange(len(ev))[::-1]
+    for yi, (lab, n, m, se, ok) in zip(y, ev):
+        a2.errorbar(m, yi, xerr=1.96 * se, fmt="o", color=TOP if ok else E0LINE, ms=6, capsize=3, lw=1.2)
+    a2.axvline(0, color=EDGE, lw=0.8)
+    a2.set_yticks(y); a2.set_yticklabels([f"{e[0]} (n={e[1]})" for e in ev], fontsize=9.5)
+    a2.set_xlabel("5-day excess return after filing (%, 95% CI)", fontsize=10.5)
+    a2.set_title("Exchange filings", fontsize=11.5, loc="left")
+    save(fig, "f14_graph_text")
+
+
+# ---------- 15 AI event-layer audit (progress_report_2/figures f06_funnel) ----------
+def f15_ai_audit():
+    labs = ["Candidate stock-days", "With new evidence", "  of which official filings", "  in the rule's list of severe events",
+            "AI wrote an assessment", "AI judged it negative", "Action proposed", "Orders changed"]
+    vals = [480, 407, 107, 0, 40, 5, 0, 0]
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    y = list(range(len(vals)))[::-1]
+    ax.barh(y, vals, color=[OURS, OURS, OURS, TOP, UP, UP, TOP, TOP], height=0.62)
+    for yi, v, l in zip(y, vals, labs):
+        ax.text(v + 6, yi, f"{v}" + (" (+2 undecided)" if l.startswith("AI judged") else ""), va="center", fontsize=10.5, color=INK)
+    ax.set_yticks(y); ax.set_yticklabels(labs, fontsize=10.5); ax.set_xlim(0, 560); ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Stock-days (12 working days × 40 candidates)", fontsize=10.5)
+    save(fig, "f15_ai_audit")
+
+
 if __name__ == "__main__":
-    for f in [f00_pipeline, f01_live, f02_p1, f03_e1, f04_e2, f05_e5, f06_e3, f07_e4, f08_waterfall, f09_luck, f10_rank, f11_wf]:
+    if len(sys.argv) > 2:   # 只畫指定的圖：make_figures.py paper f12_funnel f13_models
+        for n in sys.argv[2:]:
+            globals()[n]()
+        sys.exit()
+    for f in [f00_pipeline, f01_live, f02_p1, f03_e1, f04_e2, f05_e5, f06_e3, f07_e4, f08_waterfall, f09_luck, f10_rank, f11_wf,
+              f12_funnel, f13_models, f14_graph_text, f15_ai_audit, f16_live_combo]:
         f()
