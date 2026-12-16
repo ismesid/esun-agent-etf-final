@@ -148,29 +148,6 @@ These distinctions materially improve the paper.
 
 Page 4 is overcrowded. Figures 4 and 5 mostly repeat surrounding prose, and their labels are tiny. I would remove Figure 4, retain its three principal estimates in one sentence, and shorten the AI market-timing paragraph. Use the recovered space for the methodological corrections. Keep the required leaderboard screenshot and course structure.
 
-## 4. Questions I would ask in the oral examination
-
-1. **If you had to defend exactly one discovery from this entire project, which would you choose?**  
-   A strong answer would defend the observed ranking–implementation mismatch or the audited intervention failure, explain its evidence and explicitly bound its generality.
-
-2. **How can a perfectly implemented walk-forward experiment still leak future information?**  
-   Distinguish label leakage, universe construction, researcher adaptation and the later introduction of the family and purchasability rules.
-
-3. **If skewness identifies stocks to avoid, why discard it while celebrating a safety gate?**  
-   Recognize that a long-only investor can underweight or exclude stocks. Your original screening objective may have discarded useful defensive information.
-
-4. **Why did the ensemble achieve the highest IC and still underperform?**  
-   Discuss cross-sectional ranking versus portfolio weights, prediction horizon, turnover, concentration, transaction costs and the approximate gross-return comparison.
-
-5. **Could a completely uninformative strategy pass your downside test?**  
-   Yes. Holding cash mechanically lowers down-capture. Explain why upside capture, exposure-matched comparisons and total returns are necessary to interpret the result.
-
-6. **How would you distinguish customer-information diffusion from common industry shocks?**  
-   Explain dated edges, industry controls, matched graph permutations, selection bias, reverse-direction tests and the limitations of causal interpretation.
-
-7. **Did the AI fail, or did your experiment fail to create opportunities for it to demonstrate value?**  
-   Separate event prevalence, evidence eligibility, model judgment, validator permissions, outages and actual order changes. Explain why the 683-prediction experiment answers a different question.
-
 ## 5. Priorities for the remaining day
 
 ### Must fix
@@ -187,6 +164,7 @@ Page 4 is overcrowded. Figures 4 and 5 mostly repeat surrounding prose, and thei
 
 - **20 minutes.** Replace the 15-day percentile comparison with the corresponding full-contest comparison. I verified that **five of 50 development seasons** achieved at least the replay’s +1.35-point improvement.
 - **30 minutes.** Simplify page 4 and inspect the printed figures again.
-- **45 minutes.** Rehearse the seven questions above, especially questions 2, 3 and 5.
 
 **My final advice:** resist adding another experiment. The most interesting discovery in this project may be that your original definition of a useful feature was too narrow. You rejected an avoidance signal because the portfolio was long-only, then spent the final phase discovering the value of avoiding dangerous stocks. Recognizing that tension would demonstrate exactly the kind of reflective, iterative knowledge discovery I hoped this course would teach.
+
+（12/16 註：課程沒有口試，原第 4 節「口試問題」已刪除。）
