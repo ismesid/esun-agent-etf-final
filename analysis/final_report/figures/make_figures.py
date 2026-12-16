@@ -264,21 +264,29 @@ def f08_waterfall(ax=None, fs=12):
 
 # ---------- 16 live replay + waterfall, one figure (paper) ----------
 def f16_live_combo():
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(PW, 7.6), gridspec_kw=dict(height_ratios=[1.1, 1], hspace=0.45))
-    f01_live(a1, fs=10); f08_waterfall(a2, fs=10)
-    a1.set_title("(a) Cumulative return over the 24 contest days", fontsize=12, loc="left")
-    a2.set_title("(b) Where the +1.35 pts came from", fontsize=12, loc="left")
-    r = pd.read_csv(LC / "daily_returns.csv", index_col=0); lab = [md(d) for d in r.index]
-    a1.set_xticks(range(0, len(lab), 4)); a1.set_xticklabels(lab[::4], fontsize=10.5)
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(PW, 6.5), gridspec_kw=dict(hspace=0.36))
+    f01_live(a1, fs=12)
+    f08_waterfall(a2, fs=12)
+    r = pd.read_csv(LC / "daily_returns.csv", index_col=0)
+    a1.set_xticks(range(0, len(r), 4), [md(d) for d in r.index[::4]], fontsize=11)
+    a1.set_xlim(-0.5, len(r) + 10)
     for t in a1.texts:
-        if t.get_text().startswith("Nov 16"):
-            t.set_text("Nov 16"); t.set_position((t.get_position()[0], -22.5)); t.set_va("bottom")
-        if t.get_text().startswith("Benchmark"):
-            x0, y0 = t.get_position(); t.set_position((x0, y0 - 1.3))
-    a2.set_xticklabels(["3037\nblocked\n(−40%)", "1303\nblocked", "5274\nnew buy", "2301\nnew buy", "Other\nre-alloc.",
-                        "Residual", "P1 − F4"], fontsize=9.5)
+        x, y = t.get_position()
+        label = t.get_text()
+        if label.startswith("Nov 16"):
+            t.set_text("Nov 16")
+            t.set_position((x, -23))
+            t.set_va("bottom")
+        else:
+            series, offset = ("P1", 1.5) if label.startswith("With") else (
+                ("E0", -1.5) if label.startswith("Benchmark") else ("F4", 0))
+            value = label.splitlines()[0].split()[-1]
+            t.set_text(f"{series}  {value}")
+            t.set_position((x+0.4, y+offset))
+    a2.set_xticklabels(["3037\nblocked", "1303\nblocked", "5274\nadded", "2301\nadded",
+                        "Other\nchanges", "Residual", "P1 − F4"], fontsize=10.5)
     for t in a1.texts + a2.texts:
-        t.set_text(t.get_text().replace("-", "−").replace("Progress 2", "Progress 2"))
+        t.set_text(t.get_text().replace("-", "−"))
     save(fig, "f16_live_combo")
 
 
@@ -339,19 +347,25 @@ def f11_wf():
 
 # ---------- 12 factor funnel, five steps (counts: progress_report_1/簡報內容_詳細版.md) ----------
 def f12_funnel():
-    st = [(271, "Candidates", "157 primary, 114 auxiliary"),
-          (170, "Pre-screen", "drop weak or fast-changing (5-day rank AC < 0.2)"),
-          (55, "Significant", "Newey–West IC; Holm / BH adjusted"),
-          (14, "De-duplicated", "one per correlated group, adds information"),
-          (4, "Stable and buyable", "≥5 of 7 year blocks; 1 per family; beats market")]
-    fig, ax = plt.subplots(figsize=(6.4, 3.4)); ax.axis("off")
-    for i, (n, t, s) in enumerate(st):
-        w = 0.18 + 0.82 * np.sqrt(n / 271)
-        ax.barh(-i, w, left=-w / 2, color=OURS if i == len(st) - 1 else UP, height=0.72)
-        ax.text(0, -i, f"{n}", ha="center", va="center", color="white", fontsize=12.5, fontweight="bold")
-        ax.text(0.56, -i + 0.13, t, ha="left", va="center", fontsize=12.5, color=INK)
-        ax.text(0.56, -i - 0.2, s, ha="left", va="center", fontsize=11, color=MUTED)
-    ax.set_xlim(-0.52, 2.15); ax.set_ylim(-len(st) + 0.4, 0.5)
+    # Show the decisions, not intermediate counts from different screening runs.
+    stages = [
+        ("271", "Register candidates", "Record the expected sign and rationale."),
+        ("", "Screen for signal and turnover", "Drop weak or unstable rankings."),
+        ("", "Correct for multiple tests", "Use Holm or Benjamini–Hochberg."),
+        ("", "Remove overlap", "Keep factors that add information."),
+        ("F4", "Check stability and trading costs", "Keep one tradable factor per family."),
+    ]
+    fig, ax = plt.subplots(figsize=(PW, 3.05))
+    ax.axis("off")
+    for i, (label, action, detail) in enumerate(stages):
+        # The taper illustrates filtering. Its width does not encode counts.
+        half = 0.14 - 0.018 * i
+        ax.fill([0.15-half, 0.15+half, 0.15+half-0.015, 0.15-half+0.015],
+                [-i+0.43, -i+0.43, -i-0.43, -i-0.43], color=UP if i < 4 else OURS, lw=0)
+        ax.text(0.15, -i, label, ha="center", va="center", color="white", fontsize=15, weight="bold")
+        ax.text(0.33, -i+0.18, action, va="center", fontsize=13, weight="bold", color=INK)
+        ax.text(0.33, -i-0.21, detail, va="center", fontsize=12, color=MUTED)
+    ax.set(xlim=(0, 1), ylim=(-4.5, 0.5))
     save(fig, "f12_funnel")
 
 

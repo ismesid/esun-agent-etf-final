@@ -1,15 +1,15 @@
 [
- "Hi, we're Team 07. The market fell hard during the contest, so our final question was: can we at least lose less?",
- "Quick recap. Each team gets a billion virtual dollars, 150 Taiwan stocks and 24 trading days, ranked only by return, with no human touching the trades. Progress one narrowed 271 factors to four; progress two found we were just losing with the market, and the AI never stepped in.",
- "We ended at minus 15.52 percent, 117th out of 346, so we didn't reach the semifinal. Our benchmark lost 15.62, so we basically moved with the market. Even the leader lost about eight percent. But if the safety gate we built afterwards had been on from day one, we'd have finished around 89th. I'll show how later.",
- "Looking back, we'd focused on picking stocks that rise, but the contest was decided by how much we fell. So we measured down-capture: how much we lose compared with the benchmark on down days. Lower is better.",
- "First we asked which factors hold up in a falling market. Dividend yield does. Foreign holding looked risky at first, but after we controlled for size and beta the effect mostly went away, so it was probably confounding. The clearest warning signs were beta and volatility.",
- "Next, could we see a fall coming? A market stress score beat a plain volatility forecast in only one of three periods. Margin debt looked great in 2026, but on just 163 days and never before.",
- "Our teammate then checked diversification. On big market days our 22 stocks moved like about two independent stocks, against twelve on normal days. Partly that's how those days are picked, but the number of stocks says little about protection then.",
- "Then the main test, frozen before we opened 2026 and run once. P1 is a safety gate: don't add to the 20 percent least-safe stocks. P2 drops foreign holding. Both lowered down-capture everywhere, but P2 mostly sits closer to cash and costs two and a half points a season. The gate does better, yet in 2026 it beat F4 in only three of seven seasons.",
- "We also tried simply holding the opening portfolio instead of rebalancing every day. There was no consistent advantage, and in 2026 it was slightly worse, about half a point a season.",
- "Finally, we replayed the real contest. First we made sure our engine could rebuild all fifteen archived order sets, and it did. Then we switched on the gate from day one, fixed before the run. The fund would have ended at minus 14.25 instead of 15.60.",
- "Most of the gain came from two blocked stocks, mainly Unimicron, which then fell 40 percent; moving that money elsewhere gave back 1.4 points. A plain exposure cut would give about 1.22 of it, and only 5 of 50 past seasons gained this much. We'd be around 89th, still far from the semifinal.",
- "Looking back, the best result was F4 plus the safety gate, mainly because it stopped buying the stocks that fall hardest. Next time we'd judge models on the full trading result, watch for confounders, and check early whether the AI can ever act. And we threw away skewness for only saying what to avoid, which turned out to be what helped.",
- "Thanks for listening."
+ "Hi, we're Team Seven. Could we have lost less?",
+ "Our agent had 24 trading days to invest in 150 Taiwanese stocks. We rebuilt the stock list each July and checked when news became available. We narrowed 271 factors down to four. We called that strategy F4.",
+ "We lost 15.52 percent, almost the same as our benchmark. We finished 117th out of 346 teams and missed the semifinal. Even the winner lost over eight percent.",
+ "We chose F4 for its average return, but we only got one season. Halfway through, we were falling with the market and missing part of the rebound. How much of the benchmark’s losses did we share? That’s downside capture.",
+ "Which stocks held up? Stocks with high dividend yields tended to fall less. Foreign ownership looked risky, but that pattern almost disappeared once we accounted for company size and market sensitivity. Volatile stocks tended to fall harder.",
+ "Could we predict how bad the losses would be? Adding market stress to a volatility forecast helped only in 2025. Margin debt helped in 2026, but we saw nothing that strong in earlier years.",
+ "We held 22 stocks. On quiet days, they gave us as much diversification as twelve independent stocks. On big up or down days, that dropped to about two. Picking days with big market moves partly explains the difference.",
+ "Our safety gate blocks purchases of the riskiest twenty percent of stocks, based on volatility and sensitivity to market drops. We froze the code and ran the 2026 evaluation once. The gate reduced downside capture in all seven seasons but beat F4’s return in only three. Dropping foreign ownership reduced downside capture even more, but cost nearly two and a half points per season.",
+ "Holding the opening portfolio didn’t help consistently. In 2026, it cost us half a point per season compared with daily updates.",
+ "Then we replayed the contest. Our simulator matched all fifteen archived order sets. With the gate, the simulated loss fell from 15.60 to 14.25 percent. That's a gain of 1.35 percentage points, good for roughly 89th place. We designed the gate after seeing the crash.",
+ "Avoiding Unimicron saved over two points. Other trades gave much of that back. The gate changed which stocks we held, but simply scaling down F4 saved almost as much, 1.22 points. Only five of fifty past seasons matched or beat the replay gain.",
+ "We dropped skewness because it only told us what to avoid. Next time, we'd test those warnings separately. And our AI never proposed a change, so when it stopped working, we didn't notice. We'd track failed reviews separately from decisions to do nothing.",
+ "Thank you."
 ]

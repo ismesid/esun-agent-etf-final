@@ -1,106 +1,79 @@
-# 錄影講稿（期末報告）
+# Team 07 期末錄影講稿
 
-> 由 `deck/make_script.py` 從 `deck/notes.json` 產生，不要手改；改講稿請改 `deck/build_deck.js`。
-> **共 546 字**（每分鐘 145 字約 3 分 46 秒，加換頁約 4 分 1 秒）。錄完實測不超過 4 分鐘。
-> 故事線：贏不了下跌的市場，能不能少輸？理解（E1）→ 預測（E2）→ 分散（E5）→ 管理（E3）→ 持有（E4）→ 重播真實比賽 → 反思。講稿刻意口語（we're、didn't），照唸即可，不用改成正式句。
-> 每頁「關鍵數字」口頭一定要講到；名次 89 是估計、閘門是事後設計的個案，口頭也要這樣說。
+> 英文共 440 字。以每分鐘 135 字估算，加上 15 秒換頁約 3 分 28 秒。實際錄影須短於 4 分鐘。
+> 朗讀英文段落即可。中文是備查資料，時間為估計值。第 10 頁要說明名次是重播估計，閘門在賽後才設計。
+> 講稿與簡報備忘稿共用 deck/build_deck.js。重建簡報後，執行 python make_script.py 更新本檔。
 
-### 1. 封面（目標約 3 秒）
+### 1. 封面（約 4 秒）
 
-> Hi, we're Team 07. The market fell hard during the contest, so our final question was: can we at least lose less?
+> Hi, we're Team Seven. Could we have lost less?
 
-<sub>22 字</sub>
+### 2. 概覽：比賽、資料、前處理、前兩次報告（約 16 秒）
 
-### 2. 概覽：比賽、資料、前處理、前兩次報告（目標約 12 秒）
+> Our agent had 24 trading days to invest in 150 Taiwanese stocks. We rebuilt the stock list each July and checked when news became available. We narrowed 271 factors down to four. We called that strategy F4.
 
-> Quick recap. Each team gets a billion virtual dollars, 150 Taiwan stocks and 24 trading days, ranked only by return, with no human touching the trades. Progress one narrowed 271 factors to four; progress two found we were just losing with the market, and the AI never stepped in.
+每隊 10 億元、150 檔、24 個交易日，全自動交易。271 個候選因子篩成 F4。
 
-**關鍵數字**：150 檔、24 天、只看報酬、不得人為介入；271 → 4 因子
+### 3. 最終成績（排行榜截圖、未進複賽）（約 12 秒）
 
-<sub>49 字</sub>
+> We lost 15.52 percent, almost the same as our benchmark. We finished 117th out of 346 teams and missed the semifinal. Even the winner lost over eight percent.
 
-### 3. 最終成績（排行榜截圖、未進複賽）（目標約 15 秒）
+實盤 −15.52%，346 隊中排第 117，未進複賽。基準 E0 為 −15.62%，冠軍 −8.39%。
 
-> We ended at minus 15.52 percent, 117th out of 346, so we didn't reach the semifinal. Our benchmark lost 15.62, so we basically moved with the market. Even the leader lost about eight percent. But if the safety gate we built afterwards had been on from day one, we'd have finished around 89th. I'll show how later.
+### 4. 期末問題：能不能少輸？（約 17 秒）
 
-**關鍵數字**：−15.52%、第 117 / 346 名、未進複賽；E0 −15.62%；第一名 −8.39%；加安全閘門重播約第 89 名（−14.25%）
+> We chose F4 for its average return, but we only got one season. Halfway through, we were falling with the market and missing part of the rebound. How much of the benchmark’s losses did we share? That’s downside capture.
 
-<sub>57 字</sub>
+只加總 E0 下跌那些天的報酬。下跌捕獲率越低，跟著基準跌的幅度越小。
 
-### 4. 期末問題：能不能少輸？（目標約 15 秒）
+### 5. E1 理解：哪些因子避開下跌（約 16 秒）
 
-> Looking back, we'd focused on picking stocks that rise, but the contest was decided by how much we fell. So we measured down-capture: how much we lose compared with the benchmark on down days. Lower is better.
+> Which stocks held up? Stocks with high dividend yields tended to fall less. Foreign ownership looked risky, but that pattern almost disappeared once we accounted for company size and market sensitivity. Volatile stocks tended to fall harder.
 
-**關鍵數字**：下跌捕獲率 C⁻ = 我們的跌幅 ÷ 基準跌幅（越低越好）
+控制市值與市場 β 後，外資持股安全 IC 從 −0.099 變為 −0.004。市場 β 是 −0.343，閘門用下跌日 β（−0.247）與波動度（−0.273）。
 
-<sub>37 字</sub>
+### 6. E2 預測：市場壓力能不能預警（約 15 秒）
 
-### 5. E1 理解：哪些因子避開下跌（目標約 20 秒）
+> Could we predict how bad the losses would be? Adding market stress to a volatility forecast helped only in 2025. Margin debt helped in 2026, but we saw nothing that strong in earlier years.
 
-> First we asked which factors hold up in a falling market. Dividend yield does. Foreign holding looked risky at first, but after we controlled for size and beta the effect mostly went away, so it was probably confounding. The clearest warning signs were beta and volatility.
+市場壓力只在 2025 年改善預測。2026 年加入融資變化，較已有波動度與壓力的模型提高 20.5 個百分點，163 個預測窗口彼此重疊。
 
-**關鍵數字**：股利殖利率 0.122；外資持股 −0.099 → −0.004（干擾因子）；β −0.343、60 日波動 −0.273
+### 7. E5 分散：22 檔在大漲大跌日像 2 檔（約 17 秒）
 
-<sub>46 字</sub>
+> We held 22 stocks. On quiet days, they gave us as much diversification as twelve independent stocks. On big up or down days, that dropped to about two. Picking days with big market moves partly explains the difference.
 
-### 6. E2 預測：市場壓力能不能預警（目標約 18 秒）
+開發期等效獨立檔數在大跌日為 1.7、大漲日為 2.0，平常為 12.3。選取大波動日會影響結果。
 
-> Next, could we see a fall coming? A market stress score beat a plain volatility forecast in only one of three periods. Margin debt looked great in 2026, but on just 163 days and never before.
+### 8. E3 管理（主檢定）：安全閘門（約 28 秒）
 
-**關鍵數字**：三期只有一期有用；融資 2026 +20.5 只有 163 天
+> Our safety gate blocks purchases of the riskiest twenty percent of stocks, based on volatility and sensitivity to market drops. We froze the code and ran the 2026 evaluation once. The gate reduced downside capture in all seven seasons but beat F4’s return in only three. Dropping foreign ownership reduced downside capture even more, but cost nearly two and a half points per season.
 
-<sub>36 字</sub>
+2026 年 P1 下跌捕獲率降 0.119，7 季全降，報酬只贏 3 季。P2 每季少 2.49 點。
 
-### 7. E5 分散：22 檔在大漲大跌日像 2 檔（目標約 20 秒）
+### 9. E4 持有 vs 每日重算（約 9 秒）
 
-> Our teammate then checked diversification. On big market days our 22 stocks moved like about two independent stocks, against twelve on normal days. Partly that's how those days are picked, but the number of stocks says little about protection then.
+> Holding the opening portfolio didn’t help consistently. In 2026, it cost us half a point per season compared with daily updates.
 
-**關鍵數字**：大漲大跌日約 2 檔（1.7／2.0），平常日 12.3；部分是機械性的
+持有相對每日更新，每季報酬差依序為 +0.01、+0.14、−0.54 點。
 
-<sub>40 字</sub>
+### 10. 重播真實比賽：加閘門（約 20 秒）
 
-### 8. E3 管理（主檢定）：安全閘門（目標約 35 秒）
+> Then we replayed the contest. Our simulator matched all fifteen archived order sets. With the gate, the simulated loss fell from 15.60 to 14.25 percent. That's a gain of 1.35 percentage points, good for roughly 89th place. We designed the gate after seeing the crash.
 
-> Then the main test, frozen before we opened 2026 and run once. P1 is a safety gate: don't add to the 20 percent least-safe stocks. P2 drops foreign holding. Both lowered down-capture everywhere, but P2 mostly sits closer to cash and costs two and a half points a season. The gate does better, yet in 2026 it beat F4 in only three of seven seasons.
+前 15 天委託全數重現，後 9 天補抓資料。重播 −15.60% → −14.25%，改善 1.35 點。約第 89 名是事後估計。
 
-**關鍵數字**：2026 P1 ΔC⁻ 0.119；7 季全降、報酬只贏 3 季；P2 每季 −2.5 點
+### 11. 1.35 點從哪來、24 日對照與名次（約 19 秒）
 
-<sub>65 字</sub>
+> Avoiding Unimicron saved over two points. Other trades gave much of that back. The gate changed which stocks we held, but simply scaling down F4 saved almost as much, 1.22 points. Only five of fifty past seasons matched or beat the replay gain.
 
-### 9. E4 持有 vs 每日重算（目標約 12 秒）
+等比例降低曝險可改善約 1.22 點。閘門靠調整持股組合，平均現金甚至略低於 F4。開發期只有 5／50 季改善至少 1.35 點。
 
-> We also tried simply holding the opening portfolio instead of rebalancing every day. There was no consistent advantage, and in 2026 it was slightly worse, about half a point a season.
+### 12. 反思：下一次怎麼做（約 19 秒）
 
-**關鍵數字**：+0.01、+0.14、−0.54 點／季（2026 略差）
+> We dropped skewness because it only told us what to avoid. Next time, we'd test those warnings separately. And our AI never proposed a change, so when it stopped working, we didn't notice. We'd track failed reviews separately from decisions to do nothing.
 
-<sub>31 字</sub>
+偏態因子沒有單獨做過避險測試。AI 正常時沒提案，故障時也沒改單，需要獨立的失敗警示。
 
-### 10. 重播真實比賽：加閘門（目標約 30 秒）
+### 13. 結尾（約 1 秒）
 
-> Finally, we replayed the real contest. First we made sure our engine could rebuild all fifteen archived order sets, and it did. Then we switched on the gate from day one, fixed before the run. The fund would have ended at minus 14.25 instead of 15.60.
-
-**關鍵數字**：15 天委託全部重現；−15.60% → −14.25%（+1.35 點）；閘門是看過崩跌後才設計的，只是個案
-
-<sub>46 字</sub>
-
-### 11. 1.35 點從哪來、24 日對照與名次（目標約 25 秒）
-
-> Most of the gain came from two blocked stocks, mainly Unimicron, which then fell 40 percent; moving that money elsewhere gave back 1.4 points. A plain exposure cut would give about 1.22 of it, and only 5 of 50 past seasons gained this much. We'd be around 89th, still far from the semifinal.
-
-**關鍵數字**：欣興跌 40%；1.35 中約 1.22 單純降曝險就能得到（對照，不是閘門的機制；閘門其實持股略多）；開發 50 季只有 5 季 ≥1.35；約第 89 名（估計）
-
-<sub>53 字</sub>
-
-### 12. 反思：最佳方法與三個教訓（目標約 25 秒）
-
-> Looking back, the best result was F4 plus the safety gate, mainly because it stopped buying the stocks that fall hardest. Next time we'd judge models on the full trading result, watch for confounders, and check early whether the AI can ever act. And we threw away skewness for only saying what to avoid, which turned out to be what helped.
-
-**關鍵數字**：最佳：F4＋安全閘門；四件會改的事；曾因「只能避開」丟掉偏態訊號，最後有用的正是避開危險股
-
-<sub>61 字</sub>
-
-### 13. 結尾（目標約 5 秒）
-
-> Thanks for listening.
-
-<sub>3 字</sub>
+> Thank you.

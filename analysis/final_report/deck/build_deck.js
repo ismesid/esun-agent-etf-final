@@ -1,6 +1,6 @@
 // 期末簡報（沿用 progress_report_2/deck/build_deck.js 的版型與輔助函式）
 // 用法：NODE_PATH=<含 pptxgenjs 的 node_modules> node build_deck.js [輸出檔]
-// 數字來源：report/Team07_Final_Report.html（已逐項回原始輸出檔核對）；圖：figures/slide/（make_figures.py slide）。
+// 數字來源：paper/Team07_Final_Report.html（已逐項回原始輸出檔核對）；圖：figures/slide/（make_figures.py slide）。
 // 12/17 降低 AI 感：白話標題（不用冒號揭曉、「不是 X 而是 Y」）、段落式說明取代三卡片、少粗體、拿掉重複標題的結論句、講稿口語化。
 // 頁序（PROGRESS.md 期末交付）：封面／概覽＋前兩次回顧／成績＋截圖／期末問題／E1／E2／E5／E3／E4／反事實／瀑布與運氣／反思／結尾
 const fs = require("fs");
@@ -111,7 +111,7 @@ function foot(s, y, txt) {
 // ---------- 1 Title ----------
 {
   const s = pres.addSlide();
-  pageNo++; NOTES.push("Hi, we're Team 07. The market fell hard during the contest, so our final question was: can we at least lose less?");
+  pageNo++; NOTES.push("Hi, we're Team Seven. Could we have lost less?");
   s.addShape(pres.shapes.RIGHT_TRIANGLE, { x: 9.33, y: 0, w: 4.0, h: 4.0, rotate: 180, fill: { color: TEAL }, line: { color: TEAL } });
   s.addShape(pres.shapes.DIAMOND, { x: 9.0, y: 3.2, w: 1.6, h: 1.6, fill: { type: "none" }, line: { color: TEAL, width: 3 } });
   s.addShape(pres.shapes.DIAMOND, { x: 10.9, y: 4.3, w: 1.1, h: 1.1, fill: { color: NAVY }, line: { color: NAVY } });
@@ -120,7 +120,7 @@ function foot(s, y, txt) {
   s.addShape(pres.shapes.RIGHT_TRIANGLE, { x: 0, y: 6.3, w: 1.2, h: 1.2, fill: { color: NAVY }, line: { color: NAVY } });
   s.addText("AI CUP 2026 · E.SUN BANK AGENT FUND MANAGER", { x: 0.9, y: 1.5, w: 8.5, h: 0.5, margin: 0, fontFace: F, fontSize: 18, bold: true, color: TEAL, charSpacing: 2 });
   s.addText("Can We at Least Lose Less?", { x: 0.9, y: 2.1, w: 8.5, h: 1.2, margin: 0, fontFace: F, fontSize: 46, bold: true, color: NAVY });
-  s.addText("What we learned running a fully automated fund through a 24-day market fall", { x: 0.9, y: 3.35, w: 7.8, h: 1.0, margin: 0, fontFace: F, fontSize: 20, color: BODY });
+  s.addText("Stock selection and downside risk in a 24-day ETF contest", { x: 0.9, y: 3.35, w: 7.8, h: 1.0, margin: 0, fontFace: F, fontSize: 20, color: BODY });
   s.addText("Team 07  |  Final Report  |  Data Mining", { x: 0.9, y: 4.75, w: 8, h: 0.45, margin: 0, fontFace: F, fontSize: 18, bold: true, color: TEAL });
   const members = [["113034008", "凃智中"], ["113034038", "林芷瀅"], ["113000220", "張津銪"], ["111096033", "許家炘"]];
   members.forEach(([id, name], i) => {
@@ -133,38 +133,38 @@ function foot(s, y, txt) {
 // ---------- 2 Overview + recap ----------
 {
   const s = pres.addSlide();
-  frame(s, "01  OVERVIEW", "The contest and how our project developed",
-    "Quick recap. Each team gets a billion virtual dollars, 150 Taiwan stocks and 24 trading days, ranked only by return, with no human touching the trades. Progress one narrowed 271 factors to four; progress two found we were just losing with the market, and the AI never stepped in.");
+  frame(s, "01  OVERVIEW", "How we built and tested our fund",
+    "Our agent had 24 trading days to invest in 150 Taiwanese stocks. We rebuilt the stock list each July and checked when news became available. We narrowed 271 factors down to four. We called that strategy F4.");
   fig(s, "f00_pipeline", 0.6, 1.8, 9.2);
-  card(s, 10.0, 1.8, 2.73, 2.9, "The contest", "NT$1 billion of virtual money, 150 Taiwan stocks, 24 trading days. Ranked only by return, and every trade has to come from the AI agent.", { bs: 14, hs: 17 });
+  card(s, 10.0, 1.8, 2.73, 2.9, "The contest", "Each agent had NT$1 billion in virtual cash, 150 stocks and 24 trading days. Teams ranked by return. No one could edit trades by hand.", { bs: 14, hs: 17 });
   row(s, 0.6, 4.95, 12.13, 0.82, "Data", "TEJ daily data 2018–2026, a dated company graph, news and exchange notices. For the final phase we added daily margin-trading balances.", { lw: 2.3, size: 15 });
-  row(s, 0.6, 5.87, 12.13, 0.82, "Preprocessing", "We rebuild the stock universe every July so later winners don't leak in, use news only if it was out before 08:30, merge duplicate stories, and rank-standardize features daily.", { lw: 2.3, size: 15, chip: TEAL });
+  row(s, 0.6, 5.87, 12.13, 0.82, "Preprocessing", "We rebuilt the stock list each July, merged duplicate stories and ranked stocks daily. News had to arrive before 08:30 Taiwan time for same-day use.", { lw: 2.3, size: 15, chip: TEAL });
 }
 
 // ---------- 3 Final result ----------
 {
   const s = pres.addSlide();
-  frame(s, "02  FINAL RESULT", "117th of 346, and about 89th with our safety gate",
-    "We ended at minus 15.52 percent, 117th out of 346, so we didn't reach the semifinal. Our benchmark lost 15.62, so we basically moved with the market. Even the leader lost about eight percent. But if the safety gate we built afterwards had been on from day one, we'd have finished around 89th. I'll show how later.");
+  frame(s, "02  FINAL RESULT", "We finished 117th out of 346 teams",
+    "We lost 15.52 percent, almost the same as our benchmark. We finished 117th out of 346 teams and missed the semifinal. Even the winner lost over eight percent.");
   const W = 8.0, H = (W * 598) / 2210;
   rect(s, 0.6, 1.85, W, H, WHITE);
   s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 1.85, w: W, h: H, fill: { type: "none" }, line: { color: SILVER, width: 1 } });
   s.addImage({ path: path.join(__dirname, "screenshots/leaderboard_final_1127.png"), x: 0.6, y: 1.85, w: W, h: H });
   s.addText("Public leaderboard on the last day (Nov 27, 2026). Our team is TEAM_11586 (我的隊伍), NAV NT$844.84 million.", { x: 0.6, y: 1.85 + H + 0.05, w: W, h: 0.32, margin: 0, fontFace: F, fontSize: 12, italic: true, color: MUTED });
   stat(s, 8.85, 1.85, 3.88, 0.8, "−15.52%", "our fund, 117th of 346 (95th among students)", { bs: 24 });
-  stat(s, 8.85, 2.72, 3.88, 0.8, "≈ 89th", "safety gate from day 1, replayed: −14.25%", { fill: TEAL, bs: 24 });
+  stat(s, 8.85, 2.72, 3.88, 0.8, "≈ 89th", "estimated rank in the replay (−14.25%)", { fill: TEAL, bs: 24 });
   stat(s, 8.85, 3.59, 3.88, 0.8, "−15.62%", "benchmark E0 (22 largest, cap-weighted)", { fill: GRAY, bigColor: NAVY, smallColor: MUTED, bs: 24 });
-  row(s, 0.6, 4.55, 12.13, 0.72, "Submissions", "The same frozen method (four factors plus the AI event layer) ran every evening for 24 days. Nobody edited an order by hand.", { lw: 2.3, size: 15 });
-  row(s, 0.6, 5.37, 12.13, 0.72, "Semifinal", "Only the top 6 student teams went through. The 6th lost 9.70%, and the overall leader lost 8.39%.", { lw: 2.3, size: 15, chip: TEAL });
+  row(s, 0.6, 4.55, 12.13, 0.72, "Submissions", "We submitted F4 orders automatically. The AI could flag company events, but it changed no orders in 17 audited submissions.", { lw: 2.3, size: 15 });
+  row(s, 0.6, 5.37, 12.13, 0.72, "Semifinal", "We missed the cutoff. The sixth student team lost 9.70%, and the overall winner lost 8.39%.", { lw: 2.3, size: 15, chip: TEAL });
 }
 
 // ---------- 4 Final-phase question ----------
 {
   const s = pres.addSlide();
-  frame(s, "03  THE FINAL QUESTION", "If we can't beat a falling market, can we lose less?",
-    "Looking back, we'd focused on picking stocks that rise, but the contest was decided by how much we fell. So we measured down-capture: how much we lose compared with the benchmark on down days. Lower is better.");
-  formula(s, 0.6, 1.85, 12.13, 0.75, "Down-capture C⁻ = our loss ÷ the benchmark's loss, added up over its down days (lower is better)", 18);
-  const steps = [["E1", "Understand", "Which factors hold up in a fall?"], ["E2", "Predict", "Can we see a fall coming?"], ["E5", "Diversify", "Do 22 stocks spread the risk?"],
+  frame(s, "03  THE FINAL QUESTION", "How much did we lose when the benchmark fell?",
+    "We chose F4 for its average return, but we only got one season. Halfway through, we were falling with the market and missing part of the rebound. How much of the benchmark’s losses did we share? That’s downside capture.");
+  formula(s, 0.6, 1.85, 12.13, 0.75, "Downside capture (C⁻) = our summed returns ÷ E0’s summed returns on days when E0 fell", 18);
+  const steps = [["E1", "Understand", "Which factors hold up in a fall?"], ["E2", "Predict", "Can we forecast losses?"], ["E5", "Diversify", "How much do 22 stocks help?"],
     ["E3", "Manage", "Does a simple rule help?"], ["E4", "Hold", "Rebalance daily or hold?"]];
   steps.forEach(([k, t, q], i) => {
     const x = 0.6 + i * 2.48;
@@ -173,46 +173,46 @@ function foot(s, y, txt) {
       { x: x + 0.1, y: 2.85, w: 2.0, h: 1.75, margin: 0, align: "center", valign: "middle", fontFace: F, color: WHITE });
     if (i < 4) arrow(s, x + 2.22, 3.72, 0.24);
   });
-  row(s, 0.6, 4.85, 12.13, 0.72, "Periods", "Development 2018–24, validation 2025 (we had already looked at it), and 2026 locked: code frozen first, run once.", { lw: 2.3, size: 15 });
-  row(s, 0.6, 5.67, 12.13, 0.72, "Replay", "Last, we replayed the real 24-day contest with the best rule, fixed before the run.", { lw: 2.3, size: 15, chip: TEAL });
+  row(s, 0.6, 4.85, 12.13, 0.72, "Periods", "We developed the rules on 2018–24 data and validated them on 2025 data we had already seen. We froze the code for one 2026 evaluation.", { lw: 2.3, size: 15 });
+  row(s, 0.6, 5.67, 12.13, 0.72, "Replay", "Earlier research had used 2026 data. We designed the gate after the contest, then replayed all 24 trading days.", { lw: 2.3, size: 15, chip: TEAL });
 }
 
 // ---------- 5 E1 ----------
 {
   const s = pres.addSlide();
   frame(s, "04  E1 · UNDERSTAND", "Which factors hold up when the market falls?",
-    "First we asked which factors hold up in a falling market. Dividend yield does. Foreign holding looked risky at first, but after we controlled for size and beta the effect mostly went away, so it was probably confounding. The clearest warning signs were beta and volatility.");
+    "Which stocks held up? Stocks with high dividend yields tended to fall less. Foreign ownership looked risky, but that pattern almost disappeared once we accounted for company size and market sensitivity. Volatile stocks tended to fall harder.");
   fig(s, "f03_e1", 0.6, 1.8, 7.7);
   notes(s, 8.55, 1.8, 4.18, 4.17, [
-    "Dividend yield is the defensive one: safety IC 0.122, and still 0.067 after controls.",
-    "Foreign holding looked risky (−0.099), but after controlling for size and β it is close to zero (−0.004). Most likely confounding.",
-    "The strongest warning signs are 120-day β (−0.343) and 60-day volatility (−0.273). Our safety gate later uses the volatility one.",
+    "Dividend yield had a safety IC of 0.122. It stayed positive after adjustment (0.067).",
+    "After we adjusted for size and market β, the safety IC for foreign ownership moved from −0.099 to −0.004.",
+    "Market β gave the strongest warning (−0.343). The gate used downside β (−0.247) and 60-day volatility (−0.273).",
   ]);
-  foot(s, 6.2, "Safety IC: rank correlation with a stock's average return on days the benchmark fell.");
+  foot(s, 6.2, "Safety IC measures how closely factor ranks track average stock returns on benchmark down days over the next 24 trading days.");
 }
 
 // ---------- 6 E2 ----------
 {
   const s = pres.addSlide();
   frame(s, "05  E2 · PREDICT", "We couldn't find a reliable early warning",
-    "Next, could we see a fall coming? A market stress score beat a plain volatility forecast in only one of three periods. Margin debt looked great in 2026, but on just 163 days and never before.");
+    "Could we predict how bad the losses would be? Adding market stress to a volatility forecast helped only in 2025. Margin debt helped in 2026, but we saw nothing that strong in earlier years.");
   fig(s, "f04_e2", 0.6, 1.8, 8.3);
   notes(s, 9.15, 1.8, 3.58, 4.2, [
-    "Stress score: share of stocks below their 20-day average plus share with net foreign selling. It only helped in 2025.",
-    "Margin debt jumped to +20.5 in 2026, but that rests on 163 days and never showed up earlier, so we don't trust it yet.",
+    "Our stress score tracked how many stocks traded below their 20-day average and how many saw net foreign selling. It helped only in 2025.",
+    "Adding the change in margin debt raised predictive R² by 20.5 points in 2026. The 163 forecast windows overlap.",
   ]);
-  foot(s, 6.2, "Bars: out-of-sample R² gain over a forecast that uses volatility alone (downside over the next 24 days).");
+  foot(s, 6.2, "We forecast losses on down days over the next 24 days. Bars show the R² gain from adding stress to volatility, then margin debt to both.");
 }
 
 // ---------- 7 E5 ----------
 {
   const s = pres.addSlide();
-  frame(s, "06  E5 · DIVERSIFY", "On big market days, our 22 stocks moved like two",
-    "Our teammate then checked diversification. On big market days our 22 stocks moved like about two independent stocks, against twelve on normal days. Partly that's how those days are picked, but the number of stocks says little about protection then.");
+  frame(s, "06  E5 · DIVERSIFY", "On days with big swings, 22 stocks behaved like two",
+    "We held 22 stocks. On quiet days, they gave us as much diversification as twelve independent stocks. On big up or down days, that dropped to about two. Picking days with big market moves partly explains the difference.");
   fig(s, "f05_e5", 0.6, 1.8, 8.3);
   notes(s, 9.15, 1.8, 3.58, 4.4, [
-    "About 1.7 independent stocks on big down days and 2.0 on big up days, against 12.3 on normal days.",
-    "Some of this is built in, because big days are the ones where everything moves together. Down days were not worse than up days.",
+    "In development, 22 holdings gave us the diversification of 1.7 independent stocks on big down days, 2.0 on big up days and 12.3 on quiet days.",
+    "Choosing days with big market moves explains part of the drop. We found no clear difference between big up and down days.",
     "Stocks the gate would block fell 1.42 times as much as the benchmark (others 0.84), but they also rose more in rallies.",
   ], { size: 14 });
 }
@@ -220,37 +220,37 @@ function foot(s, y, txt) {
 // ---------- 8 E3 ----------
 {
   const s = pres.addSlide();
-  frame(s, "07  E3 · MANAGE (MAIN TEST)", "A simple safety rule lowered down-capture in every period",
-    "Then the main test, frozen before we opened 2026 and run once. P1 is a safety gate: don't add to the 20 percent least-safe stocks. P2 drops foreign holding. Both lowered down-capture everywhere, but P2 mostly sits closer to cash and costs two and a half points a season. The gate does better, yet in 2026 it beat F4 in only three of seven seasons.");
+  frame(s, "07  E3 · MANAGE (MAIN TEST)", "The gate reduced downside capture in all three periods",
+    "Our safety gate blocks purchases of the riskiest twenty percent of stocks, based on volatility and sensitivity to market drops. We froze the code and ran the 2026 evaluation once. The gate reduced downside capture in all seven seasons but beat F4’s return in only three. Dropping foreign ownership reduced downside capture even more, but cost nearly two and a half points per season.");
   fig(s, "f06_e3", 0.6, 1.75, 8.6);
   notes(s, 9.45, 1.75, 3.28, 3.68, [
-    "P1, safety gate: never add to the 20% least-safe stocks, scored half on 60-day volatility and half on down-market β. Stocks we already hold can stay.",
-    "P2: drop the foreign-holding factor.",
+    "P1 blocks new purchases of the riskiest 20% of stocks. We average their ranks on 60-day volatility and 120-day downside β. We can keep shares we already own.",
+    "P2 drops foreign ownership from F4.",
   ], { size: 14 });
   const y = 5.6;
-  row(s, 0.6, y, 12.13, 0.55, "2026 · P1", "Down-capture 0.119 lower (90% interval 0.069–0.166). Lower in all 7 seasons, higher return in only 3, −0.19 pts a season.", { lw: 1.6, size: 14, ls: 15, chip: TEAL });
-  row(s, 0.6, y + 0.62, 12.13, 0.55, "2026 · P2", "Down-capture 0.162 lower, but −2.49 pts a season, because it misses the rallies too.", { lw: 1.6, size: 14, ls: 15 });
+  row(s, 0.6, y, 12.13, 0.55, "2026 · P1", "Downside capture fell by 0.119 (90% CI 0.069–0.166). All 7 seasons saw a drop. Returns beat F4 in 3 and averaged 0.19 points less.", { lw: 1.6, size: 14, ls: 15, chip: TEAL });
+  row(s, 0.6, y + 0.62, 12.13, 0.55, "2026 · P2", "Downside capture fell by 0.162. Missing more of the rallies cost us 2.49 points per season relative to F4.", { lw: 1.6, size: 14, ls: 15 });
 }
 
 // ---------- 9 E4 ----------
 {
   const s = pres.addSlide();
-  frame(s, "08  E4 · HOLD", "Holding the first portfolio didn't help either",
-    "We also tried simply holding the opening portfolio instead of rebalancing every day. There was no consistent advantage, and in 2026 it was slightly worse, about half a point a season.");
+  frame(s, "08  E4 · HOLD", "Holding the opening portfolio had no consistent advantage",
+    "Holding the opening portfolio didn’t help consistently. In 2026, it cost us half a point per season compared with daily updates.");
   fig(s, "f07_e4", 0.6, 1.8, 11.0);
-  row(s, 0.6, 5.55, 12.13, 0.62, "E4", "Keep the day-1 portfolio all season instead of re-scoring daily: +0.01, +0.14 and −0.54 pts a season (2026 interval −1.03 to −0.004, only 7 seasons).", { lw: 1.6, size: 15 });
+  row(s, 0.6, 5.55, 12.13, 0.62, "E4", "Holding instead of updating daily changed returns by +0.01, +0.14 and −0.54 points per season. The 2026 interval was −1.03 to −0.004 points.", { lw: 1.6, size: 15 });
 }
 
 // ---------- 10 Counterfactual ----------
 {
   const s = pres.addSlide();
   frame(s, "09  REPLAYING THE REAL CONTEST", "With the gate from day one, the replay ends at −14.25%",
-    "Finally, we replayed the real contest. First we made sure our engine could rebuild all fifteen archived order sets, and it did. Then we switched on the gate from day one, fixed before the run. The fund would have ended at minus 14.25 instead of 15.60.");
+    "Then we replayed the contest. Our simulator matched all fifteen archived order sets. With the gate, the simulated loss fell from 15.60 to 14.25 percent. That's a gain of 1.35 percentage points, good for roughly 89th place. We designed the gate after seeing the crash.");
   fig(s, "f01_live", 0.6, 1.8, 8.6);
   notes(s, 9.45, 1.8, 3.28, 4.65, [
-    "We checked the replay first: it rebuilds all 15 archived order sets exactly and ends at −15.60%, against −15.52% on the leaderboard.",
-    "With the gate on from day one, fixed before the run: −14.25%, 1.35 points better.",
-    "We designed the gate after seeing the crash, so this is a case study, not proof.",
+    "We matched the first 15 days of orders exactly. For the last nine days we used official data retrieved after the contest.",
+    "F4 returned −15.60% in the replay and −15.52% in the contest. The gate improved the replay by 1.35 points.",
+    "We designed the gate after seeing the crash. This is a single case study.",
   ], { size: 14 });
 }
 
@@ -258,11 +258,11 @@ function foot(s, y, txt) {
 {
   const s = pres.addSlide();
   frame(s, "10  THE GAIN, BROKEN DOWN", "Where the extra 1.35 points came from",
-    "Most of the gain came from two blocked stocks, mainly Unimicron, which then fell 40 percent; moving that money elsewhere gave back 1.4 points. A plain exposure cut would give about 1.22 of it, and only 5 of 50 past seasons gained this much. We'd be around 89th, still far from the semifinal.");
+    "Avoiding Unimicron saved over two points. Other trades gave much of that back. The gate changed which stocks we held, but simply scaling down F4 saved almost as much, 1.22 points. Only five of fifty past seasons matched or beat the replay gain.");
   fig(s, "f08_waterfall", 0.6, 1.75, 6.0);
   fig(s, "f09_luck", 6.73, 1.75, 6.0);
   const y = 5.3;
-  stat(s, 0.6, y, 6.0, 1.15, "≈ 1.22 of 1.35", "an across-the-board exposure cut gets about this much too (a comparison, not how the gate worked)", { bs: 24 });
+  stat(s, 0.6, y, 6.0, 1.15, "≈ 1.22 of 1.35", "points from scaling down F4. The gate held 2.94% cash versus F4’s 3.06%.", { bs: 24 });
   stat(s, 6.73, y, 6.0, 1.15, "≈ 89th", "our estimated rank with the gate, still 4.55 pts behind the 6th student team", { fill: TEAL, bs: 24 });
 }
 
@@ -270,13 +270,13 @@ function foot(s, y, txt) {
 {
   const s = pres.addSlide();
   frame(s, "11  REFLECTION", "What we would do differently",
-    "Looking back, the best result was F4 plus the safety gate, mainly because it stopped buying the stocks that fall hardest. Next time we'd judge models on the full trading result, watch for confounders, and check early whether the AI can ever act. And we threw away skewness for only saying what to avoid, which turned out to be what helped.");
-  formula(s, 0.6, 1.8, 12.13, 0.75, "Best result: F4 with the safety gate, mainly because it stopped buying the stocks that fall hardest", 18);
+    "We dropped skewness because it only told us what to avoid. Next time, we'd test those warnings separately. And our AI never proposed a change, so when it stopped working, we didn't notice. We'd track failed reviews separately from decisions to do nothing.");
+  formula(s, 0.6, 1.8, 12.13, 0.75, "The gate helped in the replay. In 2026 it beat F4’s return in only 3 of 7 seasons.", 18);
   const L = [
-    ["Model choice", "Our ensemble ranked stocks best (IC .064) but earned 1.38% a season against F4's 1.99%. We should judge models on the full trading result, costs included."],
-    ["Confounding", "Foreign holding looked dangerous until we controlled for size and β. We now check for confounders before acting on a pattern."],
-    ["The AI layer", "480 candidate stock-days, 0 proposals, 0 orders changed. We should have checked early how often it would even get a chance to act."],
-    ["Skewness", "We dropped it because it only flagged stocks to avoid. In the end, avoiding risky stocks is what helped."],
+    ["Model choice", "The ensemble ranked stocks best (IC 0.064) but earned less than F4 after costs. We’d also compare the worst 24-day seasons."],
+    ["Confounding", "The apparent risk of foreign ownership nearly disappeared after adjusting for size and β. We’d check both before removing a factor."],
+    ["The AI layer", "The AI proposed no changes across 480 stock-days. When it failed on Nov 12, the orders looked the same. We’d add a failure alert."],
+    ["Skewness", "We dropped skewness because it only flagged stocks to avoid. Next time we’d test those signals as risk warnings."],
   ];
   L.forEach(([a, b], i) => row(s, 0.6, 2.75 + i * 0.92, 12.13, 0.82, a, b, { lw: 2.3, size: 15, chip: i === 3 ? TEAL : NAVY }));
 }
@@ -284,7 +284,7 @@ function foot(s, y, txt) {
 // ---------- 13 Close ----------
 {
   const s = pres.addSlide();
-  pageNo++; NOTES.push("Thanks for listening.");
+  pageNo++; NOTES.push("Thank you.");
   s.addShape(pres.shapes.RIGHT_TRIANGLE, { x: 9.33, y: 0, w: 4.0, h: 4.0, rotate: 180, fill: { color: TEAL }, line: { color: TEAL } });
   s.addShape(pres.shapes.DIAMOND, { x: 9.0, y: 3.2, w: 1.6, h: 1.6, fill: { type: "none" }, line: { color: TEAL, width: 3 } });
   s.addShape(pres.shapes.ISOSCELES_TRIANGLE, { x: 7.4, y: 6.1, w: 2.8, h: 1.4, fill: { color: NAVY }, line: { color: NAVY } });
@@ -292,7 +292,7 @@ function foot(s, y, txt) {
   s.addShape(pres.shapes.RIGHT_TRIANGLE, { x: 0, y: 6.3, w: 1.2, h: 1.2, fill: { color: NAVY }, line: { color: NAVY } });
   s.addText("Thank you", { x: 0.9, y: 2.4, w: 8, h: 1.2, margin: 0, fontFace: F, fontSize: 48, bold: true, color: NAVY });
   s.addText("Team 07  |  Final Report  |  Data Mining", { x: 0.9, y: 3.7, w: 8, h: 0.5, margin: 0, fontFace: F, fontSize: 18, bold: true, color: TEAL });
-  s.addNotes("Thanks for listening.");
+  s.addNotes("Thank you.");
 }
 
 const out = process.argv[2] || path.join(__dirname, "..", "Team07_Final.pptx") // 交付檔與 PDF 同放 final_report/;
