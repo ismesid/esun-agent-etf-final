@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Team 07 — Final Project Report</title>
 <style>
-  @page { size: A4; margin: 15mm 14mm 15mm 14mm; }
+  @page { size: A4; margin: 12.7mm; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { font-family: "Times New Roman", Times, "Noto Serif TC", "PMingLiU", serif; font-size: 10pt; line-height: 1.22; color: #000; margin: 0; }
   .head { text-align: center; margin-bottom: 6pt; }
@@ -170,7 +170,12 @@ We ran a fully automated fund in E.SUN’s AI fund-manager contest: NT$1 billion
   <figcaption><b>Figure 3.</b> Return IC vs safety IC of the F4 factors, raw (grey) and after controlling for size and β (filled). Foreign holding (vermilion) moves from “dangerous” to neutral: its apparent risk is largely explained by size and β.</figcaption>
 </figure>
 
-<p><b>E2 Predict.</b> The stress score improved the out-of-sample forecast in only one of three periods (R² gain −0.057 in development, +0.044 in 2025, −0.070 in 2026). Margin balance added −0.008, +0.027 and +0.205, but the large 2026 gain rests on only 163 days and appears in no earlier period. <i>We found no stable advance warning.</i> <b>E5 Diversify.</b> On large-move days our 22 holdings behaved like <b>about 2 independent stocks</b> (1.7 on drops, 2.0 on rallies), versus 12.3 on calm days. Part of this gap is mechanical, since large-move days are selected for strong common movement, but drops were not worse than rallies (difference +0.004, 90% CI −0.020 to +0.026). Counting names therefore says little about protection on those days; E5 did not vary portfolio size, so this is a description, not a test of adding holdings. Stocks the gate blocks captured 1.42× of E0’s drops vs 0.84× for the rest, but also 1.13× vs 0.67× of the rallies. <b>E4</b>: holding the opening portfolio instead of re-scoring daily showed no consistent advantage across periods (+0.01, +0.14 and −0.54 points a season; the 2026 loss is marginal, 90% CI −1.03 to −0.004).</p>
+<p><b>E2 Predict.</b> The stress score improved the out-of-sample forecast in only one of three periods (R² gain −0.057 in development, +0.044 in 2025, −0.070 in 2026). Margin balance added −0.008, +0.027 and +0.205, but the large 2026 gain rests on only 163 days and appears in no earlier period. <i>We found no stable advance warning.</i> <b>E5 Diversify.</b> On large-move days our 22 holdings behaved like <b>about 2 independent stocks</b> (1.7 on drops, 2.0 on rallies), versus 12.3 on calm days (Fig. 4). Part of this gap is mechanical, since large-move days are selected for strong common movement, but drops were not worse than rallies (difference +0.004, 90% CI −0.020 to +0.026). Counting names therefore says little about protection on those days; E5 did not vary portfolio size, so this is a description, not a test of adding holdings. Stocks the gate blocks captured 1.42× of E0’s drops vs 0.84× for the rest, but also 1.13× vs 0.67× of the rallies. <b>E4</b>: holding the opening portfolio instead of re-scoring daily showed no consistent advantage across periods (+0.01, +0.14 and −0.54 points a season; the 2026 loss is marginal, 90% CI −1.03 to −0.004).</p>
+
+<figure>
+  <img src="../figures/paper/f05_e5.png" alt="E5 effective number of stocks">
+  <figcaption><b>Figure 4.</b> Effective number of independent stocks among our 22 holdings, by type of day (development 2020–24 and 2025).</figcaption>
+</figure>
 
 <div class="tblock">
 <div class="tcap"><b>Table 4.</b> E3: change in down-capture versus F4 (ΔC<sup>−</sup>, positive = better), Holm-adjusted one-sided <i>p</i> with individual (unadjusted) 90% block-bootstrap interval, seasons in which the arm had lower down-capture · higher return than F4 (development 50, 2025 10, 2026 7), and mean return difference per season (points). The formal primary family is 2026.</div>
@@ -187,27 +192,27 @@ We ran a fully automated fund in E.SUN’s AI fund-manager contest: NT$1 billion
 <div class="tnote">Controls (descriptive) in 2026: C1 15% cash target ΔC<sup>−</sup> 0.049 (actual mean cash only 7.7%), Δret −0.50; C2 low-β gate 0.322, Δret −2.79. A Holm <i>p</i> of 0.0002 is the floor of 10,000 draws; with 7 seasons read it as “clearly positive”, not as exact. Resampling whole seasons gives P1 [0.062, 0.184].</div>
 </div>
 
-<p><b>E3 Manage.</b> Both changes cut down-capture in every period (Table 4), but neither reliably raised returns: in 2026 the gate lowered down-capture in all 7 seasons yet beat F4 in only 3. They also differ in kind (Fig. 4). P2 slides down the line that simply scales F4 toward cash: it gives up rallies as much as it avoids drops, costing 2.5 points a season in 2026. P1 sits <i>above</i> that line in development and 2026, avoiding more downside than upside: its spread C<sup>+</sup>−C<sup>−</sup> rose from 0.022 to 0.058 in 2026 at a cost of 0.19 points a season; in seen 2025 it did not improve. We had set 0.10 as a practically useful cut; the 2026 estimate 0.119 clears it, but its interval does not exclude smaller effects, so the gate is supported as “some improvement”, not as “meets the target”. The Holm correction covers only this family, not our wider research process.</p>
+<p><b>E3 Manage.</b> Both changes cut down-capture in every period (Table 4), but neither reliably raised returns: in 2026 the gate lowered down-capture in all 7 seasons yet beat F4 in only 3. They also differ in kind (Fig. 5). P2 slides down the line that simply scales F4 toward cash: it gives up rallies as much as it avoids drops, costing 2.5 points a season in 2026. P1 sits <i>above</i> that line in development and 2026, avoiding more downside than upside: its spread C<sup>+</sup>−C<sup>−</sup> rose from 0.022 to 0.058 in 2026 at a cost of 0.19 points a season; in seen 2025 it did not improve. We had set 0.10 as a practically useful cut; the 2026 estimate 0.119 clears it, but its interval does not exclude smaller effects, so the gate is supported as “some improvement”, not as “meets the target”. The Holm correction covers only this family, not our wider research process.</p>
 
 <figure class="wide">
   <img src="../figures/paper/f06_e3.png" alt="E3 capture plot" style="width:92%;margin:0 auto;">
-  <figcaption><b>Figure 4.</b> Up-capture vs down-capture in each period. The dotted line scales F4 toward cash; points above it avoid more downside than they give up upside. The safety gate P1 (vermilion) is above the line in development and 2026 and on it in 2025.</figcaption>
+  <figcaption><b>Figure 5.</b> Up-capture vs down-capture in each period. The dotted line scales F4 toward cash; points above it avoid more downside than they give up upside. The safety gate P1 (vermilion) is above the line in development and 2026 and on it in 2025.</figcaption>
 </figure>
 
 <p><b>A Live risk.</b> The first 15 contest days saw E0 fall 12.0%, worse than the first 15 days of every development season (worst −8.3%). Our down-capture (0.918) was normal for F4, but our up-capture (0.810) was at the 6th percentile: the live result is compatible with historical variation in an unusually bad season, which does not prove the strategy was sound.</p>
 
 <h3>4.5&nbsp;&nbsp;Counterfactual: the real contest with the gate</h3>
 <p><b>Fidelity first.</b> Rebuilding each evening from the archived inputs reproduced the archived orders of all 15 trading days to 16 Nov exactly. Holdings drifted by a few lots because the platform later revised one fill price, so daily NAV differs by at most 0.016 points and the simulated F4 ends at −15.60% vs −15.52% on the leaderboard. The last nine days use official data fetched after the contest and checked against archived formats, with monthly revenue as known on 16 Nov. The replay is a faithful simulation of our decisions, not an exact ledger.</p>
-<p><b>Result.</b> With the gate from day 1 the fund ends at <b>−14.25% instead of −15.60%</b> (+1.35 points; Fig. 5). Only two stocks were actually blocked: Unimicron (3037), which then fell 40% (+2.02 points), and Nan Ya (1303, +0.77). The freed money bought other names, which cost 1.4 points (Fig. 6). The gate also misses: Chroma (2360) was not in the least-safe 20% on day 1, so the gate bought more of it, and it fell 45%.</p>
+<p><b>Result.</b> With the gate from day 1 the fund ends at <b>−14.25% instead of −15.60%</b> (+1.35 points; Fig. 6). Only two stocks were actually blocked: Unimicron (3037), which then fell 40% (+2.02 points), and Nan Ya (1303, +0.77). The freed money bought other names, which cost 1.4 points (Fig. 7). The gate also misses: Chroma (2360) was not in the least-safe 20% on day 1, so the gate bought more of it, and it fell 45%.</p>
 <p><b>Mostly matched by exposure.</b> Scaling F4’s daily returns by 0.922 (the ratio of gated to ungated down-capture in development) and holding the rest in cash gives −14.38%: an exposure cut with no stock selection reproduces about <b>1.22 of the 1.35 points</b>. This is a diagnostic comparator, not the gate’s mechanism: the gated fund actually held slightly less cash (2.94% vs 3.06%), so its lower down-capture came from which stocks it held. Arithmetically, Unimicron contributed +2.02 points and the rest of the reallocation −0.67. The gate was designed after we had seen Unimicron collapse, so the replay is a retrospective case study; freezing it before the single run prevents tuning, not hindsight. Over full 24-day development seasons, only 5 of 50 gained at least 1.35 points (median +0.13). On the final leaderboard −14.25% would rank <b>about 89th</b> (student about 73rd), 4.55 points short of the sixth student team (−9.70%).</p>
 
 <figure>
   <img src="../figures/paper/f01_live.png" alt="Live counterfactual">
-  <figcaption><b>Figure 5.</b> Cumulative return over the 24 contest days: benchmark E0 (dashed), our replayed fund F4 (black) and F4 with the safety gate (vermilion). The TAIEX price index fell 14.62% over the same days.</figcaption>
+  <figcaption><b>Figure 6.</b> Cumulative return over the 24 contest days: benchmark E0 (dashed), our replayed fund F4 (black) and F4 with the safety gate (vermilion). The TAIEX price index fell 14.62% over the same days.</figcaption>
 </figure>
 <figure>
   <img src="../figures/paper/f08_waterfall.png" alt="Waterfall">
-  <figcaption><b>Figure 6.</b> Where the +1.35 points came from: two blocked stocks (blue) gained 2.79 points; money moved to other stocks (vermilion) gave back 1.40.</figcaption>
+  <figcaption><b>Figure 7.</b> Where the +1.35 points came from: two blocked stocks (blue) gained 2.79 points; money moved to other stocks (vermilion) gave back 1.40.</figcaption>
 </figure>
 
 <h2>5&nbsp;&nbsp;Discussion and Reflection</h2>
