@@ -25,7 +25,7 @@ OUT = HERE / STYLE
 OUT.mkdir(exist_ok=True)
 if STYLE == "paper":
     SURF = "white"
-    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman"], "mathtext.fontset": "stix", "font.size": 13,
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman"], "mathtext.fontset": "stix", "font.size": 12.5,
                          "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "black", "axes.linewidth": 0.8,
                          "axes.labelcolor": "black", "xtick.color": "black", "ytick.color": "black", "xtick.direction": "in",
                          "ytick.direction": "in", "axes.grid": False, "figure.facecolor": SURF, "axes.facecolor": SURF,
@@ -41,6 +41,12 @@ else:
     # NAVY（F4／我們）、TEAL（P1／強調）、淺綠 #9CCBC3（輔助）、淺灰（E0 與其他），全綠色系配合簡報；dataviz validator：CVD 最差 ΔE 21.2、一般視力 22.8 通過
     OURS, TOP, E0, E0LINE, UP, INK, MUTED, EDGE = "#1D3A4B", "#2A8C82", "#D3D9DD", "#8A959C", "#9CCBC3", "#2F3B44", "#6E7A82", "#9AA5AC"
 W, H = 10, 5.2
+PW = 6.4   # 論文單欄圖統一寬度（字級才一致）
+
+
+def psize(w, h, ph):
+    """paper 用單欄尺寸 (PW, ph)；slide 用原尺寸。"""
+    return (PW, ph) if STYLE == "paper" else (w, h)
 PERIODS = [("dev", "Development\n2020–2024 (50 seasons)"), ("val", "Validation (seen)\n2025 (10 seasons)"),
            ("test", "Locked evaluation\n2026 (7 seasons)")]
 
@@ -127,7 +133,7 @@ def f02_p1():
 def f03_e1():
     t = pd.read_csv(D / "e1/ic_table.csv")
     names = {"DY": "Dividend yield", "F_HOLD": "Foreign holding", "CNTD60": "60-day trend", "REV_YOY_Z": "Revenue surprise"}
-    fig, ax = plt.subplots(figsize=(W, H))
+    fig, ax = plt.subplots(figsize=psize(W, H, 4.3))
     for f, nm in names.items():
         g = {v: t[(t.version == v) & (t.factor == f)].set_index("label").ic for v in ["raw", "resid_size_beta"]}
         x0, y0, x1, y1 = g["raw"]["YR"], g["raw"]["YS"], g["resid_size_beta"]["YR"], g["resid_size_beta"]["YS"]
@@ -135,12 +141,14 @@ def f03_e1():
         ax.scatter(x0, y0, s=90, facecolor=E0, edgecolor=EDGE, zorder=3)
         ax.scatter(x1, y1, s=110, color=TOP if hl else OURS, zorder=4)
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=TOP if hl else EDGE, lw=1.6))
-        dx, dy = {"F_HOLD": (-0.0125, -0.022), "CNTD60": (0.001, 0.012), "DY": (0.002, 0.008), "REV_YOY_Z": (0.002, 0.008)}[f]
-        ax.text(x1 + dx, y1 + dy, nm, fontsize=12, color=INK)
+        dx, dy = {"F_HOLD": (-0.0125, -0.022), "CNTD60": (0.001, 0.012), "DY": (0.002, 0.008), "REV_YOY_Z": (-0.014, 0.012)}[f]
+        ax.text(x1 + dx, y1 + dy, nm, fontsize=11, color=INK)
     ax.axhline(0, color=EDGE, lw=0.8); ax.axvline(0, color=EDGE, lw=0.8)
     ax.set_xlabel("Return IC  (does it pick winners?)"); ax.set_ylabel("Safety IC  (holds up on market-down days?)")
     ax.scatter([], [], s=90, facecolor=E0, edgecolor=EDGE, label="raw"); ax.scatter([], [], s=110, color=OURS, label="controlling size & beta")
-    ax.legend(loc="upper left", fontsize=11)
+    ax.legend(loc="upper left", fontsize=10.5)
+    if STYLE == "paper":
+        ax.set_xlabel("Return IC (picks winners?)", fontsize=11.5); ax.set_ylabel("Safety IC (holds up when market falls?)", fontsize=11.5)
     save(fig, "f03_e1")
 
 
@@ -151,18 +159,18 @@ def f04_e2():
         s = pd.read_csv(D / f"e2/oos_summary_{p}.csv")
         m = s[(s.family == "main") & (s.target == "L")].iloc[0]; g = s[(s.family == "margin") & (s.target == "L")].iloc[0]
         rows.append((m.R2inc, g.R2inc_M2_M1, int(m.n)))
-    fig, ax = plt.subplots(figsize=(W, 4.6)); xs = np.arange(3); w = 0.34
+    fig, ax = plt.subplots(figsize=psize(W, 4.6, 3.9)); xs = np.arange(3); w = 0.34
     a = [r[0] * 100 for r in rows]; b = [r[1] * 100 for r in rows]
     ax.bar(xs - w / 2 - 0.01, a, w, color=OURS); ax.bar(xs + w / 2 + 0.01, b, w, color=E0, edgecolor=EDGE)
     for i in range(3):
         for v, dx in [(a[i], -w / 2), (b[i], w / 2)]:
-            ax.text(i + dx, v + (0.6 if v >= 0 else -0.6), f"{v:+.1f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=11.5, color=INK)
+            ax.text(i + dx, v + (0.6 if v >= 0 else -0.6), f"{v:+.1f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=10.5, color=INK)
     ax.axhline(0, color=EDGE, lw=1)
-    ax.set_xticks(xs); ax.set_xticklabels([f"{lab}\n{r[2]} days" for (_, lab), r in zip(PERIODS, rows)], fontsize=11)
+    ax.set_xticks(xs); ax.set_xticklabels([f"{lab}\n{r[2]} days" for (_, lab), r in zip(PERIODS, rows)], fontsize=10 if STYLE == "paper" else 11)
     ax.set_ylabel("Out-of-sample R² gain (pts)")
     ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=OURS), plt.Rectangle((0, 0), 1, 1, fc=E0, ec=EDGE)],
-              labels=["Stress score (breadth + foreign selling)", "Adding margin debt"], loc="upper left", fontsize=11)
-    ax.set_ylim(-11, 24)
+              labels=["Stress score (breadth + foreign selling)", "Adding margin debt"], loc="upper left", fontsize=10.5)
+    ax.set_ylim(-11, 26)
     save(fig, "f04_e2")
 
 
@@ -170,7 +178,7 @@ def f04_e2():
 def f05_e5():
     cats = ["Big down days", "Big up days", "Normal days"]
     dev = [1.7, 2.0, 12.3]; val = [1.5, 1.8, 12.5]
-    fig, ax = plt.subplots(figsize=(W, 4.4)); xs = np.arange(3); w = 0.34
+    fig, ax = plt.subplots(figsize=psize(W, 4.4, 3.4)); xs = np.arange(3); w = 0.34
     ax.bar(xs - w / 2 - 0.01, dev, w, color=OURS); ax.bar(xs + w / 2 + 0.01, val, w, color=E0, edgecolor=EDGE)
     for i in range(3):
         ax.text(i - w / 2, dev[i] + 0.2, f"{dev[i]}", ha="center", fontsize=12, color=INK)
@@ -178,7 +186,7 @@ def f05_e5():
     ax.axhline(22, color=EDGE, lw=1, ls=":"); ax.text(2.55, 21.3, "22 stocks held", ha="right", va="top", fontsize=11, color=MUTED)
     ax.set_xticks(xs); ax.set_xticklabels(cats); ax.set_ylabel("Effective independent stocks"); ax.set_ylim(0, 23.5)
     ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=OURS), plt.Rectangle((0, 0), 1, 1, fc=E0, ec=EDGE)],
-              labels=["2020–2024", "2025"], loc="upper left", fontsize=11)
+              labels=["2020–2024", "2025"], loc="upper left", bbox_to_anchor=(0, 0.88), fontsize=11)
     save(fig, "f05_e5")
 
 
@@ -256,8 +264,8 @@ def f08_waterfall(ax=None, fs=12):
 
 # ---------- 16 live replay + waterfall, one figure (paper) ----------
 def f16_live_combo():
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.6, 9.2), gridspec_kw=dict(height_ratios=[1.1, 1], hspace=0.42))
-    f01_live(a1, fs=11); f08_waterfall(a2, fs=10.5)
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(PW, 7.6), gridspec_kw=dict(height_ratios=[1.1, 1], hspace=0.45))
+    f01_live(a1, fs=10); f08_waterfall(a2, fs=10)
     a1.set_title("(a) Cumulative return over the 24 contest days", fontsize=12, loc="left")
     a2.set_title("(b) Where the +1.35 pts came from", fontsize=12, loc="left")
     r = pd.read_csv(LC / "daily_returns.csv", index_col=0); lab = [md(d) for d in r.index]
@@ -268,7 +276,7 @@ def f16_live_combo():
         if t.get_text().startswith("Benchmark"):
             x0, y0 = t.get_position(); t.set_position((x0, y0 - 1.3))
     a2.set_xticklabels(["3037\nblocked\n(−40%)", "1303\nblocked", "5274\nnew buy", "2301\nnew buy", "Other\nre-alloc.",
-                        "Residual", "P1 − F4"], fontsize=10.5)
+                        "Residual", "P1 − F4"], fontsize=9.5)
     for t in a1.texts + a2.texts:
         t.set_text(t.get_text().replace("-", "−").replace("Progress 2", "Progress 2"))
     save(fig, "f16_live_combo")
@@ -340,9 +348,9 @@ def f12_funnel():
     for i, (n, t, s) in enumerate(st):
         w = 0.18 + 0.82 * np.sqrt(n / 271)
         ax.barh(-i, w, left=-w / 2, color=OURS if i == len(st) - 1 else UP, height=0.72)
-        ax.text(0, -i, f"{n}", ha="center", va="center", color="white", fontsize=12, fontweight="bold")
-        ax.text(0.56, -i + 0.13, t, ha="left", va="center", fontsize=11.5, color=INK)
-        ax.text(0.56, -i - 0.2, s, ha="left", va="center", fontsize=9.5, color=MUTED)
+        ax.text(0, -i, f"{n}", ha="center", va="center", color="white", fontsize=12.5, fontweight="bold")
+        ax.text(0.56, -i + 0.13, t, ha="left", va="center", fontsize=12.5, color=INK)
+        ax.text(0.56, -i - 0.2, s, ha="left", va="center", fontsize=11, color=MUTED)
     ax.set_xlim(-0.52, 2.15); ax.set_ylim(-len(st) + 0.4, 0.5)
     save(fig, "f12_funnel")
 
@@ -353,12 +361,12 @@ def f13_models():
            ("Ensemble", .064, 1.38, 3.35, E0), ("Funnel re-run\nyearly", .037, 1.53, 1.30, UP)]
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
     ax.axhline(1.28, color=E0LINE, ls="--", lw=1.2)
-    ax.text(0.0335, 1.21, "E0 benchmark 1.28%", fontsize=10, color=MUTED, va="top")
+    ax.text(0.0335, 1.21, "E0 benchmark 1.28%", fontsize=11, color=MUTED, va="top")
     off = {"F4": (0.0012, 0.06), "LightGBM": (0.0012, 0.0), "Ensemble": (-0.0012, 0.12), "Funnel re-run\nyearly": (0.0012, 0.05)}
     for name, ic, ret, to, c in pts:
         ax.scatter(ic, ret, s=60 + 70 * to, color=c, edgecolor=EDGE, lw=0.8, zorder=3)
         dx, dy = off[name]
-        ax.text(ic + dx, ret + dy, f"{name}\nturnover {to:.2f}", fontsize=10, color=INK,
+        ax.text(ic + dx, ret + dy, f"{name}\nturnover {to:.2f}", fontsize=11, color=INK,
                 ha="right" if dx < 0 else "left", va="bottom" if dy > 0 else "center")
     ax.set_xlim(0.032, 0.070); ax.set_ylim(0, 2.45)
     ax.set_xlabel("Rank IC with 5-day return (higher = more accurate)")
@@ -368,7 +376,7 @@ def f13_models():
 
 # ---------- 14 graph and text mining results (research/05 圖譜有效性報告; research/04 README trial 6) ----------
 def f14_graph_text():
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(6.4, 7.4), gridspec_kw=dict(height_ratios=[1, 1.15], hspace=0.45))
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(PW, 6.6), gridspec_kw=dict(height_ratios=[1, 1.15], hspace=0.45))
     g = [("1-day", 0.0061, 1.95, False), ("5-day", 0.0163, 3.52, True), ("20-day", 0.0037, 0.30, False),
          ("5-day, reports\nfrom 2012", 0.0117, 2.71, False)]
     for i, (lab, b, t, ok) in enumerate(g):
@@ -376,10 +384,10 @@ def f14_graph_text():
         c = OURS if ok else E0
         a1.bar(i, b * 100, color=c, edgecolor=EDGE, width=0.6)
         a1.errorbar(i, b * 100, yerr=1.96 * se * 100, color=INK, capsize=4, lw=1)
-        a1.text(i, (b + 1.96 * se) * 100 + 0.12, f"t = {t:.2f}", ha="center", fontsize=9.5, color=INK)
+        a1.text(i, (b + 1.96 * se) * 100 + 0.12, f"t = {t:.2f}", ha="center", fontsize=11, color=INK)
     a1.axhline(0, color=EDGE, lw=0.8)
-    a1.set_xticks(range(len(g))); a1.set_xticklabels([x[0] for x in g], fontsize=10)
-    a1.set_ylabel("Slope ×100 (95% CI)"); a1.set_title("(a) Graph: customer return → supplier", fontsize=11.5, loc="left")
+    a1.set_xticks(range(len(g))); a1.set_xticklabels([x[0] for x in g], fontsize=11)
+    a1.set_ylabel("Slope ×100 (95% CI)"); a1.set_title("(a) Graph: customer return → supplier", fontsize=12.5, loc="left")
     ev = [("Disposition / attention", 489, -0.83, 0.28, True), ("Share buyback", 179, 0.78, 0.37, False),
           ("Media clarification", 534, -0.38, 0.22, False), ("Asset transaction", 1127, -0.19, 0.12, False),
           ("Board resolution", 1986, 0.17, 0.11, False), ("Guarantee / loan", 566, -0.25, 0.22, False),
@@ -388,9 +396,9 @@ def f14_graph_text():
     for yi, (lab, n, m, se, ok) in zip(y, ev):
         a2.errorbar(m, yi, xerr=1.96 * se, fmt="o", color=TOP if ok else E0LINE, ms=6, capsize=3, lw=1.2)
     a2.axvline(0, color=EDGE, lw=0.8)
-    a2.set_yticks(y); a2.set_yticklabels([f"{e[0]} (n={e[1]})" for e in ev], fontsize=9.5)
-    a2.set_xlabel("5-day excess return after filing (%, 95% CI)", fontsize=10.5)
-    a2.set_title("(b) Text: exchange filings", fontsize=11.5, loc="left")
+    a2.set_yticks(y); a2.set_yticklabels([f"{e[0]} (n={e[1]})" for e in ev], fontsize=11)
+    a2.set_xlabel("5-day excess return after filing (%, 95% CI)", fontsize=11.5)
+    a2.set_title("(b) Text: exchange filings", fontsize=12.5, loc="left")
     save(fig, "f14_graph_text")
 
 
@@ -403,9 +411,9 @@ def f15_ai_audit():
     y = list(range(len(vals)))[::-1]
     ax.barh(y, vals, color=[OURS, OURS, OURS, TOP, UP, UP, TOP, TOP], height=0.62)
     for yi, v, l in zip(y, vals, labs):
-        ax.text(v + 6, yi, f"{v}" + (" (+2 undecided)" if l.startswith("AI judged") else ""), va="center", fontsize=10.5, color=INK)
-    ax.set_yticks(y); ax.set_yticklabels(labs, fontsize=10.5); ax.set_xlim(0, 560); ax.tick_params(axis="y", length=0)
-    ax.set_xlabel("Stock-days (12 working days × 40 candidates)", fontsize=10.5)
+        ax.text(v + 6, yi, f"{v}" + (" (+2 undecided)" if l.startswith("AI judged") else ""), va="center", fontsize=11.5, color=INK)
+    ax.set_yticks(y); ax.set_yticklabels(labs, fontsize=11.5); ax.set_xlim(0, 560); ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Stock-days (12 working days × 40 candidates)", fontsize=11.5)
     save(fig, "f15_ai_audit")
 
 
