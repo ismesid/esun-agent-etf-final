@@ -31,13 +31,14 @@ if STYLE == "paper":
                          "savefig.facecolor": SURF, "axes.unicode_minus": True, "legend.frameon": False})
     OURS, TOP, E0, E0LINE, UP, INK, MUTED, EDGE = "black", "#D55E00", "#BDBDBD", "#7F7F7F", "#0072B2", "black", "#555555", "#555555"
 else:
-    SURF = "#FAF8F4"
-    plt.rcParams.update({"font.family": "Segoe UI", "font.size": 13, "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.edgecolor": "#9C9588", "axes.labelcolor": "#5A5650", "xtick.color": "#5A5650", "ytick.color": "#5A5650",
-                         "axes.grid": True, "grid.color": "#E9E5DD", "grid.linewidth": 0.8, "axes.axisbelow": True,
-                         "figure.facecolor": SURF, "axes.facecolor": SURF, "savefig.facecolor": SURF, "axes.unicode_minus": False,
+    SURF = "white"   # 簡報用：配合 deck 的 Calibri、白底、NAVY／TEAL（12/17 由莫蘭迪改，因與簡報風格不搭）
+    plt.rcParams.update({"font.family": "Calibri", "font.size": 14, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#9AA5AC", "axes.labelcolor": "#2F3B44", "xtick.color": "#2F3B44", "ytick.color": "#2F3B44",
+                         "axes.grid": True, "grid.color": "#E6EAEC", "grid.linewidth": 0.8, "axes.axisbelow": True,
+                         "figure.facecolor": SURF, "axes.facecolor": SURF, "savefig.facecolor": SURF, "axes.unicode_minus": True,
                          "legend.frameon": False})
-    OURS, TOP, E0, E0LINE, UP, INK, MUTED, EDGE = "#3F6585", "#C9825F", "#CFC8BA", "#8C857A", "#7BA0C2", "#2F2C28", "#5A5650", "#9C9588"
+    # NAVY（F4／我們）、TEAL（P1／強調）、淺綠 #9CCBC3（輔助）、淺灰（E0 與其他），全綠色系配合簡報；dataviz validator：CVD 最差 ΔE 21.2、一般視力 22.8 通過
+    OURS, TOP, E0, E0LINE, UP, INK, MUTED, EDGE = "#1D3A4B", "#2A8C82", "#D3D9DD", "#8A959C", "#9CCBC3", "#2F3B44", "#6E7A82", "#9AA5AC"
 W, H = 10, 5.2
 PERIODS = [("dev", "Development\n2020–2024 (50 seasons)"), ("val", "Validation (seen)\n2025 (10 seasons)"),
            ("test", "Locked evaluation\n2026 (7 seasons)")]
@@ -189,7 +190,7 @@ def f06_e3():
         t = pd.read_csv(D / f"e3e4/{p}_e3_table.csv").set_index("strategy")
         f4 = t.iloc[0][["Cplus_F4", "Cminus_F4"]].astype(float)
         ax.plot([0, f4.Cminus_F4], [0, f4.Cplus_F4], color=EDGE, lw=1, ls=":")
-        ax.plot([0.55, 1.15], [0.55, 1.15], color="#E0DACF", lw=1)
+        ax.plot([0.55, 1.15], [0.55, 1.15], color="#E6EAEC" if STYLE == "slide" else "#E0DACF", lw=1)
         ax.scatter(f4.Cminus_F4, f4.Cplus_F4, s=120, color=OURS, zorder=4, marker="D")
         ax.annotate("F4", (f4.Cminus_F4, f4.Cplus_F4), xytext=(6, 4), textcoords="offset points", fontsize=11, color=INK)
         for s in ["P2", "C1", "C2", "P1"]:

@@ -12,7 +12,7 @@ pres.title = "Team 07 Final Report";
 
 const TEAL = "2A8C82", NAVY = "1D3A4B", TINT = "EAF4F2", GRAY = "F3F5F6",
   BODY = "2F3B44", MUTED = "6E7A82", WHITE = "FFFFFF", SILVER = "9AA5AC";
-const SURF = "FAF8F4"; // 莫蘭迪圖的底色
+const SURF = "FFFFFF"; // 簡報圖底色（白，與 figures/make_figures.py slide 一致）
 const F = "Calibri";
 const TECH = "1F7A70";
 function rich(txt, base = {}) {
