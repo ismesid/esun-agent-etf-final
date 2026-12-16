@@ -294,7 +294,7 @@ function foot(s, y, txt) {
   s.addNotes("Thanks for listening.");
 }
 
-const out = process.argv[2] || path.join(__dirname, "Team07_Final.pptx");
+const out = process.argv[2] || path.join(__dirname, "..", "Team07_Final.pptx") // 交付檔與 PDF 同放 final_report/;
 fs.writeFileSync(path.join(__dirname, "notes.json"), JSON.stringify(NOTES, null, 1));
 pres.writeFile({ fileName: out }).then(() => {
   const words = NOTES.join(" ").split(/\s+/).length;

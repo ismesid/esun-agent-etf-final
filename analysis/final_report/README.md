@@ -2,12 +2,16 @@
 
 比賽結束後的分析與期末交付。工作紀錄與每一步的狀態看 [PROGRESS.md](PROGRESS.md)。
 
-## 交付物
+## 交付物（都在本資料夾最上層）
 
-| 資料夾 | 內容 |
+- [Team07_Final_Report.pdf](Team07_Final_Report.pdf)：英文 PDF 報告
+- [Team07_Final.pptx](Team07_Final.pptx)：英文簡報
+- [deck/SCRIPT.md](deck/SCRIPT.md)：錄影講稿
+
+| 原始檔 | 內容 |
 |---|---|
-| [paper/](paper/) | 英文 PDF 報告 `Team07_Final_Report.pdf`（HTML 原稿；重印：`reviews/render_pdf.sh`） |
-| [deck/](deck/) | 英文簡報 `Team07_Final.pptx`、錄影講稿 [SCRIPT.md](deck/SCRIPT.md)、預覽圖 `preview/`、排行榜截圖 `screenshots/`；簡報由 `build_deck.js` 產生，講稿由 `make_script.py` 產生 |
+| [paper/](paper/) | PDF 的 HTML 原稿與截圖（重印：`bash reviews/render_pdf.sh`，輸出到本資料夾） |
+| [deck/](deck/) | 簡報產生程式 `build_deck.js`（輸出到本資料夾）、講稿 [SCRIPT.md](deck/SCRIPT.md)、預覽圖 `preview/`、排行榜截圖 `screenshots/`；簡報由 `build_deck.js` 產生，講稿由 `make_script.py` 產生 |
 | [figures/](figures/) | 報告與簡報用圖：`make_figures.py paper`（PDF 用，論文風格）／`slide`（簡報用，莫蘭迪） |
 
 ## 計畫與審查
