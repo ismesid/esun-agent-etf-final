@@ -133,7 +133,7 @@ def f03_e1():
         dx, dy = {"F_HOLD": (-0.0125, -0.022), "CNTD60": (0.001, 0.012), "DY": (0.002, 0.008), "REV_YOY_Z": (0.002, 0.008)}[f]
         ax.text(x1 + dx, y1 + dy, nm, fontsize=12, color=INK)
     ax.axhline(0, color=EDGE, lw=0.8); ax.axvline(0, color=EDGE, lw=0.8)
-    ax.set_xlabel("Return IC  (does it pick winners?)"); ax.set_ylabel("Safety IC  (does it avoid drawdowns?)")
+    ax.set_xlabel("Return IC  (does it pick winners?)"); ax.set_ylabel("Safety IC  (holds up on market-down days?)")
     ax.scatter([], [], s=90, facecolor=E0, edgecolor=EDGE, label="raw"); ax.scatter([], [], s=110, color=OURS, label="controlling size & beta")
     ax.legend(loc="upper left", fontsize=11)
     save(fig, "f03_e1")
