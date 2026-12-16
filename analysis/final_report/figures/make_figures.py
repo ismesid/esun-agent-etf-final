@@ -247,14 +247,15 @@ def f08_waterfall():
 
 # ---------- 9 was it luck ----------
 def f09_luck():
-    d = pd.read_csv(D / "live_cf/p1_2026-11-16/extras/d_dev_first15.csv")
-    v = d.P1_minus_F4 * 100; case = 1.04
+    # 12/17 依第三輪審查改 24 日版：開發 50 季整季 P1−F4 vs 比賽重播 +1.35
+    d = pd.read_csv(D / "e3e4/dev_seasons.csv", encoding="utf-8-sig").pivot(index="season", columns="strategy", values="ret")
+    v = (d.P1 - d.F4) * 100; case = 1.35
     fig, ax = plt.subplots(figsize=(W, 4.2))
-    ax.hist(v, bins=np.arange(-2.5, 2.75, 0.25), color=E0, edgecolor=EDGE)
+    ax.hist(v, bins=np.arange(-4.5, 4.75, 0.5), color=E0, edgecolor=EDGE)
     ax.axvline(case, color=TOP, lw=2.5); ax.axvline(0, color=EDGE, lw=1)
-    pct = (v < case).mean() * 100
-    ax.text(case + 0.07, ax.get_ylim()[1] * 0.9, f"Live contest (first 15 days)\n+1.04 pts — {pct:.0f}th percentile", color=INK, fontsize=11.5, va="top")
-    ax.set_xlabel("P1 − F4 over the first 15 days of each development season (pts)"); ax.set_ylabel("Seasons")
+    k = int((v >= case).sum())
+    ax.text(case + 0.12, ax.get_ylim()[1] * 0.9, f"Contest replay (24 days)\n+1.35 pts: only {k} of {len(v)} seasons\nreached this", color=INK, fontsize=11.5, va="top")
+    ax.set_xlabel("P1 − F4 over each 24-day development season, 2020–24 (pts)"); ax.set_ylabel("Seasons")
     save(fig, "f09_luck")
 
 
