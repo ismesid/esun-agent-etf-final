@@ -1,15 +1,15 @@
 # 錄影講稿（期末報告）
 
 > 由 `deck/make_script.py` 從 `deck/notes.json` 產生，不要手改；改講稿請改 `deck/build_deck.js`。
-> **共 520 字**（每分鐘 145 字約 3 分 35 秒，加換頁約 3 分 50 秒）。錄完實測不超過 4 分鐘。
+> **共 526 字**（每分鐘 145 字約 3 分 38 秒，加換頁約 3 分 53 秒）。錄完實測不超過 4 分鐘。
 > 故事線：贏不了下跌的市場，能不能少輸？理解（E1）→ 預測（E2）→ 分散（E5）→ 管理（E3）→ 持有（E4）→ 重播真實比賽 → 反思。
 > 每頁「關鍵數字」口頭一定要講到；名次 89 是估計、閘門是事後設計的個案，口頭也要這樣說。
 
 ### 1. 封面（目標約 3 秒）
 
-> Hi, we are Team 07. Our final question: if we cannot beat a falling market, can we at least lose less?
+> Hi, we are Team 07. Our question: if we cannot beat a falling market, can we lose less?
 
-<sub>21 字</sub>
+<sub>18 字</sub>
 
 ### 2. 概覽：比賽、資料、前處理、前兩次報告（目標約 12 秒）
 
@@ -21,11 +21,11 @@
 
 ### 3. 最終成績（排行榜截圖、未進複賽）（目標約 15 秒）
 
-> Our final result: minus 15.52 percent, 117th of 346 teams, so we did not reach the semifinal. One frozen method ran every evening. Our benchmark lost 15.62: we did almost exactly what the market did. Even the leader lost eight percent.
+> Our final result: minus 15.52 percent, 117th of 346 teams, so we did not reach the semifinal. Our benchmark lost 15.62: we did almost exactly what the market did. Even the leader lost eight percent.
 
 **關鍵數字**：−15.52%、第 117 / 346 名、未進複賽；E0 −15.62%；第一名 −8.39%
 
-<sub>41 字</sub>
+<sub>35 字</sub>
 
 ### 4. 期末問題：能不能少輸？（目標約 15 秒）
 
@@ -37,11 +37,11 @@
 
 ### 5. E1 理解：哪些因子避開下跌（目標約 20 秒）
 
-> First, understand. For each factor: does it pick winners, and does it avoid drawdowns? Dividend yield is defensive. Foreign holding looked dangerous in falls, but after controlling size and beta it is neutral: that was confounding. Volatility is the strongest warning sign.
+> First, understand. For each factor: does it pick winners, and does it avoid drawdowns? Dividend yield is defensive. Foreign holding looked dangerous in falls, but after controlling size and beta the link mostly disappears, which points to confounding. Beta and volatility are the strongest warning signs.
 
-**關鍵數字**：股利殖利率 0.122；外資持股 −0.099 → −0.004（干擾因子）；波動度 −0.247
+**關鍵數字**：股利殖利率 0.122；外資持股 −0.099 → −0.004（干擾因子）；β −0.343、60 日波動 −0.273
 
-<sub>42 字</sub>
+<sub>46 字</sub>
 
 ### 6. E2 預測：市場壓力能不能預警（目標約 18 秒）
 
@@ -69,11 +69,11 @@
 
 ### 9. E4 持有 vs 每日重算（目標約 12 秒）
 
-> Fifth, should we simply hold the opening portfolio instead of rebalancing daily? No reliable gain either way: plus 0.01, plus 0.14, and minus 0.54 points a season.
+> Fifth, should we simply hold the opening portfolio instead of rebalancing daily? No consistent advantage: plus 0.01, plus 0.14, and in 2026 minus 0.54 points a season, marginally worse.
 
-**關鍵數字**：+0.01、+0.14、−0.54 點／季
+**關鍵數字**：+0.01、+0.14、−0.54 點／季（2026 略差）
 
-<sub>27 字</sub>
+<sub>29 字</sub>
 
 ### 10. 重播真實比賽：加閘門（目標約 30 秒）
 
@@ -85,19 +85,19 @@
 
 ### 11. 1.35 點從哪來、運氣與名次（目標約 25 秒）
 
-> Where did the 1.35 come from? Two blocked stocks, mainly Unimicron, which then fell forty percent. Money moved elsewhere gave back 1.4. Simply holding less stock gives 1.22 of the 1.35, and the gain sits at the 92nd percentile of past seasons. With the gate we would rank about 89th, still far from the semifinal.
+> Where did the 1.35 come from? Two blocked stocks, mainly Unimicron, which then fell forty percent. Money moved elsewhere gave back 1.4. A plain exposure cut would give 1.22 of the 1.35. The gain sits at the 92nd percentile of past seasons. With the gate we would rank about 89th, still far from the semifinal.
 
-**關鍵數字**：欣興跌 40%；1.35 中約 1.22 只是少持股；第 92 百分位；約第 89 名（估計）
+**關鍵數字**：欣興跌 40%；1.35 中約 1.22 單純降曝險就能得到（診斷對照，不是閘門的機制；閘門其實持股略多）；第 92 百分位；約第 89 名（估計）
 
 <sub>55 字</sub>
 
 ### 12. 反思：最佳方法與三個教訓（目標約 25 秒）
 
-> Our reflection. The best method was F4 with the safety gate, mostly because it holds less of what falls hardest. Three lessons. A better ranking model is not a better portfolio. Look for confounders before acting. And before deploying an AI agent, check it will ever be allowed to act. Above all: mine for the objective that is actually scored.
+> Our reflection. The best method was F4 with the safety gate, mostly because it holds less of what falls hardest. Three lessons. A better ranking model is not a better portfolio. Look for confounders before acting. And before deploying an AI agent, check it will ever be allowed to act. Ironically, we once dropped a signal that only told us what to avoid; avoiding danger is what finally paid.
 
-**關鍵數字**：最佳：F4＋安全閘門；三個教訓；優化了『誰會漲』，比賽看『跌多少』
+**關鍵數字**：最佳：F4＋安全閘門；三個教訓；曾因「只能避開」丟掉偏態訊號，最後有用的正是避開危險股
 
-<sub>60 字</sub>
+<sub>69 字</sub>
 
 ### 13. 結尾（目標約 5 秒）
 

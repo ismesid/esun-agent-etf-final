@@ -93,7 +93,7 @@ function stat(s, x, y, w, h, big, small, { fill = NAVY, bigColor = WHITE, smallC
 // ---------- 1 Title ----------
 {
   const s = pres.addSlide();
-  pageNo++; NOTES.push("Hi, we are Team 07. Our final question: if we cannot beat a falling market, can we at least lose less?");
+  pageNo++; NOTES.push("Hi, we are Team 07. Our question: if we cannot beat a falling market, can we lose less?");
   s.addShape(pres.shapes.RIGHT_TRIANGLE, { x: 9.33, y: 0, w: 4.0, h: 4.0, rotate: 180, fill: { color: TEAL }, line: { color: TEAL } });
   s.addShape(pres.shapes.DIAMOND, { x: 9.0, y: 3.2, w: 1.6, h: 1.6, fill: { type: "none" }, line: { color: TEAL, width: 3 } });
   s.addShape(pres.shapes.DIAMOND, { x: 10.9, y: 4.3, w: 1.1, h: 1.1, fill: { color: NAVY }, line: { color: NAVY } });
@@ -127,7 +127,7 @@ function stat(s, x, y, w, h, big, small, { fill = NAVY, bigColor = WHITE, smallC
 {
   const s = pres.addSlide();
   frame(s, "02  FINAL RESULT", "−15.52%, 117th of 346: we did not reach the semifinal",
-    "Our final result: minus 15.52 percent, 117th of 346 teams, so we did not reach the semifinal. One frozen method ran every evening. Our benchmark lost 15.62: we did almost exactly what the market did. Even the leader lost eight percent.");
+    "Our final result: minus 15.52 percent, 117th of 346 teams, so we did not reach the semifinal. Our benchmark lost 15.62: we did almost exactly what the market did. Even the leader lost eight percent.");
   const W = 8.0, H = (W * 598) / 2210;
   rect(s, 0.6, 1.85, W, H, WHITE);
   s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 1.85, w: W, h: H, fill: { type: "none" }, line: { color: SILVER, width: 1 } });
@@ -163,12 +163,12 @@ function stat(s, x, y, w, h, big, small, { fill = NAVY, bigColor = WHITE, smallC
 {
   const s = pres.addSlide();
   frame(s, "04  E1 · UNDERSTAND", "Danger is volatility and β, not foreign ownership",
-    "First, understand. For each factor: does it pick winners, and does it avoid drawdowns? Dividend yield is defensive. Foreign holding looked dangerous in falls, but after controlling size and beta it is neutral: that was confounding. Volatility is the strongest warning sign.");
+    "First, understand. For each factor: does it pick winners, and does it avoid drawdowns? Dividend yield is defensive. Foreign holding looked dangerous in falls, but after controlling size and beta the link mostly disappears, which points to confounding. Beta and volatility are the strongest warning signs.");
   fig(s, "f03_e1", 0.6, 1.8, 7.7);
   card(s, 8.55, 1.8, 4.18, 1.35, "Dividend yield: defensive", "Safety IC **0.122**, still 0.067 after controls.", { bs: 15, hs: 17 });
-  card(s, 8.55, 3.25, 4.18, 1.6, "Foreign holding: confounded", "**−0.099 → −0.004** (t −8.6 → −0.3): its risk was size and β. Return IC stays (0.045).", { bs: 15, hs: 17, fill: GRAY });
-  card(s, 8.55, 4.95, 4.18, 1.2, "Volatility", "Strongest safety signal: IC **−0.247**.", { bs: 15, hs: 17 });
-  takeaway(s, 6.35, "Safety IC = rank correlation with returns on benchmark-down days.", 15, 0.45);
+  card(s, 8.55, 3.25, 4.18, 1.6, "Foreign holding: confounded", "**−0.099 → −0.004** (t −8.6 → −0.3) after size and β: consistent with confounding. Return IC stays (0.045).", { bs: 15, hs: 17, fill: GRAY });
+  card(s, 8.55, 4.95, 4.18, 1.2, "β and volatility", "Strongest danger signals: 120-day β **−0.343**, 60-day volatility **−0.273**.", { bs: 15, hs: 17 });
+  takeaway(s, 6.35, "Safety IC = rank correlation with average return on benchmark-down days (not drawdown itself).", 15, 0.45);
 }
 
 // ---------- 6 E2 ----------
@@ -202,18 +202,18 @@ function stat(s, x, y, w, h, big, small, { fill = NAVY, bigColor = WHITE, smallC
   card(s, 9.7, 1.75, 3.03, 2.0, "P1 safety gate", "Never **add** to the 20% least-safe stocks (½ 60-day volatility, ½ down-market β).", { bs: 14, hs: 16 });
   card(s, 9.7, 3.85, 3.03, 1.15, "P2", "Drop the foreign-holding factor.", { bs: 14, hs: 16, fill: GRAY });
   const y = 5.6;
-  row(s, 0.6, y, 12.13, 0.55, "2026 · P1", "ΔC⁻ **0.119** (90% CI 0.069–0.166, Holm p 0.0002) · lower C⁻ in **7/7** seasons · higher return in **3/7** · −0.19 pts/season", { lw: 1.6, size: 14, ls: 15, chip: TEAL });
+  row(s, 0.6, y, 12.13, 0.55, "2026 · P1", "ΔC⁻ **0.119** (individual 90% CI 0.069–0.166; Holm-significant) · lower C⁻ in **7/7** seasons · higher return in **3/7** · −0.19 pts/season", { lw: 1.6, size: 14, ls: 15, chip: TEAL });
   row(s, 0.6, y + 0.62, 12.13, 0.55, "2026 · P2", "ΔC⁻ 0.162 but **−2.49 pts/season**: it gives up rallies as much as it avoids drops", { lw: 1.6, size: 14, ls: 15 });
 }
 
 // ---------- 9 E4 ----------
 {
   const s = pres.addSlide();
-  frame(s, "08  E4 · HOLD", "Holding instead of rebalancing: no reliable gain",
-    "Fifth, should we simply hold the opening portfolio instead of rebalancing daily? No reliable gain either way: plus 0.01, plus 0.14, and minus 0.54 points a season.");
+  frame(s, "08  E4 · HOLD", "Holding instead of rebalancing: no consistent advantage",
+    "Fifth, should we simply hold the opening portfolio instead of rebalancing daily? No consistent advantage: plus 0.01, plus 0.14, and in 2026 minus 0.54 points a season, marginally worse.");
   fig(s, "f07_e4", 0.6, 1.8, 11.0);
   row(s, 0.6, 5.55, 12.13, 0.62, "E4", "Keep the **day-1 portfolio** all season vs F4's **daily re-scoring**: +0.01 · +0.14 · **−0.54** pts/season (2026 interval −1.03 to −0.004, only 7 seasons).", { lw: 1.6, size: 15 });
-  takeaway(s, 6.3, "Daily re-scoring was neither the problem nor the fix.", 18, 0.55);
+  takeaway(s, 6.3, "Holding showed no consistent advantage; in 2026 it was marginally worse.", 18, 0.55);
 }
 
 // ---------- 10 Counterfactual ----------
@@ -230,13 +230,13 @@ function stat(s, x, y, w, h, big, small, { fill = NAVY, bigColor = WHITE, smallC
 // ---------- 11 Waterfall + luck ----------
 {
   const s = pres.addSlide();
-  frame(s, "10  WHERE THE 1.35 POINTS CAME FROM", "Mostly from holding less stock, and one lucky block",
-    "Where did the 1.35 come from? Two blocked stocks, mainly Unimicron, which then fell forty percent. Money moved elsewhere gave back 1.4. Simply holding less stock gives 1.22 of the 1.35, and the gain sits at the 92nd percentile of past seasons. With the gate we would rank about 89th, still far from the semifinal.");
+  frame(s, "10  WHERE THE 1.35 POINTS CAME FROM", "A plain exposure cut gives most of it; one stock gives the rest",
+    "Where did the 1.35 come from? Two blocked stocks, mainly Unimicron, which then fell forty percent. Money moved elsewhere gave back 1.4. A plain exposure cut would give 1.22 of the 1.35. The gain sits at the 92nd percentile of past seasons. With the gate we would rank about 89th, still far from the semifinal.");
   fig(s, "f08_waterfall", 0.6, 1.75, 6.0);
   fig(s, "f09_luck", 6.73, 1.75, 6.0);
   const y = 5.25, w = 3.95;
-  stat(s, 0.6, y, w, 1.2, "≈ 1.22 of 1.35", "same from just holding less stock (×0.922)", { bs: 24 });
-  stat(s, 0.6 + w + 0.14, y, w, 1.2, "−0.67 pts", "the gate without Unimicron (3037)", { fill: GRAY, bigColor: NAVY, smallColor: MUTED, bs: 24 });
+  stat(s, 0.6, y, w, 1.2, "≈ 1.22 of 1.35", "from a plain exposure cut (F4 × 0.922): a diagnostic, not the mechanism", { bs: 24 });
+  stat(s, 0.6 + w + 0.14, y, w, 1.2, "−0.67 pts", "gate minus Unimicron's (3037) contribution (arithmetic)", { fill: GRAY, bigColor: NAVY, smallColor: MUTED, bs: 24 });
   stat(s, 0.6 + 2 * (w + 0.14), y, w, 1.2, "≈ 89th", "estimated rank; 6th student team was 4.55 pts ahead", { fill: TEAL, bs: 24 });
 }
 
@@ -244,15 +244,15 @@ function stat(s, x, y, w, h, big, small, { fill = NAVY, bigColor = WHITE, smallC
 {
   const s = pres.addSlide();
   frame(s, "11  REFLECTION", "We built a careful answer to the wrong question",
-    "Our reflection. The best method was F4 with the safety gate, mostly because it holds less of what falls hardest. Three lessons. A better ranking model is not a better portfolio. Look for confounders before acting. And before deploying an AI agent, check it will ever be allowed to act. Above all: mine for the objective that is actually scored.");
+    "Our reflection. The best method was F4 with the safety gate, mostly because it holds less of what falls hardest. Three lessons. A better ranking model is not a better portfolio. Look for confounders before acting. And before deploying an AI agent, check it will ever be allowed to act. Ironically, we once dropped a signal that only told us what to avoid; avoiding danger is what finally paid.");
   formula(s, 0.6, 1.8, 12.13, 0.8, "Best method: F4 + safety gate, mostly because it holds less of what falls hardest", 19);
   const L = [
     ["Better ranking ≠ better portfolio", "The ensemble had the best IC (**.064**) but earned **1.38%** a season vs F4's **1.99%**: evaluate the whole pipeline, costs included."],
     ["Look for confounders", "Foreign holding's safety IC **−.099 → −.004** after size and β: check before acting on a pattern."],
-    ["Can the AI ever act?", "**480** candidate stock-days, **0** qualifying events, **0** orders changed: measure how often an agent may act before how well it reasons."],
+    ["Can the AI ever act?", "**480** candidate stock-days, **0** proposals, **0** orders changed: measure how often an agent may act before how well it reasons."],
   ];
   L.forEach(([a, b], i) => card(s, 0.6 + i * 4.11, 2.8, 3.91, 2.7, a, b, { num: i + 1, bs: 15, hs: 17, fill: i % 2 ? GRAY : TINT }));
-  takeaway(s, 5.75, "We optimised **which stocks rise**; the contest was decided by **how much we fell**. Mine for the objective that is scored.", 17, 0.7);
+  takeaway(s, 5.75, "We dropped skewness because it only flagged **stocks to avoid**; avoiding danger is what finally paid. Mine for the objective that is scored.", 17, 0.7);
 }
 
 // ---------- 13 Close ----------
@@ -265,7 +265,7 @@ function stat(s, x, y, w, h, big, small, { fill = NAVY, bigColor = WHITE, smallC
   s.addShape(pres.shapes.ISOSCELES_TRIANGLE, { x: 9.6, y: 6.5, w: 2.0, h: 1.0, fill: { color: TEAL }, line: { color: TEAL } });
   s.addShape(pres.shapes.RIGHT_TRIANGLE, { x: 0, y: 6.3, w: 1.2, h: 1.2, fill: { color: NAVY }, line: { color: NAVY } });
   s.addText("Thank you", { x: 0.9, y: 2.2, w: 8, h: 1.2, margin: 0, fontFace: F, fontSize: 48, bold: true, color: NAVY });
-  s.addText("Can we lose less? A little, and mostly by holding less.", { x: 0.9, y: 3.4, w: 8, h: 0.6, margin: 0, fontFace: F, fontSize: 20, color: BODY });
+  s.addText("Can we lose less? A little, and a plain exposure cut gets most of the way.", { x: 0.9, y: 3.4, w: 8, h: 0.6, margin: 0, fontFace: F, fontSize: 20, color: BODY });
   s.addText("Team 07  |  Final Report  |  Data Mining", { x: 0.9, y: 4.2, w: 8, h: 0.5, margin: 0, fontFace: F, fontSize: 18, bold: true, color: TEAL });
   s.addNotes("Thank you.");
 }
