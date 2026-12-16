@@ -6,7 +6,7 @@
 <style>
   @page { size: A4; margin: 12.7mm; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font-family: "Times New Roman", Times, "Noto Serif TC", "PMingLiU", serif; font-size: 10pt; line-height: 1.22; color: #000; margin: 0; }
+  body { font-family: "Times New Roman", Times, "Noto Serif TC", "PMingLiU", serif; font-size: 10pt; line-height: 1.25; color: #000; margin: 0; }
   .head { text-align: center; margin-bottom: 6pt; }
   h1.title { font-size: 15.5pt; font-weight: bold; margin: 0 0 4pt; line-height: 1.2; }
   .authors { font-size: 10pt; margin: 0 0 1pt; }
@@ -14,10 +14,10 @@
   .abstract { margin: 7pt 8mm 8pt; font-size: 9.2pt; text-align: justify; }
   .abstract b { font-style: normal; }
   .cols { column-count: 2; column-gap: 6.5mm; text-align: justify; hyphens: auto; }
+  .refs p { font-size: 8pt; line-height: 1.22; margin: 0 0 1.5pt; padding-left: 1.6em; text-indent: -1.6em; text-align: left; }
   h2 { font-size: 10.5pt; font-weight: bold; margin: 7pt 0 3pt; break-after: avoid; }
   h3 { font-size: 10pt; font-weight: bold; font-style: italic; margin: 5pt 0 2pt; break-after: avoid; }
   p { margin: 0 0 4pt; text-indent: 0; }
-  p + p { text-indent: 1em; }
   figure { margin: 4pt 0 6pt; break-inside: avoid; }
   figure img { width: 100%; display: block; }
   figure.wide { column-span: all; margin: 4pt 0 8pt; }
@@ -44,7 +44,7 @@
 </style>
 </head>
 <body>
-<body>
+
 
 <div class="head">
   <h1 class="title">Can We at Least Lose Less? Factor Mining, an AI Audit and a Safety Gate<br>for a 24-Day Taiwan Equity Fund Contest</h1>
@@ -53,135 +53,197 @@
 </div>
 
 <div class="abstract"><b>Abstract.</b>
-We ran a fully automated fund in E.SUN’s AI fund-manager contest: NT$1 billion of virtual money, 150 Taiwan stocks, 24 trading days, ranked by return alone, with no human allowed to make trades. From price tables, a company graph and news text we found small but real signals. We deployed a four-factor model (F4) that beat a cap-weighted benchmark by 0.71 points per simulated season; part of that edge came from hindsight. A LightGBM model ranked stocks better but earned less after trading costs. During the contest the market fell 15.6%. We finished at −15.52%, 117th of 346, and missed the semifinal. Our AI event layer never proposed a change and altered 0 orders. After the contest we asked whether downside risk can be understood, predicted or managed. A safety gate that stops buying more of the most volatile, most drop-sensitive stocks reduced losses on down days in all three test periods, but did not reliably raise returns. Replaying the contest with the gate from day one gives −14.25%, 1.35 points better (about 89th instead of 117th, still short of the semifinal); a plain cut in stock exposure of the same size gives about 1.22 of those points.</div>
+E.SUN’s AI fund-manager contest asks each team to run a fund fully automatically with an agent: NT$1 billion of virtual money, 150 Taiwan stocks, 24 trading days, ranked by return alone, with no human intervention allowed. To find signals that use only public data and still pay after trading costs, we started from Kakushadze’s (2016) <i>101 Formulaic Alphas</i> and Microsoft Qlib’s Alpha158, added our own Taiwan revenue, institutional-holding and valuation factors, and built 271 candidate factors. A five-step funnel with rules written in advance cut them to four (F4: dividend yield, foreign ownership, 60-day trend, revenue surprise). Over 48 simulated seasons (2020–24), F4 beat a cap-weighted benchmark by 0.71 points per season on average; LightGBM ranked stocks more accurately but traded too much and earned less after costs. A company graph and news text also held signals, but too small to help the strategy. During the contest the market fell 15.6% and we fell with it: −15.52%, 117th of 346, short of the semifinal. Our in-contest diagnosis found that the model had not failed; the target was wrong. We optimized <i>which stocks will rise</i>, but the contest was decided by <i>how much we fell</i>. The AI event layer meant to cover this never proposed a change, and 0 orders were altered. After the contest we therefore asked whether downside risk can be understood, predicted and managed. Season losses were hard to predict in advance and holding more stocks did not help, but the risk could be managed: a safety gate that stops adding to the most volatile, most drop-sensitive stocks reduced losses on down days in all three test periods, though it did not reliably raise returns. Replaying the contest with the gate from day one gives −14.25%, 1.35 points better (about 89th, still short of the semifinal); about 1.22 of those points come from simply holding a proportionally smaller stock position.</div>
 
 <div class="cols">
 
 <h2>1&nbsp;&nbsp;Introduction</h2>
-<p>From 27 Oct to 27 Nov 2026, each team’s agent sent orders every evening for 150 Taiwan stocks. The preliminary round ranked teams by cumulative return, and only the top six student teams advanced. We treated the contest as a knowledge-discovery problem over three kinds of data, and our question changed as results came in. In the first progress report we asked: do public data contain signals that are real and survive trading costs? In the second, after the market had already fallen: why are we losing? In the final phase: <i>if we cannot beat a falling market, can we at least lose less?</i> In short, the signals were real but small, the AI never stepped in, and our best downside fix works mostly by holding less stock.</p>
+<p>E.SUN’s AI fund-manager contest (2026/10/27–11/27) lets each team’s agent place orders every night on 150 Taiwan stocks. The first round ranks teams by cumulative return over 24 days, and the top six student teams advance. The problem is hard in three ways. First, there are hundreds of candidate factors; even if all were useless, luck alone would make a dozen look significant. Second, predicting well is not earning well: fast-moving signals get eaten by trading costs. Third, there is one contest of only 24 days, so a long-run average edge is easily swamped by that period’s market.</p>
+<p>We first wanted to know whether public data alone could yield a signal that pays after costs. Once the contest began the market fell steadily, we fell with it, and the AI layer designed to handle sudden risk never acted. That made us ask: was the model broken, or was “which stocks will rise” simply not what this contest scores? After the contest we asked: <i>if we cannot beat a falling market, can downside risk be understood, predicted and managed so that we lose less?</i></p>
+<p>This paper makes three contributions. We use a funnel with rules written in advance to select Taiwan signals from public factor libraries, and report its limits. We audit a fully automated agent and find why it did not act in the real contest. We test, with test rules written in advance, whether downside risk can be managed, and replay the real contest with the result.</p>
 
-<h2>2&nbsp;&nbsp;Data and Preprocessing</h2>
-<p><b>Sources.</b> Licensed TEJ daily data from 2 Jan 2018 to 14 Oct 2026 (2,136 trading days of prices, financials, foreign ownership and monthly revenue); annual reports, patents and director holdings for the company graph; financial news and exchange notices for text; the contest’s official daily files from 15 Oct; and, for the final phase, daily TWSE margin-trading balances since 2018.</p>
-<p><b>What the data taught us.</b> Five early assumptions turned out to be wrong, and each changed how we prepared the data (Table 1).</p>
+<h2>2&nbsp;&nbsp;Related Work</h2>
+<p><b>Where candidate factors come from.</b> Our candidates come from two public libraries: WorldQuant’s 101 price–volume formulas (Kakushadze, 2016) and Microsoft Qlib’s Alpha158 (Yang et al., 2020). Both contain only price–volume factors, so we added Taiwan monthly revenue, institutional holdings and valuation data, for 271 candidates in total.</p>
+<p><b>More factors, more false ones.</b> The literature gives three lessons. First, the more you test, the more turn out significant by luck, and the usual t-statistic of 2 is no longer enough (Harvey et al., 2016). Second, many factors weaken after publication (McLean &amp; Pontiff, 2016) or cannot be replicated at all (Hou et al., 2020). Third, fast-turnover factors often vanish after trading costs (Novy-Marx &amp; Velikov, 2016). These became the three rules of our funnel: multiple testing, stability across years, and tradability. We also require every surviving factor to have a reason to pay, such as value (Fama &amp; French, 1992), trend (Jegadeesh &amp; Titman, 1993) or revenue surprise (Jegadeesh &amp; Livnat, 2006).</p>
+<p><b>Do more accurate models earn more?</b> Gu et al. (2020) found that tree models and neural networks predict U.S. stock returns better than linear models. We use LightGBM (Ke et al., 2017) to test whether this edge survives Taiwan trading costs.</p>
+<p><b>Data beyond price and volume.</b> Cohen and Frazzini (2008) found that news about customers reaches suppliers slowly; Tetlock (2007) found that pessimistic media tone predicts downward pressure on the market. We redo both lines on Taiwan stocks, with a company graph and with news text.</p>
+<p><b>Should risky stocks be avoided?</b> The literature points both ways. Stocks especially sensitive to market declines earn higher average returns (Ang, Chen, &amp; Xing, 2006). Yet stocks with high idiosyncratic volatility (Ang, Hodrick, et al., 2006) and high β (Frazzini &amp; Pedersen, 2014) earn lower subsequent returns, and scaling exposure by volatility raises the Sharpe ratio (Moreira &amp; Muir, 2017). These studies concern multi-year average returns. Our question is narrower: in a single 24-day contest scored only by rank, does avoiding such stocks help us lose less?</p>
+
+<h2>3&nbsp;&nbsp;Data and Preprocessing</h2>
+<p>We use five kinds of data (Table 1).</p>
 
 <div class="tblock">
-<div class="tcap"><b>Table 1.</b> Five wrong assumptions and what we changed.</div>
+<div class="tcap"><b>Table 1.</b> Data sources.</div>
 <table>
-<thead><tr><th class="l w" style="width:24%">We assumed</th><th class="l w">The data showed</th><th class="l w" style="width:30%">So we</th></tr></thead>
+<thead><tr><th class="l w">Data</th><th class="l w">Period</th><th class="l">Use</th></tr></thead>
 <tbody>
-<tr><td class="l w">Today’s 150 largest stocks represent the past</td><td class="l w">59 of 2018’s top 150 (39%) are not on the 2026 list; rebuilding history cuts the equal-weight return from 26.0% to 12.8% a year</td><td class="l w">Rebuild the universe every 31 July from market caps at that time (148 of the official 150 recovered for 2026)</td></tr>
-<tr><td class="l w">News timestamps are local time</td><td class="l w">They are UTC (median 8-hour offset in 29 matched articles); misdating news inflated an effect by about half in a simulation</td><td class="l w">Convert from UTC; use news only if published before 08:30</td></tr>
-<tr><td class="l w">One article is one event</td><td class="l w">One TSMC September-revenue report became four “events”</td><td class="l w">Merge same stock, type and trading day</td></tr>
-<tr><td class="l w">Supply-chain links cover the market</td><td class="l w">83 of 150 stocks had no neighbour</td><td class="l w">Combine five relations (138 with neighbours in 2024)</td></tr>
-<tr><td class="l w">The best predictor is the best signal</td><td class="l w">Short-term reversal predicted best but replaced 45–83% of its ranking each week</td><td class="l w">Drop factors whose rankings change too fast</td></tr>
+<tr><td class="l w">TEJ daily: prices, financials, foreign ownership, monthly revenue</td><td class="l w">2018/1/2–2026/10/14</td><td class="l">Factors</td></tr>
+<tr><td class="l w">Annual reports, patents, director holdings, input–output tables</td><td class="l w">Reports 2012–2025</td><td class="l">Company graph</td></tr>
+<tr><td class="l w">Financial news (104 stocks), material announcements</td><td class="l w">From 2025/1</td><td class="l">Events</td></tr>
+<tr><td class="l w">Official contest daily files</td><td class="l w">From 2026/10/15</td><td class="l">Live orders</td></tr>
+<tr><td class="l w">TWSE margin balances</td><td class="l w">From 2018</td><td class="l">Final experiments</td></tr>
 </tbody></table>
 </div>
 
-<p><b>Missing and stale values.</b> We exclude stocks listed for fewer than 120 trading days. Monthly revenue counts from its publication date and expires after 75 days without a new month. If a stock misses one factor, we score it on the others as long as they carry at least half of the total weight; days with fewer than 30 eligible stocks are skipped. Every value is used only after it became public: a graph link from the annual-report upload date, director holdings from the 15th of the next month.</p>
-<p><b>Transformation.</b> Each day we rank the stocks on each feature and standardize the ranks (about −1.7 to +1.7), so features on different scales can be combined without outliers dominating. Graph links have a direction and a start date. Each news item becomes an <i>event</i> with four fields: company, first usable day, number, and whether that number is actual or forecast.</p>
-<p><b>Final-phase splits.</b> Earlier research had looked at every year, so none is a clean out-of-sample test. We label the periods honestly: development (2018-08 to 2024), validation (2025, already seen) and evaluation (2026-01 to 2026-10-13, locked). The code only unlocked 2026 when a freeze file matched the committed code, and we ran it once.</p>
-
-<h2>3&nbsp;&nbsp;Methodology</h2>
-<h3>3.1&nbsp;&nbsp;Feature selection: from 271 factors to four</h3>
-<p>We set the statistical thresholds in advance. Two later rules (one factor per family, and “purchasable”) were added after an earlier version failed on 2025–26. The funnel had five steps. (1) Register all 271 candidates and mark whether each has an economic rationale (157 primary, 114 auxiliary). (2) Remove 101 factors with almost no predictive power or with rankings that change too fast (5-day rank autocorrelation below 0.2). (3) Test the daily rank correlation (IC) with 5-day returns using Newey–West errors, with Holm correction (5%) for factors from the literature and Benjamini–Hochberg (10%) for mined ones: 55 remain. (4) Keep one factor per correlated cluster, and only if it adds information beyond those already chosen: about 15 remain. (5) Split 2018–24 into seven yearly blocks; a factor must be chosen, with the same sign, in at least five of the seven reruns that leave one block out. Finally we keep one factor per family, and only if it is <i>purchasable</i>: buying its top 20 stocks must beat the market after costs.</p>
-<p>That last rule mattered. 60-day return skewness (a “lottery” effect) was highly significant, but it was useful only for spotting stocks to <i>avoid</i>. Buying its top stocks lost money after costs, and our fund cannot short. Looking back, we read “useful” too narrowly: a long-only fund can still use such a signal by excluding stocks, which is exactly what our final safety gate does. The four surviving factors (Table 2) are weighted by the size of their mean IC; the live weights were fixed on data up to 2024, and backtests re-estimate them in each training window.</p>
+<p><b>Which stocks.</b> We first backtested with today’s 150 stocks, but 59 (39%) of the 2018 top-150 by market cap are not on the 2026 list. Using today’s list means picking only the survivors. We instead rebuild the universe each year on 7/31 from market caps at the time, and the equal-weighted annual return drops from 26.0% to 12.8%. The rebuilt 2026 universe covers 148 of the 150 official stocks. Stocks listed for fewer than 120 trading days are excluded.</p>
+<p><b>When each record becomes usable.</b> Monthly revenue counts from its release date, graph links from the annual-report upload date, patents from the day after grant, and director holdings from the 15th of the next month. An earlier version used only the news publication date, so a 1 p.m. story was treated as known that morning; this overstated simulated performance by about 50%. We later found that the source’s timestamps were UTC, not Taiwan time (median gap of 8 hours across 29 articles). News is now converted to Taiwan time, and only items published before 08:30 count as usable that day.</p>
+<p><b>Turning news and the graph into features.</b> At first, one news story on TSMC’s September revenue was split into four “events.” We now merge articles with the same stock, type and trading day into one event, recording the company, usable date, number, and whether the number is actual or forecast. For the graph, using supply chains alone left 83 of 150 stocks with no neighbor; combining five relation types, 138 stocks had neighbors in 2024. Every link carries a direction and an effective date.</p>
+<p><b>Transforms and missing values.</b> Each day, stocks are ranked on each feature and the ranks are standardized (about −1.7 to +1.7). This lets features on different scales be added, and extreme values do not dominate. Monthly revenue not updated for 75 days is dropped. When a stock lacks one factor, it is scored on the others, but their weights must sum to at least half. Days with fewer than 30 eligible stocks are skipped.</p>
+<p><b>Data split for the final experiments.</b> The contest and midterm phases had already used every year of data, so no year counts as a clean out-of-sample test. We split the data into three periods (Table 2); data before 2018-08 is used only for warm-up. Code must match the freeze record after commit before the program will open 2026 data.</p>
 
 <div class="tblock">
-<div class="tcap"><b>Table 2.</b> The four deployed factors (F4).</div>
+<div class="tcap"><b>Table 2.</b> Data split for the final experiments.</div>
+<table>
+<thead><tr><th class="l">Period</th><th class="l">Range</th><th class="l">Use</th></tr></thead>
+<tbody>
+<tr><td class="l">Development</td><td class="l">2018-08 to 2024</td><td class="l">Explore, estimate, design</td></tr>
+<tr><td class="l">Validation</td><td class="l">2025</td><td class="l">Seen; one full rehearsal</td></tr>
+<tr><td class="l">Evaluation</td><td class="l">2026-01 to 2026-10-13</td><td class="l">Locked; opened once</td></tr>
+</tbody></table>
+</div>
+
+<h2>4&nbsp;&nbsp;Methodology</h2>
+<h3>4.1&nbsp;&nbsp;Backtest framework</h3>
+<p><b>Portfolio.</b> The engine holds 22 stocks. It starts from market-cap weights and tilts toward high-scoring stocks, within the contest’s weight and cash limits. The benchmark E0 uses the same engine without the tilt: the 22 largest stocks, cap-weighted, with the same rules and costs. We evaluate on non-overlapping 24-day <i>seasons</i> (the contest length), 48 in 2020–24.</p>
+<p><b>No peeking at the future.</b> We use walk-forward testing: the training window grows each year, the model is retrained each year, and a gap is left before each test year.</p>
+<p><b>No tuning to the data.</b> For the model comparisons, the AI prediction test, the 2026 E3 test and the live replay, rules and code were fixed before seeing results. When a design flaw was found, the revised plan had to pass a second independent review before rerunning. Holm correction is applied within each main test. E1, E2, E4, E5 and all attributions are exploratory.</p>
+
+<h3>4.2&nbsp;&nbsp;Feature selection: from 271 factors to 4</h3>
+<p>The funnel has five steps (Fig. 1). (1) Register all 271 candidates and mark whether each has an economic rationale (157 primary, 114 auxiliary). (2) Drop 101 factors with almost no predictive power or ranks that change too fast (5-day rank autocorrelation below 0.2). Short-term reversal, for example, predicts best, but 45–83% of its ranks change every week. (3) Test each factor’s daily rank correlation (IC, with 5-day forward returns) using Newey–West standard errors (Newey &amp; West, 1987), with Holm correction for literature factors (5%; Holm, 1979) and Benjamini–Hochberg for mined factors (10%; Benjamini &amp; Hochberg, 1995). (4) Keep one factor per highly correlated group, and only if it adds information beyond those already chosen. (5) Split 2018–24 into seven yearly blocks; a factor must be selected in at least five, with a consistent sign. Keep one per family, and it must be <i>tradable</i>: buying its top-20 stocks must beat the market after costs.</p>
+
+<figure>
+  <img src="../figures/paper/f12_funnel.png" alt="Feature-selection funnel">
+  <figcaption><b>Figure 1.</b> Feature-selection funnel. The first four steps are statistical thresholds; the fifth requires stability across years, one factor per family, and tradability after costs.</figcaption>
+</figure>
+
+<p>The statistical thresholds were set in advance. “One per family” and “tradable” were added after early versions failed in 2025–26. The 60-day return skewness (the “lottery stock” effect) was removed by the tradability rule: it is highly significant, but it only identifies stocks to <i>avoid</i>. Buying its top-ranked stocks loses money after costs, and we cannot short.</p>
+<p>The four surviving factors (Table 3) are weighted by the size of their mean IC. The trend factor uses 60 days because that is the shortest window that works: in 2018–22, the IC of 5-, 20- and 60-day windows was −0.017, −0.001 and 0.018. Live weights were fixed with data before 2024; in backtests they are re-estimated in each training window.</p>
+
+<div class="tblock">
+<div class="tcap"><b>Table 3.</b> The four live factors (F4).</div>
 <table>
 <thead><tr><th class="l">Factor</th><th class="l w">Definition</th><th>Weight</th></tr></thead>
 <tbody>
 <tr><td>Dividend yield</td><td class="l w">Cash dividend per share ÷ price</td><td>30%</td></tr>
-<tr><td>Foreign holding</td><td class="l w">Share of the company held by foreign investors</td><td>25%</td></tr>
-<tr><td>60-day trend</td><td class="l w">Share of up days minus share of down days over the last 60 days</td><td>24%</td></tr>
-<tr><td>Revenue surprise</td><td class="l w">This month’s year-on-year revenue growth minus its mean over the previous 12 months, ÷ their s.d.</td><td>21%</td></tr>
+<tr><td>Foreign ownership</td><td class="l w">Share of the company held by foreign investors</td><td>25%</td></tr>
+<tr><td>60-day trend</td><td class="l w">Share of up days minus share of down days over 60 days</td><td>24%</td></tr>
+<tr><td>Revenue surprise</td><td class="l w">This month’s revenue growth minus its 12-month mean, divided by its standard deviation</td><td>21%</td></tr>
 </tbody></table>
 </div>
 
-<p><b>Portfolio.</b> The engine holds 22 stocks. It starts from market-cap weights and tilts them toward high scores, within the contest’s weight and cash limits. Our benchmark E0 is the same engine without the tilt: the 22 largest stocks, cap-weighted, with the same rules and costs. We evaluate on non-overlapping 24-day <i>seasons</i>, the length of the contest (48 seasons in 2020–24).</p>
-<h3>3.2&nbsp;&nbsp;Machine-learning challengers</h3>
-<p>We trained LightGBM on 235 factors to score stocks directly. The training window starts in Aug 2018 and grows each year; the model is retrained for each test year from 2020 to 2024, with a 21-day gap so no label overlaps the test year. We also tried an average of LightGBM and F4 (ensemble), a slower LightGBM (20-day labels and smoothed scores to trade less), weights that favour recent years, and LightGBM as a trade-timing layer compared against random timing. To measure how much F4 owed to hindsight, we also re-ran the whole funnel each year using only past data. We fixed each comparison before looking at its results.</p>
-<h3>3.3&nbsp;&nbsp;Graph mining</h3>
-<p>Nodes are companies. Links are five dated public relations: customers named in annual reports, business groups (shared directors), similar patents, similar business descriptions, and industry input–output links. A stock’s graph feature is its neighbours’ recent return above the market. For example, if a supplier’s main customer beat the market by 3% over the last five days, the supplier gets +3% (averaged over its customers). We tested these features against next-5-day returns, controlling for the stock’s own and its industry’s momentum, with a permutation test. The graph study used the 150 contest stocks, chosen by July 2026 market cap, so it carries the survivorship bias in Table 1.</p>
-<h3>3.4&nbsp;&nbsp;Text mining</h3>
-<p>Each article is linked to a company and a number. Our first parser failed on a real headline: “TSMC September revenue rises 54%, benefiting supplier X” was filed under X, and X was given the 54% growth. The fix reads numbers only after the target company is first named, and gives no number to articles that never name it. For each event type (monthly revenue news, and the exchange’s attention and disposition notices) we measured 5-day abnormal returns against random days.</p>
-<h3>3.5&nbsp;&nbsp;The live system</h3>
-<p>Every evening: official data → F4 scores → rules set every share count → an AI event layer (Claude) reads announcements for 40 candidates and may only <i>pause a buy or trim a holding</i>, and only with an official document as evidence → an AI text layer writes the rationale without changing any number → automatic checks → submission. All 17 audited runs (to 17 Nov) used the same frozen code, and no human edited an order.</p>
-<h3>3.6&nbsp;&nbsp;Mid-contest diagnosis (data to 16 Nov)</h3>
-<p>We wrote each decision rule before seeing the results. We compared performance with E0 and measured market sensitivity (β); we audited every AI decision against the orders actually sent; and we tested, with the rules removed, whether Claude Sonnet could predict the direction of 1,053 stock events, scored by the return spread between its “up” and “down” calls, with outcomes A–D defined in advance.</p>
-<h3>3.7&nbsp;&nbsp;Final-phase experiments</h3>
-<p><b>Capture.</b> If the benchmark loses 10% in total over its down days and our strategy loses 8% over the same days, our down-capture C<sup>−</sup> is 0.80. Up-capture C<sup>+</sup> is the same on up days. Lower C<sup>−</sup> is better. ΔC<sup>−</sup> is how much a change lowers C<sup>−</sup> compared with F4.</p>
-<ul class="tight">
-<li><b>E1 Understand:</b> does each factor earn returns or avoid losses? We correlate 12 pre-chosen factors with the 24-day return and with a <i>safety</i> label (the stock’s mean return on days E0 fell), before and after controlling for size and β.</li>
-<li><b>E2 Predict:</b> can market stress before a season (share of stocks below their 20-day average; share with net foreign selling) forecast the next 24 days’ losses better than volatility alone?</li>
-<li><b>E3 Manage (main test):</b> <span class="hl">P1 safety gate</span>: never buy more of the 20% least-safe stocks (score: half 60-day volatility, half down-market β); stocks already held may stay. P2: drop the foreign-holding factor. Controls: C1 a 15% cash target, C2 a low-β filter. Moving-block bootstrap (10-day blocks), one-sided, Holm across P1 and P2, α = 0.10. Seasons here start back to back, so 2020–24 has 50.</li>
-<li><b>E4 Hold, E5 Diversify</b> (teammate), <b>A Live risk</b>: holding the first portfolio instead of re-scoring daily; how many independent stocks our 22 holdings amount to on big-move days; the first 15 live days against every development season.</li>
-<li><b>Live replay</b>: rebuild the contest from the official data with our own engine, check that it reproduces the real orders, then add the P1 gate from day 1. The plan was fixed before the single run.</li>
-</ul>
-<h3>3.8&nbsp;&nbsp;Evaluation principles</h3>
-<p>Two safeguards. Walk-forward testing (growing windows, yearly retraining, gaps before each test year) prevents look-ahead leakage. Fixing each rule and its code before opening the results (model rounds, the AI prediction test, the 2026 E3 test, the replay) limits our own tuning to the data. Holm correction applies within each main test. When we found a design flaw, a revised plan went through a second independent review before we re-ran. E1, E2, E4, E5 and all attributions are exploratory.</p>
+<h3>4.3&nbsp;&nbsp;Machine-learning challengers</h3>
+<p>We train LightGBM (Ke et al., 2017) on 235 factors to score stocks directly. The training window starts in August 2018 and grows each year; the model is retrained for each test year from 2020 to 2024, with a 21-day gap so labels do not overlap the test year. Table 4 lists the six versions compared with F4.</p>
 
-<h2>4&nbsp;&nbsp;Results</h2>
-<h3>4.1&nbsp;&nbsp;Final standing</h3>
-<p>Our fund ended at <b>−15.52%</b>, <b>117th of 346</b> (95th among student teams), and <b>did not reach the semifinal</b>. Our benchmark E0 lost 15.62%, so we did almost exactly what the market did. The TAIEX fell 14.62%, but it covers about a thousand stocks outside the contest and excludes dividends, so E0 is the fair comparison. Even the winner lost 8.39% (Fig. 1).</p>
+<div class="tblock">
+<div class="tcap"><b>Table 4.</b> Versions compared with F4.</div>
+<table>
+<thead><tr><th class="l">Version</th><th class="l w">Method</th><th class="l w">Question</th></tr></thead>
+<tbody>
+<tr><td class="l">LightGBM</td><td class="l w">Scores from 235 factors</td><td class="l w">Better than F4?</td></tr>
+<tr><td class="l">Ensemble</td><td class="l w">Mean of LightGBM and F4 scores</td><td class="l w">Better combined?</td></tr>
+<tr><td class="l">Slow LightGBM</td><td class="l w">20-day label, smoothed scores</td><td class="l w">Does less turnover help?</td></tr>
+<tr><td class="l">Recency-weighted</td><td class="l w">Recent data weighted more</td><td class="l w">Does recent data matter more?</td></tr>
+<tr><td class="l">Timing layer</td><td class="l w">F4 picks, LightGBM times trades</td><td class="l w">Can it time trades? (vs random delay)</td></tr>
+<tr><td class="l">Yearly funnel</td><td class="l w">Reselect factors yearly from past data</td><td class="l w">How much of F4 is hindsight?</td></tr>
+</tbody></table>
+</div>
+
+<h3>4.4&nbsp;&nbsp;Graph mining</h3>
+<p>Nodes are companies; links are five kinds of dated public relations: customers named in annual reports, business groups (shared directors), similar patents, similar business descriptions, and industry input–output. A stock’s graph feature is its neighbors’ recent return above the market. For example, if a supplier’s main customers beat the market by 3% over the past five days, the supplier gets +3% (averaged over all customers). We use these features to predict 5-day forward returns, controlling for the stock’s own and its industry’s momentum, with permutation tests. The sample is the 150 stocks chosen by July 2026 market cap, so it carries the survivorship bias noted in Section 3.</p>
+
+<h3>4.5&nbsp;&nbsp;Text mining</h3>
+<p>Each article must be matched to one company and one number. The first parser failed on a real headline: “TSMC September revenue up 54%, supplier X benefits” was assigned to X, which then received 54% growth. The fix: read only numbers after the target company’s first mention, and give no number to articles that never mention the target. For each event type (monthly-revenue news, exchange attention and disposition notices), an event study measures 5-day abnormal returns against random dates.</p>
+
+<h3>4.6&nbsp;&nbsp;Live system and AI event layer</h3>
+<p>Each night: official data → F4 scores → rules set shares per stock → AI event-layer review → AI text layer writes the rationale (it cannot change any number) → automatic checks → submit. All 17 audited submissions (through 11/17) used the same frozen code, and no human changed any order.</p>
+<p><b>Why an event layer.</b> F4 sees only numbers updated daily or monthly; it cannot see sudden company events such as restatements or trading halts. These appear first in announcements and news. The event layer has Claude read, each night, the evidence on F4’s top 40 candidates (holdings and stocks to buy). Evidence is of two kinds: official material announcements and exchange disposition/attention notices, and news from CNA and Anue.</p>
+<p><b>What it may do.</b> Only two things. It may <i>pause buying</i>, up to 3 stocks per day, based on news or announcements. It may <i>reduce or exit</i> holdings only, and only with an official announcement confirming one of six severe events: restatement, qualified or adverse audit opinion, major litigation or sanction, major forecast cut, operational disruption, or halt/delisting risk. News alone cannot trigger a reduction. It cannot swap stocks or set share counts. The program takes only its stock code, action and verbatim quote; share counts are always computed by rules. A restriction lasts 10 trading days, with at most 5 stocks at once. If the AI plan fails the automatic checks, the program falls back to pure F4 by a preset rule.</p>
+<p><b>Why so narrow.</b> The contest forbids human intervention, so nobody can stop an AI mistake before submission. We therefore let it do only things whose mistakes are cheap: pausing a buy at worst means buying a few stocks less, and reductions require an official document so the AI cannot sell on news or hallucination.</p>
+
+<h3>4.7&nbsp;&nbsp;In-contest diagnosis (data through 11/16)</h3>
+<p>We did three things: (1) compared performance with E0 and measured market sensitivity (β); (2) traced each candidate × day from “any evidence” to “any order change,” and matched AI decisions against submitted orders one by one; (3) tested a less restricted AI: Claude Sonnet predicted the direction of 1,053 stock events, scored by the return gap between stocks it called “up” and “down,” with four outcomes A–D defined in advance.</p>
+
+<h3>4.8&nbsp;&nbsp;Final experiments</h3>
+<p>The post-contest question has three steps—understand, predict, manage—plus two supplementary experiments (Table 5).</p>
+
+<div class="tblock">
+<div class="tcap"><b>Table 5.</b> Final experiments.</div>
+<table>
+<thead><tr><th class="l">Exp.</th><th class="l w">Question</th><th class="l w">Measure</th></tr></thead>
+<tbody>
+<tr><td class="l">E1 Understand</td><td class="l w">Do factors earn returns or avoid losses?</td><td class="l w">Return IC and safety IC</td></tr>
+<tr><td class="l">E2 Predict</td><td class="l w">Does pre-season market stress predict losses?</td><td class="l w">Out-of-sample R² gain</td></tr>
+<tr><td class="l">E3 Manage</td><td class="l w">Can a rule change cut losses? (main test)</td><td class="l w">ΔC<sup>−</sup></td></tr>
+<tr><td class="l">E4 Hold</td><td class="l w">Is it better not to rescore daily?</td><td class="l w">Per-season return gap</td></tr>
+<tr><td class="l">E5 Diversify</td><td class="l w">On big-move days, 22 stocks act like how many?</td><td class="l w">Effective independent stocks</td></tr>
+<tr><td class="l">A Live</td><td class="l w">How unusual were the first 15 live days?</td><td class="l w">Percentile among dev seasons</td></tr>
+</tbody></table>
+</div>
+
+<p><b>E1, E2.</b> Safety IC is the correlation between a factor and the stock’s mean return on days E0 fell. E1 uses 12 factors chosen in advance and compares results before and after controlling for size and β. E2’s market stress is the share of stocks below their 20-day average and the share with net foreign selling; the R² gain is relative to a volatility-only model. E5 was done by a teammate.</p>
+<p><b>E3.</b> If the benchmark loses 10% in total over all down days and we lose 8% on those same days, our downside capture C<sup>−</sup> is 0.80; lower is better. ΔC<sup>−</sup> is how much a change lowers C<sup>−</sup> relative to F4. There are two main changes: <span class="hl">P1, the safety gate</span>, stops adding to the least safe 20% of stocks (existing holdings may be kept), with a safety score that is half 60-day volatility and half down-market β; and P2, removing the foreign-ownership factor. Controls are C1 (15% target cash) and C2 (a low-β screen). The test uses a moving-block bootstrap (10-day blocks), one-sided, with Holm correction across P1 and P2, α = 0.10. E3 seasons run end to end, giving 50 in 2020–24.</p>
+<p><b>Live replay.</b> We rebuild the contest with official data and our engine, first confirm that it reproduces the real orders, then add the P1 gate from day 1. The plan was fixed before its single run.</p>
+
+<h2>5&nbsp;&nbsp;Results</h2>
+<h3>5.1&nbsp;&nbsp;Final standing</h3>
+<p>The fund ended at <b>−15.52%</b>, <b>117th of 346</b> (95th among students), and <b>missed the semifinal</b>. Benchmark E0 lost 15.62%, so we essentially tracked the market. The TAIEX fell 14.62%, but it includes about a thousand stocks outside the contest and excludes dividends, so the fair comparison is E0. Even the winner lost 8.39% (Fig. 2).</p>
 
 <figure>
   <img src="leaderboard_crop.png" alt="Final leaderboard">
-  <figcaption><b>Figure 1.</b> Final public leaderboard (27 Nov 2026). Our team, TEAM_11586 (highlighted), ranked 117th at −15.52%, NAV NT$844.84 million (team-name column cropped).</figcaption>
+  <figcaption><b>Figure 2.</b> Final public leaderboard (2026/11/27). We are TEAM_11586 (marked), 117th, −15.52%, net asset value NT$844.84 million (team-name column cropped).</figcaption>
 </figure>
 
-<h3>4.2&nbsp;&nbsp;Before the contest: a small, real edge</h3>
-<p>Over 48 simulated seasons (2020–24), F4 beat E0 by <b>0.71 points per season</b> (95% CI 0.43–1.15). Table 3 shows why we chose it over models that predict better. LightGBM ranked stocks slightly better, but its ranking changed every day, so it traded 4.4 times as much and kept only a fifth of F4’s return. The ensemble had the <i>best</i> ranking of all (IC 0.064) and still earned less than F4. Better prediction did not give a better portfolio. The slower LightGBM traded about as little as F4 and earned 0.86 points a season more than the fast one: enough to match the benchmark, not F4. So turnover explains much of the gap, but not all of it. Even before costs, LightGBM earned 1.96% against F4’s 2.24%. Recency weighting did not help, and the timing layer did no better than random timing.</p>
-
-<div class="tblock">
-<div class="tcap"><b>Table 3.</b> Ranking quality vs portfolio result, 48 seasons, 2020–24. IC = mean rank correlation with 5-day returns; AC = 5-day rank autocorrelation; turnover and cost are per season; Net = mean season return after costs.</div>
-<table>
-<thead><tr><th>Model</th><th>IC</th><th>AC</th><th>Turnover</th><th>Cost</th><th>Net</th></tr></thead>
-<tbody>
-<tr><td><b>F4</b></td><td>.051</td><td>.96</td><td>1.35</td><td>0.25%</td><td><b>1.99%</b></td></tr>
-<tr><td>LightGBM</td><td>.055</td><td>.55</td><td>5.89</td><td>1.58%</td><td>0.38%</td></tr>
-<tr><td>Ensemble (F4 + LightGBM)</td><td><b>.064</b></td><td>.80</td><td>3.35</td><td>0.84%</td><td>1.38%</td></tr>
-<tr><td>Slower LightGBM (20-day)</td><td>—</td><td>—</td><td>1.53</td><td>0.30%</td><td>1.24%</td></tr>
-<tr><td>Funnel re-run yearly</td><td>.037</td><td>.95</td><td>1.30</td><td>0.23%</td><td>1.53%</td></tr>
-<tr><td>E0 benchmark</td><td>—</td><td>—</td><td>0.99</td><td>0.14%</td><td>1.28%</td></tr>
-</tbody></table>
-<div class="tnote">The slower model uses 20-day labels, so its IC is not comparable.</div>
-</div>
-
-<p><b>Some of F4’s edge is hindsight.</b> F4 was chosen using all of 2018–24, which includes the test seasons. When we re-ran the funnel each year with past data only (Fig. 2), it chose nothing in 2020, only foreign holding in 2021, and a different set every year after. Its edge over E0 fell from 0.71 to 0.25 points (Holm <i>p</i> = 0.085, above our 5% bar). The early years had little training data, which explains part of this, but part of F4’s edge is hindsight.</p>
+<h3>5.2&nbsp;&nbsp;Backtests: answering Table 4</h3>
+<p>Over 48 simulated seasons (2020–24), F4 beat E0 by <b>0.71 points per season</b> on average (95% CI 0.43–1.15). <b>The most accurate ranker did not earn the most</b> (Fig. 3). LightGBM ranked slightly better than F4 but turned over 4.4 times as much, and its net return was only a fifth of F4’s. The ensemble ranked best (IC 0.064) but still earned less than F4. Turnover explains most of the gap but not all: slow LightGBM, with turnover close to F4’s (1.53), earned 1.24% net per season, 0.86 points more than the fast version—enough to catch the benchmark but not F4. Even before costs, LightGBM earned 1.96% against F4’s 2.24%. Recency weighting did not help, and the timing layer did no better than random delay.</p>
 
 <figure>
-  <img src="../figures/paper/f11_wf.png" alt="Walk-forward selection">
-  <figcaption><b>Figure 2.</b> Factors chosen when the funnel is re-run each year on past data only (blue), against the deployed F4 (black, chosen on data to 2024). No factor is chosen every year.</figcaption>
+  <img src="../figures/paper/f13_models.png" alt="Ranking accuracy and return">
+  <figcaption><b>Figure 3.</b> Ranking accuracy versus net return after costs, 48 seasons in 2020–24. Dot size is turnover per season; the dashed line is E0. Slow LightGBM uses a 20-day label, so its IC is not comparable and it is not plotted.</figcaption>
 </figure>
 
-<p><b>Were the four factors reasonable?</b> Yes. For the trend factor, 60 days is the shortest window that works: over 2018–22 its IC with 5-day returns is −0.017 for a 5-day window (short-term reversal), −0.001 for 20 days and 0.018 for 60 days. In 2025–26 the 20-day version did slightly better (0.012 vs 0.006), but both are within noise. Removing any one factor lowered the backtest by only 0.07–0.15 points a season, so no single factor carries F4. In the contest, dividend yield (+0.32) and trend (+0.28) pointed the right way; foreign holding (−0.07) and revenue surprise (−0.08) pointed the wrong way. The real weakness was not the choice of factors: none of them measured downside risk.</p>
+<p><b>Part of F4’s edge is hindsight.</b> F4 was chosen with all 2018–24 data, so the test seasons had already been seen. If the funnel is rerun each year using only past data, it selects nothing in 2020, only foreign ownership in 2021, and something different every year after. The edge shrinks from 0.71 to 0.25 points (Holm <i>p</i> = 0.085, missing the 5% threshold). Less early training data is part of the reason, but part of F4’s edge does come from hindsight. <b>F4 does not rest on one factor:</b> dropping any one factor costs only 0.07–0.15 points per season.</p>
 
-<p><b>Graph and text.</b> A customer’s return weakly predicts its supplier’s return. The five-day customer feature passed our pre-registered test (slope 0.0163, t = 3.52); the one-day (0.0061, t = 1.95) and 20-day (0.0037) versions did not, which suggests news spreads along the supply chain within a week. This is a prediction, not proof of cause: we proposed the five-day window after seeing the one-day result, and with annual reports back to 2012 the slope shrank to 0.0117, below our threshold for 60 graph tests. Adding graph features to F4 did not raise returns, so they stayed in research. In text, revenue news had no effect. After attention and disposition notices, stocks lagged by 0.83% over 5 days (489 events; <i>p</i> = 0.002, below the 12-test Bonferroni level of 0.0042). But the exchange issues these notices <i>because</i> trading was already abnormal, so the drop may be a price reversal rather than news. We used them as a risk flag, not a trading signal.</p>
+<h3>5.3&nbsp;&nbsp;Graph and text mining</h3>
+<p><b>Graph mining.</b> Customer returns weakly predict supplier returns (Fig. 4a). Only the 5-day window passed the preregistered test (slope 0.0163, t = 3.52); the 1-day and 20-day windows did not, suggesting news spreads along the supply chain within about a week. This is prediction, not causation, and the 5-day window was proposed after seeing the 1-day result. Extending the annual reports back to 2012 shrinks the slope to 0.0117, which fails our threshold for 60 graph tests. Adding graph features to F4 did not raise returns, so they stayed in research.</p>
+<p><b>Text mining.</b> Monthly-revenue news had no effect. Of seven types of exchange notices, only attention and disposition notices were followed by clearly lagging prices (Fig. 4b): −0.83% on average over 5 days (489 events; <i>p</i> = 0.002, below the Bonferroni threshold of 0.0042 for 12 tests). But the exchange issues these notices <i>because</i> trading is already abnormal, so the drop may be a price reversal rather than information from the notice. We treat it as a risk flag, not a trading signal.</p>
 
-<h3>4.3&nbsp;&nbsp;During the contest: we fell with the market, and the AI never acted</h3>
-<p><b>Performance.</b> By 16 Nov we were at −12.51% and E0 at −11.97%: a gap of 0.54 points, well within the normal backtest range. The model did not fail. The surprise was exposure. Our portfolio moved 0.86% for every 1% move in the benchmark (90% CI 0.83–0.90), against 1.14% in the backtest, so we fell behind on up days and gained on down days. Almost all of our gap to the 50th team came from five big down days.</p>
-<p><b>AI audit.</b> In the 12 days the AI layer worked, it reviewed 480 candidate stock-days: 407 had new evidence, 107 had official documents, and the AI wrote 40 assessments. It found nothing serious enough to pause a buy, and no official document reported the kind of major event that allows a trim. Result: 0 proposals, and <b>0 orders changed</b> in 17 audited runs. From 12 Nov the layer broke (a time-out, then the API quota ran out), and the system ran on rules alone. A teammate’s version in which the AI picked every stock trailed the rules by 2.4 points in backtest, 2.1 of them from trading costs.</p>
-<p><b>Would a freer AI help?</b> No evidence that it would. Asked to predict stock events, the AI’s “up” calls beat its “down” calls by only 0.15% a day (90% CI −0.40 to +0.68, <i>p</i> = 0.31, 683 predictions), and by 0.00% after adjusting for industry. By our rule set in advance, this is outcome D: inconclusive. So we did not loosen the rules. Hiding company names did not help, because the AI still recognised 33 of 50 hidden firms. When it read market news to set cash levels, it was right 2 times out of 9. Even perfect foresight of down days, with cash at the maximum, would save only about 5 points.</p>
-<p><b>What this changed.</b> We had optimised for <i>which stocks rise</i>. The contest was decided by <i>how far we fell</i>. Our rules had no idea of downside risk, and the AI layer was too limited to add one.</p>
+<figure>
+  <img src="../figures/paper/f14_graph_text.png" alt="Graph and text mining">
+  <figcaption><b>Figure 4.</b> (a) Slope of customers’ past returns on suppliers’ 5-day forward returns (95% CI); black is the only window that passed the preregistered test. (b) 5-day excess returns after seven types of exchange notices; vermilion is the only type that passed the Bonferroni threshold.</figcaption>
+</figure>
 
-<h3>4.4&nbsp;&nbsp;After the contest: understand, predict, manage</h3>
-<p><b>E1 Understand.</b> Fig. 3 places each F4 factor on two axes: does it pick winners (return IC), and do its stocks hold up when the market falls (safety IC: correlation with the stock’s mean return on days E0 fell)? Dividend yield is defensive: safety IC 0.122, and still 0.067 after controlling for size and β. Foreign holding looked dangerous in falls (−0.099, t = −8.6), but after controlling for size and β the effect disappears (−0.004, t = −0.3), while its return IC stays (0.045). Its apparent risk came from size and β, so dropping it (P2) was a weaker idea than it first looked. The strongest warning signs are market β (−0.343 for 120-day β) and volatility (−0.273 for 60-day volatility, which the gate uses).</p>
+<h3>5.4&nbsp;&nbsp;During the contest: falling with the market, the AI never acted</h3>
+<p><b>Performance.</b> By 11/16 we were at −12.51% and E0 at −11.97%, a gap of only 0.54 points, within the normal backtest range. The factors had not failed either: during the contest, the rank correlation with returns was +0.32 for dividend yield and +0.28 for trend, and −0.07 and −0.08 for foreign ownership and revenue surprise. The surprise was market sensitivity: for each 1% move in the benchmark we moved only 0.86% (90% CI 0.83–0.90), versus 1.14% in backtests. So we lagged on up days and lost less on down days. Our 5.4-point gap to 50th place came almost entirely from five big down days: on each of them we lost less than E0, but the leading teams lost even less.</p>
+<p><b>The AI read a lot, but nothing fell within what it was authorized to handle.</b> On the 12 days the AI layer worked normally, 407 of 480 candidate × days had new evidence and 107 had official documents (Fig. 5). But nearly all of those documents were routine notices such as equipment purchases or capital injections into subsidiaries; none belonged to the six severe-event types, so it had no grounds to reduce any holding. The news it found worrying, such as a research note on weakening demand for phone chips, came from news and could only pause buying. It wrote 40 assessments and judged 5 mildly negative, but none severe enough. The result: 0 proposals, and across 17 audited submissions <b>0 orders were changed</b>. On day one it read 12 documents on Unimicron and 11 on Nan Ya Plastics—the two stocks the safety gate later blocked. Both were then stocks to buy; it could have paused them but judged the news not severe enough.</p>
+<p><b>The risk it was authorized to handle did not occur.</b> It was authorized for documented company events; what the contest brought was the whole market falling together. <b>Not acting did not cost us either:</b> stocks the AI assessed had 5-day abnormal returns about 1.9 points higher than other candidates on the same day (only 11 days; descriptive only). From 11/12 the AI layer failed—first timeouts, then an exhausted API quota—and the system ran on rules alone.</p>
+
+<figure>
+  <img src="../figures/paper/f15_ai_audit.png" alt="AI audit funnel">
+  <figcaption><b>Figure 5.</b> Audit funnel of the AI event layer (12 normal days × 40 candidates). The AI read data every day, but no order changed because of it.</figcaption>
+</figure>
+
+<p><b>No evidence that a freer AI would do better.</b> We had the AI predict stock events. Stocks it called “up” beat those it called “down” by only 0.15% per day (90% CI −0.40 to +0.68, <i>p</i> = 0.31, 683 scorable predictions), and 0.00% after industry adjustment. By the rules set in advance this is outcome D, inconclusive, so we did not loosen the AI. We also planned a version with company names masked, but the AI still recognized 33 of 50 masked companies, so by our rules it was not run. Letting the AI read market news to set the cash level, it was right on only 2 of the 9 days it took a view. Even perfect foresight of down days with cash at its cap would have saved only about 5 points. A teammate’s “AI picks all stocks” version trailed the rules by 2.4 points in backtests, 2.1 of them trading costs.</p>
+<p><b>This changed our understanding.</b> We optimized <i>which stocks will rise</i>, but the contest was decided by <i>how much we fell</i>. The rules had no notion of downside risk, and the AI layer was too restricted to fill that gap.</p>
+
+<h3>5.5&nbsp;&nbsp;After the contest: understanding, predicting and managing downside risk</h3>
+<p><b>E1 Understand.</b> Fig. 6 places each F4 factor on two axes: whether it picks winners (return IC) and whether its stocks hold up when the market falls (safety IC). Dividend yield is defensive: safety IC 0.122, still 0.067 after controlling for size and β. Foreign ownership looks dangerous in down markets (−0.099, t = −8.6), but the effect vanishes after controlling for size and β (−0.004, t = −0.3), while its return IC remains (0.045); so removing it (P2) is less useful than it first seemed. The strongest warnings are market β (120-day β −0.343) and volatility (60-day volatility −0.273), which are what the safety gate uses.</p>
 
 <figure>
   <img src="../figures/paper/f03_e1.png" alt="E1 factor roles">
-  <figcaption><b>Figure 3.</b> Return IC vs safety IC of the F4 factors, before (grey) and after (filled) controlling for size and β. Foreign holding (vermilion) moves from “dangerous” to neutral: size and β explain its apparent risk.</figcaption>
+  <figcaption><b>Figure 6.</b> Return IC and safety IC of the F4 factors, before (grey) and after (filled) controlling for size and β. Foreign ownership (vermilion) moves from “dangerous” to neutral: its apparent risk is explained by size and β.</figcaption>
 </figure>
 
-<p><b>E2 Predict.</b> The stress score improved the forecast in only one of three periods (R² change −0.057 in development, +0.044 in 2025, −0.070 in 2026). Margin balance added −0.008, +0.027 and +0.205; the large 2026 gain comes from only 163 days and never appeared before. <i>We found no reliable early warning.</i> <b>E5 Diversify.</b> On big-move days our 22 holdings behaved like <b>about two independent stocks</b> (1.7 on down days, 2.0 on up days), compared with 12.3 on calm days (Fig. 4). Part of this is built in, because big-move days are the days when everything moves together, but down days were no worse than up days (difference +0.004, 90% CI −0.020 to +0.026). On the days that matter, holding more names gives little protection. Stocks the gate blocks fell 1.42 times as much as E0 (others 0.84), but also rose 1.13 times as much (others 0.67). <b>E4 Hold.</b> Keeping the first portfolio instead of re-scoring daily gave no consistent benefit (+0.01, +0.14 and −0.54 points a season).</p>
+<p><b>E2 Predict.</b> Pre-season market stress improved prediction in only one of three periods (Fig. 7). Margin balances contributed a lot in 2026, but from only 163 days, and that had never happened before. We found no reliable early warning, so downside risk can only be managed all the time, not timed.</p>
 
 <figure>
-  <img src="../figures/paper/f05_e5.png" alt="E5 effective number of stocks">
-  <figcaption><b>Figure 4.</b> How many independent stocks our 22 holdings amount to, by type of day (development 2020–24 and 2025).</figcaption>
+  <img src="../figures/paper/f04_e2.png" alt="E2 market stress">
+  <figcaption><b>Figure 7.</b> Out-of-sample R² gain (percentage points) from adding the market-stress score (black) and margin balances (grey), by period.</figcaption>
 </figure>
 
+<p><b>E3 Manage.</b> Both changes lowered downside capture in every period (Table 6), but neither reliably raised returns. In 2026 the gate lowered downside capture in all 7 seasons but beat F4’s return in only 3. The two work differently (Fig. 8). P2 acts like holding more cash: what it saves on down days it gives up on up days, at a cost of 2.5 points per season in 2026. P1 lies <i>above</i> this “cash line” in the development period and 2026: it saves more on down days than it gives up on up days. In 2026 P1 raised C<sup>+</sup>−C<sup>−</sup> from 0.022 to 0.058 at a cost of 0.19 points per season. 2025 showed no improvement. We set a 0.10 cut in advance as “useful”; the 2026 estimate of 0.119 exceeds it, but the interval also includes smaller effects.</p>
+
 <div class="tblock">
-<div class="tcap"><b>Table 4.</b> E3: reduction in down-capture compared with F4 (ΔC<sup>−</sup>, positive = better), with 90% bootstrap interval and Holm-adjusted one-sided <i>p</i>; number of seasons with lower down-capture · higher return than F4 (development 50, 2025 10, 2026 7); and mean return difference per season (points). The main test is 2026.</div>
+<div class="tcap"><b>Table 6.</b> E3: reduction in downside capture versus F4 (ΔC<sup>−</sup>, positive = better), 90% bootstrap interval, Holm-adjusted one-sided <i>p</i>; seasons with lower downside capture · higher return than F4 (development 50, 2025 10, 2026 7); mean return difference per season (points). The main test is 2026.</div>
 <table>
 <thead><tr><th>Period</th><th class="l"></th><th>ΔC<sup>−</sup></th><th>90% CI</th><th>Holm <i>p</i></th><th>Seasons<br>C<sup>−</sup>↓ / ret↑</th><th>Δret</th></tr></thead>
 <tbody>
@@ -192,53 +254,80 @@ We ran a fully automated fund in E.SUN’s AI fund-manager contest: NT$1 billion
 <tr><td>2026</td><td class="l">P1</td><td>0.119</td><td>[0.069, 0.166]</td><td>0.0002</td><td>7 · 3</td><td>−0.19</td></tr>
 <tr><td></td><td class="l">P2</td><td>0.162</td><td>[0.126, 0.192]</td><td>0.0002</td><td>7 · 3</td><td>−2.49</td></tr>
 </tbody></table>
-<div class="tnote">Controls in 2026: C1 15% cash target ΔC<sup>−</sup> 0.049 (actual mean cash 7.7%), Δret −0.50; C2 low-β filter 0.322, Δret −2.79. A <i>p</i> of 0.0002 is the smallest possible with 10,000 draws.</div>
+<div class="tnote">2026 controls: C1 15% target cash ΔC<sup>−</sup> 0.049 (actual mean cash only 7.7%), Δret −0.50; C2 low-β screen 0.322, Δret −2.79. <i>p</i> = 0.0002 is the smallest value attainable with 10,000 resamples.</div>
 </div>
-
-<p><b>E3 Manage.</b> Both changes lowered down-capture in every period (Table 4), but neither reliably raised returns. In 2026 the gate lowered down-capture in all 7 seasons but beat F4 in only 3. The two changes work differently (Fig. 5). P2 simply behaves like holding more cash: it gives up as much on up days as it saves on down days, and cost 2.5 points a season in 2026. P1 lies <i>above</i> that cash line in development and 2026, saving more on down days than it gives up on up days: in 2026 its C<sup>+</sup>−C<sup>−</sup> rose from 0.022 to 0.058, at a cost of 0.19 points a season. In 2025 it did not improve. We had set 0.10 in advance as a useful reduction; the 2026 estimate of 0.119 clears it, though the interval also allows smaller effects.</p>
 
 <figure class="wide">
   <img src="../figures/paper/f06_e3.png" alt="E3 capture plot" style="width:92%;margin:0 auto;">
-  <figcaption><b>Figure 5.</b> Up-capture vs down-capture in each period. The dotted line is F4 mixed with cash; points above it save more on down days than they give up on up days. The safety gate P1 (vermilion) is above the line in development and 2026 and on it in 2025.</figcaption>
+  <figcaption><b>Figure 8.</b> Upside capture versus downside capture by period. The dashed line is F4 mixed with cash; points above it save more on down days than they give up on up days. The safety gate P1 (vermilion) lies above the line in the development period and 2026, and on it in 2025.</figcaption>
 </figure>
 
-<p><b>A Live risk.</b> In the first 15 contest days E0 fell 12.0%, worse than the first 15 days of any development season (worst −8.3%). Our down-capture (0.918) was normal for F4, but our up-capture (0.810) was at the 6th percentile. The contest was an unusually bad draw, not a sign that the model broke.</p>
-
-<h3>4.5&nbsp;&nbsp;Replay: the real contest with the gate</h3>
-<p><b>Fidelity.</b> Rebuilding each evening from the saved inputs reproduced the saved orders for all 15 trading days to 16 Nov exactly. The platform later revised one fill price, so holdings differ by a few lots: daily NAV differs by at most 0.016 points, and the replayed F4 ends at −15.60% against −15.52% on the leaderboard. The last nine days use official data downloaded after the contest, with monthly revenue as known on 16 Nov.</p>
-<p><b>Result.</b> With the gate from day 1 the fund ends at <b>−14.25% instead of −15.60%</b> (+1.35 points; Fig. 6). The gate blocked only two stocks: Unimicron (3037), which then fell 40% (+2.02 points), and Nan Ya (1303, +0.77). The money went to other stocks, which cost 1.4 points (Fig. 7). The gate also missed one: Chroma (2360) was not among the least-safe 20% on day 1, so the gate bought more of it, and it fell 45%.</p>
-<p><b>How much is just holding less stock?</b> If we simply scale F4’s daily returns by 0.922 (P1’s down-capture relative to F4 in development) and hold the rest in cash, the fund ends at −14.38%. A plain exposure cut, with no stock picking, gets about <b>1.22 of the 1.35 points</b>. The gate itself did not work by holding cash (its cash was 2.94% vs F4’s 3.06%); it worked by changing which stocks we held. We designed the gate after seeing Unimicron collapse, so the replay is a case study, not proof. Over all 50 development seasons only 5 gained 1.35 points or more (median +0.13). On the final leaderboard −14.25% would rank <b>about 89th</b> (about 73rd among students), still 4.55 points behind the sixth student team (−9.70%).</p>
+<p><b>E4 Hold.</b> Holding the first-day portfolio instead of rescoring daily brought no consistent gain (+0.01, +0.14 and −0.54 points per season) and was slightly worse in 2026.</p>
+<p><b>E5 Diversify.</b> On big-move days, the 22 holdings behaved like <b>only about 2 independent stocks</b> (1.7 on big down days, 2.0 on big up days), versus 12.3 on normal days (Fig. 9). Part of this is built in, since big-move days are by nature days when all stocks move together. Big down days were no worse than big up days (difference +0.004, 90% CI −0.020 to +0.026). So on the days that matter, holding more stocks gives almost no protection; what matters is which stocks are held. Stocks blocked by the gate fell 1.42 times as much as E0 on big down days (others 0.84), but also rose 1.13 times as much on big up days (others 0.67).</p>
 
 <figure>
-  <img src="../figures/paper/f01_live.png" alt="Live counterfactual">
-  <figcaption><b>Figure 6.</b> Cumulative return over the 24 contest days: benchmark E0 (dashed), our replayed fund F4 (black) and F4 with the safety gate (vermilion). The TAIEX fell 14.62% over the same days.</figcaption>
+  <img src="../figures/paper/f05_e5.png" alt="E5 effective number of stocks">
+  <figcaption><b>Figure 9.</b> How many independent stocks the 22 holdings are equivalent to, by type of day (development 2020–24 and 2025).</figcaption>
 </figure>
+
+<p><b>A Live.</b> In the first 15 contest days E0 fell 12.0%, worse than the first 15 days of any development season (worst −8.3%). Our downside capture (0.918) was normal for F4, but our upside capture (0.810) was at the 6th percentile. This contest was an unusually bad draw, not a sign that the model broke.</p>
+
+<h3>5.6&nbsp;&nbsp;Replay: the real contest with the gate</h3>
+<p><b>Reproducible.</b> Rebuilding each night from saved inputs exactly reproduced the orders for all 15 trading days through 11/16. The platform later corrected one fill price, so holdings differ by a few lots and daily net asset value differs by at most 0.016 points. The replayed F4 ends at −15.60%, against −15.52% on the leaderboard. The last nine days use official data downloaded after the contest, with monthly revenue as known on 11/16.</p>
+<p><b>Result.</b> With the gate from day 1, the fund ends at <b>−14.25% instead of −15.60%</b>, 1.35 points better (Fig. 10a). The gate blocked only two stocks: Unimicron (3037), which then fell 40%, added 2.02 points; Nan Ya Plastics (1303) added 0.77. The money saved went into other stocks and lost 1.40 points (Fig. 10b). The gate also missed one: Chroma (2360) was not in the least safe 20% on day 1, so the gate added to it, and it fell 45%.</p>
+
 <figure>
-  <img src="../figures/paper/f08_waterfall.png" alt="Waterfall">
-  <figcaption><b>Figure 7.</b> Where the +1.35 points came from: the two blocked stocks (blue) added 2.79 points; the money moved to other stocks (vermilion) lost 1.40.</figcaption>
+  <img src="../figures/paper/f16_live_combo.png" alt="Live replay">
+  <figcaption><b>Figure 10.</b> (a) Cumulative return over the 24 contest days: benchmark E0 (dashed), replayed F4 (black), F4 with the safety gate (vermilion); the TAIEX fell 14.62% over the same period. (b) Where the +1.35 points came from: the two blocked stocks (blue) contributed 2.79 points, and the money moved to other stocks (vermilion) lost 1.40.</figcaption>
 </figure>
 
-<h2>5&nbsp;&nbsp;Discussion and Reflection</h2>
+<p><b>How much is just holding fewer stocks?</b> Multiplying F4’s daily return by 0.922 (P1’s downside capture relative to F4 in development) and holding the rest in cash gives −14.38%. So simply holding a smaller stock position, with no stock selection at all, captures about <b>1.22</b> of the 1.35 points. But the gate itself does not work by holding more cash: its cash is 2.94% against F4’s 3.06%. What it changes is which stocks are held.</p>
+<p><b>Rank and luck.</b> On the final leaderboard, −14.25% is about <b>89th</b> (about 73rd among students), still 4.55 points short of the 6th student team (−9.70%). The gate was designed after seeing Unimicron collapse, so this replay is a case study, not proof: in only 5 of 50 development seasons did the gain reach 1.35 points or more, and the median was only +0.13.</p>
 
-<div class="box">
-<div class="tcap"><b>Box 1.</b> Three times the data changed our minds.</div>
-<table>
-<thead><tr><th class="l w">We believed</th><th class="l w">The data showed</th><th class="l w">Lesson</th></tr></thead>
-<tbody>
-<tr><td class="l w">Better ranking gives a better portfolio</td><td class="l w">The ensemble had the best IC (.064) but earned 1.38% vs F4’s 1.99%</td><td class="l w">Judge the whole pipeline, costs included</td></tr>
-<tr><td class="l w">Foreign-held stocks are vulnerable in falls</td><td class="l w">Safety IC −.099 became −.004 after controlling for size and β</td><td class="l w">Check for confounders before acting on a pattern</td></tr>
-<tr><td class="l w">An AI layer makes the system adaptive</td><td class="l w">480 candidate stock-days, 0 proposals, 0 orders changed</td><td class="l w">First check how often an agent is allowed to act</td></tr>
-</tbody></table>
+<h2>6&nbsp;&nbsp;Discussion and Reflection</h2>
+<h3>6.1&nbsp;&nbsp;What we optimized was not what was scored</h3>
+<p>The result of data mining depends on two choices: what to use as the label and what metric to evaluate with. We chose wrong in three places, and only the first was caught before the contest.</p>
+<p><b>Evaluation metric.</b> Judged by IC, the ensemble was best; judged by return after costs, F4 was best (5.2). Graph and text mining were the same: they passed statistical tests, but adding them to the strategy did not raise returns. Our backtests always deducted costs, so this mismatch was caught before the contest.</p>
+<p><b>Label definition.</b> The funnel used one label only: future return. So it could only find stocks that rise, and the tradability rule also removed signals that only point to stocks to avoid, such as 60-day skewness. But the contest was run once, during a crash, and what was scored was how much we fell. E1’s safety IC amounts to a different label: performance on market down days. With that label, volatility and down-market β came to the surface, and the gate is built from them. Before the contest we did not use this label, nor did we check whether our market sensitivity would change live.</p>
+<p><b>Monitoring after deployment.</b> The event layer was authorized for documented company events, but what came was the whole market falling (5.4). Before the contest we never measured how often it would be allowed to act. “Not acting” and “broken” also look the same from outside: it started failing on 11/12, and nobody noticed for days, because the orders had not been changing anyway. A deployed system must be checked for whether it is doing anything, not only judged by results.</p>
+
+<h3>6.2&nbsp;&nbsp;How much an unguarded pipeline overstates</h3>
+<p>We measured three kinds of overstatement, and each made results look better. <b>Survivorship bias:</b> backtesting today’s 150 stocks gives an equal-weighted annual return of 26.0%; rebuilding the universe each year from market caps at the time leaves 12.8%. <b>Look-ahead in time stamps:</b> using only news publication dates overstated simulated performance by about 50%. <b>Selection bias:</b> choosing factors with all 2018–24 data, F4 beats the benchmark by 0.71 points per season; rerunning the funnel each year with only past data leaves 0.25 (less early training data is part of the reason).</p>
+<p>Our guards: rebuild the universe from that year’s market caps; record when each record becomes usable; write test and decision rules before seeing results, and pass a second review before rerunning after a design flaw; lock 2026 data with a code hash. Rules written in advance also kept us from loosening the AI on a noisy +0.15%. The first two overstatements can be corrected; the third can only be measured, not fully removed, so F4’s 0.71 points should be discounted.</p>
+
+<h3>6.3&nbsp;&nbsp;What helps once the target is right</h3>
+<p>If what is scored is how much we fall, the final experiments rule out most options. E2: when the market will fall cannot be seen in advance, so it cannot be timed. E5: on big down days the 22 stocks move together like 2, so holding more does not protect. What is left to control is which stocks we hold all the time. E1 shows which to avoid: volatile stocks sensitive to market declines. The safety gate does exactly that, and it is always on. Its limits come from the same place: it mainly lowers overall exposure, so most of the 1.35 points could be had by simply holding fewer stocks; and the stocks it blocks also rise more on big up days, so returns do not reliably improve.</p>
+
+<h3>6.4&nbsp;&nbsp;Limitations</h3>
+<p>First, no period is truly unseen: two selection rules were added after seeing 2025–26, and the graph study used the 2026 stock list. Second, 2026 has only 7 seasons, and the E3 interval also includes effects below the threshold. Third, the replay is a single path; the gate was designed after seeing Unimicron collapse, and most of its gain comes from that one stock.</p>
+
+<h2>7&nbsp;&nbsp;Conclusion</h2>
+<p>We can lose less, but only a little, and only after getting the target right. The signal we found before the contest is real but small: F4 beats the benchmark by 0.71 points per season, partly through hindsight, and neither a more accurate model nor graph or text signals raised returns. During the contest the model did not break; we fell with the market to −15.52%, 117th, because we optimized which stocks would rise while the score was how much we fell. The post-contest experiments show that downside risk can be understood, cannot be predicted, and can be managed: the safety gate lowered downside capture in all three test periods and made the replayed contest 1.35 points better (about 89th), still short of the semifinal, and most of that effect could be had by simply holding fewer stocks.</p>
+<p>If we did it again, we would change one thing in each layer. (1) Label: use both return and down-day performance as labels, and keep signals that are only useful for avoiding stocks. (2) Evaluation: evaluate in the contest’s own form, looking at the worst case and downside capture over 24-day seasons, not only the average. (3) Monitoring: before giving an agent authority, measure how often it can act, and after launch, monitor whether it is working. Before mining, check that the target being optimized is the target being scored.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>Ang, A., Chen, J., &amp; Xing, Y. (2006). Downside risk. <i>The Review of Financial Studies, 19</i>(4), 1191–1239.</p>
+<p>Ang, A., Hodrick, R. J., Xing, Y., &amp; Zhang, X. (2006). The cross-section of volatility and expected returns. <i>The Journal of Finance, 61</i>(1), 259–299.</p>
+<p>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <i>Journal of the Royal Statistical Society: Series B (Methodological), 57</i>(1), 289–300.</p>
+<p>Cohen, L., &amp; Frazzini, A. (2008). Economic links and predictable returns. <i>The Journal of Finance, 63</i>(4), 1977–2011.</p>
+<p>Fama, E. F., &amp; French, K. R. (1992). The cross-section of expected stock returns. <i>The Journal of Finance, 47</i>(2), 427–465.</p>
+<p>Frazzini, A., &amp; Pedersen, L. H. (2014). Betting against beta. <i>Journal of Financial Economics, 111</i>(1), 1–25.</p>
+<p>Gu, S., Kelly, B., &amp; Xiu, D. (2020). Empirical asset pricing via machine learning. <i>The Review of Financial Studies, 33</i>(5), 2223–2273.</p>
+<p>Harvey, C. R., Liu, Y., &amp; Zhu, H. (2016). … and the cross-section of expected returns. <i>The Review of Financial Studies, 29</i>(1), 5–68.</p>
+<p>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <i>Scandinavian Journal of Statistics, 6</i>(2), 65–70.</p>
+<p>Hou, K., Xue, C., &amp; Zhang, L. (2020). Replicating anomalies. <i>The Review of Financial Studies, 33</i>(5), 2019–2133.</p>
+<p>Jegadeesh, N., &amp; Livnat, J. (2006). Revenue surprises and stock returns. <i>Journal of Accounting and Economics, 41</i>(1–2), 147–171.</p>
+<p>Jegadeesh, N., &amp; Titman, S. (1993). Returns to buying winners and selling losers: Implications for stock market efficiency. <i>The Journal of Finance, 48</i>(1), 65–91.</p>
+<p>Kakushadze, Z. (2016). 101 formulaic alphas. <i>Wilmott, 2016</i>(84), 72–81. https://doi.org/10.1002/wilm.10525</p>
+<p>Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., &amp; Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. In <i>Advances in Neural Information Processing Systems</i> (Vol. 30, pp. 3146–3154).</p>
+<p>McLean, R. D., &amp; Pontiff, J. (2016). Does academic research destroy stock return predictability? <i>The Journal of Finance, 71</i>(1), 5–32.</p>
+<p>Moreira, A., &amp; Muir, T. (2017). Volatility-managed portfolios. <i>The Journal of Finance, 72</i>(4), 1611–1644.</p>
+<p>Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <i>Econometrica, 55</i>(3), 703–708.</p>
+<p>Novy-Marx, R., &amp; Velikov, M. (2016). A taxonomy of anomalies and their trading costs. <i>The Review of Financial Studies, 29</i>(1), 104–147.</p>
+<p>Tetlock, P. C. (2007). Giving content to investor sentiment: The role of media in the stock market. <i>The Journal of Finance, 62</i>(3), 1139–1168.</p>
+<p>Yang, X., Liu, W., Zhou, D., Bian, J., &amp; Liu, T.-Y. (2020). <i>Qlib: An AI-oriented quantitative investment platform</i> (arXiv:2009.11189). arXiv. https://doi.org/10.48550/arXiv.2009.11189</p>
 </div>
-
-<p><b>Which method worked best, and why.</b> Every live submission used F4. Of the alternatives we tested on the real contest, F4 with the safety gate did best. The reason is simple: it holds less of what falls hardest, which is what matters on big-move days (E5), and holding less stock overall achieves almost the same. It is cheap because it only blocks new buys (turnover 1.22 vs 1.17). The data-mining lesson: a label for downside (E1’s safety IC) was worth more than a better return forecast, but we only found it after the contest.</p>
-<p><b>Why the AI did nothing.</b> The AI was given power over one kind of risk, documented company events. The contest brought another kind, a market-wide fall. On the first day it read 12 documents on Unimicron and 11 on Nan Ya, the two stocks the gate later blocked. Both were pending buys, so it was allowed to pause them, but it judged the news not serious enough. A trim needed an official report of a major event, and there was none. From 12 Nov the layer was down. Before deploying an agent, ask three questions: how often will it be allowed to act, will it have useful information when it can, and will acting move the score?</p>
-<p><b>What we got wrong.</b> We built a careful answer to the wrong question. Our research maximised the average excess return per season; the contest rewarded rank in one 24-day draw, and that draw was a crash. We also misjudged our own market sensitivity (1.14 in backtest, 0.86 live). And our idea of a useful feature was too narrow: we dropped skewness because it only flags stocks to avoid, then spent the final phase finding that avoiding dangerous stocks was the one thing that helped. The AI layer was safe by design and did nothing in practice; when it broke on 12 Nov, nobody noticed for days, because nothing changed.</p>
-<p><b>What we would keep.</b> Writing decision rules before seeing results stopped us from loosening the AI on a noisy +0.15%. Locking 2026 behind a code hash makes the E3 result credible. Reproducing all 15 audited order sets gave us a trustworthy baseline for the replay.</p>
-<p><b>Limitations.</b> No period is truly unseen: F4 was chosen on 2018–24, two selection rules were added after seeing 2025–26, and the graph study used the 2026 stock list. 2026 has only 7 seasons. The replay is a single path, and most of the gate’s gain comes from one stock. P1 reliably lowers down-capture; it does not reliably raise returns.</p>
-
-<h2>6&nbsp;&nbsp;Conclusion</h2>
-<p>A four-factor model with a small, real backtest edge tracked a falling market almost exactly, the AI layer never stepped in, and we finished 117th. Downside risk can be understood (volatility and down-market β mark the danger, not foreign ownership) but not predicted, and on big-move days 22 stocks behave like two. A one-line safety gate lowered down-capture in every test period and improved the contest replay by 1.35 points, to about 89th, though most of that gain could also come from simply holding less stock. Our main lesson: mine for the objective that is actually scored, and check that an AI agent will be allowed to act on the risk that actually arrives.</p>
 
 <h2>Group Contribution</h2>
 <table class="small">
