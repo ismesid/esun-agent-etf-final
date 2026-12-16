@@ -1,7 +1,7 @@
 [
  "Hi, we're Team 07. The market fell hard during the contest, so our final question was: can we at least lose less?",
  "Quick recap. Each team gets a billion virtual dollars, 150 Taiwan stocks and 24 trading days, ranked only by return, with no human touching the trades. Progress one narrowed 271 factors to four; progress two found we were just losing with the market, and the AI never stepped in.",
- "We ended at minus 15.52 percent, 117th out of 346, so we didn't reach the semifinal. Our benchmark lost 15.62, so we basically moved with the market. Even the leader lost about eight percent.",
+ "We ended at minus 15.52 percent, 117th out of 346, so we didn't reach the semifinal. Our benchmark lost 15.62, so we basically moved with the market. Even the leader lost about eight percent. But if the safety gate we built afterwards had been on from day one, we'd have finished around 89th. I'll show how later.",
  "Looking back, we'd focused on picking stocks that rise, but the contest was decided by how much we fell. So we measured down-capture: how much we lose compared with the benchmark on down days. Lower is better.",
  "First we asked which factors hold up in a falling market. Dividend yield does. Foreign holding looked risky at first, but after we controlled for size and beta the effect mostly went away, so it was probably confounding. The clearest warning signs were beta and volatility.",
  "Next, could we see a fall coming? A market stress score beat a plain volatility forecast in only one of three periods. Margin debt looked great in 2026, but on just 163 days and never before.",

@@ -1,7 +1,7 @@
 # 錄影講稿（期末報告）
 
 > 由 `deck/make_script.py` 從 `deck/notes.json` 產生，不要手改；改講稿請改 `deck/build_deck.js`。
-> **共 523 字**（每分鐘 145 字約 3 分 36 秒，加換頁約 3 分 51 秒）。錄完實測不超過 4 分鐘。
+> **共 546 字**（每分鐘 145 字約 3 分 46 秒，加換頁約 4 分 1 秒）。錄完實測不超過 4 分鐘。
 > 故事線：贏不了下跌的市場，能不能少輸？理解（E1）→ 預測（E2）→ 分散（E5）→ 管理（E3）→ 持有（E4）→ 重播真實比賽 → 反思。講稿刻意口語（we're、didn't），照唸即可，不用改成正式句。
 > 每頁「關鍵數字」口頭一定要講到；名次 89 是估計、閘門是事後設計的個案，口頭也要這樣說。
 
@@ -21,11 +21,11 @@
 
 ### 3. 最終成績（排行榜截圖、未進複賽）（目標約 15 秒）
 
-> We ended at minus 15.52 percent, 117th out of 346, so we didn't reach the semifinal. Our benchmark lost 15.62, so we basically moved with the market. Even the leader lost about eight percent.
+> We ended at minus 15.52 percent, 117th out of 346, so we didn't reach the semifinal. Our benchmark lost 15.62, so we basically moved with the market. Even the leader lost about eight percent. But if the safety gate we built afterwards had been on from day one, we'd have finished around 89th. I'll show how later.
 
-**關鍵數字**：−15.52%、第 117 / 346 名、未進複賽；E0 −15.62%；第一名 −8.39%
+**關鍵數字**：−15.52%、第 117 / 346 名、未進複賽；E0 −15.62%；第一名 −8.39%；加安全閘門重播約第 89 名（−14.25%）
 
-<sub>34 字</sub>
+<sub>57 字</sub>
 
 ### 4. 期末問題：能不能少輸？（目標約 15 秒）
 

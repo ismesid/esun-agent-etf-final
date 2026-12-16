@@ -144,15 +144,16 @@ function foot(s, y, txt) {
 // ---------- 3 Final result ----------
 {
   const s = pres.addSlide();
-  frame(s, "02  FINAL RESULT", "We finished 117th of 346 and did not make the semifinal",
-    "We ended at minus 15.52 percent, 117th out of 346, so we didn't reach the semifinal. Our benchmark lost 15.62, so we basically moved with the market. Even the leader lost about eight percent.");
+  frame(s, "02  FINAL RESULT", "117th of 346, and about 89th with our safety gate",
+    "We ended at minus 15.52 percent, 117th out of 346, so we didn't reach the semifinal. Our benchmark lost 15.62, so we basically moved with the market. Even the leader lost about eight percent. But if the safety gate we built afterwards had been on from day one, we'd have finished around 89th. I'll show how later.");
   const W = 8.0, H = (W * 598) / 2210;
   rect(s, 0.6, 1.85, W, H, WHITE);
   s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 1.85, w: W, h: H, fill: { type: "none" }, line: { color: SILVER, width: 1 } });
   s.addImage({ path: path.join(__dirname, "screenshots/leaderboard_final_1127.png"), x: 0.6, y: 1.85, w: W, h: H });
   s.addText("Public leaderboard on the last day (Nov 27, 2026). Our team is TEAM_11586 (我的隊伍), NAV NT$844.84 million.", { x: 0.6, y: 1.85 + H + 0.05, w: W, h: 0.32, margin: 0, fontFace: F, fontSize: 12, italic: true, color: MUTED });
-  stat(s, 8.85, 1.85, 3.88, 1.05, "−15.52%", "our fund, 117th of 346 (95th among students)");
-  stat(s, 8.85, 3.0, 3.88, 1.05, "−15.62%", "benchmark E0 (22 largest stocks, cap-weighted)", { fill: GRAY, bigColor: NAVY, smallColor: MUTED });
+  stat(s, 8.85, 1.85, 3.88, 0.8, "−15.52%", "our fund, 117th of 346 (95th among students)", { bs: 24 });
+  stat(s, 8.85, 2.72, 3.88, 0.8, "≈ 89th", "safety gate from day 1, replayed: −14.25%", { fill: TEAL, bs: 24 });
+  stat(s, 8.85, 3.59, 3.88, 0.8, "−15.62%", "benchmark E0 (22 largest, cap-weighted)", { fill: GRAY, bigColor: NAVY, smallColor: MUTED, bs: 24 });
   row(s, 0.6, 4.55, 12.13, 0.72, "Submissions", "The same frozen method (four factors plus the AI event layer) ran every evening for 24 days. Nobody edited an order by hand.", { lw: 2.3, size: 15 });
   row(s, 0.6, 5.37, 12.13, 0.72, "Semifinal", "Only the top 6 student teams went through. The 6th lost 9.70%, and the overall leader lost 8.39%.", { lw: 2.3, size: 15, chip: TEAL });
 }
