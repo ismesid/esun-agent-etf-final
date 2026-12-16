@@ -1,4 +1,4 @@
-"""產生錄影用講稿 ../SCRIPT.md：英文講稿取自 notes.json（build_deck.js 產生）。
+"""產生錄影用講稿 SCRIPT.md（與本檔同資料夾）：英文講稿取自 notes.json（build_deck.js 產生）。
 改講稿後：node build_deck.js → python make_script.py
 """
 import json
@@ -37,5 +37,5 @@ for i, n in enumerate(notes, 1):
     if i in KEY:
         out += [f"**關鍵數字**：{KEY[i]}", ""]
     out += [f"<sub>{w(n)} 字</sub>", ""]
-(HERE.parent / "SCRIPT.md").write_text("\n".join(out), encoding="utf-8")
+(HERE / "SCRIPT.md").write_text("\n".join(out), encoding="utf-8")
 print("SCRIPT.md", total, "words")

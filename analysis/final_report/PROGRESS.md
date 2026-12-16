@@ -1,16 +1,16 @@
 # 期末 v2 進度（額度中斷時照此接續）
 
-計畫：`PLAN_v2.md`。原始討論：scratchpad 的 astra_*_final.txt（不進 git）。
+計畫：`plans/PLAN_v2.md`（12/17 計畫類文件都搬到 `plans/`；資料夾導覽看 `README.md`）。原始討論：scratchpad 的 astra_*_final.txt（不進 git）。
 
 ### 檔案地圖（`analysis/final_report/`）
 
 | 主題 | 計畫 | 程式 | 結果／輸出 |
 |---|---|---|---|
-| E1～E4、A、x（主線） | `PLAN_v2.md` | `e1_factor_roles.py`、`e2_market_stress.py`、`e3e4_strategies.py`、`a_risk_reward.py`、`x_corpaction_exposure.py`；共用 `lib/`；抓資料 `data_fetch/` | `data/derived/final_report/{e1,e2,e3e4,a,x}/`；凍結 `ecf564c`，test 不得重跑 |
-| E5 分散效果（隊友，12/16 合併） | `PLAN_E5.md` | `e5_diversification.py`（dev→val，無 test） | `RESULTS_E5.md`；`data/derived/final_report/e5/` |
-| 實盤反事實 | `PLAN_live_cf.md` | `live_cf/`（s0～s4、補抓 `live_cf_fetch.py`、檢查 `live_cf_fetch_check.py`） | `data/derived/final_report/live_cf/` |
-| 給隊友的說明 | — | — | `給隊友_期末進度與實驗方向.md` |
-| 期中 v1 計畫（11/18，已被 v2 取代） | `README.md` | — | — |
+| E1～E4、A、x（主線） | `plans/PLAN_v2.md` | `e1_factor_roles.py`、`e2_market_stress.py`、`e3e4_strategies.py`、`a_risk_reward.py`、`x_corpaction_exposure.py`；共用 `lib/`；抓資料 `data_fetch/` | `data/derived/final_report/{e1,e2,e3e4,a,x}/`；凍結 `ecf564c`，test 不得重跑 |
+| E5 分散效果（隊友，12/16 合併） | `plans/PLAN_E5.md` | `e5_diversification.py`（dev→val，無 test） | `plans/RESULTS_E5.md`；`data/derived/final_report/e5/` |
+| 實盤反事實 | `plans/PLAN_live_cf.md` | `live_cf/`（s0～s4、補抓 `live_cf_fetch.py`、檢查 `live_cf_fetch_check.py`） | `data/derived/final_report/live_cf/` |
+| 給隊友的說明 | — | — | `plans/給隊友_期末進度與實驗方向.md` |
+| 期中 v1 計畫（11/18，已被 v2 取代） | `plans/PLAN_v1_midterm.md` | — | — |
 
 | 步驟 | 狀態 |
 |---|---|
@@ -61,7 +61,7 @@
 | 圖 | `figures/make_figures.py paper`（PDF：論文風格，白底襯線、黑灰＋朱紅／藍、圖內無標題）／`slide`（簡報：莫蘭迪）；f00 流程、f01 24 天曲線、f02 P1 漏斗與 LightGBM、f03 E1、f04 E2、f05 E5、f06 E3、f07 E4、f08 瀑布、f09 運氣、f10 名次 | ✅ |
 | 排行榜截圖 | `deck/screenshots/leaderboard_final_1127.png`（TEAM_11586 第 117 名 −15.52%） | ✅ |
 | PDF | 英文、論文格式雙欄 10pt：Abstract → 1 Intro（一段）→ 2 Data & Preprocessing → 3 Methodology（3.1 漏斗、3.2 ML P9–P12、3.3 圖探勘、3.4 文字探勘、3.5 上線系統、3.6 P2 六分析設計、3.7 期末設計、3.8 評估原則）→ 4 Results（4.1 最終成績＋截圖＋未進複賽、4.2 P1、4.3 P2 六段各一小段、4.4 E1–E5、4.5 反事實）→ 5 Discussion & Reflection → 6 Conclusion → Group Contribution。故事線：贏不了大盤，能不能少輸？P1 找訊號 → P2 診斷（輸在曝險、AI 沒出手）→ Final 管理風險（預測不了、分散沒用、閘門有用）→ 反事實。PDF 圖約 5 張（f01、f02、f06、f08、截圖），其餘用表。HTML→Edge 印 PDF，放 `analysis/final_report/paper/`（12/16 由頂層 `report/` 搬入） | ✅ 12/16 `paper/Team07_Final_Report.{html,pdf}`（5 頁）；排行榜截圖裁切版 `paper/leaderboard_crop.png`；加權指數（證交所存檔 raw_merged/twse_quotes）24 天 −14.62%，我們輸它 0.9 點，只寫進正文與圖 4 圖說、不畫線（E0 才是公平基準）；重印：Edge headless `--print-to-pdf --no-pdf-header-footer` |
-| 簡報 | pptxgenjs 沿用 P1/P2 版型，13 頁約 3:55：封面 3s／概覽＋P2 回顧 12s／成績＋截圖＋未進複賽 15s／期末問題 15s／E1 20／E2 18／E5 20／E3 35／E4 12／反事實 30／瀑布與運氣 25／反思 25／結尾 5 | ✅ 12/16 初版 `deck/Team07_Final.pptx`（`deck/build_deck.js`，講稿 `deck/notes.json`→`deck/make_script.py`→`SCRIPT.md`，520 字約 3:35）；預覽 `deck/preview/`（PowerPoint COM 匯出，腳本在 scratchpad `render.py`）。建置：`NODE_PATH=<scratchpad>/node_modules node build_deck.js`（scratchpad 沒了就 `npm install pptxgenjs`）。數字皆取自 PDF 報告；E4 2026 區間 −1.03～−0.004 已回 `test_e4_table.csv` 核對。已依第三輪 astra（教授角度）同步修正：E1 改 β −0.343／VOL60 −0.273（原 −0.247 是 STD60）、外資「consistent with confounding」、safety IC 定義、E3 CI 標 individual 並拿掉 Holm p 0.0002、E4 改「no consistent advantage／2026 略差」、1.22 點改「單純降曝險的診斷對照，不是機制」（閘門平均現金 2.94% < F4 3.06%）、−0.67 標算術歸因、AI 改「0 proposals」、反思加偏態訊號的矛盾。12/17 再對齊 PDF `69f010f`：f09 改 24 日版（開發 50 季只有 5 季 ≥1.35，`e3e4/dev_seasons.csv` 核對），slide 版 f03 y 軸改 "holds up on market-down days?"。之後**降低 AI 感**（維持版型）：標題改白話（不用冒號揭曉、「不是 X 而是 Y」、俏皮句），三卡片改段落式說明＋小字註腳，少粗體，拿掉重複標題的菱形結論句，反思改四列，講稿口語化（523 字）。**待做**：使用者看預覽；錄影（許家炘）；打包 zip |
+| 簡報 | pptxgenjs 沿用 P1/P2 版型，13 頁約 3:55：封面 3s／概覽＋P2 回顧 12s／成績＋截圖＋未進複賽 15s／期末問題 15s／E1 20／E2 18／E5 20／E3 35／E4 12／反事實 30／瀑布與運氣 25／反思 25／結尾 5 | ✅ 12/16 初版 `deck/Team07_Final.pptx`（`deck/build_deck.js`，講稿 `deck/notes.json`→`deck/make_script.py`→`deck/SCRIPT.md`，520 字約 3:35）；預覽 `deck/preview/`（PowerPoint COM 匯出，腳本在 scratchpad `render.py`）。建置：`NODE_PATH=<scratchpad>/node_modules node build_deck.js`（scratchpad 沒了就 `npm install pptxgenjs`）。數字皆取自 PDF 報告；E4 2026 區間 −1.03～−0.004 已回 `test_e4_table.csv` 核對。已依第三輪 astra（教授角度）同步修正：E1 改 β −0.343／VOL60 −0.273（原 −0.247 是 STD60）、外資「consistent with confounding」、safety IC 定義、E3 CI 標 individual 並拿掉 Holm p 0.0002、E4 改「no consistent advantage／2026 略差」、1.22 點改「單純降曝險的診斷對照，不是機制」（閘門平均現金 2.94% < F4 3.06%）、−0.67 標算術歸因、AI 改「0 proposals」、反思加偏態訊號的矛盾。12/17 再對齊 PDF `69f010f`：f09 改 24 日版（開發 50 季只有 5 季 ≥1.35，`e3e4/dev_seasons.csv` 核對），slide 版 f03 y 軸改 "holds up on market-down days?"。之後**降低 AI 感**（維持版型）：標題改白話（不用冒號揭曉、「不是 X 而是 Y」、俏皮句），三卡片改段落式說明＋小字註腳，少粗體，拿掉重複標題的菱形結論句，反思改四列，講稿口語化（523 字）。**待做**：使用者看預覽；錄影（許家炘）；打包 zip |
 | 分工（本名） | 凃智中（TyrannosaurusR）28%、張津銪（Joyce；含 E5）27%、林芷瀅 30%（期末寫「期末分析與報告」不細分）、許家炘 15%（加：所有報告錄影，含期末）。事件層寫凃、張共同。百分比需四人同意 | 草稿 |
 | 用語 | 2025＝已看過的驗證期；2026＝鎖定評估期（既有研究曾查看）；P1 三期一致只限跟跌減少；E5 附機械性提醒；名次是估計；F4_sim 與實盤差 0.08pp；因子數用 P1 簡報的 271（`research/01` 寫 237，口徑不同） | — |
 
