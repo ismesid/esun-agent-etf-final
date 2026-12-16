@@ -376,7 +376,9 @@ def f13_models():
 
 # ---------- 14 graph and text mining results (research/05 圖譜有效性報告; research/04 README trial 6) ----------
 def f14_graph_text():
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(PW, 6.6), gridspec_kw=dict(height_ratios=[1, 1.15], hspace=0.45))
+    fig = plt.figure(figsize=(PW, 6.6), layout="constrained")
+    sf1, sf2 = fig.subfigures(2, 1, height_ratios=[1, 1.15], hspace=0.06)   # 兩格各自排版，(a) 不會被 (b) 的長標籤推向右
+    a1 = sf1.subplots(); a2 = sf2.subplots()
     g = [("1-day", 0.0061, 1.95, False), ("5-day", 0.0163, 3.52, True), ("20-day", 0.0037, 0.30, False),
          ("5-day, reports\nfrom 2012", 0.0117, 2.71, False)]
     for i, (lab, b, t, ok) in enumerate(g):
@@ -387,7 +389,7 @@ def f14_graph_text():
         a1.text(i, (b + 1.96 * se) * 100 + 0.12, f"t = {t:.2f}", ha="center", fontsize=11, color=INK)
     a1.axhline(0, color=EDGE, lw=0.8)
     a1.set_xticks(range(len(g))); a1.set_xticklabels([x[0] for x in g], fontsize=11)
-    a1.set_ylabel("Slope ×100 (95% CI)"); a1.set_title("(a) Graph: customer return → supplier", fontsize=12.5, loc="left")
+    a1.set_ylabel("Slope ×100 (95% CI)"); sf1.suptitle("(a) Graph: customer return → supplier", fontsize=12.5, x=0.01, ha="left")
     ev = [("Disposition / attention", 489, -0.83, 0.28, True), ("Share buyback", 179, 0.78, 0.37, False),
           ("Media clarification", 534, -0.38, 0.22, False), ("Asset transaction", 1127, -0.19, 0.12, False),
           ("Board resolution", 1986, 0.17, 0.11, False), ("Guarantee / loan", 566, -0.25, 0.22, False),
@@ -398,7 +400,7 @@ def f14_graph_text():
     a2.axvline(0, color=EDGE, lw=0.8)
     a2.set_yticks(y); a2.set_yticklabels([f"{e[0]} (n={e[1]})" for e in ev], fontsize=11)
     a2.set_xlabel("5-day excess return after filing (%, 95% CI)", fontsize=11.5)
-    a2.set_title("(b) Text: exchange filings", fontsize=12.5, loc="left")
+    sf2.suptitle("(b) Text: exchange filings", fontsize=12.5, x=0.01, ha="left")
     save(fig, "f14_graph_text")
 
 
