@@ -5,6 +5,8 @@ AI CUP 2026 E.SUN “Building Optimal ETF Portfolios Using AI Agents” · conte
 
 **Result:** −15.52% over the contest, 117th of 346 teams (95th among students). We did not reach the semifinal.
 
+**Interactive website:** <https://ismesid.github.io/esun-agent-etf-final/> (Traditional Chinese; [English version](https://ismesid.github.io/esun-agent-etf-final/?lang=en)). It tells the same story with interactive charts and links to the full reports.
+
 ## Final deliverables
 
 | File | What it is |
